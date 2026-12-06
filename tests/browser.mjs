@@ -17,9 +17,9 @@ async function check(view){
 }
 await check('home');assert.equal(await page.locator('#homeSearchBtn svg').count(),1);assert.equal(await page.locator('#homeBellBtn svg').count(),1);
 assert.equal(await page.locator('#homeCatGrid .cat-tile').count(),10);
-for(const id of ['sleep','exercise','stress','nutrition','light','focus','growth']){
+for(const [id,art] of Object.entries({sleep:'a07-sleep.jpg',exercise:'a08-exercise.jpg',stress:'a09-stress.jpg',nutrition:'a10-nutrition.jpg',light:'a11-light.jpg',focus:'a12-focus.jpg',growth:'a13-growth.jpg'})){
   const tile=page.locator(`#homeCatGrid [data-cat="${id}"]`);
-  assert.match(await tile.evaluate(el=>getComputedStyle(el).backgroundImage),/assets\/art\//,`${id} uses artwork`);
+  assert.ok((await tile.evaluate(el=>getComputedStyle(el).backgroundImage)).includes(art),`${id} uses its original category artwork`);
   assert.equal(await tile.locator('.ct-ic svg').isVisible(),true,`${id} icon is visible`);
   assert.equal(await tile.locator('.ct-ic').evaluate(el=>getComputedStyle(el).backgroundImage),'none',`${id} does not layer an old image tile`);
   await tile.click();await check('category');assert.ok((await page.locator('#catTitle').textContent()).length>0);await page.locator('[data-tab=home]').click();await check('home');
