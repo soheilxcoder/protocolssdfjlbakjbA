@@ -850,9 +850,9 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
 [data-theme="light"] .link-btn{color:#086ab5}
 [data-theme="light"] #homeCatGrid .utility-tile{border-color:rgba(54,105,155,.3)}
 @media(max-width:350px){#todayList .today-item{gap:7px;padding:9px}#todayList .today-ic{width:36px;height:36px}#todayList .mini-start{padding:0 9px}#todayList .today-check{width:28px;height:28px}.tl-body{gap:7px}.hyd-btns{gap:5px}.hyd-btns button{font-size:11px;gap:3px}.hyd-plus{width:19px;height:19px}}
-/* Category artwork already contains the subject; do not superimpose a second icon tile on it. */
-#homeCatGrid .cat-tile[data-cat] .ct-ic{background:none!important;border:0;box-shadow:none;filter:none}
-#homeCatGrid .cat-tile[data-cat] .ct-ic svg{display:none}
+/* One luminous icon on an abstract background, matching the utility cards. */
+#homeCatGrid .cat-tile[data-cat] .ct-ic{background:none!important;border:0;box-shadow:none;filter:drop-shadow(0 0 9px rgba(76,187,255,.85))}
+#homeCatGrid .cat-tile[data-cat] .ct-ic svg{display:block;filter:none}
 [data-theme="light"] .dayring-card{background:linear-gradient(180deg,rgba(9,26,46,.72),rgba(9,18,30,.96)),url('assets/art/a05-daily-hero.jpg') center / cover no-repeat,#0c1827;border-color:rgba(28,91,150,.22);box-shadow:0 6px 22px rgba(25,55,90,.1)}
 /* Light surfaces need their own text colors when dark artwork is replaced. */
 [data-theme="light"] .community-notice{background:linear-gradient(145deg,#f6fbff,#e9f4ff);border-color:rgba(37,116,182,.19);color:#10283d}

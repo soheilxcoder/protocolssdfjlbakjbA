@@ -133,6 +133,8 @@ document.addEventListener('click', e=>{
 /* ---------------- Shared render helpers ---------------- */
 const catColor = id => CATEGORIES.find(c=>c.id===id)?.color || '#168BFF';
 const CAT_ART = {sleep:'a07-sleep.jpg', exercise:'a08-exercise.jpg', stress:'a09-stress.jpg', nutrition:'a10-nutrition.jpg', light:'a11-light.jpg', focus:'a12-focus.jpg', growth:'a13-growth.jpg'};
+// Abstract textures let each category use one clear icon, like the utility cards.
+const HOME_TILE_ART = {sleep:'a01-neural-ambient.jpg', exercise:'a03-focus-introduction.jpg', stress:'a14-community.jpg', nutrition:'a01-neural-ambient.jpg', light:'a03-focus-introduction.jpg', focus:'a14-community.jpg', growth:'a01-neural-ambient.jpg'};
 const thumbStyle = p => CAT_ART[p.cat]
   ? `background:linear-gradient(180deg,rgba(3,9,18,.28),rgba(3,9,18,.42)),url('assets/art/${CAT_ART[p.cat]}') center / cover no-repeat,${catColor(p.cat)}`
   : `background:linear-gradient(145deg,${catColor(p.cat)},${catOf(p).color2})`;
@@ -188,7 +190,7 @@ function renderHome(){
   // categories
   $('#homeCatGrid').innerHTML = CATEGORIES.map(c=>{
     const n = PROTOCOLS.filter(p=>p.cat===c.id).length;
-    return `<button class="cat-tile" data-cat="${c.id}" style="--tile-art:url('assets/art/${CAT_ART[c.id]}')"><span class="ct-ic" style="background:linear-gradient(145deg,${c.color},${c.color2})">${icon(c.icon)}</span><small>${esc(c.name.split(',')[0].replace('Focus, Motivation & Learning','Focus & Learning'))}</small><span class="ct-count">${c.num} · ${n} protocols</span></button>`;
+    return `<button class="cat-tile" data-cat="${c.id}" style="--tile-art:url('assets/art/${HOME_TILE_ART[c.id]}')"><span class="ct-ic" style="background:linear-gradient(145deg,${c.color},${c.color2})">${icon(c.icon)}</span><small>${esc(c.name.split(',')[0].replace('Focus, Motivation & Learning','Focus & Learning'))}</small><span class="ct-count">${c.num} · ${n} protocols</span></button>`;
   }).join('') + `<button class="cat-tile utility-tile" data-goto="library" style="--tile-art:url('assets/art/a01-neural-ambient.jpg')"><span class="ct-ic" style="background:linear-gradient(145deg,#168BFF,#0C2A52)">${icon('layers')}</span><small>All Protocols</small><span class="ct-count">47 · complete</span></button>
   <button class="cat-tile utility-tile" id="homeCollectionsTile" style="--tile-art:url('assets/art/a14-community.jpg')"><span class="ct-ic" style="background:linear-gradient(145deg,#F472B6,#5C1740)">${icon('bookmark')}</span><small>Collections</small><span class="ct-count">6 curated</span></button>
   <button class="cat-tile utility-tile" id="homeExperimentTile" style="--tile-art:url('assets/art/a03-focus-introduction.jpg')"><span class="ct-ic" style="background:linear-gradient(145deg,#3ECF8E,#14532D)">${icon('flask')}</span><small>Experiments</small><span class="ct-count">14-day tests</span></button>`;
