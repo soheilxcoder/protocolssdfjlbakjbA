@@ -1,5 +1,5 @@
 /* Protocols OS — offline cache (app shell) */
-const CACHE = 'protocols-os-v13';
+const CACHE = 'protocols-os-v14';
 const ASSETS = ['./', './index.html', './styles.css', './data.js', './app.js', './icon.svg', './manifest.webmanifest',
   './assets/art/a01-neural-ambient.jpg', './assets/art/a02-neural-brain.jpg', './assets/art/a03-focus-introduction.jpg',
   './assets/art/a04-sunrise-quote.jpg', './assets/art/a05-daily-hero.jpg', './assets/art/a06-session-sunrise.jpg',
@@ -7,7 +7,8 @@ const ASSETS = ['./', './index.html', './styles.css', './data.js', './app.js', '
   './assets/art/a10-nutrition.jpg', './assets/art/a11-light.jpg',
   './assets/art/a12-focus.jpg', './assets/art/a13-growth.jpg', './assets/art/a14-community.jpg', './assets/art/a15-premium.jpg',
   './assets/art/a16-all-protocols.jpg', './assets/art/a17-collections.jpg', './assets/art/a18-experiments.jpg',
-  './assets/art/protocols/sleep-1.jpg', './assets/art/protocols/sleep-2.jpg', './assets/art/protocols/sleep-3.jpg', './assets/art/protocols/sleep-4.jpg', './assets/art/protocols/sleep-5.jpg', './assets/art/protocols/sleep-6.jpg', './assets/art/protocols/sleep-7.jpg', './assets/art/protocols/sleep-8.jpg', './assets/art/protocols/sleep-9.jpg', './assets/art/protocols/sleep-11.jpg'];
+  './assets/art/protocols/sleep-1.jpg', './assets/art/protocols/sleep-2.jpg', './assets/art/protocols/sleep-3.jpg', './assets/art/protocols/sleep-4.jpg', './assets/art/protocols/sleep-5.jpg', './assets/art/protocols/sleep-6.jpg', './assets/art/protocols/sleep-7.jpg', './assets/art/protocols/sleep-8.jpg', './assets/art/protocols/sleep-9.jpg', './assets/art/protocols/sleep-11.jpg',
+  './assets/art/protocols/sleep-10.jpg', './assets/art/protocols/sleep-12.jpg', './assets/art/protocols/sleep-13.jpg', './assets/art/protocols/sleep-14.jpg', './assets/art/protocols/sleep-15.jpg', './assets/art/protocols/ex-1.jpg', './assets/art/protocols/ex-2.jpg', './assets/art/protocols/ex-3.jpg', './assets/art/protocols/ex-4.jpg', './assets/art/protocols/stress-1.jpg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

@@ -134,7 +134,7 @@ document.addEventListener('click', e=>{
 const catColor = id => CATEGORIES.find(c=>c.id===id)?.color || '#168BFF';
 const CAT_ART = {sleep:'a07-sleep.jpg', exercise:'a08-exercise.jpg', stress:'a09-stress.jpg', nutrition:'a10-nutrition.jpg', light:'a11-light.jpg', focus:'a12-focus.jpg', growth:'a13-growth.jpg'};
 // Dedicated artwork is added incrementally; a category thumbnail remains the fallback.
-const PROTOCOL_ART = Object.fromEntries(['sleep-1','sleep-2','sleep-3','sleep-4','sleep-5','sleep-6','sleep-7','sleep-8','sleep-9','sleep-11'].map(id=>[id,`assets/art/protocols/${id}.jpg`]));
+const PROTOCOL_ART = Object.fromEntries(['sleep-1','sleep-2','sleep-3','sleep-4','sleep-5','sleep-6','sleep-7','sleep-8','sleep-9','sleep-10','sleep-11','sleep-12','sleep-13','sleep-14','sleep-15','ex-1','ex-2','ex-3','ex-4','stress-1'].map(id=>[id,`assets/art/protocols/${id}.jpg`]));
 const thumbStyle = p => PROTOCOL_ART[p.id]
   ? `background:url('${PROTOCOL_ART[p.id]}') center / cover no-repeat,${catColor(p.cat)}`
   : CAT_ART[p.cat]
@@ -645,12 +645,13 @@ function renderSessionStep(){
   $('#sessionProgBar').style.width = `${(sess.idx)/p.steps.length*100}%`;
   const stage = $('#sessionStage');
   stage.className = `session-stage grad-${p.cat}${['sleep-1','light-1'].includes(p.id)?' art-morning':''}`;
+  stage.style.background = PROTOCOL_ART[p.id] ? `linear-gradient(180deg,rgba(5,7,10,${isBreath?'.48':'.06'}),rgba(5,7,10,${isBreath?'.55':'.28'})),url('${PROTOCOL_ART[p.id]}') center / cover no-repeat` : '';
   if(isBreath){
     stage.innerHTML = `<div class="breath-circle in" id="breathCircle"><span id="breathLabel">INHALE</span></div>`;
     startBreathing();
   } else {
     stopBreathing();
-    stage.innerHTML = `<span class="ss-icon">${icon(['sleep-1','light-1'].includes(p.id)?'sun':catOf(p).icon)}</span>`;
+    stage.innerHTML = PROTOCOL_ART[p.id] ? '' : `<span class="ss-icon">${icon(['sleep-1','light-1'].includes(p.id)?'sun':catOf(p).icon)}</span>`;
   }
   $('#sessionTitle').textContent = step[0];
   $('#sessionDesc').textContent = step[1];
@@ -661,7 +662,7 @@ function renderSessionStep(){
   $('#sessionNext').textContent = sess.idx===p.steps.length-1 ? 'Finish Protocol ✓' : 'Next Step →';
   const wl = $('#workoutLog');
   if(wl){
-    const show = p.cat==='exercise';
+    const show = p.id==='ex-2';
     wl.style.display = show ? 'flex' : 'none';
     if(show){
       const entries = (S.workout[sess.pid]||[]).filter(x=>x.weight>0);
@@ -719,7 +720,7 @@ $('#sessionClose')?.addEventListener('click', ()=>{
 function advanceStep(){
   if(!sess) return;
   const p = byId(sess.pid);
-  if(p.cat==='exercise'){
+  if(p.id==='ex-2'){
     const wgt = parseFloat($('#wkWeight')?.value), reps = parseInt($('#wkReps')?.value,10);
     if(wgt>0 || reps>0){
       const kg = S.settings.units==='imperial' ? (wgt||0)/2.20462 : (wgt||0);

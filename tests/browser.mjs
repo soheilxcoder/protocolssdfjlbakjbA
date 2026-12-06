@@ -38,12 +38,12 @@ await page.locator('.hyd-btns [data-ml="500"]').click();assert.equal(await page.
 await page.locator('#bioTimeline [data-open]').first().click();await check('protocol');await page.locator('[data-tab=home]').click();await check('home');
 await page.locator('#homeCatGrid [data-goto=library]').click();await check('library');await page.locator('[data-tab=home]').click();await page.locator('#homeCollectionsTile').click();await check('library');await page.locator('[data-tab=home]').click();await page.locator('#homeExperimentTile').click();await check('progress');await page.locator('[data-tab=home]').click();await check('home');
 await page.locator('[data-tab=library]').click();await check('library');assert.equal(await page.locator('#libList [data-open]').count(),47);
-for(const id of ['sleep-1','sleep-2','sleep-3','sleep-4','sleep-5','sleep-6','sleep-7','sleep-8','sleep-9','sleep-11']){
+for(const id of ['sleep-1','sleep-2','sleep-3','sleep-4','sleep-5','sleep-6','sleep-7','sleep-8','sleep-9','sleep-10','sleep-11','sleep-12','sleep-13','sleep-14','sleep-15','ex-1','ex-2','ex-3','ex-4','stress-1']){
   const thumb=page.locator(`#libList [data-open="${id}"] .proto-thumb`);
   assert.ok((await thumb.evaluate(el=>getComputedStyle(el).backgroundImage)).includes(`/protocols/${id}.jpg`),`${id} has a dedicated library image`);
   assert.equal(await thumb.locator('svg').count(),0,`${id} should not have a moon icon over its photograph`);
 }
-assert.equal(await page.locator('#libList [data-open="sleep-10"] .proto-thumb svg').count(),1,'remaining protocols still have a fallback');
+assert.equal(await page.locator('#libList [data-open="stress-2"] .proto-thumb svg').count(),1,'remaining protocols still have a fallback');
 await page.locator('#libSearch').fill('morning sunlight');assert.equal(await page.locator('#libList [data-open]').first().getAttribute('data-open'),'sleep-1');
 await page.locator('#libSearch').fill('');await page.locator('.library-filters summary').click();await page.locator('#libDiff').selectOption('Beginner');assert.ok(await page.locator('#libList [data-open]').count()<47);await page.locator('#libDiff').selectOption('');
 await page.locator('#libNoEquip').click();assert.equal(await page.locator('#libNoEquip').getAttribute('aria-pressed'),'true');await page.locator('#libNoEquip').click();await page.locator('.library-filters summary').click();
@@ -51,10 +51,11 @@ await page.locator('#libList [data-open]').first().click();await check('protocol
 const favBefore=await page.evaluate(()=>JSON.parse(localStorage.getItem('protocolsOs.v1')).favs.includes('sleep-1'));await page.locator('#pdSave').click();assert.notEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('protocolsOs.v1')).favs.includes('sleep-1')),favBefore);
 const buttonVisible=async()=>page.locator('#pdStart').evaluate(el=>{const r=el.getBoundingClientRect();const found=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.bottom<=document.querySelector('#tabbar').getBoundingClientRect().top+1 && (found===el||el.contains(found));});
 assert.equal(await buttonVisible(),true,'protocol start must be visible and clickable above navigation');
-await page.locator('#pdStart').click();await check('session');await page.locator('#timerToggle').click();const t1=await page.locator('#timerTime').textContent();await page.waitForTimeout(1200);assert.notEqual(await page.locator('#timerTime').textContent(),t1);
+await page.locator('#pdStart').click();await check('session');assert.match(await page.locator('#sessionStage').evaluate(el=>getComputedStyle(el).backgroundImage),/protocols\/sleep-1.jpg/);assert.equal(await page.locator('#sessionStage .ss-icon').count(),0);await page.locator('#timerToggle').click();const t1=await page.locator('#timerTime').textContent();await page.waitForTimeout(1200);assert.notEqual(await page.locator('#timerTime').textContent(),t1);
 await page.locator('[data-tab=plan]').click();assert.equal(await page.locator('#leaveSession').count(),1);await page.locator('#sheetRoot [data-close]').last().click();await check('session');
 for(let i=0;i<6;i++) await page.locator('#timerFwd10').click();assert.match(await page.locator('#timerToggle').textContent(),/Next Step/);await page.locator('#timerToggle').click();assert.match(await page.locator('#sessionStepLabel').textContent(),/2 of/);
 await page.locator('[data-tab=plan]').click();await page.locator('#leaveSession').click();await check('plan');
+for(const id of ['sleep-1','ex-1']) {const image=page.locator(`#planTimeline [data-plan-id="${id}"] .today-ic`);assert.ok((await image.evaluate(el=>getComputedStyle(el).backgroundImage)).includes(`/protocols/${id}.jpg`),`${id} plan image`);assert.equal(await image.locator('svg').count(),0);}
 const beforePlan=await page.evaluate(()=>JSON.parse(localStorage.getItem('protocolsOs.v1')).plan.slice().sort((a,b)=>a.time.localeCompare(b.time)));
 await page.locator('#planTimeline .plan-item').first().dragTo(page.locator('#planTimeline .plan-item').nth(2));
 const afterPlan=await page.evaluate(()=>JSON.parse(localStorage.getItem('protocolsOs.v1')).plan.slice().sort((a,b)=>a.time.localeCompare(b.time)));
@@ -69,6 +70,11 @@ const activeRing=await page.locator('#progRing .ring-fg').evaluate(el=>({dash:pa
 await page.locator('[data-tab=library]').click();await page.locator('#libList [data-open="sleep-1"]').click();await page.locator('#pdStart').click();
 for(let i=0;i<4;i++) await page.locator('#sessionNext').click();await check('complete');assert.match(await page.locator('#completeTitle').textContent(),/Morning Sunlight/);
 assert.ok(await page.evaluate(()=>Object.values(JSON.parse(localStorage.getItem('protocolsOs.v1')).done).some(ids=>ids.includes('sleep-1'))));await page.locator('#completeDone').click();await check('home');
+await page.locator('[data-tab=library]').click();await page.locator('#libList [data-open="ex-1"]').click();await page.locator('#pdStart').click();await check('session');assert.equal(await page.locator('#workoutLog').isVisible(),false,'walking must not request weights and reps');
+await page.locator('[data-tab=library]').click();await page.locator('#leaveSession').click();await page.locator('#libList [data-open="ex-2"]').click();await page.locator('#pdStart').click();await check('session');assert.equal(await page.locator('#workoutLog').isVisible(),true,'resistance training retains weight tracking');
+await page.locator('[data-tab=library]').click();await page.locator('#leaveSession').click();await page.locator('#libList [data-open="stress-1"]').click();await check('protocol');await page.locator('#pdStart').click();await check('session');
+assert.match(await page.locator('#sessionStage').evaluate(el=>getComputedStyle(el).backgroundImage),/protocols\/stress-1.jpg/);assert.equal(await page.locator('#breathCircle').count(),1,'breathing guidance remains interactive');
+await page.locator('[data-tab=home]').click();await page.locator('#leaveSession').click();await check('home');
 for(const view of ['community','me']){await page.locator(`[data-tab=${view}]`).click();await check(view);}
 await page.locator('#menuCheckin').click();
 await page.locator('[data-ci=sleep] [data-v="4"]').click();await page.locator('#ciNote').fill('Browser test');await page.locator('#ciSave').click();
@@ -98,6 +104,6 @@ await welcome.goto(base,{waitUntil:'domcontentloaded'});await welcome.waitForTim
 for(let step=0;step<5;step++) await welcome.locator('.ob-step.active .ob-next').click();
 await welcome.locator('#obFinish').click();await welcome.locator('#view-home.active').waitFor();
 await welcome.evaluate(()=>Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(new Error('service worker not ready')),10000))]));
-for(const image of ['a15-premium.jpg','a16-all-protocols.jpg','a17-collections.jpg','a18-experiments.jpg']){const cached=await welcome.evaluate(async image=>!!(await caches.match(`./assets/art/${image}`)),image);assert.equal(cached,true,`offline artwork cache: ${image}`);}
+for(const image of ['a15-premium.jpg','a16-all-protocols.jpg','a17-collections.jpg','a18-experiments.jpg','protocols/sleep-14.jpg','protocols/ex-1.jpg','protocols/stress-1.jpg']){const cached=await welcome.evaluate(async image=>!!(await caches.match(`./assets/art/${image}`)),image);assert.equal(cached,true,`offline artwork cache: ${image}`);}
 await onboarding.setOffline(true);await welcome.reload({waitUntil:'domcontentloaded'});await welcome.waitForTimeout(2200);await welcome.locator('#view-home.active').waitFor();
 await browser.close();console.log('PASS: Chromium onboarding, navigation, timer, check-in, CMS, sheet escape, gallery, responsive layout, light theme, Persian and offline reload');
