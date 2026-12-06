@@ -1,11 +1,12 @@
 /* Protocols OS — offline cache (app shell) */
-const CACHE = 'protocols-os-v11';
+const CACHE = 'protocols-os-v12';
 const ASSETS = ['./', './index.html', './styles.css', './data.js', './app.js', './icon.svg', './manifest.webmanifest',
   './assets/art/a01-neural-ambient.jpg', './assets/art/a02-neural-brain.jpg', './assets/art/a03-focus-introduction.jpg',
   './assets/art/a04-sunrise-quote.jpg', './assets/art/a05-daily-hero.jpg', './assets/art/a06-session-sunrise.jpg',
   './assets/art/a07-sleep.jpg', './assets/art/a08-exercise.jpg', './assets/art/a09-stress.jpg',
   './assets/art/a10-nutrition.jpg', './assets/art/a11-light.jpg',
-  './assets/art/a12-focus.jpg', './assets/art/a13-growth.jpg', './assets/art/a14-community.jpg', './assets/art/a15-premium.jpg'];
+  './assets/art/a12-focus.jpg', './assets/art/a13-growth.jpg', './assets/art/a14-community.jpg', './assets/art/a15-premium.jpg',
+  './assets/art/a16-all-protocols.jpg', './assets/art/a17-collections.jpg', './assets/art/a18-experiments.jpg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

@@ -24,7 +24,11 @@ for(const [id,art] of Object.entries({sleep:'a07-sleep.jpg',exercise:'a08-exerci
   assert.equal(await tile.locator('.ct-ic').evaluate(el=>getComputedStyle(el).backgroundImage),'none',`${id} does not layer an old image tile`);
   await tile.click();await check('category');assert.ok((await page.locator('#catTitle').textContent()).length>0);await page.locator('[data-tab=home]').click();await check('home');
 }
-for(const selector of ['#homeCatGrid [data-goto=library]','#homeCollectionsTile','#homeExperimentTile']) assert.match(await page.locator(selector).evaluate(el=>getComputedStyle(el).backgroundImage),/assets\/art\//,'utility card should use artwork');
+for(const [selector,art] of [['#homeCatGrid [data-goto=library]','a16-all-protocols.jpg'],['#homeCollectionsTile','a17-collections.jpg'],['#homeExperimentTile','a18-experiments.jpg']]){
+  const tile=page.locator(selector);assert.ok((await tile.evaluate(el=>getComputedStyle(el).backgroundImage)).includes(art),`${selector} uses its own image`);
+  assert.equal(await tile.locator('.ct-ic').evaluate(el=>getComputedStyle(el).backgroundImage),'none');
+  assert.equal(await tile.locator('.ct-ic svg').evaluate(el=>getComputedStyle(el).position),'absolute');
+}
 const noOverlap=async selector=>page.locator(selector).evaluate(el=>{const children=[...el.querySelectorAll('.today-check,.today-ic,.today-meta,.mini-start')].map(x=>x.getBoundingClientRect());return children.every((a,i)=>children.slice(i+1).every(b=>a.right<=b.left+1||b.right<=a.left+1||a.bottom<=b.top+1||b.bottom<=a.top+1));});
 for(let i=0;i<await page.locator('#todayList .today-item').count();i++) assert.equal(await noOverlap(`#todayList .today-item:nth-child(${i+1})`),true,'routine controls should not overlap');
 assert.notEqual(await page.locator('#views').evaluate(el=>getComputedStyle(el).scrollbarWidth),'none');
@@ -87,6 +91,6 @@ await welcome.goto(base,{waitUntil:'domcontentloaded'});await welcome.waitForTim
 for(let step=0;step<5;step++) await welcome.locator('.ob-step.active .ob-next').click();
 await welcome.locator('#obFinish').click();await welcome.locator('#view-home.active').waitFor();
 await welcome.evaluate(()=>Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(new Error('service worker not ready')),10000))]));
-const offlineCached=await welcome.evaluate(async()=>!!(await caches.match('./assets/art/a15-premium.jpg')));assert.equal(offlineCached,true,'offline artwork cache');
+for(const image of ['a15-premium.jpg','a16-all-protocols.jpg','a17-collections.jpg','a18-experiments.jpg']){const cached=await welcome.evaluate(async image=>!!(await caches.match(`./assets/art/${image}`)),image);assert.equal(cached,true,`offline artwork cache: ${image}`);}
 await onboarding.setOffline(true);await welcome.reload({waitUntil:'domcontentloaded'});await welcome.waitForTimeout(2200);await welcome.locator('#view-home.active').waitFor();
 await browser.close();console.log('PASS: Chromium onboarding, navigation, timer, check-in, CMS, sheet escape, gallery, responsive layout, light theme, Persian and offline reload');
