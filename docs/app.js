@@ -116,7 +116,14 @@ function goBack(){
   const prev = navStack.pop();
   if(prev && prev!=='session') showView(prev, false); else showView('home', false);
 }
-$$('#tabbar .tab').forEach(t=>t.addEventListener('click', ()=>{ navStack=[]; showView(t.dataset.tab); }));
+$$('#tabbar .tab').forEach(t=>t.addEventListener('click', ()=>{
+  if(currentView()==='session' && sess){
+    openSheet(`${sheetHead('Leave this session?', 'Progress in this session will not be saved unless you finish the protocol.')}<button class="btn-primary" id="leaveSession">Leave session</button><button class="btn-ghost" data-close style="width:100%;margin-top:10px">Keep going</button>`);
+    $('#leaveSession').onclick=()=>{ stopSessionTimer(); stopBreathing(); sess=null; closeSheet(); navStack=[]; showView(t.dataset.tab, false); };
+    return;
+  }
+  navStack=[]; showView(t.dataset.tab);
+}));
 document.addEventListener('click', e=>{
   const g = e.target.closest('[data-goto]'); if(g){ navStack=[]; showView(g.dataset.goto); }
   const b = e.target.closest('[data-back]'); if(b) goBack();
@@ -180,7 +187,7 @@ function renderHome(){
   // categories
   $('#homeCatGrid').innerHTML = CATEGORIES.map(c=>{
     const n = PROTOCOLS.filter(p=>p.cat===c.id).length;
-    return `<button class="cat-tile" data-cat="${c.id}"><span class="ct-ic" style="background:linear-gradient(145deg,${c.color},${c.color2})">${icon(c.icon)}</span><small>${esc(c.name.split(',')[0].replace('Focus, Motivation & Learning','Focus & Learning'))}</small><span class="ct-count">${c.num} · ${n} protocols</span></button>`;
+    return `<button class="cat-tile" data-cat="${c.id}" style="--tile-art:url('assets/art/${CAT_ART[c.id]}')"><span class="ct-ic" style="background:linear-gradient(145deg,${c.color},${c.color2})">${icon(c.icon)}</span><small>${esc(c.name.split(',')[0].replace('Focus, Motivation & Learning','Focus & Learning'))}</small><span class="ct-count">${c.num} · ${n} protocols</span></button>`;
   }).join('') + `<button class="cat-tile" data-goto="library"><span class="ct-ic" style="background:linear-gradient(145deg,#168BFF,#0C2A52)">${icon('layers')}</span><small>All Protocols</small><span class="ct-count">47 · complete</span></button>
   <button class="cat-tile" id="homeCollectionsTile"><span class="ct-ic" style="background:linear-gradient(145deg,#F472B6,#5C1740)">${icon('bookmark')}</span><small>Collections</small><span class="ct-count">6 curated</span></button>
   <button class="cat-tile" id="homeExperimentTile"><span class="ct-ic" style="background:linear-gradient(145deg,#3ECF8E,#14532D)">${icon('flask')}</span><small>Experiments</small><span class="ct-count">14-day tests</span></button>`;
@@ -369,7 +376,7 @@ function renderLibrary(){
 $('#libSearch').addEventListener('input', e=>{ libQuery=e.target.value; renderLibrary(); });
 $('#libTiming')?.addEventListener('change', renderLibrary);
 $('#libEv')?.addEventListener('change', renderLibrary);
-$('#libNoEquip')?.addEventListener('click', e=>{ libNoEquip=!libNoEquip; e.currentTarget.classList.toggle('on', libNoEquip); renderLibrary(); });
+$('#libNoEquip')?.addEventListener('click', e=>{ libNoEquip=!libNoEquip; e.currentTarget.classList.toggle('on', libNoEquip); e.currentTarget.setAttribute('aria-pressed', String(libNoEquip)); renderLibrary(); });
 $('#libDur').addEventListener('change', renderLibrary);
 $('#libDiff').addEventListener('change', renderLibrary);
 $$('#libTabs button').forEach(b=>b.addEventListener('click', ()=>{ libTab=b.dataset.tab; $$('#libTabs button').forEach(x=>x.classList.toggle('sel',x===b)); renderLibrary(); }));
@@ -621,7 +628,6 @@ function startSession(pid){
 }
 function stopSessionTimer(){
   if(timerInt){ clearInterval(timerInt); timerInt=null; }
-  if(breathInt){ clearInterval(breathInt); breathInt=null; }
   if(sess) sess.running = false;
 }
 function renderSessionStep(){
@@ -683,7 +689,7 @@ function updateTimerUI(){
 function toggleTimer(){
   if(!sess) return;
   if(sess.running){ stopSessionTimer(); $('#timerToggle').textContent='▶ Resume'; return; }
-  if(sess.remaining<=0) sess.remaining = sess.total;
+  if(sess.remaining<=0){ advanceStep(); return; }
   sess.running = true; $('#timerToggle').textContent='❚❚ Pause';
   let last = Date.now();
   timerInt = setInterval(()=>{
@@ -693,8 +699,8 @@ function toggleTimer(){
   }, 200);
 }
 $('#timerToggle')?.addEventListener('click', toggleTimer);
-$('#timerBack10')?.addEventListener('click', ()=>{ if(sess){ sess.remaining=Math.max(0,sess.remaining-10); updateTimerUI(); }});
-$('#timerFwd10')?.addEventListener('click', ()=>{ if(sess){ sess.remaining+=10; sess.total=Math.max(sess.total,sess.remaining); updateTimerUI(); }});
+$('#timerBack10')?.addEventListener('click', ()=>{ if(sess){ const wasDone=sess.remaining<=0; sess.remaining+=10; sess.total=Math.max(sess.total,sess.remaining); updateTimerUI(); if(wasDone) $('#timerToggle').textContent='▶ Resume'; }});
+$('#timerFwd10')?.addEventListener('click', ()=>{ if(sess){ sess.remaining=Math.max(0,sess.remaining-10); updateTimerUI(); if(sess.remaining===0){ stopSessionTimer(); $('#timerToggle').textContent='✓ Time — Next Step'; } }});
 $('#sessionSkipStep')?.addEventListener('click', ()=>advanceStep());
 $('#sessionNext')?.addEventListener('click', ()=>advanceStep());
 $('#sessionClose')?.addEventListener('click', ()=>{
@@ -713,7 +719,7 @@ function advanceStep(){
       S.workout[sess.pid] = S.workout[sess.pid]||[]; S.workout[sess.pid].push({date:todayISO(), weight:Math.round(kg*10)/10, reps:reps||0}); save();
     }
   }
-  stopSessionTimer();
+  stopSessionTimer(); stopBreathing();
   if(sess.idx < p.steps.length-1){ sess.idx++; renderSessionStep(); }
   else completeProtocol(p);
 }
@@ -744,7 +750,7 @@ function completeProtocol(p){
   $('#completeSub').textContent = `Today's Protocol completed. Small daily protocols, massive long-term changes.`;
   $('#completeStats').innerHTML = `
     <div class="cs"><b>${p.steps.length}</b><small>steps</small></div>
-    <div class="cs"><b>${p.mins} min</b><small>invested</small></div>
+    <div class="cs"><b>${p.mins} min</b><small>planned min</small></div>
     <div class="cs"><b>${todayDone().length}</b><small>today</small></div>`;
   $('#completeStreak').textContent = streak>0 ? `🔥 ${streak}-day consistency streak` : '';
   const focusBox = $('#completeFocus');
@@ -822,11 +828,12 @@ function renderPlan(){
     el.addEventListener('dragover', e=>{ e.preventDefault(); });
     el.addEventListener('drop', e=>{
       e.preventDefault(); if(!dragId || dragId===el.dataset.planId) return;
-      const from = S.plan.findIndex(x=>x.id===dragId), to = S.plan.findIndex(x=>x.id===el.dataset.planId);
-      const [moved] = S.plan.splice(from,1); S.plan.splice(to,0,moved);
-      // reassign times by sorted order spacing
-      const w = minsOf(S.wake);
-      S.plan.forEach((x,i)=>{ x.time = timeStr((w + i*105) % 1440); });
+      const ordered = [...S.plan].sort((a,b)=>minsOf(a.time)-minsOf(b.time));
+      const times = ordered.map(x=>x.time);
+      const from = ordered.findIndex(x=>x.id===dragId), to = ordered.findIndex(x=>x.id===el.dataset.planId);
+      const [moved] = ordered.splice(from,1); ordered.splice(to,0,moved);
+      ordered.forEach((item,i)=>{ item.time=times[i]; });
+      S.plan = ordered;
       save(); renderPlan();
     });
   });
@@ -993,7 +1000,7 @@ function adaptiveInsight(){
 function renderProgress(){
   const pct = consistency7();
   const C = 2*Math.PI*52;
-  $('#progRing').innerHTML = `<svg viewBox="0 0 120 120"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#168BFF"/><stop offset="1" stop-color="#7DD3FC"/></linearGradient></defs><circle class="ring-bg" cx="60" cy="60" r="52" fill="none" stroke-width="9"/><circle class="ring-fg" cx="60" cy="60" r="52" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}"/></svg><div class="ring-center"><b>${pct}%</b><small>CONSISTENCY</small></div>`;
+  $('#progRing').innerHTML = `<svg viewBox="0 0 120 120"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#168BFF"/><stop offset="1" stop-color="#7DD3FC"/></linearGradient></defs><circle class="ring-bg" cx="60" cy="60" r="52" fill="none" stroke-width="9"/><circle class="ring-fg" cx="60" cy="60" r="52" style="stroke-dasharray:${C};stroke-dashoffset:${C*(1-pct/100)}"/></svg><div class="ring-center"><b>${pct}%</b><small>CONSISTENCY</small></div>`;
   $('#progTodayCount').textContent = `${todayDone().length} / ${S.plan.length}`;
   $('#progMinutes').textContent = `${totalMinutes()} min total`;
   $('#progStreak').textContent = `${streakDays()} day streak`;
@@ -1002,7 +1009,7 @@ function renderProgress(){
   const days=[]; for(let i=6;i>=0;i--){ const d=addDays(new Date(),-i); const iso=todayISO(d); days.push({d, n:(S.done[iso]||[]).length, today:i===0}); }
   const max = Math.max(1,...days.map(x=>x.n));
   $('#weekLabel').textContent = `${todayISO(days[0].d)} → ${todayISO(days[6].d)}`;
-  $('#weekChart').innerHTML = days.map(x=>`<div class="wc-col ${x.today?'today':''}"><div class="wc-bar" style="height:${Math.max(6,x.n/max*100)}%"></div><small>${'SMTWTFS'[x.d.getDay()]}</small></div>`).join('');
+  $('#weekChart').innerHTML = days.map(x=>`<div class="wc-col ${x.today?'today':''}"><div class="wc-bar" style="height:${x.n ? Math.max(6,x.n/max*100) : 0}%" title="${todayISO(x.d)}: ${x.n} completed"></div><small>${'SMTWTFS'[x.d.getDay()]}</small></div>`).join('');
   // category bars
   $('#catBars').innerHTML = CATEGORIES.map(c=>{
     const v = catConsistency(c.id,7);
@@ -1468,6 +1475,7 @@ const FA_DICT = {
   "Consistency = days active in the last 7. No single “health score” — just honest signals.":"ثبات یعنی روزهای فعال در ۷ روز اخیر. هیچ «امتیاز سلامت» واحدی نیست — فقط سیگنال‌های صادقانه.",
   "Your day, sequenced.":"روزت چیده شده است.",
   "Community":"انجمن","Discussion":"گفتگو","Share & Invite":"اشتراک‌گذاری","Public community":"انجمن عمومی","Refresh":"تازه‌سازی","Start a discussion ↗":"شروع گفتگو ↗","Copy plan link":"کپی لینک برنامه","Copy plan message":"کپی پیام برنامه","Import a friend's plan":"دریافت برنامه دوست","Preview plan":"پیش‌نمایش برنامه","No discussions yet":"هنوز گفتگویی وجود ندارد","Could not load discussions":"بارگذاری گفتگوها ممکن نشد",
+  "Filters":"فیلترها","Duration · level · time · evidence":"مدت · سطح · زمان · شواهد","Leave this session?":"از این جلسه خارج می‌شوی؟","Leave session":"خروج از جلسه","Progress in this session will not be saved unless you finish the protocol.":"پیشرفت این جلسه تا پایان پروتکل ذخیره نمی‌شود.",
   "Recommended":"پیشنهادشده","Popular":"محبوب","No equipment":"بدون وسیله","Any time":"هر زمانی","Any evidence":"هر سطح شواهدی",
   "Units":"واحدها","Metric":"متریک","Imperial":"امپریال","Terms of Service":"شرایط استفاده","Privacy & Data":"حریم خصوصی و داده‌ها",
   "Content Editor":"ویرایشگر محتوا","Simple":"ساده","Detailed":"مفصل","Research":"پژوهش",

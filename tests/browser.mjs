@@ -17,11 +17,32 @@ async function check(view){
 }
 await check('home');assert.equal(await page.locator('#homeSearchBtn svg').count(),1);assert.equal(await page.locator('#homeBellBtn svg').count(),1);
 await page.locator('[data-tab=library]').click();await check('library');assert.equal(await page.locator('#libList [data-open]').count(),47);
+await page.locator('#libSearch').fill('morning sunlight');assert.equal(await page.locator('#libList [data-open]').first().getAttribute('data-open'),'sleep-1');
+await page.locator('#libSearch').fill('');await page.locator('.library-filters summary').click();await page.locator('#libDiff').selectOption('Beginner');assert.ok(await page.locator('#libList [data-open]').count()<47);await page.locator('#libDiff').selectOption('');
+await page.locator('#libNoEquip').click();assert.equal(await page.locator('#libNoEquip').getAttribute('aria-pressed'),'true');await page.locator('#libNoEquip').click();await page.locator('.library-filters summary').click();
 await page.locator('#libList [data-open]').first().click();await check('protocol');
+const favBefore=await page.evaluate(()=>JSON.parse(localStorage.getItem('protocolsOs.v1')).favs.includes('sleep-1'));await page.locator('#pdSave').click();assert.notEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('protocolsOs.v1')).favs.includes('sleep-1')),favBefore);
 const buttonVisible=async()=>page.locator('#pdStart').evaluate(el=>{const r=el.getBoundingClientRect();const found=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.bottom<=document.querySelector('#tabbar').getBoundingClientRect().top+1 && (found===el||el.contains(found));});
 assert.equal(await buttonVisible(),true,'protocol start must be visible and clickable above navigation');
 await page.locator('#pdStart').click();await check('session');await page.locator('#timerToggle').click();const t1=await page.locator('#timerTime').textContent();await page.waitForTimeout(1200);assert.notEqual(await page.locator('#timerTime').textContent(),t1);
-for(const view of ['plan','progress','community','me']){await page.locator(`[data-tab=${view}]`).click();await check(view);}
+await page.locator('[data-tab=plan]').click();assert.equal(await page.locator('#leaveSession').count(),1);await page.locator('#sheetRoot [data-close]').last().click();await check('session');
+for(let i=0;i<6;i++) await page.locator('#timerFwd10').click();assert.match(await page.locator('#timerToggle').textContent(),/Next Step/);await page.locator('#timerToggle').click();assert.match(await page.locator('#sessionStepLabel').textContent(),/2 of/);
+await page.locator('[data-tab=plan]').click();await page.locator('#leaveSession').click();await check('plan');
+const beforePlan=await page.evaluate(()=>JSON.parse(localStorage.getItem('protocolsOs.v1')).plan.slice().sort((a,b)=>a.time.localeCompare(b.time)));
+await page.locator('#planTimeline .plan-item').first().dragTo(page.locator('#planTimeline .plan-item').nth(2));
+const afterPlan=await page.evaluate(()=>JSON.parse(localStorage.getItem('protocolsOs.v1')).plan.slice().sort((a,b)=>a.time.localeCompare(b.time)));
+assert.deepEqual(afterPlan.map(x=>x.time),beforePlan.map(x=>x.time),'drag should preserve scheduled times');assert.equal(afterPlan[2].id,beforePlan[0].id);
+await page.locator('#planTimeline [data-move="-1"]').nth(1).click();const moved=await page.evaluate(()=>JSON.parse(localStorage.getItem('protocolsOs.v1')).plan.slice().sort((a,b)=>a.time.localeCompare(b.time)));assert.equal(moved[0].id,afterPlan[1].id);
+await page.locator('[data-tab=progress]').click();await check('progress');
+const ring=await page.locator('#progRing .ring-fg').evaluate(el=>({dash:parseFloat(getComputedStyle(el).strokeDasharray),offset:parseFloat(getComputedStyle(el).strokeDashoffset)}));assert.ok(Math.abs(ring.dash-ring.offset)<1,'zero consistency ring must be empty');
+assert.equal(await page.locator('#weekChart .wc-bar').first().evaluate(el=>el.getBoundingClientRect().height),0,'zero activity must not show a bar');
+await page.locator('[data-tab=home]').click();await page.locator('#todayList [data-toggle]').first().click();
+await page.locator('[data-tab=progress]').click();await check('progress');assert.notEqual(await page.locator('#progRing .ring-center b').textContent(),'0%');
+const activeRing=await page.locator('#progRing .ring-fg').evaluate(el=>({dash:parseFloat(getComputedStyle(el).strokeDasharray),offset:parseFloat(getComputedStyle(el).strokeDashoffset)}));assert.ok(activeRing.offset<activeRing.dash,'completed activity must appear on ring');
+await page.locator('[data-tab=library]').click();await page.locator('#libList [data-open="sleep-1"]').click();await page.locator('#pdStart').click();
+for(let i=0;i<4;i++) await page.locator('#sessionNext').click();await check('complete');assert.match(await page.locator('#completeTitle').textContent(),/Morning Sunlight/);
+assert.ok(await page.evaluate(()=>Object.values(JSON.parse(localStorage.getItem('protocolsOs.v1')).done).some(ids=>ids.includes('sleep-1'))));await page.locator('#completeDone').click();await check('home');
+for(const view of ['community','me']){await page.locator(`[data-tab=${view}]`).click();await check(view);}
 await page.locator('#menuCheckin').click();
 await page.locator('[data-ci=sleep] [data-v="4"]').click();await page.locator('#ciNote').fill('Browser test');await page.locator('#ciSave').click();
 const checkin=await page.evaluate(()=>Object.values(JSON.parse(localStorage.getItem('protocolsOs.v1')).checkins).at(-1));assert.equal(checkin.sleep,4);assert.equal(checkin.note,'Browser test');
