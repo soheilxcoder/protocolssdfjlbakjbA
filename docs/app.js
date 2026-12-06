@@ -166,7 +166,7 @@ function renderHome(){
   const done = todayDone();
   const heroId = (S.plan.find(x=>!done.includes(x.id)) || S.plan[0])?.id || 'sleep-1';
   const hp = byId(heroId);
-  $('#heroVisual').className = `hero-visual grad-${hp.cat}`;
+  $('#heroVisual').className = `hero-visual grad-${hp.cat}${['sleep-1','light-1'].includes(hp.id)?' art-morning':''}`;
   $('#heroVisual').innerHTML = `<span class="hv-icon">${icon(catOf(hp).icon)}</span>`;
   $('#heroEyebrow').textContent = hp.timing==='Morning' ? 'MORNING PROTOCOL' : 'DAILY PROTOCOL';
   $('#heroTitle').textContent = hp.title;
@@ -627,7 +627,7 @@ function renderSessionStep(){
   $('#sessionStepLabel').textContent = S.settings.lang==='fa' ? `قدم ${sess.idx+1} از ${p.steps.length}` : `Step ${sess.idx+1} of ${p.steps.length}`;
   $('#sessionProgBar').style.width = `${(sess.idx)/p.steps.length*100}%`;
   const stage = $('#sessionStage');
-  stage.className = `session-stage grad-${p.cat}`;
+  stage.className = `session-stage grad-${p.cat}${['sleep-1','light-1'].includes(p.id)?' art-morning':''}`;
   if(isBreath){
     stage.innerHTML = `<div class="breath-circle in" id="breathCircle"><span id="breathLabel">INHALE</span></div>`;
     startBreathing();

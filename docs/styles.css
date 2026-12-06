@@ -570,3 +570,18 @@ html[data-lang="fa"] body{font-family:var(--font-fa)}
 .community-actions{display:flex;gap:10px;align-items:stretch;margin:16px 0 10px}.community-actions .community-new{display:flex;align-items:center;justify-content:center;flex:1;text-decoration:none;font-size:14px}.community-actions .btn-ghost{padding:0 14px}
 .community-feed{display:grid;gap:10px;margin:16px 0}.community-topic{display:block;text-decoration:none;color:var(--text);overflow-wrap:anywhere}.community-topic strong{font-size:15px}.community-topic p{font-size:13px;line-height:1.5;color:var(--muted);white-space:pre-wrap;margin:8px 0}.community-topic small{display:block;color:var(--muted2);margin-top:10px}.community-github{display:inline-block;margin:0 0 14px}.community-plan-count{margin-top:12px;color:var(--primary2);font-size:13px}.community-import-list{margin:15px 0}.community-import-list div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.community-cancel{width:100%;margin-top:8px}
 #tabbar .tab{min-width:0}#tabbar .tab small{font-size:10px;white-space:nowrap}@media(max-width:350px){#tabbar{padding-left:2px;padding-right:2px}#tabbar .tab small{font-size:9px}}
+
+/* Generated artwork is decorative: controls and text stay live and accessible. */
+#splash{background:linear-gradient(180deg,rgba(5,7,10,.58),rgba(5,7,10,.82)),url("assets/art/a01-neural-ambient.jpg") center / cover no-repeat, #05070A}
+.ob-hero.visual-focus{background:linear-gradient(180deg,rgba(5,7,10,.25),rgba(5,7,10,.55)),url("assets/art/a03-focus-introduction.jpg") center / cover no-repeat, #061321}
+.quote-scene{background:linear-gradient(180deg,rgba(2,9,20,.62),rgba(2,9,20,.4)),url("assets/art/a04-sunrise-quote.jpg") center / cover no-repeat, #101822}
+.quote-scene .quote-sun{display:none}
+.hero-visual.art-morning{background:linear-gradient(180deg,rgba(5,7,10,.05),rgba(5,7,10,.4)),url("assets/art/a05-daily-hero.jpg") center / cover no-repeat, #101822}
+.session-stage.art-morning{background:linear-gradient(180deg,rgba(5,7,10,.05),rgba(5,7,10,.45)),url("assets/art/a06-session-sunrise.jpg") center / cover no-repeat, #101822}
+.hero-visual.art-morning .hv-icon,.session-stage.art-morning .ss-icon{opacity:.72}
+.cat-tile[data-cat="sleep"] .ct-ic{background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.3)),url("assets/art/a07-sleep.jpg") center / cover no-repeat!important}
+.cat-tile[data-cat="exercise"] .ct-ic{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.35)),url("assets/art/a08-exercise.jpg") center / cover no-repeat!important}
+.cat-tile[data-cat="stress"] .ct-ic{background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.3)),url("assets/art/a09-stress.jpg") center / cover no-repeat!important}
+.cat-tile[data-cat="nutrition"] .ct-ic{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.35)),url("assets/art/a10-nutrition.jpg") center / cover no-repeat!important}
+.cat-tile[data-cat="light"] .ct-ic{background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.4)),url("assets/art/a11-light.jpg") center / cover no-repeat!important}
+.cat-tile[data-cat] .ct-ic svg{filter:drop-shadow(0 1px 4px #000)}

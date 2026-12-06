@@ -2,7 +2,7 @@
   "name": "protocols-os-tests",
   "private": true,
   "scripts": {
-    "test": "node tests/community.mjs && node tests/reset.mjs"
+    "test": "node tests/community.mjs && node tests/reset.mjs && node tests/art.mjs"
   },
   "devDependencies": {
     "jsdom": "26.1.0"
