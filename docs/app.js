@@ -1,0 +1,1057 @@
+/* PROTOCOLS OS — App Engine (vanilla JS, GitHub Pages / offline-ready) */
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const byId = id => PROTOCOLS.find(p => p.id === id);
+const catOf = p => CATEGORIES.find(c => c.id === p.cat);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------------- Icons (thin, geometric, consistent) ---------------- */
+const P24 = {
+  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',
+  book:'<path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',
+  calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  chart:'<path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  bell:'<path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/>',
+  moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  activity:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+  wind:'<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>',
+  apple:'<path d="M12 20.9c1.5 0 2.8 1.1 4 1.1 3 0 6-8 6-12.2A4.9 4.9 0 0 0 17 5c-2.2 0-4 1.4-5 2-1-.6-2.8-2-5-2a4.9 4.9 0 0 0-5 4.8C2 14 5 22 8 22c1.2 0 2.5-1.1 4-1.1z"/><path d="M10 2c1 .5 2 2 2 5"/>',
+  target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>',
+  trend:'<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
+  heart:'<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>',
+  zap:'<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+  leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/>',
+  bookmark:'<path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+  share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pen:'<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>',
+  flask:'<path d="M10 2v6L4.5 18a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 8V2"/><path d="M8.5 2h7M7 16h10"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
+  shield:'<path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/>',
+  refresh:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/>',
+  trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+  dumbbell:'<path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/>',
+  layers:'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/>',
+  flame:'<path d="M12 22c4 0 7-2.8 7-6.5 0-3-2-5.5-3.5-7C14 7 13 5.5 13 2c-3 2-5 4.5-5 7-1-.5-1.7-1.3-2-2.5C5.4 8 5 10 5 12.5 5 18 8 22 12 22z"/>',
+  lightbulb:'<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/>',
+  brain:'<circle cx="12" cy="4.5" r="2.3" fill="currentColor" stroke="none"/><circle cx="4.8" cy="9" r="2.3" fill="currentColor" stroke="none"/><circle cx="19.2" cy="9" r="2.3" fill="currentColor" stroke="none"/><circle cx="7.5" cy="15.5" r="2.3" fill="currentColor" stroke="none"/><circle cx="16.5" cy="15.5" r="2.3" fill="currentColor" stroke="none"/><circle cx="12" cy="20" r="2.3" fill="currentColor" stroke="none"/><path d="M10.2 6 6.5 7.8M13.8 6l3.7 1.8M6.3 10.8l.8 2.8M17.7 10.8l-.8 2.8M9.3 17.2l1.5 1M14.7 17.2l-1.5 1M7 11l3 3.4M17 11l-3 3.4"/>',
+  move:'<path d="M12 2v20M2 12h20"/><path d="m8 6 4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4M18 8l4 4-4 4"/>',
+};
+const icon = (name, cls='ic') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P24[name]||P24.layers}</svg>`;
+function paintIcons(root=document){ root.querySelectorAll('[data-icon]').forEach(el => { if(!el.dataset.painted){ el.innerHTML = icon(el.dataset.icon); el.dataset.painted = 1; } }); }
+
+/* ---------------- State ---------------- */
+const KEY = 'protocolsOs.v1';
+const todayISO = (d=new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parseISO = s => { const [y,m,dd] = s.split('-').map(Number); return new Date(y, m-1, dd); };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+const minsOf = t => { const [h,m] = t.split(':').map(Number); return h*60+m; };
+const timeStr = m => `${String(Math.floor(m/60)%24).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+
+function defaultPlan(wake='06:45', bed='22:30'){
+  const w = minsOf(wake), b = minsOf(bed);
+  return [
+    {id:'sleep-1', time:timeStr(w)}, {id:'nut-2', time:timeStr(w+20)},
+    {id:'focus-1', time:timeStr(w+120)}, {id:'ex-1', time:timeStr((w+720)%1440)},
+    {id:'stress-1', time:'16:30'}, {id:'sleep-3', time:timeStr(b-60)},
+  ];
+}
+function seedDemo(S){
+  const planIds = S.plan.map(p=>p.id);
+  const extra = ['light-1','ex-2','nut-1','growth-1','stress-3','focus-6'];
+  const pool = [...new Set([...planIds, ...extra])];
+  for(let i=21;i>=1;i--){
+    const d = todayISO(addDays(new Date(), -i));
+    const r = (i*37)%10; const keep = r<7 ? pool.length : Math.max(2, pool.length-2);
+    S.done[d] = pool.filter((_,k)=>(k+i)%11!==0).slice(0,keep);
+    S.checkins[d] = { sleep:2+(i%4), energy:2+((i+1)%4), focus:3+(i%3), stress:3+(i%3) };
+    S.water[d] = 1250 + (i%5)*250;
+  }
+  S.done[todayISO()] = pool.slice(0,3);
+  S.checkins[todayISO()] = { sleep:4, energy:3, focus:4, stress:3 };
+  S.water[todayISO()] = 1500;
+  S.demo = true;
+}
+function freshState(){
+  const S = { onboarded:false, name:'Soheil', goals:['sleep','focus'], baseline:{sleep:3,energy:3,focus:3,stress:3,exercise:'1–2x/week'},
+    wake:'06:45', bed:'22:30', minutesDay:15, exp:'Beginner', plan:defaultPlan(), favs:['sleep-1','stress-1'],
+    done:{}, checkins:{}, water:{}, notes:{}, journal:[], experiments:[],
+    settings:{ notif:true, appearance:'dark', lang:'en', dlq:'High' }, demo:false };
+  seedDemo(S);
+  return S;
+}
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || freshState(); } catch(e){ S = freshState(); }
+if(!S.plan) S = freshState();
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+
+/* ---------------- Toast & sheets ---------------- */
+let toastT;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('show'), 2600); }
+function openSheet(html){
+  closeSheet();
+  const root = $('#sheetRoot');
+  root.innerHTML = `<div class="sheet-backdrop" id="sheetBd"><div class="sheet" role="dialog" aria-modal="true"><div class="sheet-grab" data-close></div>${html}</div></div>`;
+  $('#sheetBd').addEventListener('click', e => { if(e.target.id==='sheetBd' || e.target.closest('[data-close]')) closeSheet(); });
+}
+function closeSheet(){ $('#sheetRoot').innerHTML=''; }
+const sheetHead = (title, sub='') => `<div class="sheet-close-row"><div><h3>${title}</h3>${sub?`<p class="sheet-sub">${sub}</p>`:''}</div><button class="icon-btn" data-close aria-label="Close">×</button></div>`;
+
+/* ---------------- Navigation ---------------- */
+let navStack = [];
+let currentTab = 'home';
+function showScreen(id){ $$('.screen').forEach(s=>s.classList.toggle('active', s.id===id)); }
+function showView(name, push=true){
+  if(push && !$(`#view-${name}`)?.classList.contains('active')) navStack.push(currentView());
+  $$('.view').forEach(v=>v.classList.toggle('active', v.id===`view-${name}`));
+  const tabMap = { home:'home', library:'library', category:'library', protocol:'library', plan:'plan', progress:'progress', me:'me', session:currentTab, complete:'progress' };
+  if(tabMap[name] && !['session'].includes(name)) currentTab = tabMap[name];
+  $$('#tabbar .tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===currentTab));
+  $('#views').scrollTop = 0;
+  if(name==='home') renderHome(); if(name==='library') renderLibrary(); if(name==='plan') renderPlan();
+  if(name==='progress') renderProgress(); if(name==='me') renderMe();
+}
+const currentView = () => ($('.view.active')?.id || 'view-home').replace('view-','');
+function goBack(){
+  stopSessionTimer();
+  const prev = navStack.pop();
+  if(prev && prev!=='session') showView(prev, false); else showView('home', false);
+}
+$$('#tabbar .tab').forEach(t=>t.addEventListener('click', ()=>{ navStack=[]; showView(t.dataset.tab); }));
+document.addEventListener('click', e=>{
+  const g = e.target.closest('[data-goto]'); if(g){ navStack=[]; showView(g.dataset.goto); }
+  const b = e.target.closest('[data-back]'); if(b) goBack();
+});
+
+/* ---------------- Shared render helpers ---------------- */
+const catColor = id => CATEGORIES.find(c=>c.id===id)?.color || '#168BFF';
+const thumbStyle = p => `background:linear-gradient(145deg,${catColor(p.cat)},${catOf(p).color2})`;
+function protoRow(p){
+  const doneEver = Object.values(S.done).some(a=>a.includes(p.id));
+  return `<button class="proto-row" data-open="${p.id}">
+    <span class="proto-thumb" style="${thumbStyle(p)}">${icon(catOf(p).icon)}</span>
+    <span class="proto-meta"><strong>${esc(p.title)}</strong><small>${p.dur} · ${p.steps.length} steps · ${catOf(p).name}</small></span>
+    ${doneEver?`<span class="proto-check">${icon('check')}</span>`:''}
+    <span class="proto-badge">${esc(p.evl)}</span><span class="proto-chev">›</span></button>`;
+}
+document.addEventListener('click', e=>{
+  const o = e.target.closest('[data-open]'); if(o) openProtocol(o.dataset.open);
+});
+
+function spreadTimes(items){
+  const sorted = [...items].sort((a,b)=>minsOf(a.time)-minsOf(b.time));
+  for(let i=1;i<sorted.length;i++){
+    if(minsOf(sorted[i].time) <= minsOf(sorted[i-1].time))
+      sorted[i].time = timeStr((minsOf(sorted[i-1].time)+15)%1440);
+  }
+  return sorted;
+}
+function slotTime(p, wake, bed){
+  const w = minsOf(wake), b = minsOf(bed);
+  const map = { Morning:w, Afternoon:w+390, Evening:b-60, Night:b-30, Work:w+135, Meals:w+60, Travel:w+120, 'All day':w+330, Flexible:17*60, Anytime:w+540 };
+  const key = map[p.timing];
+  return timeStr(((key !== undefined ? key : w+180) % 1440 + 1440) % 1440);
+}
+
+/* ---------------- HOME ---------------- */
+function todayDone(){ return S.done[todayISO()] || []; }
+function renderHome(){
+  const h = new Date().getHours();
+  const greet = h<5 ? 'Still up?' : h<12 ? 'Good morning' : h<18 ? 'Good afternoon' : 'Good evening';
+  $('#homeGreeting').textContent = `${greet}, ${S.name.split(' ')[0]}`;
+  $('#homeSub').textContent = h<12 ? 'Your first protocol is ready.' : h<18 ? "You're halfway through your day." : 'Protect your final hour.';
+  $('#homeAvatar').textContent = (S.name[0]||'S').toUpperCase();
+  // hero: first not-done plan item
+  const done = todayDone();
+  const heroId = (S.plan.find(x=>!done.includes(x.id)) || S.plan[0])?.id || 'sleep-1';
+  const hp = byId(heroId);
+  $('#heroVisual').className = `hero-visual grad-${hp.cat}`;
+  $('#heroVisual').innerHTML = `<span class="hv-icon">${icon(catOf(hp).icon)}</span>`;
+  $('#heroEyebrow').textContent = hp.timing==='Morning' ? 'MORNING PROTOCOL' : 'DAILY PROTOCOL';
+  $('#heroTitle').textContent = hp.title;
+  $('#heroDesc').textContent = `${catOf(hp).name} · ${hp.goal}`;
+  $('#heroTime').innerHTML = `${icon('clock')} ${hp.dur}`;
+  $('#heroStart').onclick = ()=>startSession(hp.id);
+  // categories
+  $('#homeCatGrid').innerHTML = CATEGORIES.map(c=>{
+    const n = PROTOCOLS.filter(p=>p.cat===c.id).length;
+    return `<button class="cat-tile" data-cat="${c.id}"><span class="ct-ic" style="background:linear-gradient(145deg,${c.color},${c.color2})">${icon(c.icon)}</span><small>${esc(c.name.split(',')[0].replace('Focus, Motivation & Learning','Focus & Learning'))}</small><span class="ct-count">${c.num} · ${n} protocols</span></button>`;
+  }).join('') + `<button class="cat-tile" data-goto="library"><span class="ct-ic" style="background:linear-gradient(145deg,#168BFF,#0C2A52)">${icon('layers')}</span><small>All Protocols</small><span class="ct-count">47 · complete</span></button>
+  <button class="cat-tile" id="homeCollectionsTile"><span class="ct-ic" style="background:linear-gradient(145deg,#F472B6,#5C1740)">${icon('bookmark')}</span><small>Collections</small><span class="ct-count">6 curated</span></button>
+  <button class="cat-tile" id="homeExperimentTile"><span class="ct-ic" style="background:linear-gradient(145deg,#3ECF8E,#14532D)">${icon('flask')}</span><small>Experiments</small><span class="ct-count">14-day tests</span></button>`;
+  $$('#homeCatGrid [data-cat]').forEach(b=>b.onclick=()=>openCategory(b.dataset.cat));
+  const ct = $('#homeCollectionsTile'); if(ct) ct.onclick = ()=>{ showView('library'); setTimeout(()=>$('#collectionRow')?.scrollIntoView({behavior:'smooth'}),80); };
+  const et = $('#homeExperimentTile'); if(et) et.onclick = ()=>{ showView('progress'); setTimeout(()=>$('#newExpBtn')?.scrollIntoView({behavior:'smooth'}),80); };
+  // today list
+  const total = S.plan.length, dn = S.plan.filter(x=>done.includes(x.id)).length;
+  $('#todayBar').style.width = total? `${Math.round(dn/total*100)}%`:'0%';
+  $('#todayBarLabel').textContent = total===dn && total>0 ? 'Day complete ✓' : `${dn} / ${total} completed`;
+  $('#todayList').innerHTML = S.plan.length ? S.plan.map(item=>{
+    const p = byId(item.id); if(!p) return '';
+    const isDone = done.includes(p.id);
+    return `<div class="today-item ${isDone?'done':''}">
+      <button class="today-check" data-toggle="${p.id}" aria-label="Mark ${esc(p.title)} ${isDone?'not done':'done'}">✓</button>
+      <span class="today-ic" style="${thumbStyle(p)}">${icon(catOf(p).icon)}</span>
+      <span class="today-meta"><strong>${esc(p.title)}</strong><small>${item.time} · ${p.dur}</small></span>
+      ${isDone?`<span class="proto-check">${icon('check')}</span>`:`<button class="mini-start" data-start="${p.id}">Start</button>`}
+    </div>`;
+  }).join('') : `<div class="empty-state">Your plan is empty.<br><button class="link-btn" data-goto="plan">Build My Plan →</button></div>`;
+  $$('#todayList [data-toggle]').forEach(b=>b.onclick=()=>toggleToday(b.dataset.toggle));
+  $$('#todayList [data-start]').forEach(b=>b.onclick=()=>startSession(b.dataset.start));
+  // biological timeline
+  const sorted = [...S.plan].sort((a,b)=>minsOf(a.time)-minsOf(b.time));
+  $('#bioTimeline').innerHTML = sorted.length ? sorted.map(item=>{
+    const p = byId(item.id); const isDone = done.includes(item.id);
+    return `<div class="tl-item ${isDone?'done':''}"><span class="tl-time">${item.time}</span><span class="tl-dot"></span><div class="tl-body"><strong>${esc(p.title)}</strong><small>${esc(p.timing)} · ${p.dur}</small></div></div>`;
+  }).join('') : `<p class="muted">Add protocols to see your biological day.</p>`;
+  // scores
+  const catsInPlan = [...new Set(S.plan.map(x=>byId(x.id)?.cat).filter(Boolean))];
+  const showCats = (catsInPlan.length?catsInPlan:['sleep','focus','exercise']).slice(0,4);
+  $('#homeScores').innerHTML = showCats.map(cid=>{
+    const c = CATEGORIES.find(x=>x.id===cid); const v = catConsistency(cid,7);
+    return `<div class="score-row"><span class="s-name">${esc(c.name.split(',')[0])}</span><div class="bar"><span style="width:${v}%;background:linear-gradient(90deg,${c.color},${c.color2})"></span></div><span class="s-val">${v}%</span></div>`;
+  }).join('') + `<p class="muted small-text">Consistency = days active in the last 7. No single “health score” — just honest signals.</p>`;
+  // hydration
+  const ml = S.water[todayISO()]||0;
+  $('#hydAmount').textContent = `${(ml/1000).toFixed(1)} L`;
+  $('#hydBar').style.width = `${Math.min(100, ml/2500*100)}%`;
+}
+function toggleToday(pid){
+  const t = todayISO(); S.done[t] = S.done[t]||[];
+  const i = S.done[t].indexOf(pid);
+  if(i>=0){ S.done[t].splice(i,1); toast('Unchecked'); } else { S.done[t].push(pid); toast('Done — logged for today ✓'); }
+  save(); renderHome();
+}
+function catConsistency(cid, days=7){
+  let active = 0;
+  for(let i=0;i<days;i++){
+    const d = todayISO(addDays(new Date(), -i));
+    if((S.done[d]||[]).some(id=>byId(id)?.cat===cid)) active++;
+  }
+  return Math.round(active/days*100);
+}
+$$('.hyd-btns button').forEach(b=>b.addEventListener('click', ()=>{
+  const t = todayISO(); S.water[t] = (S.water[t]||0) + Number(b.dataset.ml); save(); renderHome(); toast(`+${b.dataset.ml} ml logged`);
+}));
+$('#stressBanner').addEventListener('click', ()=>startSession('stress-1'));
+$('#homeSearchBtn').addEventListener('click', ()=>{ showView('library'); setTimeout(()=>$('#libSearch')?.focus(),120); });
+$('#libSearchBtn')?.addEventListener('click', ()=>$('#libSearch')?.focus());
+$('#homeBellBtn').addEventListener('click', ()=>{
+  const done = todayDone();
+  const remaining = S.plan.filter(x=>!done.includes(x.id));
+  openSheet(`${sheetHead('Reminders','Calm, minimal, and only about what you planned.')}
+    ${S.settings.notif ? (remaining.length? remaining.map(x=>{const p=byId(x.id);return `<div class="hist-item"><span class="h-date">${x.time}</span><span class="h-name">${esc(p.title)}</span><button class="mini-start" data-start="${p.id}">Start</button></div>`}).join('') : '<p class="muted">All planned protocols done today. Nothing pending.</p>')
+    : '<div class="warn-box">Notifications are off. Turn them on in Me → Settings.</div>'}
+    <button class="btn-primary" data-close>Got it</button>`);
+  $$('#sheetRoot [data-start]').forEach(b=>b.onclick=()=>{ closeSheet(); startSession(b.dataset.start); });
+});
+
+/* ---------------- LIBRARY ---------------- */
+let libTab='all', libCat='', libQuery='';
+const INTENT = [
+  {k:['stress right now','stressed','anxiety','overwhelm','panic'], ids:['stress-1','stress-3','stress-4'], cat:'stress'},
+  {k:['can\'t sleep','cant sleep','insomnia','خوابم نمیبره','خواب'], cat:'sleep'},
+  {k:['focus before studying','study','studying','exam'], ids:['focus-1','focus-6','focus-5'], cat:'focus'},
+  {k:['tired','energy','انرژی'], cat:'light'},
+  {k:['jet lag','travel','flight'], ids:['sleep-15','sleep-1'], cat:'sleep'},
+  {k:['caffeine','coffee'], ids:['sleep-11']},
+  {k:['nap','nsdr','rest'], ids:['sleep-8','sleep-7']},
+];
+function searchProtocols(q){
+  q = q.trim().toLowerCase(); if(!q) return PROTOCOLS;
+  const intent = INTENT.find(x=>x.k.some(k=>q.includes(k)));
+  let scored = PROTOCOLS.map(p=>{
+    const c = catOf(p);
+    const hay = `${p.title} ${p.book} ${p.summary} ${p.why} ${c.name} ${c.subs.join(' ')} ${p.steps.map(s=>s[0]).join(' ')}`.toLowerCase();
+    let s = 0;
+    q.split(/\s+/).forEach(w=>{ if(w.length>2 && hay.includes(w)) s+=2; });
+    if(p.title.toLowerCase().includes(q)) s+=6;
+    if(intent?.ids?.includes(p.id)) s+=8;
+    if(intent?.cat===p.cat) s+=3;
+    return {p,s};
+  }).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
+  return scored.map(x=>x.p);
+}
+function renderLibrary(){
+  $('#libChips').innerHTML = `<button class="chip ${libCat===''?'sel':''}" data-lc="" style="${libCat===''?'background:#168BFF':''}">All</button>` +
+    CATEGORIES.map(c=>`<button class="chip ${libCat===c.id?'sel':''}" data-lc="${c.id}" style="${libCat===c.id?`background:linear-gradient(135deg,${c.color},${c.color2})`:''}"><span class="chip-dot" style="background:${c.color}"></span>${esc(c.name.split(',')[0])}</button>`).join('');
+  $$('#libChips [data-lc]').forEach(b=>b.onclick=()=>{ libCat=b.dataset.lc; renderLibrary(); });
+  let list = searchProtocols(libQuery);
+  if(libCat) list = list.filter(p=>p.cat===libCat);
+  if(libTab==='fav') list = list.filter(p=>S.favs.includes(p.id));
+  if(libTab==='done') list = list.filter(p=>Object.values(S.done).some(a=>a.includes(p.id)));
+  const dur = $('#libDur').value, diff = $('#libDiff').value;
+  if(dur==='5') list = list.filter(p=>p.mins<=10);
+  if(dur==='15') list = list.filter(p=>p.mins<=20);
+  if(dur==='30') list = list.filter(p=>p.mins>=30);
+  if(diff) list = list.filter(p=>p.diff===diff);
+  $('#libCount').textContent = `${list.length} protocol${list.length!==1?'s':''}`;
+  $('#libList').innerHTML = list.length ? list.map(protoRow).join('') :
+    `<div class="empty-state">Nothing matches — yet.<br>Try “sleep”, “stress right now”, or clear a filter.</div>`;
+  $('#collectionRow').innerHTML = COLLECTIONS.map(c=>`
+    <button class="collection-card cat-grad-${c.id==='better-sleep'?'sleep':c.id==='morning-routine'?'light':c.id==='deep-focus'?'focus':c.id==='stress-reset'?'stress':c.id==='travel'?'growth':'exercise'}" data-collection="${c.id}">
+      <span class="cc-ic">${icon(c.icon)}</span><h4>${esc(c.title)}</h4><p>${esc(c.desc)}</p><small>${c.ids.length} PROTOCOLS →</small></button>`).join('');
+  $$('#collectionRow [data-collection]').forEach(b=>b.onclick=()=>openCollection(b.dataset.collection));
+}
+$('#libSearch').addEventListener('input', e=>{ libQuery=e.target.value; renderLibrary(); });
+$('#libDur').addEventListener('change', renderLibrary);
+$('#libDiff').addEventListener('change', renderLibrary);
+$$('#libTabs button').forEach(b=>b.addEventListener('click', ()=>{ libTab=b.dataset.tab; $$('#libTabs button').forEach(x=>x.classList.toggle('sel',x===b)); renderLibrary(); }));
+function openCollection(cid){
+  const c = COLLECTIONS.find(x=>x.id===cid); if(!c) return;
+  openSheet(`${sheetHead(esc(c.title), esc(c.desc))}
+    <div class="proto-list">${c.ids.map(id=>protoRow(byId(id))).join('')}</div>
+    <button class="btn-primary" id="colAddAll">Add all to My Plan</button>`);
+  $$('#sheetRoot [data-open]').forEach(b=>b.onclick=()=>{ closeSheet(); openProtocol(b.dataset.open); });
+  $('#colAddAll').onclick = ()=>{
+    c.ids.forEach(id=>{ if(!S.plan.some(x=>x.id===id)){ const p=byId(id); S.plan.push({id, time:slotTime(p,S.wake,S.bed)}); } });
+    S.plan.sort((a,b)=>minsOf(a.time)-minsOf(b.time)); save(); closeSheet(); toast(`${c.title} added to your plan`); showView('plan');
+  };
+}
+
+/* ---------------- CATEGORY ---------------- */
+let catFilterSub = '';
+function openCategory(cid){
+  const c = CATEGORIES.find(x=>x.id===cid); if(!c) return;
+  catFilterSub = '';
+  $('#catTitle').textContent = c.name;
+  $('#catHero').className = `cat-hero cat-grad-${cid}`;
+  $('#catHero').innerHTML = `<span class="ch-num">${c.num} — PROTOCOLS</span><h2>${esc(c.name)}</h2><p>${esc(c.tagline)}</p><span class="ch-icon">${icon(c.icon)}</span>`;
+  const renderSubs = ()=>{
+    $('#catSubs').innerHTML = `<button class="chip ${!catFilterSub?'sel':''}" data-sub="" style="${!catFilterSub?'background:#168BFF':''}">All</button>` +
+      c.subs.map(s=>`<button class="chip ${catFilterSub===s?'sel':''}" data-sub="${esc(s)}" style="${catFilterSub===s?`background:linear-gradient(135deg,${c.color},${c.color2})`:''}">${esc(s)}</button>`).join('');
+    $$('#catSubs [data-sub]').forEach(b=>b.onclick=()=>{ catFilterSub=b.dataset.sub; renderSubs(); renderCatList(); });
+  };
+  const renderCatList = ()=>{
+    let list = PROTOCOLS.filter(p=>p.cat===cid);
+    if(catFilterSub){
+      const key = catFilterSub.toLowerCase().split(' ')[0].replace(',','');
+      list = list.filter(p=>`${p.title} ${p.book} ${p.summary} ${p.why} ${p.goal} ${p.steps.map(s=>s.join(' ')).join(' ')}`.toLowerCase().includes(key));
+      if(!list.length) list = PROTOCOLS.filter(p=>p.cat===cid);
+    }
+    $('#catList').innerHTML = list.map(protoRow).join('') || `<div class="empty-state">No protocols under this topic yet.</div>`;
+  };
+  renderSubs(); renderCatList();
+  showView('category');
+}
+
+/* ---------------- PROTOCOL DETAIL ---------------- */
+let currentPid = null;
+const SCI_DETAIL = {
+  'retina':'Light-sensitive cells in the eye send timing signals to the brain — this is why windows and dim indoor light are weak substitutes for daylight.',
+  'suprachiasmatic nucleus (scn)':'The brain\'s master clock. It coordinates cortisol, temperature, and melatonin rhythms across the whole body.',
+  'scn':'The brain\'s master clock (suprachiasmatic nucleus), coordinating hormone and temperature rhythms.',
+  'circadian clock':'Your internal ~24-hour timing system. Nearly every protocol in this app ultimately works by setting, protecting, or reinforcing it.',
+  'circadian system':'The network of clocks in brain and body that schedule alertness, sleep, hormones, and metabolism.',
+  'melatonin onset':'The evening rise of melatonin signals biological night. Dim light protects it; bright light delays it.',
+  'cortisol peak':'The healthy morning peak of cortisol supports daytime energy — the goal is high morning, low night, not "low cortisol" all day.',
+  'core temperature ↓':'Falling core temperature is a direct sleepiness signal. Cool rooms and warm showers (which speed later cooling) exploit it.',
+  'sleep pressure':'Wakefulness builds pressure to sleep (adenosine). Naps and caffeine manipulate this pressure — use them deliberately.',
+  'adenosine receptors blocked':'Caffeine masks sleep pressure without removing it, which is why timing cutoffs matter more than willpower.',
+};
+function openProtocol(pid){
+  const p = byId(pid); if(!p) return; currentPid = pid;
+  const c = catOf(p);
+  const inPlan = S.plan.some(x=>x.id===pid);
+  const isFav = S.favs.includes(pid);
+  const doneCount = Object.values(S.done).flat().filter(id=>id===pid).length;
+  $('#pdCrumb').textContent = c.name;
+  $('#pdSave').innerHTML = `<span style="color:${isFav?'#FFC24B':'inherit'};display:flex">${icon('bookmark')}</span>`;
+  $('#pdShare').innerHTML = icon('share');
+  const evBars = [
+    ['Human studies', p.ev>=3], ['Controlled studies', p.ev>=4], ['Mechanistic evidence', p.ev>=2],
+  ];
+  $('#pdContent').innerHTML = `
+    <div class="pd-hero grad-${p.cat}"><span class="pdh-icon">${icon(c.icon)}</span></div>
+    <div class="pd-body">
+      <p class="pd-cat" style="color:${c.color}">${c.num} · ${esc(c.name.toUpperCase())} · PROTOCOL ${p.n}</p>
+      <h2 class="pd-title">${esc(p.title)}</h2>
+      <p class="muted" style="font-size:13.5px">In the book: “${esc(p.book)}”</p>
+      <p class="pd-summary" style="margin-top:10px">${esc(p.summary)}</p>
+      <div class="pd-meta">
+        <span class="meta-chip">${icon('clock')} ${p.dur}</span>
+        <span class="meta-chip">${icon('calendar')} ${esc(p.freq)}</span>
+        <span class="meta-chip">${icon('sun')} ${esc(p.timing)}</span>
+        <span class="meta-chip">${icon('layers')} ${esc(p.diff)}</span>
+        <span class="meta-chip">${icon('check')} ${doneCount}× done</span>
+      </div>
+      <div class="pd-actions">
+        <button class="btn-ghost" id="pdTestBtn">${icon('flask')} Test 14 days</button>
+        <button class="btn-ghost" id="pdWhyBtn">${icon('lightbulb')} Why am I doing this?</button>
+      </div>
+      <nav class="pd-tabs" id="pdTabs">
+        <button data-sec="pdWhy" class="sel">Why</button><button data-sec="pdHow">Steps</button><button data-sec="pdScience">Science</button><button data-sec="pdEvidence">Evidence</button><button data-sec="pdSafety">Safety</button><button data-sec="pdTrack">Track</button>
+      </nav>
+      <section class="pd-sec" id="pdWhy"><h4>WHY IT MATTERS</h4><p>${esc(p.why)}</p></section>
+      <section class="pd-sec" id="pdHow"><h4>THE PROTOCOL</h4>
+        ${p.steps.map((s,i)=>`<div class="step-item"><span class="step-num">${i+1}</span><div><strong>${esc(s[0])}</strong><p>${esc(s[1])}</p><span class="step-mins">${s[2]} MIN</span></div></div>`).join('')}
+      </section>
+      <section class="pd-sec" id="pdScience"><h4>THE SCIENCE — TAP EACH NODE</h4>
+        <div class="sci-chain">${p.sci.map((n,i)=>`${i?'<div class="sci-arrow">↓</div>':''}<button class="sci-node ${i===0?'sel':''}" data-node="${esc(n)}">${esc(n)}</button>`).join('')}</div>
+        <div class="sci-detail" id="sciDetail">${esc(SCI_DETAIL[p.sci[0].toLowerCase()] || `${p.sci[0]} starts the pathway this protocol uses. ${p.why}`)}</div>
+      </section>
+      <section class="pd-sec" id="pdEvidence"><h4>EVIDENCE</h4>
+        <p><b>${esc(p.evl)}</b> · Science level ${p.ev}/5</p>
+        <div class="ev-dots">${[1,2,3,4,5].map(i=>`<span class="${i<=p.ev?'on':''}"></span>`).join('')}</div>
+        ${evBars.map(([label,ok])=>`<p style="padding:5px 0">${ok?'✓':'○'} &nbsp;${label}</p>`).join('')}
+        <h4 style="margin-top:20px">REFERENCES</h4>
+        ${p.refs.map((r,i)=>`<div class="ref-item"><b>[${i+1}]</b><span>${esc(r)}</span></div>`).join('')}
+      </section>
+      <section class="pd-sec" id="pdSafety"><div class="safety-box"><h4>SAFETY / CONSIDERATIONS</h4><p>${esc(p.safety)}</p></div>
+      <p style="margin-top:12px;font-size:13px">Educational information only — not medical advice. Consult a qualified healthcare professional when appropriate.</p></section>
+      <section class="pd-sec" id="pdTrack"><h4>MY TRACKING</h4>
+        <p style="margin-bottom:10px">Completed ${doneCount} time${doneCount!==1?'s':''} · Frequency: ${esc(p.freq)} · Timing: ${esc(p.timing)}</p>
+        <textarea class="journal" id="pdNote" placeholder="Notes for next time… what worked, what got in the way.">${esc(S.notes[pid]||'')}</textarea>
+      </section>
+    </div>`;
+  showView('protocol');
+  // science nodes
+  $$('#pdContent .sci-node').forEach(n=>n.onclick=()=>{
+    $$('#pdContent .sci-node').forEach(x=>x.classList.toggle('sel', x===n));
+    const node = n.dataset.node;
+    $('#sciDetail').textContent = SCI_DETAIL[node.toLowerCase()] || `${node} — a link in this protocol's pathway. ${p.why}`;
+  });
+  // tabs scroll
+  $$('#pdTabs button').forEach(b=>b.onclick=()=>{
+    $$('#pdTabs button').forEach(x=>x.classList.toggle('sel', x===b));
+    document.getElementById(b.dataset.sec)?.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  // notes
+  const note = $('#pdNote'); let noteT;
+  note.addEventListener('input', ()=>{ clearTimeout(noteT); noteT=setTimeout(()=>{ S.notes[pid]=note.value; save(); toast('Note saved'); }, 600); });
+  // actions
+  $('#pdStart').onclick = ()=>startSession(pid);
+  const addBtn = $('#pdAddPlan');
+  const syncAdd = ()=>{ const has = S.plan.some(x=>x.id===pid); addBtn.textContent = has ? '✓ In My Plan' : '+ My Plan'; };
+  syncAdd();
+  addBtn.onclick = ()=>{
+    if(S.plan.some(x=>x.id===pid)){ S.plan = S.plan.filter(x=>x.id!==pid); toast('Removed from My Plan'); }
+    else { S.plan.push({id:pid, time:slotTime(p,S.wake,S.bed)}); S.plan.sort((a,b)=>minsOf(a.time)-minsOf(b.time)); toast('Added to My Plan'); }
+    save(); syncAdd();
+  };
+  $('#pdSave').onclick = ()=>{
+    if(S.favs.includes(pid)) S.favs = S.favs.filter(x=>x!==pid); else S.favs.push(pid);
+    save(); openProtocol(pid); toast(S.favs.includes(pid)?'Saved to Favorites':'Removed from Favorites');
+  };
+  $('#pdShare').onclick = async ()=>{
+    const data = { title:`${p.title} — Protocols OS`, text:`${p.title}: ${p.summary}`, url:location.href };
+    if(navigator.share){ try{ await navigator.share(data); }catch(e){} }
+    else { try{ await navigator.clipboard.writeText(`${data.text} ${data.url}`); toast('Copied to clipboard'); }catch(e){ toast('Sharing unavailable here'); } }
+  };
+  $('#pdWhyBtn').onclick = ()=>{
+    openSheet(`${sheetHead('Why am I doing this?')}
+      <p class="sheet-sub">This protocol targets <b style="color:var(--text)">${esc(p.goal)}</b> within ${esc(c.name)}.</p>
+      <div class="plan-summary">
+        <div class="ps-row"><span>Primary goal</span><b>${esc(p.goal)}</b></div>
+        <div class="ps-row"><span>When</span><b>${esc(p.timing)} · ${esc(p.freq)}</b></div>
+        <div class="ps-row"><span>Evidence</span><b>${esc(p.evl)} (${p.ev}/5)</b></div>
+        <div class="ps-row"><span>Foundation first?</span><b>${SUPPLEMENT_IDS.includes(pid)?'Tool — after foundations':'Foundation behavior'}</b></div>
+      </div>
+      <p class="muted" style="line-height:1.65">${esc(p.why)}</p>
+      <button class="btn-primary" data-close>Back to protocol</button>`);
+  };
+  $('#pdTestBtn').onclick = ()=>openExperimentSheet(pid);
+}
+
+/* ---------------- SESSION ENGINE ---------------- */
+let sess = null, timerInt = null, breathInt = null;
+function startSession(pid){
+  const p = byId(pid); if(!p) return;
+  sess = { pid, idx:0, remaining:p.steps[0][2]*60, total:p.steps[0][2]*60, running:false };
+  navStack.push(currentView());
+  renderSessionStep();
+  showView('session', false);
+}
+function stopSessionTimer(){
+  if(timerInt){ clearInterval(timerInt); timerInt=null; }
+  if(breathInt){ clearInterval(breathInt); breathInt=null; }
+  if(sess) sess.running = false;
+}
+function renderSessionStep(){
+  if(!sess) return;
+  const p = byId(sess.pid); const step = p.steps[sess.idx];
+  const isBreath = sess.pid==='stress-1';
+  $('#sessionStepLabel').textContent = `Step ${sess.idx+1} of ${p.steps.length}`;
+  $('#sessionProgBar').style.width = `${(sess.idx)/p.steps.length*100}%`;
+  const stage = $('#sessionStage');
+  stage.className = `session-stage grad-${p.cat}`;
+  if(isBreath){
+    stage.innerHTML = `<div class="breath-circle in" id="breathCircle"><span id="breathLabel">INHALE</span></div>`;
+    startBreathing();
+  } else {
+    stopBreathing();
+    stage.innerHTML = `<span class="ss-icon">${icon(catOf(p).icon)}</span>`;
+  }
+  $('#sessionTitle').textContent = step[0];
+  $('#sessionDesc').textContent = step[1];
+  $('#sessionInsight').innerHTML = `<span class="in-ic">${icon('lightbulb')}</span><div><strong>KEY INSIGHT</strong><p>${esc(step[3])}</p></div>`;
+  sess.total = step[2]*60; sess.remaining = sess.total; sess.running = false;
+  updateTimerUI();
+  $('#timerToggle').textContent = '▶ Start Timer';
+  $('#sessionNext').textContent = sess.idx===p.steps.length-1 ? 'Finish Protocol ✓' : 'Next Step →';
+}
+function startBreathing(){
+  stopBreathing();
+  let phase = 0; // 0 in, 1 out
+  breathInt = setInterval(()=>{
+    const c = $('#breathCircle'), l = $('#breathLabel'); if(!c) return stopBreathing();
+    phase = 1-phase;
+    c.className = `breath-circle ${phase? 'out':'in'}`;
+    if(l) l.textContent = phase? 'EXHALE SLOWLY' : 'INHALE ×2';
+  }, 4000);
+}
+function stopBreathing(){ if(breathInt){ clearInterval(breathInt); breathInt=null; } }
+function fmtClock(sec){ sec=Math.max(0,Math.round(sec)); return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`; }
+function updateTimerUI(){
+  if(!sess) return;
+  $('#timerTime').textContent = fmtClock(sess.remaining);
+  const C = 339.3, frac = sess.total? sess.remaining/sess.total : 0;
+  $('#timerRingFg').style.strokeDashoffset = String(C*(1-frac));
+}
+function toggleTimer(){
+  if(!sess) return;
+  if(sess.running){ stopSessionTimer(); $('#timerToggle').textContent='▶ Resume'; return; }
+  if(sess.remaining<=0) sess.remaining = sess.total;
+  sess.running = true; $('#timerToggle').textContent='❚❚ Pause';
+  let last = Date.now();
+  timerInt = setInterval(()=>{
+    const now = Date.now(); sess.remaining -= (now-last)/1000; last = now;
+    if(sess.remaining<=0){ sess.remaining=0; updateTimerUI(); stopSessionTimer(); $('#timerToggle').textContent='✓ Time — Next Step'; toast('Step timer complete ✓'); if(navigator.vibrate) navigator.vibrate(60); return; }
+    updateTimerUI();
+  }, 200);
+}
+$('#timerToggle')?.addEventListener('click', toggleTimer);
+$('#timerBack10')?.addEventListener('click', ()=>{ if(sess){ sess.remaining=Math.max(0,sess.remaining-10); updateTimerUI(); }});
+$('#timerFwd10')?.addEventListener('click', ()=>{ if(sess){ sess.remaining+=10; sess.total=Math.max(sess.total,sess.remaining); updateTimerUI(); }});
+$('#sessionSkipStep')?.addEventListener('click', ()=>advanceStep());
+$('#sessionNext')?.addEventListener('click', ()=>advanceStep());
+$('#sessionClose')?.addEventListener('click', ()=>{
+  openSheet(`${sheetHead('End this session?','Progress in this session won\'t be saved unless you finish the protocol.')}
+    <button class="btn-primary" id="endConfirm" style="background:linear-gradient(135deg,#E5484D,#FF6B6B)">End session</button>
+    <button class="btn-ghost" data-close style="width:100%;margin-top:10px">Keep going</button>`);
+  $('#endConfirm').onclick = ()=>{ closeSheet(); stopSessionTimer(); stopBreathing(); sess=null; goBack(); };
+});
+function advanceStep(){
+  if(!sess) return;
+  const p = byId(sess.pid);
+  stopSessionTimer();
+  if(sess.idx < p.steps.length-1){ sess.idx++; renderSessionStep(); }
+  else completeProtocol(p);
+}
+function streakDays(){
+  let streak = 0; const today = todayISO();
+  let d = new Date();
+  if(!(S.done[todayISO(d)]||[]).length) d = addDays(d,-1);
+  while(true){ const iso = todayISO(d); if((S.done[iso]||[]).length) { streak++; d = addDays(d,-1); } else break; }
+  return streak;
+}
+function completeProtocol(p){
+  stopBreathing();
+  const t = todayISO(); S.done[t] = S.done[t]||[];
+  if(!S.done[t].includes(p.id)) S.done[t].push(p.id);
+  save(); sess = null;
+  const streak = streakDays();
+  $('#completeRing').textContent = '✓';
+  $('#completeTitle').textContent = p.title;
+  $('#completeSub').textContent = `Today's Protocol completed. Small daily protocols, massive long-term changes.`;
+  $('#completeStats').innerHTML = `
+    <div class="cs"><b>${p.steps.length}</b><small>steps</small></div>
+    <div class="cs"><b>${p.mins} min</b><small>invested</small></div>
+    <div class="cs"><b>${todayDone().length}</b><small>today</small></div>`;
+  $('#completeStreak').textContent = streak>0 ? `🔥 ${streak}-day consistency streak` : '';
+  $('#completeDone').onclick = ()=>{ navStack=[]; showView('home'); };
+  $('#completeProgress').onclick = ()=>{ navStack=[]; showView('progress'); };
+  showView('complete', false);
+  if(navigator.vibrate) navigator.vibrate([40,60,40]);
+}
+
+/* ---------------- PLAN ---------------- */
+function renderPlan(){
+  const wrap = $('#planTimeline');
+  if(!S.plan.length){ wrap.innerHTML = `<div class="card plan-empty">No protocols yet.<br>Tap <b>+</b> to add one, or let the plan engine build your day.</div>`; return; }
+  const sorted = [...S.plan].sort((a,b)=>minsOf(a.time)-minsOf(b.time));
+  const done = todayDone();
+  wrap.innerHTML = sorted.map((item,idx)=>{
+    const p = byId(item.id); if(!p) return '';
+    return `<div class="plan-item" draggable="true" data-plan-id="${p.id}">
+      <span class="plan-drag" title="Drag to reorder">${icon('move')}</span>
+      <span class="plan-time">${item.time}</span>
+      <span class="today-ic" style="${thumbStyle(p)}">${icon(catOf(p).icon)}</span>
+      <span class="today-meta"><strong>${esc(p.title)}</strong><small>${esc(p.timing)} · ${p.dur}${done.includes(p.id)?' · done ✓':''}</small></span>
+      <button class="mini-start" data-start="${p.id}">Start</button>
+      <button class="plan-remove" data-remove="${p.id}" aria-label="Remove">×</button></div>`;
+  }).join('');
+  $$('#planTimeline [data-start]').forEach(b=>b.onclick=()=>startSession(b.dataset.start));
+  $$('#planTimeline [data-remove]').forEach(b=>b.onclick=()=>{ S.plan=S.plan.filter(x=>x.id!==b.dataset.remove); save(); renderPlan(); toast('Removed from plan'); });
+  // drag reorder (desktop)
+  let dragId = null;
+  $$('#planTimeline .plan-item').forEach(el=>{
+    el.addEventListener('dragstart', ()=>{ dragId = el.dataset.planId; el.classList.add('dragging'); });
+    el.addEventListener('dragend', ()=>el.classList.remove('dragging'));
+    el.addEventListener('dragover', e=>{ e.preventDefault(); });
+    el.addEventListener('drop', e=>{
+      e.preventDefault(); if(!dragId || dragId===el.dataset.planId) return;
+      const from = S.plan.findIndex(x=>x.id===dragId), to = S.plan.findIndex(x=>x.id===el.dataset.planId);
+      const [moved] = S.plan.splice(from,1); S.plan.splice(to,0,moved);
+      // reassign times by sorted order spacing
+      const w = minsOf(S.wake);
+      S.plan.forEach((x,i)=>{ x.time = timeStr((w + i*105) % 1440); });
+      save(); renderPlan();
+    });
+  });
+}
+$('#planAddBtn')?.addEventListener('click', openAddProtocolSheet);
+function openAddProtocolSheet(){
+  openSheet(`${sheetHead('Add to My Plan','Tap to add. Foundations first — you can always remove later.')}
+    <div class="search-wrap"><span class="search-ic">${icon('search')}</span><input id="pickSearch" placeholder="Search protocols…"></div>
+    <div class="pick-list" id="pickList"></div>`);
+  const renderPick = (q='')=>{
+    const list = searchProtocols(q).filter(p=>!S.plan.some(x=>x.id===p.id));
+    $('#pickList').innerHTML = list.length ? list.map(p=>`
+      <button class="pick-item" data-pick="${p.id}"><span class="today-ic" style="${thumbStyle(p)};width:38px;height:38px">${icon(catOf(p).icon)}</span>
+      <span><b>${esc(p.title)}</b><br><small class="muted">${p.dur} · ${catOf(p).name}</small></span><span class="pk-check">✓</span></button>`).join('')
+      : '<p class="muted" style="padding:14px">Everything matching is already in your plan.</p>';
+    $$('#pickList [data-pick]').forEach(b=>b.onclick=()=>{
+      const p = byId(b.dataset.pick);
+      S.plan.push({id:p.id, time:slotTime(p,S.wake,S.bed)});
+      S.plan.sort((a,b)=>minsOf(a.time)-minsOf(b.time)); save(); b.remove(); toast(`${p.title} added`);
+    });
+  };
+  renderPick();
+  $('#pickSearch').addEventListener('input', e=>renderPick(e.target.value));
+}
+
+/* Build My Plan wizard */
+const GOALS = [
+  {id:'sleep',label:'Sleep',icon:'moon',color:'#5B8CFF'},{id:'focus',label:'Focus',icon:'target',color:'#22D3EE'},
+  {id:'energy',label:'Energy',icon:'zap',color:'#FFC24B'},{id:'performance',label:'Performance',icon:'dumbbell',color:'#FF8A3D'},
+  {id:'stress',label:'Stress',icon:'wind',color:'#A78BFA'},{id:'learning',label:'Learning',icon:'book',color:'#38BDF8'},
+  {id:'growth',label:'Personal Growth',icon:'trend',color:'#F472B6'},{id:'general',label:'General Health',icon:'heart',color:'#3ECF8E'},
+];
+function buildPlanIds(goal, minutes, constraints={}){
+  let ids = [...(GOAL_MAP[goal]||GOAL_MAP.general)];
+  if(constraints.noSupplements) ids = ids.filter(id=>!SUPPLEMENT_IDS.includes(id));
+  if(constraints.noGym) ids = ids.map(id=> id==='ex-2'||id==='ex-3' ? 'ex-1' : id);
+  ids = [...new Set(ids)];
+  // foundation first ordering
+  ids.sort((a,b)=> FOUNDATION_FIRST.indexOf(byId(a).cat) - FOUNDATION_FIRST.indexOf(byId(b).cat));
+  const limit = minutes<=5?2: minutes<=15?4: minutes<=30?5:6;
+  const picked = ids.slice(0,limit);
+  return { picked, total:ids.length, limit };
+}
+function openBuildPlanSheet(){
+  let goal='sleep', mins=S.minutesDay||15, exp=S.exp||'Beginner';
+  const cons = {};
+  openSheet(`${sheetHead('Build My Plan','A recommendation system — not medical advice. You stay in control.')}
+    <label class="field-label">Primary goal</label>
+    <div class="constraint-row" id="bpGoals">${GOALS.map(g=>`<button class="chip ${g.id===goal?'sel':''}" data-g="${g.id}">${g.label}</button>`).join('')}</div>
+    <label class="field-label">How much time per day?</label>
+    <div class="seg-row" id="bpMins">${[5,15,30,60].map(v=>`<button data-v="${v}" class="${v===mins?'sel':''}">${v===60?'60+':v} min</button>`).join('')}</div>
+    <label class="field-label">Experience</label>
+    <div class="seg-row" id="bpExp">${['Beginner','Intermediate','Advanced'].map(v=>`<button data-v="${v}" class="${v===exp?'sel':''}">${v}</button>`).join('')}</div>
+    <label class="field-label">Constraints</label>
+    <div class="constraint-row" id="bpCons">
+      <button class="chip" data-c="noGym">No gym</button><button class="chip" data-c="noSupplements">No supplements</button>
+      <button class="chip" data-c="limitedOutdoor">Limited outdoor time</button><button class="chip" data-c="nightShift">Night shift</button><button class="chip" data-c="travel">Traveling</button>
+    </div>
+    <div id="bpPreview" style="margin-top:18px"></div>
+    <button class="btn-primary" id="bpApply">Apply Plan</button>`);
+  const preview = ()=>{
+    const {picked,total,limit} = buildPlanIds(goal, mins, cons);
+    $('#bpPreview').innerHTML = `
+      ${total>limit?`<div class="warn-box">That goal could fill ${total} protocols. That's probably too much to sustain — start with ${limit}. You can add more later.</div>`:''}
+      <div class="proto-list">${picked.map(id=>protoRow(byId(id))).join('')}</div>
+      <p class="muted small-text" style="margin-top:10px">Foundation behaviors first; supplements and devices last, always.</p>`;
+    $$('#bpPreview [data-open]').forEach(b=>b.onclick=()=>{ closeSheet(); openProtocol(b.dataset.open); });
+  };
+  preview();
+  $$('#bpGoals [data-g]').forEach(b=>b.onclick=()=>{ goal=b.dataset.g; $$('#bpGoals [data-g]').forEach(x=>x.classList.toggle('sel',x===b)); preview(); });
+  $$('#bpMins button').forEach(b=>b.onclick=()=>{ mins=Number(b.dataset.v); $$('#bpMins button').forEach(x=>x.classList.toggle('sel',x===b)); preview(); });
+  $$('#bpExp button').forEach(b=>b.onclick=()=>{ exp=b.dataset.v; $$('#bpExp button').forEach(x=>x.classList.toggle('sel',x===b)); });
+  $$('#bpCons [data-c]').forEach(b=>b.onclick=()=>{ const k=b.dataset.c; cons[k]=!cons[k]; b.classList.toggle('sel', !!cons[k]); preview(); });
+  $('#bpApply').onclick = ()=>{
+    const {picked} = buildPlanIds(goal, mins, cons);
+    const wake = cons.nightShift ? '14:00' : S.wake;
+    S.plan = spreadTimes(picked.map(id=>({ id, time: slotTime(byId(id), wake, S.bed) })));
+    S.goals = [goal]; S.minutesDay = mins; S.exp = exp; save(); closeSheet();
+    renderPlan(); renderHome(); toast('Your plan is ready ✓'); showView('plan');
+  };
+}
+$('#buildPlanBtn')?.addEventListener('click', openBuildPlanSheet);
+
+/* ---------------- CHECK-IN ---------------- */
+function openCheckinSheet(){
+  const t = todayISO(); const cur = S.checkins[t] || {sleep:3,energy:3,focus:3,stress:3};
+  const row = (key,label,sub) => `<div class="checkin-row"><div class="cr-head"><span style="color:var(--text)">${label} <small class="muted">· ${sub}</small></span><span id="ci-${key}-val">${cur[key]}</span></div>
+    <div class="rate-row" data-ci="${key}">${[1,2,3,4,5].map(v=>`<button data-v="${v}" class="${v===cur[key]?'sel':''}">${v}</button>`).join('')}</div></div>`;
+  openSheet(`${sheetHead('Daily Check-in','How was today? Thirty seconds, honest signals.')}
+    ${row('sleep','Sleep','last night')}${row('energy','Energy','daytime')}${row('focus','Focus','ability to concentrate')}${row('stress','Stress','how stressed you felt (5 = very)')}
+    <label class="field-label">Anything unusual today? (optional)</label>
+    <textarea class="journal" id="ciNote" placeholder="Optional note…">${esc(cur.note||'')}</textarea>
+    <button class="btn-primary" id="ciSave">Save Check-in</button>`);
+  const vals = {...cur};
+  $$('#sheetRoot [data-ci]').forEach(r=>{
+    r.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+      vals[r.dataset.ci] = Number(b.dataset.v);
+      r.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));
+      $(`#ci-${r.dataset.ci}-val`).textContent = b.dataset.v;
+    });
+  });
+  $('#ciSave').onclick = ()=>{
+    vals.note = $('#ciNote').value; S.checkins[t] = vals; save(); closeSheet(); renderHome(); renderProgress();
+    toast('Check-in saved ✓');
+  };
+}
+$('#checkinBtnPlan')?.addEventListener('click', openCheckinSheet);
+$('#progCheckinBtn')?.addEventListener('click', openCheckinSheet);
+$('#menuCheckin')?.addEventListener('click', openCheckinSheet);
+
+/* ---------------- PROGRESS ---------------- */
+function consistency7(){
+  const planSet = new Set(S.plan.map(x=>x.id));
+  let total=0, doneN=0;
+  for(let i=0;i<7;i++){
+    const d=todayISO(addDays(new Date(),-i));
+    total += Math.max(S.plan.length,1);
+    const arr = S.done[d]||[];
+    doneN += planSet.size ? Math.min(S.plan.length, arr.filter(id=>planSet.has(id)).length) : Math.min(5, arr.length);
+  }
+  return Math.min(100, Math.round(doneN/total*100));
+}
+function totalMinutes(){
+  let m=0; Object.values(S.done).forEach(arr=>arr.forEach(id=>{ m += byId(id)?.mins||0; }));
+  return m;
+}
+function renderProgress(){
+  const pct = consistency7();
+  const C = 2*Math.PI*52;
+  $('#progRing').innerHTML = `<svg viewBox="0 0 120 120"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#168BFF"/><stop offset="1" stop-color="#7DD3FC"/></linearGradient></defs><circle class="ring-bg" cx="60" cy="60" r="52" fill="none" stroke-width="9"/><circle class="ring-fg" cx="60" cy="60" r="52" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}"/></svg><div class="ring-center"><b>${pct}%</b><small>CONSISTENCY</small></div>`;
+  $('#progTodayCount').textContent = `${todayDone().length} / ${S.plan.length}`;
+  $('#progMinutes').textContent = `${totalMinutes()} min total`;
+  $('#progStreak').textContent = `${streakDays()} day streak`;
+  // week chart
+  const days=[]; for(let i=6;i>=0;i--){ const d=addDays(new Date(),-i); const iso=todayISO(d); days.push({d, n:(S.done[iso]||[]).length, today:i===0}); }
+  const max = Math.max(1,...days.map(x=>x.n));
+  $('#weekLabel').textContent = `${todayISO(days[0].d)} → ${todayISO(days[6].d)}`;
+  $('#weekChart').innerHTML = days.map(x=>`<div class="wc-col ${x.today?'today':''}"><div class="wc-bar" style="height:${Math.max(6,x.n/max*100)}%"></div><small>${'SMTWTFS'[x.d.getDay()]}</small></div>`).join('');
+  // category bars
+  $('#catBars').innerHTML = CATEGORIES.map(c=>{
+    const v = catConsistency(c.id,7);
+    return `<div class="cat-bar-row"><span class="cb-name"><span class="cb-dot" style="background:${c.color}"></span>${esc(c.name.split(',')[0])}</span><div class="bar"><span style="width:${v}%;background:linear-gradient(90deg,${c.color},${c.color2})"></span></div><span class="cb-val">${v}%</span></div>`;
+  }).join('');
+  // heatmap 12 weeks
+  let hm='';
+  for(let i=83;i>=0;i--){ const iso=todayISO(addDays(new Date(),-i)); const n=(S.done[iso]||[]).length; const lvl=n===0?'':n===1?' l1':n===2?' l2':n===3?' l3':' l4'; hm+=`<span class="hm-cell${lvl}" title="${iso}: ${n}"></span>`; }
+  $('#heatmap').innerHTML = hm;
+  renderCalendar();
+  // weekly review
+  const weekCount = days.reduce((a,x)=>a+x.n,0);
+  const catVals = CATEGORIES.map(c=>({c,v:catConsistency(c.id,7)}));
+  const best = [...catVals].sort((a,b)=>b.v-a.v)[0];
+  const planCats = catVals.filter(x=>S.plan.some(it=>byId(it.id)?.cat===x.c.id));
+  const need = (planCats.length?planCats:catVals).sort((a,b)=>a.v-b.v)[0];
+  const avg = k => { const vs=[]; for(let i=0;i<7;i++){ const v=S.checkins[todayISO(addDays(new Date(),-i))]?.[k]; if(v) vs.push(v);} return vs.length?(vs.reduce((a,b)=>a+b,0)/vs.length).toFixed(1):'—'; };
+  $('#weeklyReview').innerHTML = `
+    <div class="review-grid">
+      <div class="rg"><small>Protocols this week</small><b>${weekCount}</b></div>
+      <div class="rg"><small>Consistency</small><b>${pct}%</b></div>
+      <div class="rg"><small>Best area</small><b style="color:${best.c.color}">${esc(best.c.name.split(',')[0])}</b></div>
+      <div class="rg"><small>Needs attention</small><b style="color:${need.c.color}">${esc(need.c.name.split(',')[0])}</b></div>
+    </div>
+    <p class="muted" style="font-size:13.5px;line-height:1.65">Averages (1–5): Sleep ${avg('sleep')} · Energy ${avg('energy')} · Focus ${avg('focus')} · Stress ${avg('stress')}.<br>Keep this plan, shrink it, or test one change next week — your call, your data.</p>`;
+  // experiments
+  $('#expList').innerHTML = S.experiments.length ? S.experiments.map((e,i)=>{
+    const p = byId(e.pid); const day = Math.min(e.days, Math.floor((new Date()-parseISO(e.start))/86400000)+1);
+    const doneN = Object.entries(S.done).filter(([d])=>d>=e.start).flatMap(([,a])=>a).filter(id=>id===e.pid).length;
+    return `<div class="exp-card"><div class="exp-head"><strong>${esc(p?.title||e.pid)}</strong><span class="exp-status">${day>=e.days?'COMPLETE':'ON TRACK'}</span></div>
+      <div class="bar" style="margin-bottom:10px"><span style="width:${day/e.days*100}%"></span></div>
+      <p class="muted small-text">Day ${day} / ${e.days} · completed ${doneN}× · <button class="link-btn" data-exp-del="${i}">remove</button></p>
+      <p class="muted small-text" style="margin-top:6px">Personal observation — not proof of causation.</p></div>`;
+  }).join('') : `<div class="card"><p class="muted" style="line-height:1.6">No active experiments. Pick one protocol, change one thing, watch what happens for 14 days.</p></div>`;
+  $$('#expList [data-exp-del]').forEach(b=>b.onclick=()=>{ S.experiments.splice(Number(b.dataset.expDel),1); save(); renderProgress(); });
+  // history
+  const hist = Object.entries(S.done).flatMap(([d,arr])=>arr.map(id=>({d,id}))).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,14);
+  $('#historyList').innerHTML = hist.length ? hist.map(h=>{ const p=byId(h.id); return p?`<div class="hist-item"><span class="h-date">${h.d.slice(5)}</span><span class="h-name">${esc(p.title)}</span><span class="proto-check">${icon('check')}</span></div>`:''; }).join('')
+    : `<p class="muted">No completions logged yet. Finish your first protocol from Home.</p>`;
+}
+let calCursor = new Date();
+function renderCalendar(){
+  const y = calCursor.getFullYear(), m = calCursor.getMonth();
+  $('#calLabel').textContent = calCursor.toLocaleString('en', {month:'long', year:'numeric'});
+  const first = new Date(y,m,1); const startDow = (first.getDay()+6)%7;
+  const dim = new Date(y,m+1,0).getDate();
+  let html = ['M','T','W','T','F','S','S'].map(d=>`<span class="cal-dow">${d}</span>`).join('');
+  for(let i=0;i<startDow;i++) html += '<span></span>';
+  for(let d=1; d<=dim; d++){
+    const iso = todayISO(new Date(y,m,d)); const n = (S.done[iso]||[]).length;
+    html += `<button class="cal-day ${n?'has':''} ${iso===todayISO()?'today':''}" data-cal="${iso}">${d}${n?'<span class="cal-dot"></span>':''}</button>`;
+  }
+  $('#calGrid').innerHTML = html;
+  $$('#calGrid [data-cal]').forEach(b=>b.onclick=()=>{
+    $$('#calGrid .cal-day').forEach(x=>x.classList.toggle('sel',x===b));
+    const iso = b.dataset.cal; const arr = S.done[iso]||[];
+    $('#calDayDetail').innerHTML = `<b style="color:var(--text)">${iso}</b> — ${arr.length? arr.map(id=>`✓ ${esc(byId(id)?.title||id)}`).join('<br>') : 'No protocols logged this day.'}`;
+  });
+  $('#calDayDetail').innerHTML = `<span class="muted">Tap a day to see what was completed.</span>`;
+}
+function openExperimentSheet(pidPreset){
+  openSheet(`${sheetHead('Test this protocol','Change one thing. Keep the rest stable. Baseline first, then the test.')}
+    <label class="field-label">Protocol</label>
+    <div class="pick-list" id="expPick" style="max-height:30vh">${PROTOCOLS.map(p=>`<button class="pick-item ${p.id===pidPreset?'sel':''}" data-exp-pick="${p.id}"><span class="today-ic" style="${thumbStyle(p)};width:36px;height:36px">${icon(catOf(p).icon)}</span><span>${esc(p.title)}</span><span class="pk-check">✓</span></button>`).join('')}</div>
+    <label class="field-label">Test length</label>
+    <div class="seg-row" id="expDays">${[7,14,21].map(v=>`<button data-v="${v}" class="${v===14?'sel':''}">${v} days</button>`).join('')}</div>
+    <div class="warn-box" style="background:rgba(62,207,142,.08);border-color:rgba(62,207,142,.3)">Result label, always: <b>Personal observation — not proof of causation.</b></div>
+    <button class="btn-primary" id="expStart">Start Experiment</button>`);
+  let pid = pidPreset || 'sleep-1', days = 14;
+  $$('#expPick [data-exp-pick]').forEach(b=>b.onclick=()=>{ pid=b.dataset.expPick; $$('#expPick [data-exp-pick]').forEach(x=>x.classList.toggle('sel',x===b)); });
+  $$('#expDays button').forEach(b=>b.onclick=()=>{ days=Number(b.dataset.v); $$('#expDays button').forEach(x=>x.classList.toggle('sel',x===b)); });
+  $('#expStart').onclick = ()=>{
+    S.experiments.push({ pid, start:todayISO(), days }); save(); closeSheet();
+    toast(`14-day test started: ${byId(pid).title}`); showView('progress');
+  };
+}
+$('#newExpBtn')?.addEventListener('click', ()=>openExperimentSheet());
+$('#menuExperiments')?.addEventListener('click', ()=>{ showView('progress'); });
+
+/* ---------------- ME ---------------- */
+const I18N = { en:{home:'Home',library:'Library',plan:'My Plan',progress:'Progress',me:'Me'},
+               fa:{home:'خانه',library:'کتابخانه',plan:'برنامه من',progress:'پیشرفت',me:'من'} };
+function applyLang(lang){
+  S.settings.lang = lang; save();
+  $$('#tabbar [data-i18n]').forEach(el=>{ el.textContent = I18N[lang][el.dataset.i18n] || el.textContent; });
+  $$('#setLang button').forEach(b=>b.classList.toggle('sel', b.dataset.v===lang));
+  toast(lang==='fa' ? 'زبان رابط کاربری: فارسی (پروتکل‌ها به انگلیسی)' : 'Interface language: English');
+}
+function applyAppearance(v){
+  S.settings.appearance = v; save();
+  const dark = v==='dark' ? true : v==='light' ? false : matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  $('#setDark').classList.toggle('on', dark);
+  $('#setDark').setAttribute('aria-checked', dark);
+  $$('#setAppearance button').forEach(b=>b.classList.toggle('sel', b.dataset.v===v));
+}
+function renderMe(){
+  $('#meAvatar').textContent = (S.name[0]||'S').toUpperCase();
+  const ni = $('#meName'); if(document.activeElement!==ni) ni.value = S.name;
+  const goalLabels = S.goals.map(g=>GOALS.find(x=>x.id===g)?.label||g).join(' · ');
+  $('#meMeta').innerHTML = `Goals: ${esc(goalLabels)}<br>Wake ${S.wake} · ${S.minutesDay} min/day · ${esc(S.exp)}`;
+  $('#setNotif').classList.toggle('on', !!S.settings.notif);
+  $$('#setLang button').forEach(b=>b.classList.toggle('sel', b.dataset.v===S.settings.lang));
+  $$('#setAppearance button').forEach(b=>b.classList.toggle('sel', b.dataset.v===S.settings.appearance));
+  $('#dlQuality').textContent = `${S.settings.dlq} ›`;
+}
+$('#meName')?.addEventListener('change', e=>{ S.name = e.target.value.trim()||'Soheil'; save(); renderMe(); renderHome(); toast('Name saved'); });
+$('#setNotif')?.addEventListener('click', ()=>{ S.settings.notif=!S.settings.notif; save(); renderMe(); toast(S.settings.notif?'Reminders on':'Reminders off'); });
+$('#setDark')?.addEventListener('click', ()=>applyAppearance(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+$$('#setAppearance button').forEach(b=>b.addEventListener('click', ()=>{ applyAppearance(b.dataset.v); renderMe(); }));
+$$('#setLang button').forEach(b=>b.addEventListener('click', ()=>applyLang(b.dataset.v)));
+$('#dlQuality')?.parentElement?.addEventListener('click', ()=>{
+  const opts=['High','Medium','Low']; const i=opts.indexOf(S.settings.dlq);
+  S.settings.dlq = opts[(i+1)%3]; save(); renderMe(); toast(`Download quality: ${S.settings.dlq} (offline cache keeps the app working)`);
+});
+$('#meEditGoals')?.addEventListener('click', ()=>{
+  openSheet(`${sheetHead('Your goals','Choose up to three. Your plan engine will use your primary goal.')}
+    <div class="goal-grid" id="meGoalGrid">${GOALS.map(g=>`<button class="goal-card ${S.goals.includes(g.id)?'sel':''}" data-goal="${g.id}"><span class="g-ic" style="background:${g.color}">${icon(g.icon)}</span>${g.label}</button>`).join('')}</div>
+    <button class="btn-primary" id="meGoalSave">Save Goals</button>
+    <button class="btn-ghost" id="meGoalBuild" style="width:100%;margin-top:10px">Rebuild My Plan →</button>`);
+  const sel = new Set(S.goals);
+  $$('#meGoalGrid [data-goal]').forEach(b=>b.onclick=()=>{
+    const id=b.dataset.goal;
+    if(sel.has(id)) sel.delete(id); else { if(sel.size>=3){ toast('Up to three goals'); return; } sel.add(id); }
+    b.classList.toggle('sel', sel.has(id));
+  });
+  $('#meGoalSave').onclick = ()=>{ if(sel.size){ S.goals=[...sel]; save(); } closeSheet(); renderMe(); toast('Goals saved'); };
+  $('#meGoalBuild').onclick = ()=>{ closeSheet(); openBuildPlanSheet(); };
+});
+$('#premiumBtn')?.addEventListener('click', ()=>{
+  openSheet(`${sheetHead('PROTOCOLS Premium','Advanced plans, deep science mode, adaptive recommendations, and future guided audio.')}
+    <div class="plan-summary">
+      <div class="ps-row"><span>All 47 protocols</span><b>Included</b></div>
+      <div class="ps-row"><span>Adaptive plan engine</span><b>Premium</b></div>
+      <div class="ps-row"><span>Deep Science + Experiments</span><b>Premium</b></div>
+      <div class="ps-row"><span>Guided audio (V3)</span><b>Coming</b></div>
+    </div>
+    <p class="muted" style="line-height:1.65;font-size:14px">This demo build is fully free. Payments are not wired up — no checkout will ever appear here without your say-so.</p>
+    <button class="btn-gold" data-close>♛ Join the waitlist</button>`);
+});
+$('#restoreBtn')?.addEventListener('click', ()=>toast('No purchases to restore in this demo'));
+$('#menuSaved')?.addEventListener('click', ()=>{ libTab='fav'; $$('#libTabs button').forEach(x=>x.classList.toggle('sel',x.dataset.tab==='fav')); showView('library'); });
+$('#menuJournal')?.addEventListener('click', openJournalSheet);
+function openJournalSheet(){
+  openSheet(`${sheetHead('Expressive Writing','Private by design — entries never leave this device. 15–20 min, honest, unedited.')}
+    <textarea class="journal" id="journalText" placeholder="What's on your mind?"></textarea>
+    <div style="display:flex;gap:10px;margin-top:14px;align-items:center">
+      <span class="muted" id="journalTimer" style="font-weight:800;font-variant-numeric:tabular-nums">15:00</span>
+      <button class="btn-ghost small-btn" id="journalTimerBtn">Start timer</button>
+    </div>
+    <button class="btn-primary" id="journalSave">Save entry</button>
+    <button class="btn-ghost" id="journalDelete" style="width:100%;margin-top:10px">Discard text</button>
+    ${S.journal.length?`<p class="muted small-text" style="margin-top:16px">${S.journal.length} saved entr${S.journal.length>1?'ies':'y'} · last: ${S.journal[S.journal.length-1].date}</p>`:''}`);
+  let sec = 15*60, int = null;
+  $('#journalTimerBtn').onclick = ()=>{
+    if(int){ clearInterval(int); int=null; $('#journalTimerBtn').textContent='Start timer'; return; }
+    $('#journalTimerBtn').textContent='Pause';
+    int = setInterval(()=>{ sec--; $('#journalTimer').textContent = fmtClock(sec); if(sec<=0){ clearInterval(int); int=null; toast('Writing time complete'); } },1000);
+  };
+  $('#journalSave').onclick = ()=>{
+    const text = $('#journalText').value.trim(); if(!text){ toast('Write something first'); return; }
+    S.journal.push({date:todayISO(), text}); save(); closeSheet(); toast('Entry saved privately ✓');
+  };
+  $('#journalDelete').onclick = ()=>{ $('#journalText').value=''; toast('Discarded'); };
+}
+$('#menuAbout')?.addEventListener('click', ()=>{
+  openSheet(`${sheetHead('About Protocols OS','Science → Protocol → Practice')}
+    <p class="sheet-sub">A personal operating system built around <b style="color:var(--text)">Protocols: An Operating Manual for the Human Body</b> by Andrew Huberman — its official 7 sections and 47 protocols, restructured for daily execution: understand → choose → plan → do → track → review → adapt.</p>
+    <div class="plan-summary">
+      <div class="ps-row"><span>Version</span><b>1.0 · MVP</b></div>
+      <div class="ps-row"><span>Protocols</span><b>47 entities · 7 categories</b></div>
+      <div class="ps-row"><span>Audio</span><b>Architecture-ready (V3)</b></div>
+      <div class="ps-row"><span>Data</span><b>On-device only</b></div>
+    </div>
+    <button class="btn-primary" data-close>Close</button>`);
+});
+$('#menuSources')?.addEventListener('click', ()=>{
+  openSheet(`${sheetHead('Sources & the book','Official structure first. This app contains original summaries — no book text is reproduced.')}
+    ${[['Huberman Lab — official book page','https://www.hubermanlab.com/protocols-book'],
+       ['Simon & Schuster — publisher page','https://www.simonandschuster.com/books/Protocols/Andrew-D-Huberman/9781668032145'],
+       ['Penguin sample (official TOC)','https://cdn.penguin.co.uk/dam-assets/books/9781529921281/9781529921281-sample.pdf'],
+       ['Balban et al. 2023 — cyclic sighing trial','https://pubmed.ncbi.nlm.nih.gov/37576128/']]
+      .map(([t,u],i)=>`<a class="ref-item" href="${u}" target="_blank" rel="noopener" style="text-decoration:none"><b>[${i+1}]</b><span>${t}<br><small>${u}</small></span></a>`).join('')}
+    <p class="muted small-text" style="margin-top:12px;line-height:1.6">Protocol evidence levels in this app are editorial summaries for education. Always check the primary sources and your clinician for decisions that affect your health.</p>
+    <button class="btn-primary" data-close>Close</button>`);
+});
+$('#menuDisclaimer')?.addEventListener('click', ()=>{
+  openSheet(`${sheetHead('Medical disclaimer','')}
+    <p class="sheet-sub">This app provides educational information about science-informed daily practices. It is <b style="color:var(--text)">not medical advice</b>, does not diagnose or treat any condition, and does not replace care from a qualified healthcare professional.</p>
+    <p class="sheet-sub">Supplements, cold exposure, intense exercise, and prescription-drug topics require particular caution. Talk to your clinician or pharmacist before starting, stopping, or changing any of them — especially with existing conditions, medication, pregnancy, or cardiovascular risk.</p>
+    <button class="btn-primary" data-close>I understand</button>`);
+});
+$('#menuResetDemo')?.addEventListener('click', ()=>{
+  openSheet(`${sheetHead('Reset demo data?','This clears completions, check-ins, hydration, experiments, and journal — keeping your profile, plan, and favorites.')}
+    <button class="btn-primary" id="resetDemoConfirm" style="background:linear-gradient(135deg,#E5484D,#FF6B6B)">Reset progress data</button>
+    <button class="btn-ghost" data-close style="width:100%;margin-top:10px">Cancel</button>`);
+  $('#resetDemoConfirm').onclick = ()=>{ S.done={}; S.checkins={}; S.water={}; S.experiments=[]; S.journal=[]; S.demo=false; save(); closeSheet(); renderAll(); toast('Progress data cleared'); };
+});
+$('#menuResetAll')?.addEventListener('click', ()=>{
+  openSheet(`${sheetHead('Delete everything?','Your profile, plan, favorites, notes, and all history will be permanently removed from this device.')}
+    <button class="btn-primary" id="resetAllConfirm" style="background:linear-gradient(135deg,#E5484D,#FF6B6B)">Delete all my data</button>
+    <button class="btn-ghost" data-close style="width:100%;margin-top:10px">Cancel</button>`);
+  $('#resetAllConfirm').onclick = ()=>{ localStorage.removeItem(KEY); location.reload(); };
+});
+
+/* ---------------- ONBOARDING ---------------- */
+let obStep = 0, obGoals = new Set(S.goals?.length?S.goals:['sleep']), obBase = {...S.baseline};
+function renderOnboarding(){
+  $('#obDots').innerHTML = [0,1,2,3,4,5].map(i=>`<span class="${i===obStep?'on':''}"></span>`).join('');
+  $$('.ob-step').forEach(s=>s.classList.toggle('active', Number(s.dataset.step)===obStep));
+  $('#obBack').style.visibility = obStep===0?'hidden':'visible';
+  $('#obSkip').style.visibility = obStep>=5?'hidden':'visible';
+  if(obStep===2){
+    $('#goalGrid').innerHTML = GOALS.map(g=>`<button class="goal-card ${obGoals.has(g.id)?'sel':''}" data-og="${g.id}"><span class="g-ic" style="background:${g.color}">${icon(g.icon)}</span>${g.label}</button>`).join('');
+    $$('#goalGrid [data-og]').forEach(b=>b.onclick=()=>{
+      const id=b.dataset.og;
+      if(obGoals.has(id)) obGoals.delete(id); else { if(obGoals.size>=3){ toast('Pick up to three'); return; } obGoals.add(id); }
+      b.classList.toggle('sel', obGoals.has(id));
+    });
+  }
+  if(obStep===3){
+    const rows = [['sleep','Sleep','How would you rate your sleep?'],['energy','Energy','How is your daytime energy?'],['focus','Focus','How is your ability to focus?'],['stress','Stress','How stressed do you usually feel? (5 = very)']];
+    $('#baselineWrap').innerHTML = rows.map(([k,label,sub])=>`
+      <div class="baseline-row"><div class="b-head"><strong>${label}</strong><span>${sub}</span></div>
+      <div class="rate-row" data-base="${k}">${[1,2,3,4,5].map(v=>`<button data-v="${v}" class="${obBase[k]===v?'sel':''}">${v}</button>`).join('')}</div></div>`).join('') +
+      `<label class="field-label">How often do you exercise?</label>
+       <div class="seg-row" id="obExSeg">${['Rarely','1–2x/week','3–4x/week','5+x/week'].map(v=>`<button data-v="${v}" class="${obBase.exercise===v?'sel':''}">${v}</button>`).join('')}</div>`;
+    $$('#baselineWrap [data-base] button').forEach(b=>b.onclick=()=>{ const k=b.parentElement.dataset.base; obBase[k]=Number(b.dataset.v); $$('#baselineWrap [data-base="'+k+'"] button').forEach(x=>x.classList.toggle('sel',x===b)); });
+    $$('#obExSeg button').forEach(b=>b.onclick=()=>{ obBase.exercise=b.dataset.v; $$('#obExSeg button').forEach(x=>x.classList.toggle('sel',x===b)); });
+  }
+  if(obStep===4){
+    $$('#obTimeSeg button').forEach(b=>b.classList.toggle('sel', Number(b.dataset.v)===(S.minutesDay||15)));
+    $$('#obExpSeg button').forEach(b=>b.classList.toggle('sel', b.dataset.v===(S.exp||'Beginner')));
+  }
+  if(obStep===5){
+    const goal = [...obGoals][0]||'general';
+    const {picked} = buildPlanIds(goal, S.minutesDay||15, {});
+    const gLabel = GOALS.find(g=>g.id===goal)?.label||'General Health';
+    $('#planSummary').innerHTML = `
+      <div class="ps-row"><span>Primary goal</span><b>${gLabel}</b></div>
+      <div class="ps-row"><span>Daily commitment</span><b>${S.minutesDay} min/day</b></div>
+      <div class="ps-row"><span>Recommended protocols</span><b>${picked.length}</b></div>
+      ${picked.map(id=>{const p=byId(id);return `<div class="ps-row"><span>${esc(p.title)}</span><b>${p.dur}</b></div>`}).join('')}`;
+    S._pendingPlan = picked;
+  }
+}
+function obGo(n){ obStep = Math.max(0, Math.min(5, n)); renderOnboarding(); }
+$$('.ob-next').forEach(b=>b.addEventListener('click', ()=>{
+  if(obStep===2 && !obGoals.size){ toast('Choose at least one goal'); return; }
+  if(obStep===4){
+    S.wake = $('#obWake').value || '06:45'; S.bed = $('#obBed').value || '22:30';
+    S.minutesDay = Number($('#obTimeSeg .sel')?.dataset.v || 15);
+    S.exp = $('#obExpSeg .sel')?.dataset.v || 'Beginner';
+    S.goals = [...obGoals]; S.baseline = {...obBase};
+  }
+  obGo(obStep+1);
+}));
+$('#obBack')?.addEventListener('click', ()=>obGo(obStep-1));
+$('#obSkip')?.addEventListener('click', ()=>{ S.onboarded = true; if(!S.plan?.length) S.plan = defaultPlan(S.wake,S.bed); save(); enterApp(); });
+$('#obFinish')?.addEventListener('click', ()=>{
+  const goal = [...obGoals][0]||'general';
+  const {picked} = buildPlanIds(goal, S.minutesDay||15, {});
+  S.plan = spreadTimes(picked.map(id=>({id, time:slotTime(byId(id), S.wake, S.bed)})));
+  S.onboarded = true; save(); enterApp();
+  toast('Welcome to your protocol system ✓');
+});
+$$('#obTimeSeg button').forEach(b=>b.addEventListener('click', ()=>{ $$('#obTimeSeg button').forEach(x=>x.classList.toggle('sel',x===b)); }));
+$$('#obExpSeg button').forEach(b=>b.addEventListener('click', ()=>{ $$('#obExpSeg button').forEach(x=>x.classList.toggle('sel',x===b)); }));
+
+/* ---------------- Canvas: neural networks ---------------- */
+function makeNetwork(canvas, count, maxDist, speed=0.35){
+  const ctx = canvas.getContext && canvas.getContext('2d');
+  if(!ctx) return ()=>{};
+  let W,H,pts=[],raf=null;
+  const resize = ()=>{ const r = canvas.getBoundingClientRect(); W=canvas.width=r.width; H=canvas.height=r.height; };
+  resize(); addEventListener('resize', resize);
+  for(let i=0;i<count;i++) pts.push({x:Math.random()*2000,y:Math.random()*2000,vx:(Math.random()-.5)*speed,vy:(Math.random()-.5)*speed,r:Math.random()*1.8+0.6});
+  const draw = ()=>{
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1; });
+    for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
+      const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
+      if(d<maxDist*maxDist){ ctx.strokeStyle=`rgba(80,170,255,${(1-Math.sqrt(d)/maxDist)*0.35})`; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+    }
+    pts.forEach(p=>{ ctx.fillStyle='rgba(150,210,255,.85)'; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fill(); });
+    raf = requestAnimationFrame(draw);
+  };
+  draw();
+  return ()=>{ cancelAnimationFrame(raf); removeEventListener('resize', resize); };
+}
+
+/* ---------------- Boot ---------------- */
+function renderAll(){ renderHome(); renderLibrary(); renderPlan(); renderProgress(); renderMe(); }
+function enterApp(){
+  showScreen('app');
+  applyAppearance(S.settings.appearance || 'dark');
+  if(S.settings.lang==='fa') applyLang('fa');
+  renderAll(); showView('home', false);
+}
+function boot(){
+  paintIcons();
+  $('#splashMark').innerHTML = icon('brain');
+  const stopBg = makeNetwork($('#bgCanvas'), 55, 130, 0.22);
+  const stopSplash = makeNetwork($('#splashCanvas'), 70, 150, 0.4);
+  const done = ()=>{ stopSplash(); if(S.onboarded){ enterApp(); } else { showScreen('onboarding'); renderOnboarding(); } };
+  let finished = false;
+  const fin = ()=>{ if(!finished){ finished=true; done(); } };
+  $('#splash').addEventListener('click', fin);
+  setTimeout(fin, 1900);
+  if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  }
+}
+document.addEventListener('DOMContentLoaded', boot);
