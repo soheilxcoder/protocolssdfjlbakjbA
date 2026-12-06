@@ -12,7 +12,7 @@
 const CATEGORIES = [
   { id:"sleep", num:"01", name:"Sleep", icon:"moon", color:"#5B8CFF", color2:"#24407A",
     tagline:"Anchor the clock. Protect the night.",
-    subs:["Sleep Foundation","Morning Light","Evening Light","Temperature","Caffeine","NSDR","Sleep Environment","Travel","Sleep Recovery","Supplements"] },
+    subs:["Sleep Foundation","Circadian Rhythm","Sleep Timing","Morning Light","Evening Light","Temperature","Caffeine","Naps","NSDR","Sleep Environment","Travel","Sleep Recovery","Supplements"] },
   { id:"exercise", num:"02", name:"Exercise", icon:"activity", color:"#FF8A3D", color2:"#7A3B12",
     tagline:"Walk daily. Train with intent. Recover on purpose.",
     subs:["Walking","Resistance Training","Cardio","Mobility","Recovery","Training Frequency","Training Intensity"] },
@@ -21,7 +21,7 @@ const CATEGORIES = [
     subs:["Acute Stress","Breathing","Physiological Sigh","NSDR","Cold Exposure","Stress Recovery","Meditation"] },
   { id:"nutrition", num:"04", name:"Nutrition", icon:"apple", color:"#3ECF8E", color2:"#14532D",
     tagline:"Foundation first: whole foods, protein, water, fiber.",
-    subs:["Meal Structure","Protein","Hydration","Carbohydrates","Fats","Fermented Foods","Omega-3","Supplements"] },
+    subs:["Meal Structure","Protein","Hydration","Carbohydrates","Fats","Fermented Foods","Omega-3","Supplements","Metabolic Health"] },
   { id:"light", num:"05", name:"Light", icon:"sun", color:"#FFC24B", color2:"#7A5510",
     tagline:"The right light, at the right time, sets every other system.",
     subs:["Morning Light","Daylight","Late Afternoon","Evening","Artificial Light","Long-Wavelength Light"] },
@@ -30,7 +30,7 @@ const CATEGORIES = [
     subs:["Focus","Attention","Learning","Memory","Motivation","Deep Work","Mental Fatigue","Self-Testing"] },
   { id:"growth", num:"07", name:"Personal Growth", icon:"trend", color:"#F472B6", color2:"#6B1740",
     tagline:"Presence, honesty, and writing what is true.",
-    subs:["Habits","Identity","Goal Setting","Emotional Regulation","Self-Awareness","Expressive Writing","Grief"] },
+    subs:["Habits","Identity","Goal Setting","Relationships","Emotional Regulation","Self-Awareness","Long-Term Growth","Expressive Writing","Grief"] },
 ];
 
 /* steps: [title, description, minutes, keyInsight] */
@@ -547,6 +547,8 @@ const GOAL_MAP = {
   learning: ["focus-1","focus-3","focus-6","focus-4","sleep-1"],
   growth:   ["growth-1","growth-3","sleep-1","stress-4","ex-1"],
   general:  ["sleep-1","ex-1","stress-1","nut-1","light-1"],
+  nutrition: ["nut-2","nut-1","nut-3","nut-4","nut-5"],
+  light:     ["light-1","sleep-1","light-3","light-2","sleep-3"],
 };
 /* foundation-first ordering: behaviors before supplements/tools */
 const FOUNDATION_FIRST = ["sleep","light","exercise","stress","nutrition","focus","growth"];

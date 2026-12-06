@@ -176,13 +176,16 @@
         <header class="appbar simple"><h1>Library</h1><button class="icon-btn" id="libSearchBtn" aria-label="Search"></button></header>
         <div class="search-wrap"><span class="search-ic" data-icon="search"></span><input id="libSearch" type="search" placeholder="Search protocols… try “sleep” or “stress right now”"></div>
         <div class="tabs-row" id="libTabs">
-          <button data-tab="all" class="sel">All</button><button data-tab="fav">Favorites</button><button data-tab="done">Completed</button>
+          <button data-tab="all" class="sel">All</button><button data-tab="rec">Recommended</button><button data-tab="pop">Popular</button><button data-tab="fav">Favorites</button><button data-tab="done">Completed</button>
         </div>
         <div class="chips-row" id="libChips"></div>
         <div class="filter-row">
           <select id="libDur" aria-label="Duration filter"><option value="">Any duration</option><option value="5">Under 10 min</option><option value="15">Under 20 min</option><option value="30">30+ min</option></select>
           <select id="libDiff" aria-label="Difficulty filter"><option value="">Any level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+          <select id="libTiming" aria-label="Time of day filter"><option value="">Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Night</option><option>Anytime</option><option>All day</option></select>
+          <select id="libEv" aria-label="Evidence filter"><option value="">Any evidence</option><option>Strong</option><option>Moderate</option><option>Emerging</option><option>Limited</option></select>
         </div>
+        <div class="chips-row" style="margin-top:10px"><button class="chip" id="libNoEquip">No equipment</button></div>
         <div class="section-head"><h3 id="libCount">47 protocols</h3><span class="muted small-text">Behavior first · tools later</span></div>
         <div id="libList" class="proto-list"></div>
         <div class="section-head"><h3>Collections</h3></div>
@@ -194,6 +197,7 @@
       <div class="view" id="view-category">
         <header class="appbar simple"><button class="icon-btn back-btn" data-back aria-label="Back">‹</button><h1 id="catTitle">Sleep</h1><span class="appbar-spacer"></span></header>
         <div class="cat-hero" id="catHero"></div>
+        <div id="catStepsCard"></div>
         <div class="chips-row" id="catSubs"></div>
         <div id="catList" class="proto-list"></div>
         <div class="view-spacer"></div>
@@ -259,6 +263,7 @@
           <div class="complete-stats" id="completeStats"></div>
           <div class="complete-streak" id="completeStreak"></div>
           <div class="rpe-row" id="completeRpe" style="display:none"><p>How did it feel? · RPE 1–10</p><div class="rate-row" id="rpeRow"></div></div>
+          <div class="rpe-row" id="completeFocus" style="display:none"><p>Focus quality · 1–5</p><div class="rate-row" id="focusRow"></div></div>
           <button class="btn-primary" id="completeDone">Done</button>
           <button class="btn-ghost" id="completeProgress">View Progress</button>
         </div>
@@ -286,6 +291,7 @@
             <p><span class="check-ic">✓</span> <strong id="progTodayCount">0 / 0</strong> protocols today</p>
             <p><span class="check-ic">✓</span> <strong id="progMinutes">0 min</strong> total</p>
             <p><span class="check-ic">✓</span> <strong id="progStreak">0 day streak</strong></p>
+            <p><span class="check-ic">★</span> Longest: <strong id="progLongest">0 days</strong></p>
           </div>
         </div>
         <div class="section-head"><h3>This Week</h3><span class="muted small-text" id="weekLabel"></span></div>
@@ -302,6 +308,16 @@
         <div id="expList"></div>
         <div class="section-head"><h3>History</h3></div>
         <div id="historyList" class="history-list"></div>
+        <div class="view-spacer"></div>
+      </div>
+
+      <!-- ADMIN / CMS EDITOR -->
+      <div class="view" id="view-admin">
+        <header class="appbar simple"><button class="icon-btn back-btn" data-back aria-label="Back">‹</button><h1>Content Editor</h1><span class="appbar-spacer"></span></header>
+        <p class="view-lead">Admin panel for protocol content. Edits are saved on this device and applied everywhere instantly. Use Reset to return to the shipped content.</p>
+        <div class="search-wrap"><span class="search-ic" data-icon="search"></span><input id="cmsSearch" type="search" placeholder="Search content…"></div>
+        <div id="cmsList" class="proto-list"></div>
+        <div id="cmsEditor"></div>
         <div class="view-spacer"></div>
       </div>
 
@@ -345,6 +361,8 @@
             <span class="mini-seg" id="setAppearance"><button data-v="dark">Dark</button><button data-v="light">Light</button><button data-v="system">System</button></span></div>
           <div class="menu-row static"><span data-icon="globe"></span>Language
             <span class="mini-seg" id="setLang"><button data-v="en">English</button><button data-v="fa">فارسی</button></span></div>
+          <div class="menu-row static"><span data-icon="layers"></span>Units
+            <span class="mini-seg" id="setUnits"><button data-v="metric">Metric</button><button data-v="imperial">Imperial</button></span></div>
           <div class="menu-row static"><span data-icon="download"></span>Download Quality<span class="row-val" id="dlQuality">High ›</span></div>
         </div>
 
@@ -353,6 +371,9 @@
           <button class="menu-row" id="menuAbout"><span data-icon="info"></span>About the App<i>›</i></button>
           <button class="menu-row" id="menuSources"><span data-icon="book"></span>Sources & Book<i>›</i></button>
           <button class="menu-row" id="menuDisclaimer"><span data-icon="shield"></span>Medical Disclaimer<i>›</i></button>
+          <button class="menu-row" id="menuCms"><span data-icon="pen"></span>Content Editor<i>›</i></button>
+          <button class="menu-row" id="menuPrivacy"><span data-icon="shield"></span>Privacy &amp; Data<i>›</i></button>
+          <button class="menu-row" id="menuTerms"><span data-icon="info"></span>Terms of Service<i>›</i></button>
           <button class="menu-row danger" id="menuResetDemo"><span data-icon="refresh"></span>Clear Progress Data<i>›</i></button>
           <button class="menu-row danger" id="menuResetAll"><span data-icon="trash"></span>Delete All My Data<i>›</i></button>
         </div>
