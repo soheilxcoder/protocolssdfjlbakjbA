@@ -639,3 +639,41 @@ html[data-lang="fa"] body{font-family:var(--font-fa)}
 [data-theme="light"] .icon-btn{background:rgba(10,30,60,.04)}
 @media(max-width:350px){.view{padding-left:16px;padding-right:16px}.cat-grid{gap:7px}.cat-tile small{font-size:11px}.proto-badge{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Onboarding, category, completion and plan pass. */
+.appbar-user>div:last-child{min-width:0}.appbar-title,.appbar-sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.appbar-actions{flex:none}.appbar-user{flex:1}
+#onboarding{background:radial-gradient(110% 36% at 50% 0%,rgba(19,83,138,.2),transparent 74%),var(--bg);padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+.ob-topbar{margin-bottom:8px}.ob-dots span{background:rgba(129,159,189,.25)}.ob-dots span.on{box-shadow:0 0 10px rgba(22,139,255,.45)}
+.ob-step{gap:0}.ob-h{letter-spacing:-.04em}.ob-h.small{line-height:1.18}.ob-step[data-step="2"] .ob-p,.ob-step[data-step="3"] .ob-p{text-align:left}
+.ob-hero{box-shadow:0 20px 45px rgba(0,0,0,.28);flex:none}.ob-hero-icon{opacity:.75}
+.quote-scene{box-shadow:0 16px 40px rgba(0,0,0,.25)}.quote-text{font-size:clamp(22px,6vw,26px);letter-spacing:-.025em}
+.goal-grid{gap:10px}.goal-card{min-height:120px;border-radius:18px;background:linear-gradient(155deg,rgba(30,48,68,.38),transparent 80%),var(--card)}
+.goal-card.sel{border-color:#42adff;box-shadow:0 0 0 1px #42adff,inset 0 0 28px rgba(22,139,255,.08)}
+.baseline-row{margin:18px 0}.rate-row button,.seg-row button{min-height:46px}.field-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}
+.cat-hero{min-height:150px;box-shadow:0 15px 30px rgba(0,0,0,.2)}
+.cat-hero .ch-icon{opacity:.46}.cat-hero h2,.cat-hero p,.cat-hero .ch-num{position:relative;z-index:1;text-shadow:0 1px 5px rgba(0,0,0,.65)}
+.cat-grad-sleep.cat-hero{background:linear-gradient(90deg,rgba(4,10,22,.96),rgba(4,10,22,.35)),url("assets/art/a07-sleep.jpg") center/cover no-repeat,#101822}
+.cat-grad-exercise.cat-hero{background:linear-gradient(90deg,rgba(4,10,22,.96),rgba(4,10,22,.35)),url("assets/art/a08-exercise.jpg") center/cover no-repeat,#101822}
+.cat-grad-stress.cat-hero{background:linear-gradient(90deg,rgba(4,10,22,.96),rgba(4,10,22,.35)),url("assets/art/a09-stress.jpg") center/cover no-repeat,#101822}
+.cat-grad-nutrition.cat-hero{background:linear-gradient(90deg,rgba(4,10,22,.96),rgba(4,10,22,.35)),url("assets/art/a10-nutrition.jpg") center/cover no-repeat,#101822}
+.cat-grad-light.cat-hero{background:linear-gradient(90deg,rgba(4,10,22,.96),rgba(4,10,22,.35)),url("assets/art/a11-light.jpg") center/cover no-repeat,#101822}
+.cat-grad-focus.cat-hero{background:linear-gradient(90deg,rgba(4,10,22,.96),rgba(4,10,22,.35)),url("assets/art/a12-focus.jpg") center/cover no-repeat,#101822}
+.cat-grad-growth.cat-hero{background:linear-gradient(90deg,rgba(4,10,22,.96),rgba(4,10,22,.35)),url("assets/art/a13-growth.jpg") center/cover no-repeat,#101822}
+.pd-hero.art-morning{background:linear-gradient(180deg,rgba(5,7,10,.06),rgba(5,7,10,.45)),url("assets/art/a05-daily-hero.jpg") center/cover no-repeat,#101822}
+.complete-wrap{padding-top:40px}.complete-ring{width:138px;height:138px;background:radial-gradient(circle,rgba(22,139,255,.16),transparent 70%);filter:drop-shadow(0 0 15px rgba(22,139,255,.25))}
+.complete-title{letter-spacing:-.035em}.complete-stats{width:100%;gap:8px}.complete-stats .cs{flex:1;min-width:0;padding:14px 8px}
+.plan-timeline{gap:10px}.plan-item{border-color:rgba(155,195,235,.1);background:linear-gradient(140deg,rgba(30,48,69,.28),transparent 75%),var(--card)}
+.plan-group-head{color:var(--primary2);letter-spacing:.12em}.plan-time{border-radius:9px!important;min-height:36px!important}.plan-move,.plan-remove{min-width:32px;min-height:36px}
+[data-theme="light"] #onboarding{background:radial-gradient(110% 36% at 50% 0%,rgba(55,145,224,.12),transparent 74%),var(--bg)}
+[data-theme="light"] .goal-card:not(.sel),[data-theme="light"] .plan-item{background:var(--card)}
+@media(max-width:430px){
+ .plan-item{display:grid;grid-template-columns:42px 42px minmax(0,1fr) 58px;gap:8px;padding:12px}
+ .plan-item .plan-time{grid-row:1;grid-column:1}.plan-item .today-ic{grid-row:1;grid-column:2}.plan-item .today-meta{grid-row:1;grid-column:3}.plan-item .mini-start{grid-row:1;grid-column:4;padding:0 7px}
+ .plan-item .plan-drag{grid-row:2;grid-column:1;text-align:center}.plan-item .plan-move[data-move="-1"]{grid-row:2;grid-column:2}.plan-item .plan-move[data-move="1"]{grid-row:2;grid-column:3}.plan-item .plan-remove{grid-row:2;grid-column:4}
+}
+@media(max-width:350px){.chips-row,.collection-row,.pd-tabs{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}.pd-hero{margin-left:-16px;margin-right:-16px}.ob-h{font-size:30px}.ob-h.small{font-size:25px}}
+/* Small-screen and keyboard follow-up from Chromium review. */
+.appbar-title{white-space:normal;line-height:1.2;font-size:17px}.appbar-sub{white-space:normal;line-height:1.3}
+.pd-sticky{z-index:10;isolation:isolate}.pd-sticky .btn-primary,.pd-sticky .btn-ghost{font-size:14px;white-space:nowrap}
+.menu-row.static:has(#setAppearance){flex-wrap:wrap}.menu-row.static #setAppearance{flex-basis:100%;justify-content:flex-end;margin-left:35px}
+.pd-sticky .btn-ghost{flex:0 1 auto;min-width:0;padding:0 10px}.pd-sticky .btn-primary{flex:1 1 0;min-width:0;padding:0 8px}.pd-sticky button{white-space:normal;line-height:1.2}

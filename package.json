@@ -2,9 +2,11 @@
   "name": "protocols-os-tests",
   "private": true,
   "scripts": {
-    "test": "node tests/community.mjs && node tests/reset.mjs && node tests/art.mjs"
+    "test": "node tests/community.mjs && node tests/reset.mjs && node tests/art.mjs",
+    "test:browser": "node tests/browser.mjs"
   },
   "devDependencies": {
-    "jsdom": "26.1.0"
+    "jsdom": "26.1.0",
+    "playwright-core": "^1.57.0"
   }
 }

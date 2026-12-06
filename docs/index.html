@@ -80,11 +80,11 @@
       <p class="eyebrow">STEP 3 · YOUR SCHEDULE</p>
       <h2 class="ob-h small">When does your day<br>actually happen?</h2>
       <div class="field-card">
-        <label class="field-label">Usual wake time</label>
+        <label class="field-label" for="obWake">Usual wake time</label>
         <input type="time" id="obWake" value="06:45">
       </div>
       <div class="field-card">
-        <label class="field-label">Usual bedtime</label>
+        <label class="field-label" for="obBed">Usual bedtime</label>
         <input type="time" id="obBed" value="22:30">
       </div>
       <label class="field-label">How much time can you commit?</label>
@@ -118,8 +118,8 @@
             <div><h1 class="appbar-title" id="homeGreeting">Welcome back!</h1><p class="appbar-sub" id="homeSub">Optimize your potential.</p></div>
           </div>
           <div class="appbar-actions">
-            <button class="icon-btn" id="homeSearchBtn" aria-label="Search"></button>
-            <button class="icon-btn" id="homeBellBtn" aria-label="Notifications"><span class="dot-badge"></span></button>
+            <button class="icon-btn" id="homeSearchBtn" aria-label="Search"><span data-icon="search"></span></button>
+            <button class="icon-btn" id="homeBellBtn" aria-label="Notifications"><span data-icon="bell"></span><span class="dot-badge"></span></button>
           </div>
         </header>
 
@@ -173,7 +173,7 @@
 
       <!-- LIBRARY -->
       <div class="view" id="view-library">
-        <header class="appbar simple"><h1>Library</h1><button class="icon-btn" id="libSearchBtn" aria-label="Search"></button></header>
+        <header class="appbar simple"><h1>Library</h1><button class="icon-btn" id="libSearchBtn" aria-label="Search"><span data-icon="search"></span></button></header>
         <div class="search-wrap"><span class="search-ic" data-icon="search"></span><input id="libSearch" type="search" placeholder="Search protocols… try “sleep” or “stress right now”"></div>
         <div class="tabs-row" id="libTabs">
           <button data-tab="all" class="sel">All</button><button data-tab="rec">Recommended</button><button data-tab="pop">Popular</button><button data-tab="fav">Favorites</button><button data-tab="done">Completed</button>
@@ -284,7 +284,7 @@
 
       <!-- PROGRESS -->
       <div class="view" id="view-progress">
-        <header class="appbar simple"><h1>Your Progress</h1><button class="icon-btn" id="progCheckinBtn" aria-label="Daily check-in"></button></header>
+        <header class="appbar simple"><h1>Your Progress</h1><button class="icon-btn" id="progCheckinBtn" aria-label="Daily check-in"><span data-icon="check"></span></button></header>
         <div class="card progress-hero">
           <div class="ring-box" id="progRing"></div>
           <div class="prog-stats">

@@ -74,6 +74,10 @@ cd docs && python3 -m http.server 8000
 # http://localhost:8000
 ```
 
+## تست رابط و مرورگر
+
+`npm ci && npm test` تست‌های داخلی را اجرا می‌کند. برای تست مرورگر واقعی، ابتدا `python3 -m http.server 8010 --directory docs` را اجرا کن، سپس با Chromium نصب‌شده `CHROMIUM_PATH=/path/to/chromium npm run test:browser` را اجرا کن. جزئیات پوشش و محدودیت تست و وضعیت موکاپ‌ها در [`design/ASSET_PROGRESS_FA.md`](design/ASSET_PROGRESS_FA.md) است.
+
 ## حریم خصوصی و سلب مسئولیت
 
 - داده‌های شخصی اپ روی دستگاه می‌مانند (`localStorage`) و خودکار ارسال نمی‌شوند. نوشته‌های انجمن عمومی و در GitHub ذخیره می‌شوند؛ لینک برنامه شامل شناسه پروتکل‌ها و ساعت‌هاست و هر دارنده لینک آن را می‌بیند.

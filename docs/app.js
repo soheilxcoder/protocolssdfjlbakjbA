@@ -170,7 +170,7 @@ function renderHome(){
   const heroId = (S.plan.find(x=>!done.includes(x.id)) || S.plan[0])?.id || 'sleep-1';
   const hp = byId(heroId);
   $('#heroVisual').className = `hero-visual grad-${hp.cat}${['sleep-1','light-1'].includes(hp.id)?' art-morning':''}`;
-  $('#heroVisual').innerHTML = `<span class="hv-icon">${icon(catOf(hp).icon)}</span>`;
+  $('#heroVisual').innerHTML = `<span class="hv-icon">${icon(['sleep-1','light-1'].includes(hp.id)?'sun':catOf(hp).icon)}</span>`;
   $('#heroEyebrow').textContent = hp.timing==='Morning' ? 'MORNING PROTOCOL' : 'DAILY PROTOCOL';
   $('#heroTitle').textContent = hp.title;
   $('#heroDesc').textContent = `${catOf(hp).name} · ${hp.goal}`;
@@ -472,7 +472,7 @@ function openProtocol(pid){
     ['Human studies', p.ev>=3], ['Controlled studies', p.ev>=4], ['Mechanistic evidence', p.ev>=2],
   ];
   $('#pdContent').innerHTML = `
-    <div class="pd-hero grad-${p.cat}"><span class="pdh-icon">${icon(c.icon)}</span></div>
+    <div class="pd-hero grad-${p.cat}${['sleep-1','light-1'].includes(p.id)?' art-morning':''}"><span class="pdh-icon">${icon(['sleep-1','light-1'].includes(p.id)?'sun':c.icon)}</span></div>
     <div class="pd-body">
       <p class="pd-cat" style="color:${c.color}">${c.num} · ${esc(c.name.toUpperCase())} · PROTOCOL ${p.n}</p>
       <h2 class="pd-title">${esc(p.title)}</h2>
@@ -636,7 +636,7 @@ function renderSessionStep(){
     startBreathing();
   } else {
     stopBreathing();
-    stage.innerHTML = `<span class="ss-icon">${icon(catOf(p).icon)}</span>`;
+    stage.innerHTML = `<span class="ss-icon">${icon(['sleep-1','light-1'].includes(p.id)?'sun':catOf(p).icon)}</span>`;
   }
   $('#sessionTitle').textContent = step[0];
   $('#sessionDesc').textContent = step[1];
