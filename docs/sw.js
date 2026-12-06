@@ -1,5 +1,5 @@
 /* Protocols OS — offline cache (app shell) */
-const CACHE = 'protocols-os-v2';
+const CACHE = 'protocols-os-v3';
 const ASSETS = ['./', './index.html', './styles.css', './data.js', './app.js', './icon.svg', './manifest.webmanifest'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

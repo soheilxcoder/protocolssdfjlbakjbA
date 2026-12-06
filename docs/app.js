@@ -1273,10 +1273,10 @@ $('#menuDisclaimer')?.addEventListener('click', ()=>{
     <button class="btn-primary" data-close>I understand</button>`);
 });
 $('#menuResetDemo')?.addEventListener('click', ()=>{
-  openSheet(`${sheetHead('Clear progress data?','This permanently clears completions, check-ins, hydration, food log, workout log, experiments, and journal entries on this device. Your profile, plan, and favorites stay.')}
+  openSheet(`${sheetHead('Clear progress data?','This permanently clears completions, check-ins, hydration, food and workout logs, steps, focus ratings, weekly feedback, experiments, and journal entries on this device. Your profile, plan, notes, and favorites stay.')}
     <button class="btn-primary" id="resetDemoConfirm" style="background:linear-gradient(135deg,#E5484D,#FF6B6B)">Clear progress data</button>
     <button class="btn-ghost" data-close style="width:100%;margin-top:10px">Cancel</button>`);
-  $('#resetDemoConfirm').onclick = ()=>{ S.done={}; S.checkins={}; S.water={}; S.food={}; S.workout={}; S.sleepCheck=null; S.experiments=[]; S.journal=[]; S.demo=false; save(); closeSheet(); renderAll(); toast('Progress data cleared'); };
+  $('#resetDemoConfirm').onclick = ()=>{ S.done={}; S.checkins={}; S.water={}; S.food={}; S.workout={}; S.steps={}; S.focusLog=[]; S.weeklyFeel={}; S.sleepCheck=null; S.experiments=[]; S.journal=[]; S.demo=false; save(); closeSheet(); renderAll(); toast('Progress data cleared'); };
 });
 $('#menuResetAll')?.addEventListener('click', ()=>{
   openSheet(`${sheetHead('Delete everything?','Your profile, plan, favorites, notes, and all history will be permanently removed from this device.')}
