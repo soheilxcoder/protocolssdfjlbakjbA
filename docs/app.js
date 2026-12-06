@@ -63,28 +63,11 @@ function defaultPlan(wake='06:45', bed='22:30'){
     {id:'stress-1', time:'16:30'}, {id:'sleep-3', time:timeStr(b-60)},
   ];
 }
-function seedDemo(S){
-  const planIds = S.plan.map(p=>p.id);
-  const extra = ['light-1','ex-2','nut-1','growth-1','stress-3','focus-6'];
-  const pool = [...new Set([...planIds, ...extra])];
-  for(let i=21;i>=1;i--){
-    const d = todayISO(addDays(new Date(), -i));
-    const r = (i*37)%10; const keep = r<7 ? pool.length : Math.max(2, pool.length-2);
-    S.done[d] = pool.filter((_,k)=>(k+i)%11!==0).slice(0,keep);
-    S.checkins[d] = { sleep:2+(i%4), energy:2+((i+1)%4), focus:3+(i%3), stress:3+(i%3) };
-    S.water[d] = 1250 + (i%5)*250;
-  }
-  S.done[todayISO()] = pool.slice(0,3);
-  S.checkins[todayISO()] = { sleep:4, energy:3, focus:4, stress:3 };
-  S.water[todayISO()] = 1500;
-  S.demo = true;
-}
 function freshState(){
   const S = { onboarded:false, name:'Soheil', goals:['sleep','focus'], baseline:{sleep:3,energy:3,focus:3,stress:3,exercise:'1–2x/week'},
     wake:'06:45', bed:'22:30', minutesDay:15, exp:'Beginner', plan:defaultPlan(), favs:['sleep-1','stress-1'],
     done:{}, checkins:{}, water:{}, notes:{}, journal:[], experiments:[],
     settings:{ notif:true, appearance:'dark', lang:'en', dlq:'High' }, demo:false };
-  seedDemo(S);
   return S;
 }
 let S;
@@ -92,6 +75,8 @@ try { S = JSON.parse(localStorage.getItem(KEY)) || freshState(); } catch(e){ S =
 if(!S.plan) S = freshState();
 S.food = S.food || {}; S.safetyFlags = S.safetyFlags || {}; S.workout = S.workout || {}; S.sleepCheck = S.sleepCheck || null;
 const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+if(S.demo){ S.done={}; S.checkins={}; S.water={}; S.food={}; S.demo=false; try{localStorage.setItem(KEY, JSON.stringify(S));}catch(e){} }
+S.premium = !!S.premium;
 
 /* ---------------- Toast & sheets ---------------- */
 let toastT;
@@ -165,9 +150,10 @@ function slotTime(p, wake, bed){
 function todayDone(){ return S.done[todayISO()] || []; }
 function renderHome(){
   const h = new Date().getHours();
-  const greet = h<5 ? 'Still up?' : h<12 ? 'Good morning' : h<18 ? 'Good afternoon' : 'Good evening';
-  $('#homeGreeting').textContent = `${greet}, ${S.name.split(' ')[0]}`;
-  $('#homeSub').textContent = h<12 ? 'Your first protocol is ready.' : h<18 ? "You're halfway through your day." : 'Protect your final hour.';
+  const fa = S.settings.lang==='fa';
+  const greet = fa ? (h<5?'هنوز بیداری؟':h<12?'صبح بخیر':h<18?'ظهر بخیر':'عصر بخیر') : (h<5 ? 'Still up?' : h<12 ? 'Good morning' : h<18 ? 'Good afternoon' : 'Good evening');
+  $('#homeGreeting').textContent = fa ? `${greet}، ${S.name.split(' ')[0]}` : `${greet}, ${S.name.split(' ')[0]}`;
+  $('#homeSub').textContent = fa ? (h<12?'اولین پروتکل امروز آماده است.':h<18?'نصف روزت گذشته است.':'از ساعت پایانی روزت محافظت کن.') : (h<12 ? 'Your first protocol is ready.' : h<18 ? "You're halfway through your day." : 'Protect your final hour.');
   $('#homeAvatar').textContent = (S.name[0]||'S').toUpperCase();
   // hero: first not-done plan item
   const done = todayDone();
@@ -193,7 +179,8 @@ function renderHome(){
   // today list
   const total = S.plan.length, dn = S.plan.filter(x=>done.includes(x.id)).length;
   $('#todayBar').style.width = total? `${Math.round(dn/total*100)}%`:'0%';
-  $('#todayBarLabel').textContent = total===dn && total>0 ? 'Day complete ✓' : `${dn} / ${total} completed`;
+  $('#todayBarLabel').textContent = (S.settings.lang==='fa' ? (total===dn && total>0 ? 'روز کامل شد ✓' : `${dn} از ${total} کامل شد`) : (total===dn && total>0 ? 'Day complete ✓' : `${dn} / ${total} completed`));
+  const bellDot = $('#homeBellBtn .dot-badge'); if(bellDot) bellDot.style.display = (total>dn) ? '' : 'none';
   $('#todayList').innerHTML = S.plan.length ? S.plan.map(item=>{
     const p = byId(item.id); if(!p) return '';
     const isDone = done.includes(p.id);
@@ -323,7 +310,7 @@ function renderLibrary(){
   if(dur==='15') list = list.filter(p=>p.mins<=20);
   if(dur==='30') list = list.filter(p=>p.mins>=30);
   if(diff) list = list.filter(p=>p.diff===diff);
-  $('#libCount').textContent = `${list.length} protocol${list.length!==1?'s':''}`;
+  $('#libCount').textContent = S.settings.lang==='fa' ? `${list.length} پروتکل` : `${list.length} protocol${list.length!==1?'s':''}`;
   $('#libList').innerHTML = list.length ? list.map(protoRow).join('') :
     `<div class="empty-state">Nothing matches — yet.<br>Try “sleep”, “stress right now”, or clear a filter.</div>`;
   $('#collectionRow').innerHTML = COLLECTIONS.map(c=>`
@@ -353,6 +340,16 @@ function openCollection(cid){
 }
 
 /* ---------------- CATEGORY ---------------- */
+
+const SUBMAP = {
+  sleep:{"Sleep Foundation":["sleep-4","sleep-5","sleep-1"],"Morning Light":["sleep-1","light-1"],"Evening Light":["sleep-3","sleep-14","light-3"],"Temperature":["sleep-5","sleep-6"],"Caffeine":["sleep-11"],"NSDR":["sleep-8","stress-3"],"Sleep Environment":["sleep-5","sleep-3","sleep-14"],"Travel":["sleep-15"],"Sleep Recovery":["sleep-7","sleep-8"],"Supplements":["sleep-9","sleep-10"]},
+  exercise:{"Walking":["ex-1"],"Resistance Training":["ex-2"],"Cardio":["ex-3"],"Mobility":["ex-4"],"Recovery":["ex-1","ex-4"],"Training Frequency":["ex-2","ex-3"],"Training Intensity":["ex-3"]},
+  stress:{"Acute Stress":["stress-1"],"Breathing":["stress-1"],"Physiological Sigh":["stress-1"],"NSDR":["stress-3","sleep-8"],"Cold Exposure":["stress-2"],"Stress Recovery":["stress-3","stress-4"],"Meditation":["stress-4"]},
+  nutrition:{"Meal Structure":["nut-1","nut-3"],"Protein":["nut-3"],"Hydration":["nut-2"],"Carbohydrates":["nut-4"],"Fats":["nut-5"],"Fermented Foods":["nut-6"],"Omega-3":["nut-7"],"Supplements":["nut-7"]},
+  light:{"Morning Light":["light-1","sleep-1"],"Daylight":["light-4","light-1"],"Late Afternoon":["light-2","sleep-2"],"Evening":["light-3","sleep-3"],"Artificial Light":["light-3","light-2"],"Long-Wavelength Light":["light-5"]},
+  focus:{"Focus":["focus-1"],"Attention":["focus-1"],"Learning":["focus-3","focus-6"],"Memory":["focus-6","focus-4"],"Motivation":["focus-2"],"Deep Work":["focus-1","focus-5"],"Mental Fatigue":["focus-5","sleep-8"],"Self-Testing":["focus-6"]},
+  growth:{"Habits":["growth-1","growth-2"],"Identity":["growth-2"],"Goal Setting":["growth-2","focus-2"],"Emotional Regulation":["growth-3","growth-1"],"Self-Awareness":["growth-1"],"Expressive Writing":["growth-3"],"Grief":["growth-4"]},
+};
 let catFilterSub = '';
 function openCategory(cid){
   const c = CATEGORIES.find(x=>x.id===cid); if(!c) return;
@@ -368,9 +365,13 @@ function openCategory(cid){
   const renderCatList = ()=>{
     let list = PROTOCOLS.filter(p=>p.cat===cid);
     if(catFilterSub){
-      const key = catFilterSub.toLowerCase().split(' ')[0].replace(',','');
-      list = list.filter(p=>`${p.title} ${p.book} ${p.summary} ${p.why} ${p.goal} ${p.steps.map(s=>s.join(' ')).join(' ')}`.toLowerCase().includes(key));
-      if(!list.length) list = PROTOCOLS.filter(p=>p.cat===cid);
+      const mapped = (SUBMAP[cid]||{})[catFilterSub];
+      if(mapped) list = mapped.map(byId).filter(Boolean);
+      else {
+        const key = catFilterSub.toLowerCase().split(' ')[0].replace(',','');
+        const f = list.filter(p=>`${p.title} ${p.book} ${p.summary} ${p.why} ${p.goal}`.toLowerCase().includes(key));
+        if(f.length) list = f;
+      }
     }
     $('#catList').innerHTML = list.map(protoRow).join('') || `<div class="empty-state">No protocols under this topic yet.</div>`;
   };
@@ -524,7 +525,7 @@ function renderSessionStep(){
   if(!sess) return;
   const p = byId(sess.pid); const step = p.steps[sess.idx];
   const isBreath = sess.pid==='stress-1';
-  $('#sessionStepLabel').textContent = `Step ${sess.idx+1} of ${p.steps.length}`;
+  $('#sessionStepLabel').textContent = S.settings.lang==='fa' ? `قدم ${sess.idx+1} از ${p.steps.length}` : `Step ${sess.idx+1} of ${p.steps.length}`;
   $('#sessionProgBar').style.width = `${(sess.idx)/p.steps.length*100}%`;
   const stage = $('#sessionStage');
   stage.className = `session-stage grad-${p.cat}`;
@@ -715,16 +716,30 @@ const GOALS = [
   {id:'stress',label:'Stress',icon:'wind',color:'#A78BFA'},{id:'learning',label:'Learning',icon:'book',color:'#38BDF8'},
   {id:'growth',label:'Personal Growth',icon:'trend',color:'#F472B6'},{id:'general',label:'General Health',icon:'heart',color:'#3ECF8E'},
 ];
-function buildPlanIds(goal, minutes, constraints={}){
+function buildPlanIds(goal, minutes, constraints={}, exp='Beginner'){
   let ids = [...(GOAL_MAP[goal]||GOAL_MAP.general)];
+  const notes = [];
   if(constraints.noSupplements) ids = ids.filter(id=>!SUPPLEMENT_IDS.includes(id));
   if(constraints.noGym) ids = ids.map(id=> id==='ex-2'||id==='ex-3' ? 'ex-1' : id);
+  if(constraints.limitedOutdoor){
+    ids = ids.map(id=> (id==='light-2'||id==='sleep-2') ? 'stress-4' : id);
+    notes.push('Limited outdoor time: late-afternoon light items swapped for indoor alternatives. Keep a bright lamp near where you wake, and get daylight whenever you can.');
+  }
+  if(constraints.travel){
+    if(!ids.includes('sleep-15')) ids.unshift('sleep-15');
+    ids = ids.map(id=> id==='ex-3' ? 'ex-1' : id);
+    notes.push('Travel mode: jet-lag anchors added; hard cardio swapped for walking you can do anywhere.');
+  }
+  if(exp==='Beginner'){
+    ids = ids.filter(id=>byId(id).diff!=='Advanced').map(id=> id==='ex-2' ? 'ex-1' : id);
+    notes.push('Beginner path: advanced protocols (supplements, prescription aids, cold plunges) are held back until foundations are steady.');
+  }
+  if(exp==='Advanced' && goal==='performance' && !ids.includes('ex-3')) ids.push('ex-3');
   ids = [...new Set(ids)];
-  // foundation first ordering
   ids.sort((a,b)=> FOUNDATION_FIRST.indexOf(byId(a).cat) - FOUNDATION_FIRST.indexOf(byId(b).cat));
   const limit = minutes<=5?2: minutes<=15?4: minutes<=30?5:6;
   const picked = ids.slice(0,limit);
-  return { picked, total:ids.length, limit };
+  return { picked, total:ids.length, limit, notes };
 }
 function openBuildPlanSheet(){
   let goal='sleep', mins=S.minutesDay||15, exp=S.exp||'Beginner';
@@ -744,9 +759,10 @@ function openBuildPlanSheet(){
     <div id="bpPreview" style="margin-top:18px"></div>
     <button class="btn-primary" id="bpApply">Apply Plan</button>`);
   const preview = ()=>{
-    const {picked,total,limit} = buildPlanIds(goal, mins, cons);
+    const {picked,total,limit,notes} = buildPlanIds(goal, mins, cons, exp);
     $('#bpPreview').innerHTML = `
       ${total>limit?`<div class="warn-box">That goal could fill ${total} protocols. That's probably too much to sustain — start with ${limit}. You can add more later.</div>`:''}
+      ${notes.map(n=>`<div class="warn-box" style="background:rgba(22,139,255,.08);border-color:rgba(22,139,255,.3)">ℹ ${n}</div>`).join('')}
       <div class="proto-list">${picked.map(id=>protoRow(byId(id))).join('')}</div>
       <p class="muted small-text" style="margin-top:10px">Foundation behaviors first; supplements and devices last, always.</p>`;
     $$('#bpPreview [data-open]').forEach(b=>b.onclick=()=>{ closeSheet(); openProtocol(b.dataset.open); });
@@ -757,7 +773,7 @@ function openBuildPlanSheet(){
   $$('#bpExp button').forEach(b=>b.onclick=()=>{ exp=b.dataset.v; $$('#bpExp button').forEach(x=>x.classList.toggle('sel',x===b)); });
   $$('#bpCons [data-c]').forEach(b=>b.onclick=()=>{ const k=b.dataset.c; cons[k]=!cons[k]; b.classList.toggle('sel', !!cons[k]); preview(); });
   $('#bpApply').onclick = ()=>{
-    const {picked} = buildPlanIds(goal, mins, cons);
+    const {picked} = buildPlanIds(goal, mins, cons, exp);
     const wake = cons.nightShift ? '14:00' : S.wake;
     S.plan = spreadTimes(picked.map(id=>({ id, time: slotTime(byId(id), wake, S.bed) })));
     S.goals = [goal]; S.minutesDay = mins; S.exp = exp; save(); closeSheet();
@@ -838,7 +854,7 @@ function renderProgress(){
   const planCats = catVals.filter(x=>S.plan.some(it=>byId(it.id)?.cat===x.c.id));
   const need = (planCats.length?planCats:catVals).sort((a,b)=>a.v-b.v)[0];
   const avg = k => { const vs=[]; for(let i=0;i<7;i++){ const v=S.checkins[todayISO(addDays(new Date(),-i))]?.[k]; if(v) vs.push(v);} return vs.length?(vs.reduce((a,b)=>a+b,0)/vs.length).toFixed(1):'—'; };
-  $('#weeklyReview').innerHTML = `
+  $('#weeklyReview').innerHTML = totalMinutes()===0 ? `<p class="muted" style="line-height:1.6">No data yet — and that is fine. Complete your first protocol from Home and this review fills itself in. Streak, weekly chart, and heatmap run on your real completions only.</p>` : `
     <div class="review-grid">
       <div class="rg"><small>Protocols this week</small><b>${weekCount}</b></div>
       <div class="rg"><small>Consistency</small><b>${pct}%</b></div>
@@ -907,7 +923,9 @@ function applyLang(lang){
   S.settings.lang = lang; save();
   $$('#tabbar [data-i18n]').forEach(el=>{ el.textContent = I18N[lang][el.dataset.i18n] || el.textContent; });
   $$('#setLang button').forEach(b=>b.classList.toggle('sel', b.dataset.v===lang));
-  toast(lang==='fa' ? 'زبان رابط کاربری: فارسی (پروتکل‌ها به انگلیسی)' : 'Interface language: English');
+  translateTextNodes(lang);
+  renderHome(); renderLibrary();
+  toast(lang==='fa' ? 'زبان رابط کاربری: فارسی (متن پروتکل‌ها به انگلیسی)' : 'Interface language: English');
 }
 function applyAppearance(v){
   S.settings.appearance = v; save();
@@ -925,6 +943,9 @@ function renderMe(){
   $('#setNotif').classList.toggle('on', !!S.settings.notif);
   $$('#setLang button').forEach(b=>b.classList.toggle('sel', b.dataset.v===S.settings.lang));
   $$('#setAppearance button').forEach(b=>b.classList.toggle('sel', b.dataset.v===S.settings.appearance));
+  const pt = $('#premiumTitle'), pb = $('#premiumBtn');
+  if(pt) pt.textContent = S.premium ? 'Premium Active ✓' : 'Unlock Premium';
+  if(pb) pb.textContent = S.premium ? 'Manage Premium' : '♛ Go Premium';
   $('#dlQuality').textContent = `${S.settings.dlq} ›`;
 }
 $('#meName')?.addEventListener('change', e=>{ S.name = e.target.value.trim()||'Soheil'; save(); renderMe(); renderHome(); toast('Name saved'); });
@@ -942,8 +963,10 @@ $('#setDark')?.addEventListener('click', ()=>applyAppearance(document.documentEl
 $$('#setAppearance button').forEach(b=>b.addEventListener('click', ()=>{ applyAppearance(b.dataset.v); renderMe(); }));
 $$('#setLang button').forEach(b=>b.addEventListener('click', ()=>applyLang(b.dataset.v)));
 $('#dlQuality')?.parentElement?.addEventListener('click', ()=>{
-  const opts=['High','Medium','Low']; const i=opts.indexOf(S.settings.dlq);
-  S.settings.dlq = opts[(i+1)%3]; save(); renderMe(); toast(`Download quality: ${S.settings.dlq} (offline cache keeps the app working)`);
+  openSheet(`${sheetHead('Download Quality','Text protocols are tiny and load instantly at any quality. This saved preference will apply to future guided-audio downloads (V3).')}
+    <div class="constraint-row">${['High','Medium','Low'].map(q=>`<button class="chip ${S.settings.dlq===q?'sel':''}" data-dlq="${q}">${q}</button>`).join('')}</div>
+    <button class="btn-primary" data-close>Done</button>`);
+  $$('#sheetRoot [data-dlq]').forEach(b=>b.onclick=()=>{ S.settings.dlq=b.dataset.dlq; save(); renderMe(); $$('#sheetRoot [data-dlq]').forEach(x=>x.classList.toggle('sel',x===b)); toast(`Download quality saved: ${b.dataset.dlq}`); });
 });
 $('#meEditGoals')?.addEventListener('click', ()=>{
   openSheet(`${sheetHead('Your goals','Choose up to three. Your plan engine will use your primary goal.')}
@@ -960,17 +983,30 @@ $('#meEditGoals')?.addEventListener('click', ()=>{
   $('#meGoalBuild').onclick = ()=>{ closeSheet(); openBuildPlanSheet(); };
 });
 $('#premiumBtn')?.addEventListener('click', ()=>{
+  if(S.premium){
+    openSheet(`${sheetHead('Premium Active ✓','Your premium entitlement is active on this device.')}
+      <div class="plan-summary">
+        <div class="ps-row"><span>All 47 protocols</span><b>Unlocked</b></div>
+        <div class="ps-row"><span>Offline access</span><b>Active</b></div>
+        <div class="ps-row"><span>Price charged</span><b>None — free during beta</b></div>
+      </div>
+      <button class="btn-ghost" id="premiumCancel" style="width:100%">Cancel Premium</button>
+      <button class="btn-primary" data-close>Done</button>`);
+    $('#premiumCancel').onclick = ()=>{ S.premium=false; save(); closeSheet(); renderMe(); toast('Premium cancelled'); };
+    return;
+  }
   openSheet(`${sheetHead('PROTOCOLS Premium','Advanced plans, deep science mode, adaptive recommendations, and future guided audio.')}
     <div class="plan-summary">
       <div class="ps-row"><span>All 47 protocols</span><b>Included</b></div>
       <div class="ps-row"><span>Adaptive plan engine</span><b>Premium</b></div>
       <div class="ps-row"><span>Deep Science + Experiments</span><b>Premium</b></div>
-      <div class="ps-row"><span>Guided audio (V3)</span><b>Coming</b></div>
+      <div class="ps-row"><span>Beta pricing</span><b>Free</b></div>
     </div>
-    <p class="muted" style="line-height:1.65;font-size:14px">This demo build is fully free. Payments are not wired up — no checkout will ever appear here without your say-so.</p>
-    <button class="btn-gold" data-close>♛ Join the waitlist</button>`);
+    <p class="muted" style="line-height:1.65;font-size:14px">Premium is free during beta and activates instantly on this device. If paid plans are introduced later, they will be announced here first — nothing is ever charged automatically.</p>
+    <button class="btn-gold" id="premiumActivate">♛ Activate Premium — Free</button>`);
+  $('#premiumActivate').onclick = ()=>{ S.premium=true; save(); closeSheet(); renderMe(); toast('Premium activated on this device ✓'); };
 });
-$('#restoreBtn')?.addEventListener('click', ()=>toast('No purchases to restore in this demo'));
+$('#restoreBtn')?.addEventListener('click', ()=>toast(S.premium ? 'Premium is already active on this device ✓' : 'No active Premium found on this device — activate it from the card above.'));
 $('#menuSaved')?.addEventListener('click', ()=>{ libTab='fav'; $$('#libTabs button').forEach(x=>x.classList.toggle('sel',x.dataset.tab==='fav')); showView('library'); });
 $('#menuJournal')?.addEventListener('click', openJournalSheet);
 function openJournalSheet(){
@@ -1023,10 +1059,10 @@ $('#menuDisclaimer')?.addEventListener('click', ()=>{
     <button class="btn-primary" data-close>I understand</button>`);
 });
 $('#menuResetDemo')?.addEventListener('click', ()=>{
-  openSheet(`${sheetHead('Reset demo data?','This clears completions, check-ins, hydration, experiments, and journal — keeping your profile, plan, and favorites.')}
-    <button class="btn-primary" id="resetDemoConfirm" style="background:linear-gradient(135deg,#E5484D,#FF6B6B)">Reset progress data</button>
+  openSheet(`${sheetHead('Clear progress data?','This permanently clears completions, check-ins, hydration, food log, workout log, experiments, and journal entries on this device. Your profile, plan, and favorites stay.')}
+    <button class="btn-primary" id="resetDemoConfirm" style="background:linear-gradient(135deg,#E5484D,#FF6B6B)">Clear progress data</button>
     <button class="btn-ghost" data-close style="width:100%;margin-top:10px">Cancel</button>`);
-  $('#resetDemoConfirm').onclick = ()=>{ S.done={}; S.checkins={}; S.water={}; S.experiments=[]; S.journal=[]; S.demo=false; save(); closeSheet(); renderAll(); toast('Progress data cleared'); };
+  $('#resetDemoConfirm').onclick = ()=>{ S.done={}; S.checkins={}; S.water={}; S.food={}; S.workout={}; S.sleepCheck=null; S.experiments=[]; S.journal=[]; S.demo=false; save(); closeSheet(); renderAll(); toast('Progress data cleared'); };
 });
 $('#menuResetAll')?.addEventListener('click', ()=>{
   openSheet(`${sheetHead('Delete everything?','Your profile, plan, favorites, notes, and all history will be permanently removed from this device.')}
@@ -1139,6 +1175,110 @@ function openSafetyProfile(){
 }
 $('#menuSafety')?.addEventListener('click', openSafetyProfile);
 
+
+/* ---------------- Full UI-chrome language layer (EN/FA) ----------------
+   Translates interface chrome (labels, buttons, headings) via a text-node
+   dictionary. Protocol content itself stays in the book's language (English),
+   exactly like reading the original. Dynamic counters/greetings are handled
+   in their renderers. */
+const FA_DICT = {
+  "Home":"خانه","Library":"کتابخانه","My Plan":"برنامه من","Progress":"پیشرفت","Me":"من",
+  "Skip":"رد کردن","Your biology.":"زیست‌شناسی تو.","Your protocols.":"پروتکل‌های تو.","Your day.":"روز تو.",
+  "Get Started":"شروع کن","Continue →":"ادامه ←","Continue":"ادامه",
+  "Small daily protocols can create massive long-term changes.":"پروتکل‌های کوچک روزانه، تغییرات عظیم بلندمدت می‌سازند.",
+  "What would you like":"می‌خواهی چه چیزی","to improve?":"را بهبود بدهی؟",
+  "Choose up to three. Your plan builds around them.":"تا سه مورد انتخاب کن؛ پلن بر اساس آن‌ها ساخته می‌شود.",
+  "Let's build your baseline":"بگذار پایه‌ات را بسازیم","Honest answers now make the plan yours.":"جواب‌های صادقانه، پلن را مال تو می‌کند.",
+  "When does your day":"روز تو کی","actually happen?":"شروع می‌شود؟",
+  "Usual wake time":"ساعت معمول بیداری","Usual bedtime":"ساعت معمول خواب",
+  "How much time can you commit?":"چقدر وقت می‌توانی بگذاری؟","Exercise experience":"سابقه ورزش",
+  "Build My Plan":"پلن من را بساز","Your plan is ready.":"پلن تو آماده است.","Start My Day →":"روزم را شروع کن ←",
+  "Primary goal":"هدف اصلی","Daily commitment":"تعهد روزانه","Recommended protocols":"پروتکل‌های پیشنهادی",
+  "Sleep":"خواب","Focus":"تمرکز","Energy":"انرژی","Performance":"عملکرد","Stress":"استرس","Learning":"یادگیری",
+  "Personal Growth":"رشد شخصی","General Health":"سلامت عمومی",
+  "How would you rate your sleep?":"خوابت را چطور ارزیابی می‌کنی؟","How is your daytime energy?":"انرژی روزانه‌ات چطور است؟",
+  "How is your ability to focus?":"توانایی تمرکزت چطور است؟","How stressed do you usually feel? (5 = very)":"معمولاً چقدر استرس داری؟ (۵ یعنی خیلی)",
+  "How often do you exercise?":"هر چند وقت ورزش می‌کنی؟","Rarely":"به‌ندرت",
+  "5 min":"۵ دقیقه","15 min":"۱۵ دقیقه","30 min":"۳۰ دقیقه","60+ min":"۶۰+ دقیقه",
+  "Beginner":"مبتدی","Intermediate":"متوسط","Advanced":"پیشرفته",
+  "Welcome back!":"خوش برگشتی!","Optimize your potential.":"پتانسیلت را بهینه کن.",
+  "DAILY PROTOCOL":"پروتکل روزانه","MORNING PROTOCOL":"پروتکل صبحگاهی","Start Today":"امروز شروع کن",
+  "Protocol Categories":"دسته‌بندی پروتکل‌ها","See All ›":"مشاهده همه ›","Today's Protocols":"پروتکل‌های امروز","My Plan ›":"برنامه من ›",
+  "Stressed right now?":"الان استرس داری؟","1–3 physiological sighs · under a minute":"۱ تا ۳ تنفس آرام‌ساز · کمتر از یک دقیقه",
+  "Your Biological Day":"روز بیولوژیک تو","Consistency":"ثبات","Progress ›":"پیشرفت ›",
+  "Hydration":"آب‌رسانی","Today's target 2.5 L":"هدف امروز ۲٫۵ لیتر","Today's Foundation":"پایه امروز",
+  "All":"همه","Favorites":"علاقه‌مندی‌ها","Completed":"کامل‌شده‌ها","Any duration":"هر مدتی",
+  "Under 10 min":"کمتر از ۱۰ دقیقه","Under 20 min":"کمتر از ۲۰ دقیقه","30+ min":"۳۰+ دقیقه","Any level":"هر سطحی",
+  "Behavior first · tools later":"اول رفتار، بعد ابزار","Collections":"مجموعه‌ها","All Protocols":"همه پروتکل‌ها","Experiments":"آزمایش‌ها",
+  "Exercise":"ورزش","Stress Control":"کنترل استرس","Nutrition":"تغذیه","Light":"نور",
+  "Focus, Motivation & Learning":"تمرکز، انگیزه و یادگیری","Focus & Learning":"تمرکز و یادگیری",
+  "Your day, sequenced. Drag to reorder — fewer, kept promises beat long, broken ones.":"روزت به ترتیب چیده شده. برای جابه‌جایی بکش — قول‌های کم و نگه‌داشته‌شده بهتر از فهرست بلند و شکسته‌اند.",
+  "Daily Check-in":"چک‌این روزانه","Foundation first.":"اول پایه‌ها.",
+  "Add to My Plan":"افزودن به برنامه من","Start Protocol":"شروع پروتکل","Why am I doing this?":"چرا این کار را می‌کنم؟","Test 14 days":"تست ۱۴روزه",
+  "WHY IT MATTERS":"چرا مهم است","THE PROTOCOL":"پروتکل","THE SCIENCE — TAP EACH NODE":"علم — هر گره را لمس کن",
+  "EVIDENCE":"شواهد","REFERENCES":"منابع","SAFETY / CONSIDERATIONS":"ایمنی / نکات مهم","MY TRACKING":"پیگیری من",
+  "Protocol v1.0 · Updated Dec 2026 · Educational summary — see Evidence & Safety below.":"پروتکل نسخه ۱٫۰ · به‌روزرسانی دسامبر ۲۰۲۶ · خلاصه آموزشی — شواهد و ایمنی را پایین ببین.",
+  "Start Timer":"شروع تایمر","Resume":"ادامه","Pause":"توقف","Skip step":"رد کردن قدم","Next Step →":"قدم بعدی ←","Finish Protocol ✓":"پروتکل تمام شد ✓","KEY INSIGHT":"نکته کلیدی",
+  "PROTOCOL COMPLETE":"پروتکل کامل شد","Nice work.":"آفرین.","Done":"تمام","View Progress":"مشاهده پیشرفت",
+  "steps":"قدم","invested":"دقیقه","today":"امروز",
+  "Your Progress":"پیشرفت تو","protocols today":"پروتکل امروز","min total":"دقیقه کل","day streak":"روز پشت سر هم",
+  "This Week":"این هفته","Consistency by Area":"ثبات بر اساس حوزه","Last 12 Weeks":"۱۲ هفته اخیر",
+  "Like a contribution graph for your biology. Empty days are information, not failure.":"مثل نمودار مشارکت گیت‌هاب برای زیست‌شناسی‌ات. روزهای خالی شکست نیستند، اطلاعات‌اند.",
+  "Calendar":"تقویم","Tap a day to see what was completed.":"یک روز را لمس کن تا ببینی چه چیزی کامل شده است.",
+  "Weekly Review":"مرور هفتگی","New test":"تست جدید","History":"تاریخچه",
+  "Goals":"هدف‌ها","Unlock Premium":"باز کردن پریمیوم","Premium Active ✓":"پریمیوم فعال است ✓","Manage Premium":"مدیریت پریمیوم","Go Premium":"برو پریمیوم",
+  "Get unlimited access to all protocols, exclusive content and more.":"دسترسی نامحدود به همه پروتکل‌ها و محتوای ویژه.",
+  "All Protocols Unlocked":"همه پروتکل‌ها باز است","Offline Access":"دسترسی آفلاین","Exclusive Insights":"نکته‌های ویژه","No Ads":"بدون تبلیغ",
+  "Restore Purchase":"بازیابی خرید","Today":"امروز","Expressive Writing":"نوشتن اکسپرسیو",
+  "Ask Protocol AI":"از هوش مصنوعی پروتکل بپرس","Sleep System":"سیستم خواب","Safety Profile":"پروفایل ایمنی","Saved Protocols":"پروتکل‌های ذخیره‌شده",
+  "Settings":"تنظیمات","Notifications":"اعلان‌ها","Dark Mode":"حالت تاریک","Appearance":"ظاهر","Dark":"تاریک","Light":"روشن","System":"سیستم",
+  "Language":"زبان","Download Quality":"کیفیت دانلود","About":"درباره","About the App":"درباره اپ","Sources & Book":"منابع و کتاب",
+  "Medical Disclaimer":"سلب مسئولیت پزشکی","Clear Progress Data":"پاک کردن داده‌های پیشرفت","Delete All My Data":"حذف همه داده‌های من",
+  "Start timer":"شروع تایمر","Save entry":"ذخیره نوشته","Discard text":"دور انداختن متن","Save Check-in":"ذخیره چک‌این",
+  "Save Goals":"ذخیره هدف‌ها","Rebuild My Plan →":"بازسازی پلن ←","Apply Plan":"اعمال پلن","Ask":"بپرس",
+  "Analyze My Sleep System":"تحلیل سیستم خواب من","Save Safety Profile":"ذخیره پروفایل ایمنی","Start Experiment":"شروع آزمایش",
+  "Add all to My Plan":"افزودن همه به برنامه","Start as 7-day test":"شروع به‌عنوان تست ۷روزه",
+  "Got it":"فهمیدم","Close":"بستن","I understand":"متوجه شدم","End session":"پایان جلسه","Keep going":"ادامه می‌دهم",
+  "Cancel":"لغو","Clear progress data":"پاک کردن داده پیشرفت","Delete all my data":"حذف همه داده‌های من",
+  "last night":"دیشب","daytime":"روزانه","ability to concentrate":"توانایی تمرکز","how stressed you felt (5 = very)":"چقدر استرس داشتی (۵ یعنی خیلی)",
+  "Anything unusual today? (optional)":"امروز چیز غیرعادی‌ای بود؟ (اختیاری)",
+  "Search protocols… try “sleep” or “stress right now”":"جستجوی پروتکل… مثلاً «خواب» یا «الان استرس دارم»",
+  "Search protocols…":"جستجوی پروتکل…","Ask a question… e.g. Why morning light?":"سؤالت را بپرس… مثلاً چرا نور صبح؟",
+  "What's on your mind?":"چه چیزی در ذهنت است؟","Optional note…":"یادداشت اختیاری…",
+  "Notes for next time… what worked, what got in the way.":"یادداشت برای دفعه بعد… چه چیزی جواب داد، چه چیزی مانع شد.",
+  "Consistency = days active in the last 7. No single “health score” — just honest signals.":"ثبات یعنی روزهای فعال در ۷ روز اخیر. هیچ «امتیاز سلامت» واحدی نیست — فقط سیگنال‌های صادقانه.",
+  "Your day, sequenced.":"روزت چیده شده است.",
+};
+const EN_DICT = Object.fromEntries(Object.entries(FA_DICT).map(([k,v])=>[v,k]));
+function translateTextNodes(lang){
+  const root = $('#phone'); if(!root) return;
+  const map = lang==='fa' ? FA_DICT : EN_DICT;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(n){
+      if(!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      const p = n.parentElement;
+      if(!p || p.tagName==='OPTION' || p.tagName==='SELECT' || p.tagName==='SCRIPT' || p.tagName==='STYLE') return NodeFilter.FILTER_REJECT;
+      return Object.prototype.hasOwnProperty.call(map, n.nodeValue.trim()) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+  let node; const nodes=[]; while((node=walker.nextNode())) nodes.push(node);
+  nodes.forEach(n=>{ const t=n.nodeValue, k=t.trim(); n.nodeValue = t.replace(k, map[k]); });
+  $$('#phone [placeholder]').forEach(el=>{
+    const ph = el.getAttribute('placeholder');
+    if(ph && Object.prototype.hasOwnProperty.call(map, ph.trim())) el.setAttribute('placeholder', map[ph.trim()]);
+  });
+}
+let translatorObs = null;
+function startTranslator(){
+  if(translatorObs || !window.MutationObserver) return;
+  let pending = false;
+  translatorObs = new MutationObserver(()=>{
+    if(pending) return; pending = true;
+    setTimeout(()=>{ pending=false; translateTextNodes(S.settings.lang); }, 30);
+  });
+  translatorObs.observe($('#phone'), { childList:true, subtree:true, characterData:true });
+}
+
 /* ---------------- ONBOARDING ---------------- */
 let obStep = 0, obGoals = new Set(S.goals?.length?S.goals:['sleep']), obBase = {...S.baseline};
 function renderOnboarding(){
@@ -1238,7 +1378,7 @@ function boot(){
   $('#splashMark').innerHTML = icon('brain');
   const stopBg = makeNetwork($('#bgCanvas'), 55, 130, 0.22);
   const stopSplash = makeNetwork($('#splashCanvas'), 70, 150, 0.4);
-  const done = ()=>{ stopSplash(); if(S.onboarded){ enterApp(); } else { showScreen('onboarding'); renderOnboarding(); } };
+  const done = ()=>{ stopSplash(); if(S.onboarded){ enterApp(); } else { showScreen('onboarding'); renderOnboarding(); } startTranslator(); translateTextNodes(S.settings.lang); };
   let finished = false;
   const fin = ()=>{ if(!finished){ finished=true; done(); } };
   $('#splash').addEventListener('click', fin);
