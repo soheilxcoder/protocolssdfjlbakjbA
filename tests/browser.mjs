@@ -22,11 +22,20 @@ const buttonVisible=async()=>page.locator('#pdStart').evaluate(el=>{const r=el.g
 assert.equal(await buttonVisible(),true,'protocol start must be visible and clickable above navigation');
 await page.locator('#pdStart').click();await check('session');await page.locator('#timerToggle').click();const t1=await page.locator('#timerTime').textContent();await page.waitForTimeout(1200);assert.notEqual(await page.locator('#timerTime').textContent(),t1);
 for(const view of ['plan','progress','community','me']){await page.locator(`[data-tab=${view}]`).click();await check(view);}
+await page.locator('#menuCheckin').click();
+await page.locator('[data-ci=sleep] [data-v="4"]').click();await page.locator('#ciNote').fill('Browser test');await page.locator('#ciSave').click();
+const checkin=await page.evaluate(()=>Object.values(JSON.parse(localStorage.getItem('protocolsOs.v1')).checkins).at(-1));assert.equal(checkin.sleep,4);assert.equal(checkin.note,'Browser test');
+await page.locator('#menuSleep').click();assert.equal(await page.locator('#sheetRoot .sheet').count(),1);await page.keyboard.press('Escape');assert.equal(await page.locator('#sheetRoot .sheet').count(),0);
+await page.locator('#menuCms').click();await check('admin');const cmsId=await page.locator('#cmsList [data-cms-open]').first().getAttribute('data-cms-open');await page.locator('#cmsList [data-cms-open]').first().click();await page.locator('#cmsTitle').fill('Browser test title');await page.locator('#cmsSave').click();
+assert.equal(await page.evaluate(id=>JSON.parse(localStorage.getItem('protocolsOs.v1')).cmsOverrides[id].title,cmsId),'Browser test title');
+await page.locator('[data-tab=me]').click();await check('me');
 await page.locator('#setAppearance [data-v=light]').click();await check('me');assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
 await page.locator('#setLang [data-v=fa]').click();await check('me');assert.equal(await page.locator('[data-tab=home] small').textContent(),'خانه');
 await page.setViewportSize({width:320,height:640});for(const view of ['home','library','plan','me']){await page.locator(`[data-tab=${view}]`).click();await check(view);}
+await page.locator('#menuCheckin').click();const sheetSize=await page.locator('.sheet').evaluate(el=>[el.scrollWidth,el.clientWidth]);assert.ok(sheetSize[0]<=sheetSize[1]+1,`320px sheet overflow: ${sheetSize}`);await page.locator('[data-ci=focus] [data-v="5"]').click();await page.locator('#ciSave').click();
 await page.locator('[data-tab=library]').click();await page.locator('#libList [data-open]').first().click();await check('protocol');assert.equal(await buttonVisible(),true,'320px protocol start must be visible');
 assert.deepEqual(errors,[]);
+await page.goto(new URL('design/',base).href,{waitUntil:'domcontentloaded'});assert.equal(await page.locator('.mock').count(),24);assert.equal(await page.locator('.mock img').first().evaluate(img=>img.complete && img.naturalWidth>0),true,'gallery image loaded');await page.locator('.back').click();assert.ok(page.url().startsWith(base));
 const onboarding=await browser.newContext({viewport:{width:390,height:844}});const welcome=await onboarding.newPage();
 await welcome.goto(base,{waitUntil:'domcontentloaded'});await welcome.waitForTimeout(2200);
 for(let step=0;step<5;step++) await welcome.locator('.ob-step.active .ob-next').click();
@@ -34,4 +43,4 @@ await welcome.locator('#obFinish').click();await welcome.locator('#view-home.act
 await welcome.evaluate(()=>Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(new Error('service worker not ready')),10000))]));
 const offlineCached=await welcome.evaluate(async()=>!!(await caches.match('./assets/art/a15-premium.jpg')));assert.equal(offlineCached,true,'offline artwork cache');
 await onboarding.setOffline(true);await welcome.reload({waitUntil:'domcontentloaded'});await welcome.waitForTimeout(2200);await welcome.locator('#view-home.active').waitFor();
-await browser.close();console.log('PASS: Chromium onboarding, navigation, timer, responsive layout, start button, light theme, Persian and offline reload');
+await browser.close();console.log('PASS: Chromium onboarding, navigation, timer, check-in, CMS, sheet escape, gallery, responsive layout, light theme, Persian and offline reload');

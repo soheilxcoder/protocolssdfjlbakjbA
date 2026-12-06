@@ -92,6 +92,7 @@ function openSheet(html){
   $('#sheetBd').addEventListener('click', e => { if(e.target.id==='sheetBd' || e.target.closest('[data-close]')) closeSheet(); });
 }
 function closeSheet(){ $('#sheetRoot').innerHTML=''; }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && $('#sheetRoot .sheet-backdrop')) closeSheet(); });
 const sheetHead = (title, sub='') => `<div class="sheet-close-row"><div><h3>${title}</h3>${sub?`<p class="sheet-sub">${sub}</p>`:''}</div><button class="icon-btn" data-close aria-label="Close">×</button></div>`;
 
 /* ---------------- Navigation ---------------- */
@@ -928,11 +929,12 @@ $('#buildPlanBtn')?.addEventListener('click', openBuildPlanSheet);
 /* ---------------- CHECK-IN ---------------- */
 function openCheckinSheet(){
   const t = todayISO(); const cur = S.checkins[t] || {sleep:3,energy:3,focus:3,stress:3};
-  const row = (key,label,sub) => `<div class="checkin-row"><div class="cr-head"><span style="color:var(--text)">${label} <small class="muted">· ${sub}</small></span><span id="ci-${key}-val">${cur[key]}</span></div>
+  const ciIcons = {sleep:'moon', energy:'flame', focus:'brain', stress:'wind'};
+  const row = (key,label,sub) => `<div class="checkin-row"><div class="cr-head"><span class="ci-name" style="color:var(--text)">${icon(ciIcons[key])}<span>${label} <small class="muted">· ${sub}</small></span></span><span id="ci-${key}-val">${cur[key]}</span></div>
     <div class="rate-row" data-ci="${key}">${[1,2,3,4,5].map(v=>`<button data-v="${v}" class="${v===cur[key]?'sel':''}">${v}</button>`).join('')}</div></div>`;
   openSheet(`${sheetHead('Daily Check-in','How was today? Thirty seconds, honest signals.')}
-    ${row('sleep','Sleep','last night')}${row('energy','Energy','daytime')}${row('focus','Focus','ability to concentrate')}${row('stress','Stress','how stressed you felt (5 = very)')}
-    <label class="field-label">Anything unusual today? (optional)</label>
+    <div class="checkin-group">${row('sleep','Sleep','last night')}${row('energy','Energy','daytime')}${row('focus','Focus','ability to concentrate')}${row('stress','Stress','how stressed you felt (5 = very)')}</div>
+    <label class="field-label" for="ciNote">Anything unusual today? (optional)</label>
     <textarea class="journal" id="ciNote" placeholder="Optional note…">${esc(cur.note||'')}</textarea>
     <button class="btn-primary" id="ciSave">Save Check-in</button>`);
   const vals = {...cur};

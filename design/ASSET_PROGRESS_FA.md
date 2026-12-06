@@ -22,7 +22,7 @@
 
 **پیشرفت دارایی‌ها:** ۱۵ از ۱۵ تصویر آماده است؛ برای فهرست A01–A15 نوبت دیگری لازم نیست. تصویر A02 نوبت قبل ساخته و به JPEG بهینه برای اپ تبدیل شده است.
 
-**موکاپ صفحات:** ۱۶ از ۲۴ موضوع UI-S ساخته شده؛ ۸ موضوع باقی است، با فرض ۱۰ تصویر در هر نوبت حداقل **۱ نوبت تولید تصویر** باقی می‌ماند. بعضی موضوع‌ها در سند شامل چند حالت هستند؛ انتخاب آن حالت‌های اضافه یا اصلاح موکاپ‌ها نوبت بیشتری می‌خواهد. **بازطراحی کدنویسی‌شدهٔ کل اپ جدا از تولید موکاپ است و هنوز کامل نیست.**
+**موکاپ صفحات:** ۲۴ از ۲۴ موضوع UI-S ساخته شده است؛ برای این ۲۴ موضوع، **نوبت تولید اولیهٔ دیگری باقی نمانده است**. بعضی موضوع‌ها در سند شامل چند حالت هستند؛ انتخاب آن حالت‌های اضافه یا اصلاح موکاپ‌ها نوبت بیشتری می‌خواهد. **بازطراحی کدنویسی‌شدهٔ کل اپ جدا از تولید موکاپ است و هنوز کامل نیست.**
 
 **نوبت اول:** A01 و A03 تا A11 با ابزار تولید تصویر و با تصویر مرجع پروژه ساخته شدند. پرامپت‌ها از بخش ۵ سند طراحی استفاده و برای یک تصویر مستقل بدون متن یا رابط تنظیم شدند. اندازه‌ها: A01/A05/A06 برابر ۱۳۷۶×۷۶۸؛ A03 برابر ۱۲۰۰×۸۹۶؛ A04 برابر ۹۲۸×۱۱۵۲؛ A07–A11 برابر ۱۰۲۴×۱۰۲۴. همه JPEG و مجموعاً کمتر از ۱ مگابایت‌اند. فایل‌ها تولیدی‌اند؛ بازبینی ظاهری، برش و حقوق استفاده قبل از انتشار تجاری لازم است.
 
@@ -31,12 +31,12 @@
 
 ## نوبت دوم: موکاپ‌های ساخته‌شده
 
-- [UI-S08 Home](mockups/ui-s08-home.jpg)
-- [UI-S09 Library](mockups/ui-s09-library.jpg)
-- [UI-S11 Protocol](mockups/ui-s11-protocol.jpg)
-- [UI-S12 Session](mockups/ui-s12-session.jpg)
-- [UI-S15 Progress](mockups/ui-s15-progress.jpg)
-- [UI-S16 Community](mockups/ui-s16-community.jpg)
+- [UI-S08 Home](../docs/design/mockups/ui-s08-home.jpg)
+- [UI-S09 Library](../docs/design/mockups/ui-s09-library.jpg)
+- [UI-S11 Protocol](../docs/design/mockups/ui-s11-protocol.jpg)
+- [UI-S12 Session](../docs/design/mockups/ui-s12-session.jpg)
+- [UI-S15 Progress](../docs/design/mockups/ui-s15-progress.jpg)
+- [UI-S16 Community](../docs/design/mockups/ui-s16-community.jpg)
 
 موکاپ‌ها تصویرسازی هوش مصنوعی و صرفاً پیشنهاد ظاهری هستند. متن‌ها، اعداد، ترتیب تب‌ها یا توصیه‌های پزشکی احتمالی در تصاویر ممکن است ساختگی یا نادرست باشند و به معنی محتوای محصول، دادهٔ واقعی یا توصیه پزشکی نیستند. کد محصول نباید این متن‌ها را کپی کند.
 
@@ -45,10 +45,19 @@
 
 ## نوبت سوم: ۱۰ موکاپ جدید و تست مرورگر
 
-[پوسته S01](mockups/ui-s01-shell.jpg) · [Splash S02](mockups/ui-s02-splash.jpg) · [معرفی S03](mockups/ui-s03-welcome.jpg) · [نقل‌قول S04](mockups/ui-s04-quote.jpg) · [اهداف S05](mockups/ui-s05-goals.jpg) · [Baseline S06](mockups/ui-s06-baseline.jpg) · [زمان‌بندی S07](mockups/ui-s07-schedule.jpg) · [دسته S10](mockups/ui-s10-category.jpg) · [پایان S13](mockups/ui-s13-complete.jpg) · [برنامه S14](mockups/ui-s14-plan.jpg).
+[پوسته S01](../docs/design/mockups/ui-s01-shell.jpg) · [Splash S02](../docs/design/mockups/ui-s02-splash.jpg) · [معرفی S03](../docs/design/mockups/ui-s03-welcome.jpg) · [نقل‌قول S04](../docs/design/mockups/ui-s04-quote.jpg) · [اهداف S05](../docs/design/mockups/ui-s05-goals.jpg) · [Baseline S06](../docs/design/mockups/ui-s06-baseline.jpg) · [زمان‌بندی S07](../docs/design/mockups/ui-s07-schedule.jpg) · [دسته S10](../docs/design/mockups/ui-s10-category.jpg) · [پایان S13](../docs/design/mockups/ui-s13-complete.jpg) · [برنامه S14](../docs/design/mockups/ui-s14-plan.jpg).
 
-موضوع‌های باقی‌مانده: S17 تا S24، یعنی Me، Editor، شیـت عمومی، شیـت برنامه، Check-in/Experiment، شیـت ابزار، پیش‌نمایش اشتراک و حالت خالی/خطا. بعضی موضوع‌ها شامل چند حالت‌اند و شمارش فوق صرفاً یک موکاپ برای هر موضوع است.
+موضوع‌های S17 تا S24 در نوبت چهارم ساخته شدند. بعضی موضوع‌ها شامل چند حالت‌اند و شمارش ۲۴ صرفاً یک موکاپ برای هر موضوع است.
 
 کدنویسی واقعی: بازطراحی آنبوردینگ، دسته، پایان، کارت‌ها و پلن؛ افزودن آیکن جستجو/اعلان؛ خوانایی دکمهٔ شروع و جلوگیری از بیرون‌زدگی صفحه در عرض ۳۲۰px. همچنان بازطراحی تمام صفحه‌ها و تمام حالت‌ها و بررسی روی همه دستگاه‌ها تکمیل نشده است.
 
 Chromium واقعی به‌صورت headless: آنبوردینگ، Home، Library، جزئیات پروتکل، شروع و حرکت تایمر، Plan، Progress، Community و Me؛ dark/light و فارسی؛ عرض ۳۹۰ و ۳۲۰؛ دکمه شروع و reload آفلاین پس از کش تست شدند. اجرای بازتولیدپذیر: سرور `python3 -m http.server 8010 --directory docs`، سپس `CHROMIUM_PATH=/path/to/chromium npm run test:browser`؛ خود Chromium و کتابخانه‌های سیستمی آن باید نصب باشند. این مجموعه تمام مرورگرها، دستگاه‌ها و هر کنترل را پوشش نمی‌دهد.
+
+
+## نوبت چهارم: موکاپ‌های نهایی و تطبیق رابط
+
+[Me S17](../docs/design/mockups/ui-s17-me.jpg) · [Editor S18](../docs/design/mockups/ui-s18-editor.jpg) · [Sheet S19](../docs/design/mockups/ui-s19-sheet.jpg) · [Plan sheet S20](../docs/design/mockups/ui-s20-plan-sheet.jpg) · [Check-in S21](../docs/design/mockups/ui-s21-checkin.jpg) · [Sleep utility S22](../docs/design/mockups/ui-s22-utilities.jpg) · [Share preview S23](../docs/design/mockups/ui-s23-share-preview.jpg) · [Empty state S24](../docs/design/mockups/ui-s24-empty.jpg). هر ۲۴ تصویر در گالری `docs/design/` هم در GitHub Pages نمایش داده می‌شوند.
+
+در اپ واقعی، دکمه‌های اصلی/ثانویه، chips، سوئیچ، منو، hero، کارت‌ها، sheet، check-in، empty state، Me و Editor از نو استایل‌دهی شدند. محتوای زنده و کنترل‌های واقعی جایگزین عکس UI نشده‌اند. تطبیق با موکاپ‌ها **پیکسل‌به‌پیکسل کامل نیست** و بررسی و تکمیل همهٔ حالت‌ها، صفحه‌ها و دستگاه‌ها همچنان لازم است.
+
+تست Chromium در نوبت چهارم شامل ثبت check-in، ذخیره محتوای ویرایشگر، بسته‌شدن sheet با Escape، حرکت تایمر، ناوبری، حالت روشن، فارسی، عرض‌های ۳۲۰ و ۳۹۰ و reload آفلاین بود؛ API انجمن در تست مرورگر شبیه‌سازی شد و ارسال واقعی با حساب GitHub در این نوبت تست نشد.
