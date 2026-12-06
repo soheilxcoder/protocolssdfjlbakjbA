@@ -1,0 +1,6 @@
+{
+  "name": "protocols-os-tests",
+  "private": true,
+  "scripts": { "test": "node tests/community.mjs" },
+  "devDependencies": { "jsdom": "26.1.0" }
+}

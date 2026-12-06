@@ -12,6 +12,7 @@ const P24 = {
   book:'<path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',
   calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
   chart:'<path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/>',
+  users:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M18 13a5 5 0 0 1 3 5v2"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
   bell:'<path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/>',
@@ -100,12 +101,13 @@ function showScreen(id){ $$('.screen').forEach(s=>s.classList.toggle('active', s
 function showView(name, push=true){
   if(push && !$(`#view-${name}`)?.classList.contains('active')) navStack.push(currentView());
   $$('.view').forEach(v=>v.classList.toggle('active', v.id===`view-${name}`));
-  const tabMap = { home:'home', library:'library', category:'library', protocol:'library', plan:'plan', progress:'progress', me:'me', admin:'me', session:currentTab, complete:'progress' };
+  const tabMap = { home:'home', library:'library', category:'library', protocol:'library', plan:'plan', progress:'progress', community:'community', me:'me', admin:'me', session:currentTab, complete:'progress' };
   if(tabMap[name] && !['session'].includes(name)) currentTab = tabMap[name];
   $$('#tabbar .tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===currentTab));
   $('#views').scrollTop = 0;
   if(name==='home') renderHome(); if(name==='library') renderLibrary(); if(name==='plan') renderPlan();
   if(name==='progress') renderProgress(); if(name==='me') renderMe();
+  if(name==='community') openCommunity();
 }
 const currentView = () => ($('.view.active')?.id || 'view-home').replace('view-','');
 function goBack(){
@@ -1114,8 +1116,8 @@ $('#newExpBtn')?.addEventListener('click', ()=>openExperimentSheet());
 $('#menuExperiments')?.addEventListener('click', ()=>{ showView('progress'); });
 
 /* ---------------- ME ---------------- */
-const I18N = { en:{home:'Home',library:'Library',plan:'My Plan',progress:'Progress',me:'Me'},
-               fa:{home:'خانه',library:'کتابخانه',plan:'برنامه من',progress:'پیشرفت',me:'من'} };
+const I18N = { en:{home:'Home',library:'Library',plan:'My Plan',progress:'Progress',community:'Community',me:'Me'},
+               fa:{home:'خانه',library:'کتابخانه',plan:'برنامه من',progress:'پیشرفت',community:'انجمن',me:'من'} };
 function applyLang(lang){
   S.settings.lang = lang; save();
   document.documentElement.dataset.lang = lang;
@@ -1233,7 +1235,7 @@ function openJournalSheet(){
 }
 $('#menuPrivacy')?.addEventListener('click', ()=>{
   openSheet(`${sheetHead('Privacy & Data','')}
-    <p class="sheet-sub">Everything you enter — plan, completions, check-ins, notes, journal, workout log — is stored <b style="color:var(--text)">only in this browser on this device</b> (localStorage). There are no accounts, no analytics, and nothing is sent to a server.</p>
+    <p class="sheet-sub">Your plan, completions, check-ins, notes, journal and workout log are stored in this browser (localStorage). The app does not automatically upload them. Community uses GitHub: its public topics are loaded from GitHub, and anything you post there is public. A plan link contains protocol IDs and times and can be read by anyone you share it with.</p>
     <p class="sheet-sub">You control it: <b style="color:var(--text)">Clear Progress Data</b> removes history and journal; <b style="color:var(--text)">Delete All My Data</b> removes everything including your profile and plan. Clearing browser site data does the same.</p>
     <button class="btn-primary" data-close>Close</button>`);
 });
@@ -1460,6 +1462,7 @@ const FA_DICT = {
   "Notes for next time… what worked, what got in the way.":"یادداشت برای دفعه بعد… چه چیزی جواب داد، چه چیزی مانع شد.",
   "Consistency = days active in the last 7. No single “health score” — just honest signals.":"ثبات یعنی روزهای فعال در ۷ روز اخیر. هیچ «امتیاز سلامت» واحدی نیست — فقط سیگنال‌های صادقانه.",
   "Your day, sequenced.":"روزت چیده شده است.",
+  "Community":"انجمن","Discussion":"گفتگو","Share & Invite":"اشتراک‌گذاری","Public community":"انجمن عمومی","Refresh":"تازه‌سازی","Start a discussion ↗":"شروع گفتگو ↗","Copy plan link":"کپی لینک برنامه","Copy plan message":"کپی پیام برنامه","Import a friend's plan":"دریافت برنامه دوست","Preview plan":"پیش‌نمایش برنامه","No discussions yet":"هنوز گفتگویی وجود ندارد","Could not load discussions":"بارگذاری گفتگوها ممکن نشد",
   "Recommended":"پیشنهادشده","Popular":"محبوب","No equipment":"بدون وسیله","Any time":"هر زمانی","Any evidence":"هر سطح شواهدی",
   "Units":"واحدها","Metric":"متریک","Imperial":"امپریال","Terms of Service":"شرایط استفاده","Privacy & Data":"حریم خصوصی و داده‌ها",
   "Content Editor":"ویرایشگر محتوا","Simple":"ساده","Detailed":"مفصل","Research":"پژوهش",
@@ -1654,6 +1657,107 @@ function makeNetwork(canvas, count, maxDist, speed=0.35){
   return ()=>{ cancelAnimationFrame(raf); removeEventListener('resize', resize); };
 }
 
+/* ---------------- Community: public GitHub issues and opt-in plan sharing ---------------- */
+const COMMUNITY_REPO = 'soheilxcoder/protocolssdfjlbakjbA';
+let communityLoaded = false, communityLoading = false;
+function communityTab(tab){
+  $$('#commTabs [data-ctab]').forEach(b=>b.classList.toggle('sel', b.dataset.ctab===tab));
+  $('#ctab-discussion').style.display = tab==='discussion' ? '' : 'none';
+  $('#ctab-share').style.display = tab==='share' ? '' : 'none';
+  if(tab==='share') renderShareCard();
+}
+function openCommunity(){
+  renderShareCard();
+  if(!communityLoaded && !communityLoading) loadCommunity();
+}
+async function loadCommunity(){
+  if(communityLoading) return;
+  communityLoading = true;
+  const feed = $('#communityFeed');
+  feed.innerHTML = '<p class="muted">Loading public discussions from GitHub…</p>';
+  try {
+    const response = await fetch(`https://api.github.com/repos/${COMMUNITY_REPO}/issues?state=open&sort=updated&per_page=100`, {headers:{Accept:'application/vnd.github+json'}});
+    if(!response.ok) throw new Error(`GitHub HTTP ${response.status}`);
+    const issues = await response.json();
+    if(!Array.isArray(issues)) throw new Error('Invalid response');
+    const topics = issues.filter(i=>!i.pull_request && typeof i.title==='string' && /^\[community\]/i.test(i.title) && Number.isSafeInteger(i.number) && i.number>0);
+    if(!topics.length){
+      feed.innerHTML = '<div class="card community-empty"><strong>No discussions yet</strong><p>Be the first to start a public discussion on GitHub. Return here and refresh after posting.</p></div>';
+    } else {
+      feed.innerHTML = topics.map(i=>{
+        const title = i.title.replace(/^\[community\]\s*/i,'').trim() || 'Community discussion';
+        const excerpt = String(i.body||'').trim().slice(0,200);
+        const author = String(i.user?.login||'GitHub user');
+        const date = new Date(i.updated_at);
+        const dateLabel = Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString();
+        return `<a class="card community-topic" href="https://github.com/${COMMUNITY_REPO}/issues/${i.number}" target="_blank" rel="noopener noreferrer"><strong>${esc(title)}</strong>${excerpt?`<p>${esc(excerpt)}</p>`:''}<small>@${esc(author)} · ${Number(i.comments)||0} replies · ${esc(dateLabel)} ↗</small></a>`;
+      }).join('');
+      feed.insertAdjacentHTML('beforeend','<p class="muted small-text">Showing matching topics among the 100 most recently updated open issues.</p>');
+    }
+    communityLoaded = true;
+  } catch(error){
+    communityLoaded = false;
+    feed.innerHTML = '<div class="card community-empty"><strong>Could not load discussions</strong><p>Check your connection or try again later. GitHub may limit public API requests. You can also open the community on GitHub using the link below.</p></div>';
+  } finally { communityLoading = false; }
+}
+$$('#commTabs [data-ctab]').forEach(b=>b.addEventListener('click',()=>communityTab(b.dataset.ctab)));
+$('#communityRefresh').addEventListener('click',loadCommunity);
+function renderShareCard(){
+  const items = S.plan.filter(x=>byId(x.id));
+  $('#shareCard').innerHTML = `<h4>Share your plan</h4><p class="muted small-text">Only protocol IDs and scheduled times are included. Your name, check-ins, health information and progress are not shared.</p><p class="community-plan-count">${items.length} protocols · shared as a copy, not a live sync</p>`;
+}
+function planCode(){
+  const plan = S.plan.map(x=>({id:x.id,time:x.time}));
+  if(!plan.length) throw new Error('Your plan is empty. Add a protocol first.');
+  return btoa(JSON.stringify({v:1,plan})).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function planLink(){
+  const url = new URL(location.href); url.search = ''; url.hash = 'plan=' + planCode(); return url.href;
+}
+async function copyCommunity(text){
+  try {
+    if(!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(text); toast('Copied to clipboard');
+  } catch(e){
+    openSheet(`${sheetHead('Copy manually','Clipboard access is unavailable. Select and copy the text below.')}<textarea id="manualCopy" class="journal" readonly></textarea><button class="btn-primary" data-close>Done</button>`);
+    $('#manualCopy').value=text; $('#manualCopy').focus(); $('#manualCopy').select();
+  }
+}
+$('#shareCopyLink').addEventListener('click',()=>{try{copyCommunity(planLink());}catch(e){toast(e.message);}});
+$('#shareCopyMsg').addEventListener('click',()=>{try{copyCommunity('Join me in trying this protocol plan: '+planLink());}catch(e){toast(e.message);}});
+function parseSharedPlan(input){
+  let code=input.trim();
+  if(code.includes('#')) code=code.slice(code.indexOf('#')+1);
+  if(code.startsWith('plan=')) code=code.slice(5);
+  if(!/^[A-Za-z0-9_-]{1,12000}$/.test(code)) throw new Error('Invalid plan link or code.');
+  let decoded;
+  try { decoded=JSON.parse(atob(code.replace(/-/g,'+').replace(/_/g,'/'))); } catch(e){ throw new Error('Invalid plan link or code.'); }
+  if(!decoded || decoded.v!==1 || !Array.isArray(decoded.plan) || !decoded.plan.length || decoded.plan.length>47) throw new Error('This plan is empty or unsupported.');
+  const seen=new Set();
+  return decoded.plan.map(item=>{
+    if(!item || typeof item.id!=='string' || !byId(item.id) || seen.has(item.id) || typeof item.time!=='string' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(item.time)) throw new Error('This plan contains unknown, duplicate or invalid items.');
+    seen.add(item.id); return {id:item.id,time:item.time};
+  });
+}
+function previewSharedPlan(){
+  let items;
+  try { items=parseSharedPlan($('#importCode').value); } catch(e){ toast(e.message); return; }
+  openSheet(`${sheetHead('Preview shared plan','Importing replaces your current plan. Your history and other personal data remain unchanged.')}
+    <div class="community-import-list">${items.map(x=>`<div><span>${esc(byId(x.id).title)}</span><b>${esc(x.time)}</b></div>`).join('')}</div>
+    <p class="muted small-text">Educational only. A shared plan is not personalized medical advice; check each protocol and its safety considerations before use.</p>
+    <button class="btn-primary" id="confirmImportPlan">Replace my plan</button><button class="btn-ghost community-cancel" data-close>Cancel</button>`);
+  $('#confirmImportPlan').onclick=()=>{ S.plan=items; save(); closeSheet(); renderAll(); showView('plan'); toast('Plan imported'); };
+}
+$('#importBtn').addEventListener('click',previewSharedPlan);
+window.addEventListener('hashchange',()=>{ if(S.onboarded) checkPlanLink(); });
+function checkPlanLink(){
+  if(!location.hash.startsWith('#plan=')) return;
+  const code=location.hash.slice(6);
+  history.replaceState(null,'',location.pathname+location.search);
+  showView('community',false); communityTab('share'); $('#importCode').value=code;
+  toast('Shared plan received. Preview before importing.');
+}
+
 /* ---------------- Boot ---------------- */
 function renderAll(){ renderHome(); renderLibrary(); renderPlan(); renderProgress(); renderMe(); }
 function enterApp(){
@@ -1661,7 +1765,7 @@ function enterApp(){
   showScreen('app');
   applyAppearance(S.settings.appearance || 'dark');
   if(S.settings.lang==='fa') applyLang('fa');
-  renderAll(); showView('home', false);
+  renderAll(); showView('home', false); checkPlanLink();
 }
 function boot(){
   paintIcons();

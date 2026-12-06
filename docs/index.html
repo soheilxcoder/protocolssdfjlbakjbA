@@ -311,6 +311,43 @@
         <div class="view-spacer"></div>
       </div>
 
+      <!-- COMMUNITY -->
+      <div class="view" id="view-community">
+        <header class="appbar simple"><h1>Community</h1><span class="appbar-spacer"></span></header>
+        <p class="view-lead">Share experiences and ask questions. Community posts are public on GitHub; your personal tracking data stays on your device.</p>
+        <div class="tabs-row" id="commTabs">
+          <button data-ctab="discussion" class="sel">Discussion</button>
+          <button data-ctab="share">Share &amp; Invite</button>
+        </div>
+        <div id="ctab-discussion">
+          <div class="card community-notice">
+            <strong>Public community</strong>
+            <p>Topics and replies are public on GitHub. A GitHub account is needed to post or reply. Do not share medical details, private information, or medical advice. Be kind and respectful.</p>
+          </div>
+          <div class="community-actions">
+            <a class="btn-primary community-new" id="communityNew" href="https://github.com/soheilxcoder/protocolssdfjlbakjbA/issues/new?title=%5BCommunity%5D%20" target="_blank" rel="noopener noreferrer">Start a discussion ↗</a>
+            <button class="btn-ghost" id="communityRefresh">Refresh</button>
+          </div>
+          <p class="muted small-text">Keep the [Community] prefix in your GitHub issue title so it appears here. Return and refresh after posting.</p>
+          <div id="communityFeed" class="community-feed" aria-live="polite"><p class="muted">Open Community to load discussions.</p></div>
+          <a class="link-btn community-github" href="https://github.com/soheilxcoder/protocolssdfjlbakjbA/issues?q=is%3Aissue%20%5BCommunity%5D" target="_blank" rel="noopener noreferrer">View discussions on GitHub ↗</a>
+        </div>
+        <div id="ctab-share" style="display:none">
+          <div class="card" id="shareCard"></div>
+          <div class="plan-actions" style="margin-top:14px">
+            <button class="btn-primary" id="shareCopyLink">Copy plan link</button>
+          </div>
+          <button class="btn-ghost" id="shareCopyMsg" style="width:100%">Copy plan message</button>
+          <div class="card" style="margin-top:16px">
+            <h4 style="margin-bottom:8px">Import a friend's plan</h4>
+            <p class="muted small-text" style="margin-bottom:10px">Paste a plan link or code. Preview it before replacing your plan. Links contain protocol IDs and times, not your name or progress; anyone with the link can view them.</p>
+            <textarea class="journal" id="importCode" style="min-height:84px" placeholder="Paste invite link or code…"></textarea>
+            <button class="btn-primary" id="importBtn" style="margin-top:12px">Preview plan</button>
+          </div>
+        </div>
+        <div class="view-spacer"></div>
+      </div>
+
       <!-- ADMIN / CMS EDITOR -->
       <div class="view" id="view-admin">
         <header class="appbar simple"><button class="icon-btn back-btn" data-back aria-label="Back">‹</button><h1>Content Editor</h1><span class="appbar-spacer"></span></header>
@@ -388,6 +425,7 @@
       <button data-tab="library" class="tab"><span class="tab-ic" data-icon="book"></span><small data-i18n="library">Library</small></button>
       <button data-tab="plan" class="tab"><span class="tab-ic" data-icon="calendar"></span><small data-i18n="plan">My Plan</small></button>
       <button data-tab="progress" class="tab"><span class="tab-ic" data-icon="chart"></span><small data-i18n="progress">Progress</small></button>
+      <button data-tab="community" class="tab"><span class="tab-ic" data-icon="users"></span><small data-i18n="community">Community</small></button>
       <button data-tab="me" class="tab"><span class="tab-ic" data-icon="user"></span><small data-i18n="me">Me</small></button>
     </nav>
   </section>

@@ -563,3 +563,10 @@ button.plan-time{font-weight:800;font-size:14px;color:var(--primary2);width:46px
 .cms-row .field-card{flex:1}
 html[data-lang="fa"] body{font-family:var(--font-fa)}
 .ambient-a{background:var(--amb-a, rgba(22,139,255,.16))}
+
+/* ---- Community ---- */
+.community-notice{border-color:rgba(22,139,255,.3);background:linear-gradient(140deg,rgba(22,139,255,.11),var(--card))}
+.community-notice strong{font-size:15px}.community-notice p,.community-empty p{font-size:13px;color:var(--muted);line-height:1.6;margin-top:8px}
+.community-actions{display:flex;gap:10px;align-items:stretch;margin:16px 0 10px}.community-actions .community-new{display:flex;align-items:center;justify-content:center;flex:1;text-decoration:none;font-size:14px}.community-actions .btn-ghost{padding:0 14px}
+.community-feed{display:grid;gap:10px;margin:16px 0}.community-topic{display:block;text-decoration:none;color:var(--text);overflow-wrap:anywhere}.community-topic strong{font-size:15px}.community-topic p{font-size:13px;line-height:1.5;color:var(--muted);white-space:pre-wrap;margin:8px 0}.community-topic small{display:block;color:var(--muted2);margin-top:10px}.community-github{display:inline-block;margin:0 0 14px}.community-plan-count{margin-top:12px;color:var(--primary2);font-size:13px}.community-import-list{margin:15px 0}.community-import-list div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.community-cancel{width:100%;margin-top:8px}
+#tabbar .tab{min-width:0}#tabbar .tab small{font-size:10px;white-space:nowrap}@media(max-width:350px){#tabbar{padding-left:2px;padding-right:2px}#tabbar .tab small{font-size:9px}}

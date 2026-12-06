@@ -1,0 +1,22 @@
+import {JSDOM, VirtualConsole, ResourceLoader} from 'jsdom';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+class LocalResources extends ResourceLoader { fetch(url) { const name=new URL(url).pathname.split('/').pop(); if(['data.js','app.js','styles.css'].includes(name)) return Promise.resolve(fs.readFileSync(path.join(root,'docs',name))); return null; } }
+import fs from 'fs'; import assert from 'node:assert/strict';
+const html=fs.readFileSync(path.join(root,'docs/index.html'),'utf8');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let copied='', mode='success', requests=0, errs=[];
+const topics=[{number:12,title:'[Community] <img src=x onerror=alert(1)>',body:'<script>alert(1)</script>',user:{login:'alice'},comments:2,updated_at:'2026-12-01T00:00:00Z'},{number:13,title:'Bug report',user:{login:'bob'}},{number:14,title:'[Community] PR',pull_request:{}}];
+const vc=new VirtualConsole(); vc.on('jsdomError',e=>{if(!String(e.message).includes('Not implemented') && !String(e.message).includes('Could not load link'))errs.push(e.message)});
+const dom=new JSDOM(html,{url:'http://127.0.0.1:8000/',runScripts:'dangerously',resources:new LocalResources(),pretendToBeVisual:true,virtualConsole:vc,beforeParse(w){w.fetch=async()=>{requests++;if(mode==='error')throw new Error('offline');return {ok:true,json:async()=>mode==='empty'?[]:topics}};Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async t=>copied=t},configurable:true});w.Element.prototype.scrollIntoView=()=>{};}});
+const w=dom.window,d=w.document,$=x=>d.querySelector(x),click=x=>x.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+await sleep(2200);click($('#obSkip')); await sleep(100);assert.equal(requests,0);
+click($('[data-tab="community"]'));await sleep(200);assert.equal(requests,1);assert.equal(d.querySelectorAll('.community-topic').length,1);assert.equal($('.community-topic img'),null);assert.ok($('.community-topic').textContent.includes('<img'));assert.ok($('.community-topic').href.endsWith('/issues/12'));assert.equal(d.querySelector('[data-tab="community"]').classList.contains('active'),true);
+mode='empty';click($('#communityRefresh'));await sleep(100);assert.match($('#communityFeed').textContent,/No discussions yet/);
+mode='error';click($('#communityRefresh'));await sleep(100);assert.match($('#communityFeed').textContent,/Could not load/);
+click($('[data-ctab="share"]'));click($('#shareCopyLink'));await sleep(100);assert.match(copied,/#plan=/);let data=JSON.parse(Buffer.from(copied.split('#plan=')[1],'base64url'));assert.deepEqual(Object.keys(data).sort(),['plan','v']);assert.ok(data.plan.length);assert.ok(data.plan.every(x=>Object.keys(x).sort().join()==='id,time'));
+const before=w.localStorage.getItem('protocolsOs.v1');$('#importCode').value=copied;click($('#importBtn'));assert.ok($('#confirmImportPlan'));assert.equal(w.localStorage.getItem('protocolsOs.v1'),before);click($('#confirmImportPlan'));assert.equal($('#view-plan').classList.contains('active'),true);assert.equal(JSON.parse(w.localStorage.getItem('protocolsOs.v1')).plan.length,data.plan.length);
+click($('[data-tab="community"]'));click($('[data-ctab="share"]'));let bad=Buffer.from(JSON.stringify({v:1,plan:[{id:'sleep-1',time:'99:00'}]})).toString('base64url');$('#importCode').value=bad;click($('#importBtn'));assert.equal($('#confirmImportPlan'),null);
+w.location.hash='#plan='+copied.split('#plan=')[1];await sleep(100);assert.equal($('#view-community').classList.contains('active'),true);assert.ok($('#importCode').value);assert.equal(w.location.hash,'');assert.equal($('#confirmImportPlan'),null);
+assert.deepEqual(errs,[]);console.log('PASS: feed loading/filter/XSS, empty, network failure, privacy-only export, preview+confirmation, invalid import, shared-link routing, no JS errors');dom.window.close();
