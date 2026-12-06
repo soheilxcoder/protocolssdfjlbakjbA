@@ -123,7 +123,10 @@ document.addEventListener('click', e=>{
 
 /* ---------------- Shared render helpers ---------------- */
 const catColor = id => CATEGORIES.find(c=>c.id===id)?.color || '#168BFF';
-const thumbStyle = p => `background:linear-gradient(145deg,${catColor(p.cat)},${catOf(p).color2})`;
+const CAT_ART = {sleep:'a07-sleep.jpg', exercise:'a08-exercise.jpg', stress:'a09-stress.jpg', nutrition:'a10-nutrition.jpg', light:'a11-light.jpg', focus:'a12-focus.jpg', growth:'a13-growth.jpg'};
+const thumbStyle = p => CAT_ART[p.cat]
+  ? `background:linear-gradient(180deg,rgba(3,9,18,.28),rgba(3,9,18,.42)),url('assets/art/${CAT_ART[p.cat]}') center / cover no-repeat,${catColor(p.cat)}`
+  : `background:linear-gradient(145deg,${catColor(p.cat)},${catOf(p).color2})`;
 function protoRow(p){
   const doneEver = Object.values(S.done).some(a=>a.includes(p.id));
   return `<button class="proto-row" data-open="${p.id}">
