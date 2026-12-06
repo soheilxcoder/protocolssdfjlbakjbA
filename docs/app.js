@@ -40,6 +40,7 @@ const P24 = {
   download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
   dumbbell:'<path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/>',
   layers:'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/>',
+  drop:'<path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z"/><path d="M9 16a3 3 0 0 0 3 3"/>',
   flame:'<path d="M12 22c4 0 7-2.8 7-6.5 0-3-2-5.5-3.5-7C14 7 13 5.5 13 2c-3 2-5 4.5-5 7-1-.5-1.7-1.3-2-2.5C5.4 8 5 10 5 12.5 5 18 8 22 12 22z"/>',
   lightbulb:'<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/>',
   brain:'<circle cx="12" cy="4.5" r="2.3" fill="currentColor" stroke="none"/><circle cx="4.8" cy="9" r="2.3" fill="currentColor" stroke="none"/><circle cx="19.2" cy="9" r="2.3" fill="currentColor" stroke="none"/><circle cx="7.5" cy="15.5" r="2.3" fill="currentColor" stroke="none"/><circle cx="16.5" cy="15.5" r="2.3" fill="currentColor" stroke="none"/><circle cx="12" cy="20" r="2.3" fill="currentColor" stroke="none"/><path d="M10.2 6 6.5 7.8M13.8 6l3.7 1.8M6.3 10.8l.8 2.8M17.7 10.8l-.8 2.8M9.3 17.2l1.5 1M14.7 17.2l-1.5 1M7 11l3 3.4M17 11l-3 3.4"/>',
@@ -188,9 +189,9 @@ function renderHome(){
   $('#homeCatGrid').innerHTML = CATEGORIES.map(c=>{
     const n = PROTOCOLS.filter(p=>p.cat===c.id).length;
     return `<button class="cat-tile" data-cat="${c.id}" style="--tile-art:url('assets/art/${CAT_ART[c.id]}')"><span class="ct-ic" style="background:linear-gradient(145deg,${c.color},${c.color2})">${icon(c.icon)}</span><small>${esc(c.name.split(',')[0].replace('Focus, Motivation & Learning','Focus & Learning'))}</small><span class="ct-count">${c.num} · ${n} protocols</span></button>`;
-  }).join('') + `<button class="cat-tile" data-goto="library"><span class="ct-ic" style="background:linear-gradient(145deg,#168BFF,#0C2A52)">${icon('layers')}</span><small>All Protocols</small><span class="ct-count">47 · complete</span></button>
-  <button class="cat-tile" id="homeCollectionsTile"><span class="ct-ic" style="background:linear-gradient(145deg,#F472B6,#5C1740)">${icon('bookmark')}</span><small>Collections</small><span class="ct-count">6 curated</span></button>
-  <button class="cat-tile" id="homeExperimentTile"><span class="ct-ic" style="background:linear-gradient(145deg,#3ECF8E,#14532D)">${icon('flask')}</span><small>Experiments</small><span class="ct-count">14-day tests</span></button>`;
+  }).join('') + `<button class="cat-tile utility-tile" data-goto="library" style="--tile-art:url('assets/art/a01-neural-ambient.jpg')"><span class="ct-ic" style="background:linear-gradient(145deg,#168BFF,#0C2A52)">${icon('layers')}</span><small>All Protocols</small><span class="ct-count">47 · complete</span></button>
+  <button class="cat-tile utility-tile" id="homeCollectionsTile" style="--tile-art:url('assets/art/a14-community.jpg')"><span class="ct-ic" style="background:linear-gradient(145deg,#F472B6,#5C1740)">${icon('bookmark')}</span><small>Collections</small><span class="ct-count">6 curated</span></button>
+  <button class="cat-tile utility-tile" id="homeExperimentTile" style="--tile-art:url('assets/art/a03-focus-introduction.jpg')"><span class="ct-ic" style="background:linear-gradient(145deg,#3ECF8E,#14532D)">${icon('flask')}</span><small>Experiments</small><span class="ct-count">14-day tests</span></button>`;
   $$('#homeCatGrid [data-cat]').forEach(b=>b.onclick=()=>openCategory(b.dataset.cat));
   const ct = $('#homeCollectionsTile'); if(ct) ct.onclick = ()=>{ showView('library'); setTimeout(()=>$('#collectionRow')?.scrollIntoView({behavior:'smooth'}),80); };
   const et = $('#homeExperimentTile'); if(et) et.onclick = ()=>{ showView('progress'); setTimeout(()=>$('#newExpBtn')?.scrollIntoView({behavior:'smooth'}),80); };
@@ -199,7 +200,7 @@ function renderHome(){
   $('#todayBar').style.width = total? `${Math.round(dn/total*100)}%`:'0%';
   $('#todayBarLabel').textContent = (S.settings.lang==='fa' ? (total===dn && total>0 ? 'روز کامل شد ✓' : `${dn} از ${total} کامل شد`) : (total===dn && total>0 ? 'Day complete ✓' : `${dn} / ${total} completed`));
   const bellDot = $('#homeBellBtn .dot-badge'); if(bellDot) bellDot.style.display = (total>dn) ? '' : 'none';
-  $('#todayList').innerHTML = S.plan.length ? S.plan.map(item=>{
+  $('#todayList').innerHTML = S.plan.length ? [...S.plan].sort((a,b)=>minsOf(a.time)-minsOf(b.time)).map(item=>{
     const p = byId(item.id); if(!p) return '';
     const isDone = done.includes(p.id);
     return `<div class="today-item ${isDone?'done':''}">
@@ -215,7 +216,7 @@ function renderHome(){
   const sorted = [...S.plan].sort((a,b)=>minsOf(a.time)-minsOf(b.time));
   $('#bioTimeline').innerHTML = sorted.length ? sorted.map(item=>{
     const p = byId(item.id); const isDone = done.includes(item.id);
-    return `<div class="tl-item ${isDone?'done':''}"><span class="tl-time">${item.time}</span><span class="tl-dot"></span><div class="tl-body"><strong>${esc(p.title)}</strong><small>${esc(p.timing)} · ${p.dur}</small></div></div>`;
+    return `<button class="tl-item ${isDone?'done':''}" data-open="${p.id}" aria-label="Open ${esc(p.title)} at ${item.time}"><span class="tl-time">${item.time}</span><span class="tl-dot"></span><span class="tl-body"><span class="tl-icon" style="${thumbStyle(p)}">${icon(catOf(p).icon)}</span><span class="tl-copy"><strong>${esc(p.title)}</strong><small>${esc(p.timing)} · ${esc(p.dur)}${isDone?' · Done':''}</small></span><span class="tl-chevron" aria-hidden="true">›</span></span></button>`;
   }).join('') : `<p class="muted">Add protocols to see your biological day.</p>`;
   // scores
   const catsInPlan = [...new Set(S.plan.map(x=>byId(x.id)?.cat).filter(Boolean))];
@@ -230,10 +231,10 @@ function renderHome(){
   const ml = S.water[todayISO()]||0;
   const hydTarget = 2500 + (todayDone().some(id=>['ex-1','ex-2','ex-3'].includes(id)) ? 500 : 0);
   const imperial = S.settings.units==='imperial';
-  $('#hydAmount').textContent = imperial ? `${Math.round(ml/29.5735)} fl oz` : `${(ml/1000).toFixed(1)} L`;
+  $('#hydAmount').textContent = imperial ? `${Math.round(ml/29.5735)} fl oz` : `${(ml/1000).toFixed(2).replace(/0$/, '')} L`;
   $('#hydBar').style.width = `${Math.min(100, ml/hydTarget*100)}%`;
-  const ht = $('#hydTarget'); if(ht) ht.textContent = imperial ? `Today's target ${Math.round(hydTarget/29.5735)} fl oz${hydTarget>2500?' (training day +500 ml)':''}` : `Today's target ${(hydTarget/1000).toFixed(1)} L${hydTarget>2500?' (training day +500 ml)':''}`;
-  $$('.hyd-btns button').forEach(b=>{ b.textContent = imperial ? `+${Math.round(b.dataset.ml/29.5735)} oz` : `+${b.dataset.ml} ml`; });
+  const ht = $('#hydTarget'); if(ht) ht.textContent = imperial ? `Reference target: ${Math.round(hydTarget/29.5735)} fl oz${hydTarget>2500?' · training day':''}` : `Reference target: ${(hydTarget/1000).toFixed(1)} L${hydTarget>2500?' · training day':''}`;
+  $$('.hyd-btns button').forEach(b=>{ const amount=imperial ? `${Math.round(b.dataset.ml/29.5735)} oz` : `${b.dataset.ml} ml`; b.innerHTML=`<span class="hyd-plus" aria-hidden="true">+</span><span>${amount}</span>`; b.setAttribute('aria-label', `Log ${amount} water`); });
   renderDayRing(); renderFoodCard();
 }
 function renderDayRing(){
@@ -245,14 +246,14 @@ function renderDayRing(){
   const ang = Math.PI*(1-f), cx=170, cy=118, rx=140, ry=92;
   const x = cx + rx*Math.cos(ang), y = cy - ry*Math.sin(ang);
   const night = f<=0.001 || f>=0.999;
-  el.innerHTML = `<svg viewBox="0 0 340 150" aria-hidden="true">
+  el.innerHTML = `<div class="dayring-intro"><span class="dayring-kicker">DAILY RHYTHM</span><span class="dayring-now">${night?'WIND DOWN':'AWAKE WINDOW'} · ${now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</span></div><svg viewBox="0 0 340 150" aria-hidden="true">
     <defs><linearGradient id="dayArc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFC24B"/><stop offset=".5" stop-color="#7DD3FC"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs>
     <path d="M ${cx-rx} ${cy} A ${rx} ${ry} 0 0 1 ${cx+rx} ${cy}" fill="none" stroke="url(#dayArc)" stroke-width="5" stroke-linecap="round" opacity=".9"/>
     <circle cx="${cx-rx}" cy="${cy}" r="6" fill="#FFC24B"/><circle cx="${cx+rx}" cy="${cy}" r="6" fill="#A78BFA"/>
     <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${night?'rgba(167,139,250,.25)':'rgba(255,194,75,.25)'}"/>
     <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="${night?'#A78BFA':'#FFC24B'}"/>
   </svg>
-  <div class="dayring-labels"><span>☀ ${S.wake}</span><span>${night?'Night — protect the wind-down':'Your biological day'} · ${now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</span><span>☾ ${S.bed}</span></div>`;
+  <div class="dayring-labels"><span>☀ &nbsp;Wake <b>${S.wake}</b></span><span>☾ &nbsp;Bed <b>${S.bed}</b></span></div><p class="dayring-caption">Based on your planned schedule, not a biological measurement.</p>`;
 }
 function renderFoodCard(){
   const el = $('#foodCard'); if(!el) return;
@@ -1475,6 +1476,7 @@ const FA_DICT = {
   "Consistency = days active in the last 7. No single “health score” — just honest signals.":"ثبات یعنی روزهای فعال در ۷ روز اخیر. هیچ «امتیاز سلامت» واحدی نیست — فقط سیگنال‌های صادقانه.",
   "Your day, sequenced.":"روزت چیده شده است.",
   "Community":"انجمن","Discussion":"گفتگو","Share & Invite":"اشتراک‌گذاری","Public community":"انجمن عمومی","Refresh":"تازه‌سازی","Start a discussion ↗":"شروع گفتگو ↗","Copy plan link":"کپی لینک برنامه","Copy plan message":"کپی پیام برنامه","Import a friend's plan":"دریافت برنامه دوست","Preview plan":"پیش‌نمایش برنامه","No discussions yet":"هنوز گفتگویی وجود ندارد","Could not load discussions":"بارگذاری گفتگوها ممکن نشد",
+  "DAILY WATER LOG":"ثبت آب روزانه","Hydration":"آب‌رسانی","DAILY RHYTHM":"ریتم روزانه","Based on your planned schedule, not a biological measurement.":"بر اساس برنامهٔ تو، نه اندازه‌گیری زیستی.",
   "Filters":"فیلترها","Duration · level · time · evidence":"مدت · سطح · زمان · شواهد","Leave this session?":"از این جلسه خارج می‌شوی؟","Leave session":"خروج از جلسه","Progress in this session will not be saved unless you finish the protocol.":"پیشرفت این جلسه تا پایان پروتکل ذخیره نمی‌شود.",
   "Recommended":"پیشنهادشده","Popular":"محبوب","No equipment":"بدون وسیله","Any time":"هر زمانی","Any evidence":"هر سطح شواهدی",
   "Units":"واحدها","Metric":"متریک","Imperial":"امپریال","Terms of Service":"شرایط استفاده","Privacy & Data":"حریم خصوصی و داده‌ها",

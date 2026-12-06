@@ -16,6 +16,15 @@ async function check(view){
   assert.ok(sizes[0]<=sizes[1]+1,`${view}: horizontal page overflow: ${sizes}`);
 }
 await check('home');assert.equal(await page.locator('#homeSearchBtn svg').count(),1);assert.equal(await page.locator('#homeBellBtn svg').count(),1);
+assert.equal(await page.locator('#homeCatGrid .cat-tile').count(),10);
+for(const selector of ['#homeCatGrid [data-goto=library]','#homeCollectionsTile','#homeExperimentTile']) assert.match(await page.locator(selector).evaluate(el=>getComputedStyle(el).backgroundImage),/assets\/art\//,'utility card should use artwork');
+const noOverlap=async selector=>page.locator(selector).evaluate(el=>{const children=[...el.querySelectorAll('.today-check,.today-ic,.today-meta,.mini-start')].map(x=>x.getBoundingClientRect());return children.every((a,i)=>children.slice(i+1).every(b=>a.right<=b.left+1||b.right<=a.left+1||a.bottom<=b.top+1||b.bottom<=a.top+1));});
+for(let i=0;i<await page.locator('#todayList .today-item').count();i++) assert.equal(await noOverlap(`#todayList .today-item:nth-child(${i+1})`),true,'routine controls should not overlap');
+assert.notEqual(await page.locator('#views').evaluate(el=>getComputedStyle(el).scrollbarWidth),'none');
+await page.locator('.hyd-btns [data-ml="250"]').click();assert.equal(await page.locator('#hydAmount').textContent(),'0.25 L');
+await page.locator('.hyd-btns [data-ml="500"]').click();assert.equal(await page.locator('#hydAmount').textContent(),'0.75 L');assert.equal(await page.evaluate(()=>Object.values(JSON.parse(localStorage.getItem('protocolsOs.v1')).water)[0]),750);
+await page.locator('#bioTimeline [data-open]').first().click();await check('protocol');await page.locator('[data-tab=home]').click();await check('home');
+await page.locator('#homeCatGrid [data-goto=library]').click();await check('library');await page.locator('[data-tab=home]').click();await page.locator('#homeCollectionsTile').click();await check('library');await page.locator('[data-tab=home]').click();await page.locator('#homeExperimentTile').click();await check('progress');await page.locator('[data-tab=home]').click();await check('home');
 await page.locator('[data-tab=library]').click();await check('library');assert.equal(await page.locator('#libList [data-open]').count(),47);
 await page.locator('#libSearch').fill('morning sunlight');assert.equal(await page.locator('#libList [data-open]').first().getAttribute('data-open'),'sleep-1');
 await page.locator('#libSearch').fill('');await page.locator('.library-filters summary').click();await page.locator('#libDiff').selectOption('Beginner');assert.ok(await page.locator('#libList [data-open]').count()<47);await page.locator('#libDiff').selectOption('');
@@ -51,8 +60,17 @@ await page.locator('#menuCms').click();await check('admin');const cmsId=await pa
 assert.equal(await page.evaluate(id=>JSON.parse(localStorage.getItem('protocolsOs.v1')).cmsOverrides[id].title,cmsId),'Browser test title');
 await page.locator('[data-tab=me]').click();await check('me');
 await page.locator('#setAppearance [data-v=light]').click();await check('me');assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+await page.locator('[data-tab=home]').click();await check('home');assert.equal(await page.locator('#hydAmount').textContent(),'0.75 L');await page.locator('.hyd-btns [data-ml="250"]').click();assert.equal(await page.locator('#hydAmount').textContent(),'1.0 L');
+for(let i=0;i<await page.locator('#todayList .today-item').count();i++) assert.equal(await noOverlap(`#todayList .today-item:nth-child(${i+1})`),true,'light mode controls should not overlap');
+const lightCard=await page.locator('#dayRingCard').evaluate(el=>getComputedStyle(el).backgroundImage);assert.match(lightCard,/a05-daily-hero/,'rhythm card artwork must remain visible in light mode');
+await page.locator('[data-tab=community]').click();await check('community');
+const communityText=await page.locator('.community-notice p').evaluate(el=>getComputedStyle(el).color);assert.equal(communityText,'rgb(73, 101, 127)','community notice must remain legible in light mode');
+await page.locator('[data-tab=me]').click();await check('me');
 await page.locator('#setLang [data-v=fa]').click();await check('me');assert.equal(await page.locator('[data-tab=home] small').textContent(),'خانه');
-await page.setViewportSize({width:320,height:640});for(const view of ['home','library','plan','me']){await page.locator(`[data-tab=${view}]`).click();await check(view);}
+await page.setViewportSize({width:320,height:640});for(const view of ['home','library','plan','me']){await page.locator(`[data-tab=${view}]`).click();await check(view); if(view==='home') for(let i=0;i<await page.locator('#todayList .today-item').count();i++) assert.equal(await noOverlap(`#todayList .today-item:nth-child(${i+1})`),true,'320px routine controls should not overlap');}
+await page.locator('[data-tab=home]').click();await check('home');
+const hydBounds=await page.locator('.hyd-btns').evaluate(el=>{const r=el.getBoundingClientRect(), buttons=[...el.querySelectorAll('button')].map(b=>b.getBoundingClientRect());return buttons.every((b,i)=>b.left>=r.left-1 && b.right<=r.right+1 && b.width>=70 && (i===0 || buttons[i-1].right<=b.left+1));});assert.equal(hydBounds,true,'320px hydration buttons must be separate and usable');
+await page.locator('[data-tab=me]').click();await check('me');
 await page.locator('#menuCheckin').click();const sheetSize=await page.locator('.sheet').evaluate(el=>[el.scrollWidth,el.clientWidth]);assert.ok(sheetSize[0]<=sheetSize[1]+1,`320px sheet overflow: ${sheetSize}`);await page.locator('[data-ci=focus] [data-v="5"]').click();await page.locator('#ciSave').click();
 await page.locator('[data-tab=library]').click();await page.locator('#libList [data-open]').first().click();await check('protocol');assert.equal(await buttonVisible(),true,'320px protocol start must be visible');
 assert.deepEqual(errors,[]);

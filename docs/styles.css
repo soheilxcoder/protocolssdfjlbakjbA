@@ -781,3 +781,82 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
 #homeCatGrid .cat-tile[data-cat] .ct-count{color:#bacde0;text-shadow:0 1px 5px #000}
 .hero-visual.art-morning .hv-icon{display:none}.hero-body h2{max-width:90%;font-size:27px}
 [data-theme="light"] #homeCatGrid .cat-tile[data-cat]{border-color:rgba(54,105,155,.3)}
+
+/* Home: one coherent artwork layer per destination, with floating line icons. */
+#homeCatGrid .cat-tile[data-cat],#homeCatGrid .utility-tile{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,rgba(4,12,24,.22),rgba(4,12,24,.91) 88%),var(--tile-art) center / cover no-repeat,#0d1724;border:1px solid rgba(132,184,228,.25);color:#f4f8ff}
+#homeCatGrid .cat-tile .ct-ic{background:none!important;border:0;box-shadow:none;width:48px;height:48px;color:#c8eaff;filter:drop-shadow(0 0 9px rgba(76,187,255,.85))}
+#homeCatGrid .cat-tile .ct-ic svg{width:32px;height:32px;stroke-width:1.65}
+#homeCatGrid .cat-tile small{color:#f4f8ff;text-shadow:0 2px 6px #000;line-height:1.22}
+#homeCatGrid .cat-tile .ct-count{color:#c0d2e2;text-shadow:0 1px 5px #000}
+#homeCatGrid .cat-tile:focus-visible{outline-offset:-4px}
+
+/* The routine stays compact without placing one control over another. */
+#todayList .today-item{gap:10px;min-height:72px;padding:11px;background:linear-gradient(125deg,rgba(24,43,62,.6),transparent 90%),var(--card)}
+#todayList .today-check{width:32px;height:32px;border-color:rgba(155,193,224,.34)}
+#todayList .today-ic{width:42px;height:42px}
+#todayList .mini-start{height:38px;padding:0 13px;border-radius:12px}
+#todayList .today-meta strong{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.22}
+#todayList .today-item.done{opacity:1}#todayList .today-item.done .today-meta strong{color:var(--muted);text-decoration:none}
+.stress-banner{box-shadow:inset 0 1px rgba(255,255,255,.04),0 12px 25px rgba(0,0,0,.12)}
+
+/* Daily rhythm is a schedule visualization, not a sensor reading. */
+.dayring-card{position:relative;overflow:hidden;text-align:left;padding:18px 18px 15px;border-color:rgba(119,181,232,.2);background:linear-gradient(180deg,rgba(9,26,46,.72),rgba(9,18,30,.96)),url('assets/art/a05-daily-hero.jpg') center / cover no-repeat,#0c1827}
+.dayring-intro{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dayring-kicker{color:#b7d7ef;font-size:10px;font-weight:800;letter-spacing:.14em}
+.dayring-now{color:#97d8ff;font-size:10px;font-weight:800;letter-spacing:.04em}
+.dayring-card svg{display:block;margin:-4px auto -8px;filter:drop-shadow(0 0 8px rgba(50,160,255,.16))}
+.dayring-labels{gap:8px;color:#bed1e3;font-size:11px}.dayring-labels b{color:#fff;font-weight:700}
+.dayring-caption{color:#a5b8c9;font-size:11px;line-height:1.45;text-align:center;margin:10px 0 0}
+.timeline{padding-left:0;display:flex;flex-direction:column;gap:8px}
+.tl-item{width:100%;display:flex;align-items:center;gap:10px;position:relative;padding:0;text-align:left}
+.tl-item::before{left:57px;top:50%;bottom:-18px;width:1px;background:rgba(96,164,218,.25)}
+.tl-time{width:44px;padding:0;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.tl-dot{width:8px;height:8px;margin:0;border-width:2px}
+.tl-body{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--card);border:1px solid var(--border)}
+.tl-icon{display:flex;align-items:center;justify-content:center;flex:none;width:35px;height:35px;border-radius:10px;color:#fff}.tl-icon svg{width:19px;height:19px}
+.tl-copy{min-width:0;flex:1}.tl-body strong{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tl-body small{font-size:11px}
+.tl-chevron{color:var(--primary2);font-size:19px}.tl-item.done .tl-body{border-color:rgba(62,207,142,.28)}
+
+/* Water logging: distinct, legible tap targets in both themes. */
+.hydrate-card{padding:18px;border-color:rgba(79,169,242,.23);background:radial-gradient(circle at 90% 0%,rgba(22,139,255,.16),transparent 52%),var(--card)}
+.hydration-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.hydration-title{display:flex;align-items:center;gap:11px}.hydration-title h4{font-size:16px}.hydration-title small{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.12em;margin-top:3px}
+.hydration-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:rgba(22,139,255,.14);color:#64c7ff;border:1px solid rgba(68,172,255,.23)}
+.hydration-icon svg{width:22px;height:22px}.hydration-amount{font-size:19px;letter-spacing:-.02em;color:#77caff;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hydrate-card .hydration-bar{height:7px;margin-bottom:9px}.hydration-bar span{box-shadow:0 0 12px rgba(63,180,255,.6)}
+#hydTarget{font-size:12px;line-height:1.4}
+.hyd-btns{gap:8px;margin-top:15px}.hyd-btns button{min-width:0;min-height:48px;height:auto;padding:7px 4px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;font-size:12px;color:#c5e8ff;background:linear-gradient(155deg,rgba(30,118,196,.32),rgba(10,46,78,.52));border:1px solid rgba(92,181,255,.35)}
+.hyd-plus{display:grid;place-items:center;width:22px;height:22px;border-radius:8px;background:rgba(92,187,255,.17);font-size:17px;line-height:1;font-weight:500;flex:none}
+.hyd-btns button:active{transform:scale(.97)}
+.food-card{border-color:rgba(139,185,222,.16)}.food-card .hydrate-head{gap:14px}.food-card .hydrate-head span{font-size:11px;line-height:1.3;text-align:right}
+.food-row{min-height:58px;font-size:14px}.food-row small{font-size:11px;font-weight:500}.food-row .fd-check{width:25px;height:25px}
+.scores-card{gap:13px}.score-row{gap:9px}.score-row .s-name{width:74px;font-size:13px}.score-row .s-delta{font-size:10px;white-space:nowrap}
+
+/* Slim scrollbars remain visible when a region is scrollable; native touch/trackpad scrolling is retained. */
+#views,#onboarding,.sheet,.pick-list,.chips-row,.collection-row,.pd-tabs,.tabs-row{scrollbar-width:thin;scrollbar-color:rgba(112,164,209,.55) transparent;overscroll-behavior:contain}
+#views::-webkit-scrollbar,#onboarding::-webkit-scrollbar,.sheet::-webkit-scrollbar,.pick-list::-webkit-scrollbar,.chips-row::-webkit-scrollbar,.collection-row::-webkit-scrollbar,.pd-tabs::-webkit-scrollbar,.tabs-row::-webkit-scrollbar{display:block;width:4px;height:4px}
+#views::-webkit-scrollbar-track,#onboarding::-webkit-scrollbar-track,.sheet::-webkit-scrollbar-track,.pick-list::-webkit-scrollbar-track,.chips-row::-webkit-scrollbar-track,.collection-row::-webkit-scrollbar-track,.pd-tabs::-webkit-scrollbar-track,.tabs-row::-webkit-scrollbar-track{background:transparent}
+#views::-webkit-scrollbar-thumb,#onboarding::-webkit-scrollbar-thumb,.sheet::-webkit-scrollbar-thumb,.pick-list::-webkit-scrollbar-thumb,.chips-row::-webkit-scrollbar-thumb,.collection-row::-webkit-scrollbar-thumb,.pd-tabs::-webkit-scrollbar-thumb,.tabs-row::-webkit-scrollbar-thumb{border-radius:99px;background:rgba(112,164,209,.5)}
+.chips-row,.collection-row,.pd-tabs,.tabs-row{-webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain}
+
+[data-theme="light"] #todayList .today-item{background:#fff;border-color:rgba(37,92,140,.14)}
+[data-theme="light"] .mini-start{background:#e5f2ff;border-color:#a4cef1;color:#075b9f;box-shadow:none}
+[data-theme="light"] .hyd-btns button{background:linear-gradient(150deg,#f4faff,#e3f2ff);border-color:#a9d1f2;color:#075b9f;box-shadow:0 3px 9px rgba(22,94,155,.08)}
+[data-theme="light"] .hyd-plus{background:#cce8ff;color:#075b9f}
+[data-theme="light"] .hydrate-card{background:radial-gradient(circle at 90% 0%,rgba(69,174,255,.13),transparent 52%),#fff}
+[data-theme="light"] .hydration-amount{color:#0969b3}[data-theme="light"] .hydration-icon{color:#0876c8;background:#e4f4ff}
+[data-theme="light"] .tl-body{background:#fff;border-color:rgba(37,92,140,.13)}
+[data-theme="light"] .stress-banner-icon{color:#6345a4;background:#e9e1fc}
+[data-theme="light"] .link-btn{color:#086ab5}
+[data-theme="light"] #homeCatGrid .utility-tile{border-color:rgba(54,105,155,.3)}
+@media(max-width:350px){#todayList .today-item{gap:7px;padding:9px}#todayList .today-ic{width:36px;height:36px}#todayList .mini-start{padding:0 9px}#todayList .today-check{width:28px;height:28px}.tl-body{gap:7px}.hyd-btns{gap:5px}.hyd-btns button{font-size:11px;gap:3px}.hyd-plus{width:19px;height:19px}}
+/* Category artwork already contains the subject; do not superimpose a second icon tile on it. */
+#homeCatGrid .cat-tile[data-cat] .ct-ic{background:none!important;border:0;box-shadow:none;filter:none}
+#homeCatGrid .cat-tile[data-cat] .ct-ic svg{display:none}
+[data-theme="light"] .dayring-card{background:linear-gradient(180deg,rgba(9,26,46,.72),rgba(9,18,30,.96)),url('assets/art/a05-daily-hero.jpg') center / cover no-repeat,#0c1827;border-color:rgba(28,91,150,.22);box-shadow:0 6px 22px rgba(25,55,90,.1)}
+/* Light surfaces need their own text colors when dark artwork is replaced. */
+[data-theme="light"] .community-notice{background:linear-gradient(145deg,#f6fbff,#e9f4ff);border-color:rgba(37,116,182,.19);color:#10283d}
+[data-theme="light"] .community-notice p{color:#49657f}
+[data-theme="light"] .community-empty{background:linear-gradient(180deg,#f7fbff,#eaf4fd);border-color:rgba(37,116,182,.15)}
+[data-theme="light"] .community-empty strong{color:#152b40}[data-theme="light"] .community-empty p{color:#49657f}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}

@@ -1,5 +1,5 @@
 /* Protocols OS — offline cache (app shell) */
-const CACHE = 'protocols-os-v8';
+const CACHE = 'protocols-os-v9';
 const ASSETS = ['./', './index.html', './styles.css', './data.js', './app.js', './icon.svg', './manifest.webmanifest',
   './assets/art/a01-neural-ambient.jpg', './assets/art/a02-neural-brain.jpg', './assets/art/a03-focus-introduction.jpg',
   './assets/art/a04-sunrise-quote.jpg', './assets/art/a05-daily-hero.jpg', './assets/art/a06-session-sunrise.jpg',
