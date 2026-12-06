@@ -69,3 +69,24 @@ cd docs && python3 -m http.server 8000
 - داده‌ها فقط روی دستگاه کاربر می‌مانند (`localStorage`)؛ هیچ حساب، ترکینگ یا سروری وجود ندارد.
 - این اپ آموزشی است و **مشاوره‌ی پزشکی نیست**؛ تشخیص نمی‌دهد و دوز یا محصولی را توصیه نمی‌کند. برای مکمل‌ها، سرما درمانی، ورزش سنگین و داروهای خواب با پزشک/داروساز مشورت کن.
 - نام کتاب/نویسنده برای معرفی منبع آمده است. برای انتشار تجاری، مجوز استفاده از نام و محتوای کتاب را از ناشر بررسی کن (پیشنهاد سند طراحی: برند مستقل + عبارت «Inspired by Protocols»).
+
+## وضعیت نسبت به اسناد طراحی (ممیزی V1)
+
+مبنای قضاوت، فهرست V1 خود اسناد است (فایل دوم، بند ۷۵–۷۶ و فایل اول، بند ۷۸):
+
+**پیاده‌سازی شده در V1:**
+Splash، Onboarding (اهداف + Baseline + Schedule)، Home تطبیقی با ساعت روز و Dynamic Day Ring،
+Library با جستجوی intent و فیلترها، هر ۷ دسته و هر ۴۷ پروتکل، صفحه پروتکل (Why/Steps/Science تعاملی/
+Evidence/Safety/References/نسخه‌بندی v1.0/یادداشت)، اجرای قدم‌به‌قدم با تایمر و Breathing Visualizer،
+Workout Log (وزن×تکرار + RPE)، My Plan (درگ دسکتاپ + جابه‌جایی موبایل + Build My Plan با محدودیت‌ها)،
+Progress (Consistency، چارت هفته، Heatmap، Calendar، Weekly Review، History)، Daily Check-in،
+Experiments (تست ۷/۱۴/۲۱ روزه)، Favorites، Collections + چالش ۷روزه، Hydration و Food Foundation Log،
+Sleep System Engine (پرسشنامه + ۴ محور + توصیه)، Ask Protocol AI منبع‌محور آفلاین، Safety Profile
+با بنر Requires Review، تنظیمات (Appearance سه‌حالته، زبان EN/فارسی رابط، اعلان با Notification API)،
+Journal اکسپرسیو، حالت آفلاین.
+
+**طبق خود اسناد، عمداً در V2/V3 (نه در V1):**
+Audio و Guided Voice (معماری آماده است: هر قدم `audioAsset?` می‌پذیرد)، اتصال Apple Health /
+Health Connect و Wearables و Biometrics، AI Coach مبتنی بر LLM (نسخه فعلی منبع‌محور و آفلاین است)،
+Admin/CMS UI (محتوا از طریق `docs/data.js` با اسکیمای CMS-ready مدیریت می‌شود)، پرداخت واقعی Premium،
+ترجمه کامل فارسی محتوای ۴۷ پروتکل (رابط کاربری EN/فارسی است؛ متن پروتکل‌ها به زبان کتاب انگلیسی است).

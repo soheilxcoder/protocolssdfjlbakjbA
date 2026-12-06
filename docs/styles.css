@@ -516,3 +516,26 @@ textarea.journal{width:100%;min-height:150px;background:var(--card);border:1px s
 .cat-grad-light{background:linear-gradient(150deg,#6B4E10,#0C1118)}
 .cat-grad-focus{background:linear-gradient(150deg,#0E5566,#0C1118)}
 .cat-grad-growth{background:linear-gradient(150deg,#5C1740,#0C1118)}
+
+/* ---- V1 completion pass ---- */
+.dayring-card{margin-bottom:18px;text-align:center}
+.dayring-card svg{width:100%;max-width:340px;height:auto}
+.dayring-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:700;margin-top:2px}
+.food-card{margin-top:16px}
+.food-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);font-size:15px;font-weight:600;width:100%;text-align:left}
+.food-row:last-of-type{border-bottom:none}
+.food-row .fd-check{margin-left:auto;width:28px;height:28px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;color:transparent;flex:none}
+.food-row.on .fd-check{background:var(--green);border-color:var(--green);color:#04240F}
+.plan-move{color:var(--muted);font-size:15px;padding:4px 3px;flex:none;line-height:1}
+.workout-log{display:flex;gap:12px;align-items:flex-end;justify-content:center;margin:4px 0 2px}
+.workout-log label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
+.workout-log input{width:96px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--border);padding:0 12px;font-size:16px;font-weight:700;outline:none;text-align:center}
+.wk-note{color:var(--green);font-size:12px;font-weight:700;padding-bottom:12px}
+.rpe-row{width:100%;margin-bottom:22px}
+.rpe-row p{color:var(--muted);font-size:13px;font-weight:700;margin-bottom:10px}
+.ask-answer{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-top:16px;font-size:14.5px;line-height:1.7;color:var(--muted)}
+.ask-answer b{color:var(--text)}
+.ask-suggest{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sleep-q{margin-bottom:18px}
+.sleep-q .cr-head{display:flex;justify-content:space-between;font-weight:700;margin-bottom:10px}
+.req-review{background:rgba(255,107,107,.10);border:1px solid rgba(255,107,107,.4);border-radius:14px;padding:13px 16px;font-size:14px;line-height:1.6;margin-bottom:14px;color:var(--text)}

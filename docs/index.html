@@ -153,6 +153,7 @@
         </button>
 
         <div class="section-head"><h3>Your Biological Day</h3></div>
+        <div class="card dayring-card" id="dayRingCard"></div>
         <div class="timeline" id="bioTimeline"></div>
 
         <div class="section-head"><h3>Consistency</h3><button class="link-btn" data-goto="progress">Progress ›</button></div>
@@ -166,6 +167,7 @@
             <button data-ml="250">+250 ml</button><button data-ml="500">+500 ml</button><button data-ml="750">+750 ml</button>
           </div>
         </div>
+        <div class="card food-card" id="foodCard"></div>
         <div class="view-spacer"></div>
       </div>
 
@@ -225,6 +227,11 @@
         <div class="session-stage" id="sessionStage"></div>
         <h2 class="session-title" id="sessionTitle"></h2>
         <p class="session-desc" id="sessionDesc"></p>
+        <div class="workout-log" id="workoutLog" style="display:none">
+          <label>Weight (kg)<input type="number" id="wkWeight" inputmode="decimal" placeholder="—"></label>
+          <label>Reps<input type="number" id="wkReps" inputmode="numeric" placeholder="—"></label>
+          <span class="wk-note" id="wkNote"></span>
+        </div>
         <div class="timer-wrap" id="timerWrap">
           <button class="timer-skip" id="timerBack10" aria-label="Back 10 seconds">↺<small>10</small></button>
           <div class="timer-ring-box">
@@ -251,6 +258,7 @@
           <p class="muted" id="completeSub"></p>
           <div class="complete-stats" id="completeStats"></div>
           <div class="complete-streak" id="completeStreak"></div>
+          <div class="rpe-row" id="completeRpe" style="display:none"><p>How did it feel? · RPE 1–10</p><div class="rate-row" id="rpeRow"></div></div>
           <button class="btn-primary" id="completeDone">Done</button>
           <button class="btn-ghost" id="completeProgress">View Progress</button>
         </div>
@@ -323,6 +331,9 @@
           <button class="menu-row" id="menuCheckin"><span data-icon="check"></span>Daily Check-in<i>›</i></button>
           <button class="menu-row" id="menuJournal"><span data-icon="pen"></span>Expressive Writing<i>›</i></button>
           <button class="menu-row" id="menuExperiments"><span data-icon="flask"></span>Experiments<i>›</i></button>
+          <button class="menu-row" id="menuAskAI"><span data-icon="brain"></span>Ask Protocol AI<i>›</i></button>
+          <button class="menu-row" id="menuSleep"><span data-icon="moon"></span>Sleep System<i>›</i></button>
+          <button class="menu-row" id="menuSafety"><span data-icon="shield"></span>Safety Profile<i>›</i></button>
           <button class="menu-row" id="menuSaved"><span data-icon="bookmark"></span>Saved Protocols<i>›</i></button>
         </div>
 
