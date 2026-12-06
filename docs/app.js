@@ -133,13 +133,18 @@ document.addEventListener('click', e=>{
 /* ---------------- Shared render helpers ---------------- */
 const catColor = id => CATEGORIES.find(c=>c.id===id)?.color || '#168BFF';
 const CAT_ART = {sleep:'a07-sleep.jpg', exercise:'a08-exercise.jpg', stress:'a09-stress.jpg', nutrition:'a10-nutrition.jpg', light:'a11-light.jpg', focus:'a12-focus.jpg', growth:'a13-growth.jpg'};
-const thumbStyle = p => CAT_ART[p.cat]
-  ? `background:linear-gradient(180deg,rgba(3,9,18,.28),rgba(3,9,18,.42)),url('assets/art/${CAT_ART[p.cat]}') center / cover no-repeat,${catColor(p.cat)}`
-  : `background:linear-gradient(145deg,${catColor(p.cat)},${catOf(p).color2})`;
+// Dedicated artwork is added incrementally; a category thumbnail remains the fallback.
+const PROTOCOL_ART = Object.fromEntries(['sleep-1','sleep-2','sleep-3','sleep-4','sleep-5','sleep-6','sleep-7','sleep-8','sleep-9','sleep-11'].map(id=>[id,`assets/art/protocols/${id}.jpg`]));
+const thumbStyle = p => PROTOCOL_ART[p.id]
+  ? `background:url('${PROTOCOL_ART[p.id]}') center / cover no-repeat,${catColor(p.cat)}`
+  : CAT_ART[p.cat]
+    ? `background:linear-gradient(180deg,rgba(3,9,18,.28),rgba(3,9,18,.42)),url('assets/art/${CAT_ART[p.cat]}') center / cover no-repeat,${catColor(p.cat)}`
+    : `background:linear-gradient(145deg,${catColor(p.cat)},${catOf(p).color2})`;
+const thumbIcon = p => PROTOCOL_ART[p.id] ? '' : icon(catOf(p).icon);
 function protoRow(p){
   const doneEver = Object.values(S.done).some(a=>a.includes(p.id));
   return `<button class="proto-row" data-open="${p.id}">
-    <span class="proto-thumb" style="${thumbStyle(p)}">${icon(catOf(p).icon)}</span>
+    <span class="proto-thumb" style="${thumbStyle(p)}">${thumbIcon(p)}</span>
     <span class="proto-meta"><strong>${esc(p.title)}</strong><small>${p.dur} · ${p.steps.length} steps · ${catOf(p).name}</small></span>
     ${doneEver?`<span class="proto-check">${icon('check')}</span>`:''}
     <span class="proto-badge">${esc(p.evl)}</span><span class="proto-chev">›</span></button>`;
@@ -179,7 +184,8 @@ function renderHome(){
   const heroId = (S.plan.find(x=>!done.includes(x.id)) || S.plan[0])?.id || 'sleep-1';
   const hp = byId(heroId);
   $('#heroVisual').className = `hero-visual grad-${hp.cat}${['sleep-1','light-1'].includes(hp.id)?' art-morning':''}`;
-  $('#heroVisual').innerHTML = `<span class="hv-icon">${icon(['sleep-1','light-1'].includes(hp.id)?'sun':catOf(hp).icon)}</span>`;
+  $('#heroVisual').style.background = PROTOCOL_ART[hp.id] ? `url('${PROTOCOL_ART[hp.id]}') center / cover no-repeat` : '';
+  $('#heroVisual').innerHTML = PROTOCOL_ART[hp.id] ? '' : `<span class="hv-icon">${icon(['sleep-1','light-1'].includes(hp.id)?'sun':catOf(hp).icon)}</span>`;
   $('#heroEyebrow').textContent = hp.timing==='Morning' ? 'MORNING PROTOCOL' : 'DAILY PROTOCOL';
   $('#heroTitle').textContent = hp.title;
   $('#heroDesc').textContent = `${catOf(hp).name} · ${hp.goal}`;
@@ -205,7 +211,7 @@ function renderHome(){
     const isDone = done.includes(p.id);
     return `<div class="today-item ${isDone?'done':''}">
       <button class="today-check" data-toggle="${p.id}" aria-label="Mark ${esc(p.title)} ${isDone?'not done':'done'}">✓</button>
-      <span class="today-ic" style="${thumbStyle(p)}">${icon(catOf(p).icon)}</span>
+      <span class="today-ic" style="${thumbStyle(p)}">${thumbIcon(p)}</span>
       <span class="today-meta"><strong>${esc(p.title)}</strong><small>${item.time} · ${p.dur}</small></span>
       ${isDone?`<span class="proto-check">${icon('check')}</span>`:`<button class="mini-start" data-start="${p.id}">Start</button>`}
     </div>`;
@@ -216,7 +222,7 @@ function renderHome(){
   const sorted = [...S.plan].sort((a,b)=>minsOf(a.time)-minsOf(b.time));
   $('#bioTimeline').innerHTML = sorted.length ? sorted.map(item=>{
     const p = byId(item.id); const isDone = done.includes(item.id);
-    return `<button class="tl-item ${isDone?'done':''}" data-open="${p.id}" aria-label="Open ${esc(p.title)} at ${item.time}"><span class="tl-time">${item.time}</span><span class="tl-dot"></span><span class="tl-body"><span class="tl-icon" style="${thumbStyle(p)}">${icon(catOf(p).icon)}</span><span class="tl-copy"><strong>${esc(p.title)}</strong><small>${esc(p.timing)} · ${esc(p.dur)}${isDone?' · Done':''}</small></span><span class="tl-chevron" aria-hidden="true">›</span></span></button>`;
+    return `<button class="tl-item ${isDone?'done':''}" data-open="${p.id}" aria-label="Open ${esc(p.title)} at ${item.time}"><span class="tl-time">${item.time}</span><span class="tl-dot"></span><span class="tl-body"><span class="tl-icon" style="${thumbStyle(p)}">${thumbIcon(p)}</span><span class="tl-copy"><strong>${esc(p.title)}</strong><small>${esc(p.timing)} · ${esc(p.dur)}${isDone?' · Done':''}</small></span><span class="tl-chevron" aria-hidden="true">›</span></span></button>`;
   }).join('') : `<p class="muted">Add protocols to see your biological day.</p>`;
   // scores
   const catsInPlan = [...new Set(S.plan.map(x=>byId(x.id)?.cat).filter(Boolean))];
@@ -298,7 +304,7 @@ $('#stressBanner').addEventListener('click', ()=>{
     ['Performance pressure','focus-1','Alertness → Focus setup · 5 min'],
   ];
   openSheet(`${sheetHead("What's happening?",'Pick the closest one — we will start the right 1–3 minute protocol.')}
-    <div class="proto-list">${routes.map(([label,pid,desc])=>{ const p=byId(pid); return `<button class="proto-row" data-route="${pid}"><span class="proto-thumb" style="${thumbStyle(p)}">${icon(catOf(p).icon)}</span><span class="proto-meta"><strong>${label}</strong><small>${desc}</small></span><span class="proto-chev">›</span></button>`; }).join('')}</div>
+    <div class="proto-list">${routes.map(([label,pid,desc])=>{ const p=byId(pid); return `<button class="proto-row" data-route="${pid}"><span class="proto-thumb" style="${thumbStyle(p)}">${thumbIcon(p)}</span><span class="proto-meta"><strong>${label}</strong><small>${desc}</small></span><span class="proto-chev">›</span></button>`; }).join('')}</div>
     <button class="btn-ghost" id="stressAll" style="width:100%;margin-top:12px">All Stress Control protocols</button>`);
   $$('#sheetRoot [data-route]').forEach(b=>b.onclick=()=>{ closeSheet(); startSession(b.dataset.route); });
   $('#stressAll').onclick = ()=>{ closeSheet(); openCategory('stress'); };
@@ -481,7 +487,7 @@ function openProtocol(pid){
     ['Human studies', p.ev>=3], ['Controlled studies', p.ev>=4], ['Mechanistic evidence', p.ev>=2],
   ];
   $('#pdContent').innerHTML = `
-    <div class="pd-hero grad-${p.cat}${['sleep-1','light-1'].includes(p.id)?' art-morning':''}"><span class="pdh-icon">${icon(['sleep-1','light-1'].includes(p.id)?'sun':c.icon)}</span></div>
+    <div class="pd-hero grad-${p.cat}${['sleep-1','light-1'].includes(p.id)?' art-morning':''}"${PROTOCOL_ART[p.id]?` style="background:linear-gradient(180deg,rgba(5,7,10,.04),rgba(5,7,10,.4)),url('${PROTOCOL_ART[p.id]}') center / cover no-repeat"`:""}>${PROTOCOL_ART[p.id]?'':`<span class="pdh-icon">${icon(['sleep-1','light-1'].includes(p.id)?'sun':c.icon)}</span>`}</div>
     <div class="pd-body">
       <p class="pd-cat" style="color:${c.color}">${c.num} · ${esc(c.name.toUpperCase())} · PROTOCOL ${p.n}</p>
       <h2 class="pd-title">${esc(p.title)}</h2>
@@ -796,7 +802,7 @@ function renderPlan(){
     return prefix + `<div class="plan-item" draggable="true" data-plan-id="${p.id}">
       <span class="plan-drag" title="Drag to reorder">${icon('move')}</span>
       <button class="plan-time" data-reschedule="${p.id}" title="Tap to reschedule">${item.time}</button>
-      <span class="today-ic" style="${thumbStyle(p)}">${icon(catOf(p).icon)}</span>
+      <span class="today-ic" style="${thumbStyle(p)}">${thumbIcon(p)}</span>
       <span class="today-meta"><strong>${esc(p.title)}</strong><small>${esc(p.timing)} · ${p.dur}${done.includes(p.id)?' · done ✓':''}</small></span>
       <button class="mini-start" data-start="${p.id}">Start</button>
       <button class="plan-move" data-move="-1" data-pid="${p.id}" aria-label="Move earlier">↑</button><button class="plan-move" data-move="1" data-pid="${p.id}" aria-label="Move later">↓</button><button class="plan-remove" data-remove="${p.id}" aria-label="Remove">×</button></div>`;
@@ -847,7 +853,7 @@ function openAddProtocolSheet(){
   const renderPick = (q='')=>{
     const list = searchProtocols(q).filter(p=>!S.plan.some(x=>x.id===p.id));
     $('#pickList').innerHTML = list.length ? list.map(p=>`
-      <button class="pick-item" data-pick="${p.id}"><span class="today-ic" style="${thumbStyle(p)};width:38px;height:38px">${icon(catOf(p).icon)}</span>
+      <button class="pick-item" data-pick="${p.id}"><span class="today-ic" style="${thumbStyle(p)};width:38px;height:38px">${thumbIcon(p)}</span>
       <span><b>${esc(p.title)}</b><br><small class="muted">${p.dur} · ${catOf(p).name}</small></span><span class="pk-check">✓</span></button>`).join('')
       : '<p class="muted" style="padding:14px">Everything matching is already in your plan.</p>';
     $$('#pickList [data-pick]').forEach(b=>b.onclick=()=>{
@@ -1112,7 +1118,7 @@ function renderCalendar(){
 function openExperimentSheet(pidPreset){
   openSheet(`${sheetHead('Test this protocol','Change one thing. Keep the rest stable. Baseline first, then the test.')}
     <label class="field-label">Protocol</label>
-    <div class="pick-list" id="expPick" style="max-height:30vh">${PROTOCOLS.map(p=>`<button class="pick-item ${p.id===pidPreset?'sel':''}" data-exp-pick="${p.id}"><span class="today-ic" style="${thumbStyle(p)};width:36px;height:36px">${icon(catOf(p).icon)}</span><span>${esc(p.title)}</span><span class="pk-check">✓</span></button>`).join('')}</div>
+    <div class="pick-list" id="expPick" style="max-height:30vh">${PROTOCOLS.map(p=>`<button class="pick-item ${p.id===pidPreset?'sel':''}" data-exp-pick="${p.id}"><span class="today-ic" style="${thumbStyle(p)};width:36px;height:36px">${thumbIcon(p)}</span><span>${esc(p.title)}</span><span class="pk-check">✓</span></button>`).join('')}</div>
     <label class="field-label">Test length</label>
     <div class="seg-row" id="expDays">${[7,14,21].map(v=>`<button data-v="${v}" class="${v===14?'sel':''}">${v} days</button>`).join('')}</div>
     <div class="warn-box" style="background:rgba(62,207,142,.08);border-color:rgba(62,207,142,.3)">Result label, always: <b>Personal observation — not proof of causation.</b></div>
@@ -1527,7 +1533,7 @@ function renderCmsList(q=''){
   const list = PROTOCOLS.filter(p=>`${p.title} ${catOf(p).name}`.toLowerCase().includes(q.toLowerCase()));
   $('#cmsList').innerHTML = list.length ? list.map(p=>`
     <button class="proto-row" data-cms-open="${p.id}">
-      <span class="proto-thumb" style="${thumbStyle(p)}">${icon(catOf(p).icon)}</span>
+      <span class="proto-thumb" style="${thumbStyle(p)}">${thumbIcon(p)}</span>
       <span class="proto-meta"><strong>${esc(p.title)}</strong><small>${esc(catOf(p).name)} · ${p.dur} · ${S.cmsOverrides[p.id]?'edited on this device':'shipped content'}</small></span>
       <span class="proto-chev">›</span></button>`).join('')
     : '<div class="empty-state">No protocols match.</div>';

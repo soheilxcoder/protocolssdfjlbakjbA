@@ -17,6 +17,7 @@ async function check(view){
 }
 await check('home');assert.equal(await page.locator('#homeSearchBtn svg').count(),1);assert.equal(await page.locator('#homeBellBtn svg').count(),1);
 assert.equal(await page.locator('#homeCatGrid .cat-tile').count(),10);
+const homeThumb=page.locator('#todayList [data-start="sleep-1"]').locator('..').locator('.today-ic');assert.match(await homeThumb.evaluate(el=>getComputedStyle(el).backgroundImage),/protocols\/sleep-1.jpg/);assert.equal(await homeThumb.locator('svg').count(),0);
 for(const [id,art] of Object.entries({sleep:'a07-sleep.jpg',exercise:'a08-exercise.jpg',stress:'a09-stress.jpg',nutrition:'a10-nutrition.jpg',light:'a11-light.jpg',focus:'a12-focus.jpg',growth:'a13-growth.jpg'})){
   const tile=page.locator(`#homeCatGrid [data-cat="${id}"]`);
   assert.ok((await tile.evaluate(el=>getComputedStyle(el).backgroundImage)).includes(art),`${id} uses its original category artwork`);
@@ -37,10 +38,16 @@ await page.locator('.hyd-btns [data-ml="500"]').click();assert.equal(await page.
 await page.locator('#bioTimeline [data-open]').first().click();await check('protocol');await page.locator('[data-tab=home]').click();await check('home');
 await page.locator('#homeCatGrid [data-goto=library]').click();await check('library');await page.locator('[data-tab=home]').click();await page.locator('#homeCollectionsTile').click();await check('library');await page.locator('[data-tab=home]').click();await page.locator('#homeExperimentTile').click();await check('progress');await page.locator('[data-tab=home]').click();await check('home');
 await page.locator('[data-tab=library]').click();await check('library');assert.equal(await page.locator('#libList [data-open]').count(),47);
+for(const id of ['sleep-1','sleep-2','sleep-3','sleep-4','sleep-5','sleep-6','sleep-7','sleep-8','sleep-9','sleep-11']){
+  const thumb=page.locator(`#libList [data-open="${id}"] .proto-thumb`);
+  assert.ok((await thumb.evaluate(el=>getComputedStyle(el).backgroundImage)).includes(`/protocols/${id}.jpg`),`${id} has a dedicated library image`);
+  assert.equal(await thumb.locator('svg').count(),0,`${id} should not have a moon icon over its photograph`);
+}
+assert.equal(await page.locator('#libList [data-open="sleep-10"] .proto-thumb svg').count(),1,'remaining protocols still have a fallback');
 await page.locator('#libSearch').fill('morning sunlight');assert.equal(await page.locator('#libList [data-open]').first().getAttribute('data-open'),'sleep-1');
 await page.locator('#libSearch').fill('');await page.locator('.library-filters summary').click();await page.locator('#libDiff').selectOption('Beginner');assert.ok(await page.locator('#libList [data-open]').count()<47);await page.locator('#libDiff').selectOption('');
 await page.locator('#libNoEquip').click();assert.equal(await page.locator('#libNoEquip').getAttribute('aria-pressed'),'true');await page.locator('#libNoEquip').click();await page.locator('.library-filters summary').click();
-await page.locator('#libList [data-open]').first().click();await check('protocol');
+await page.locator('#libList [data-open]').first().click();await check('protocol');assert.match(await page.locator('#pdContent .pd-hero').evaluate(el=>getComputedStyle(el).backgroundImage),/protocols\/sleep-1.jpg/);
 const favBefore=await page.evaluate(()=>JSON.parse(localStorage.getItem('protocolsOs.v1')).favs.includes('sleep-1'));await page.locator('#pdSave').click();assert.notEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('protocolsOs.v1')).favs.includes('sleep-1')),favBefore);
 const buttonVisible=async()=>page.locator('#pdStart').evaluate(el=>{const r=el.getBoundingClientRect();const found=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.bottom<=document.querySelector('#tabbar').getBoundingClientRect().top+1 && (found===el||el.contains(found));});
 assert.equal(await buttonVisible(),true,'protocol start must be visible and clickable above navigation');

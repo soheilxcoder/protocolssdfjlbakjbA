@@ -862,3 +862,15 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 /* Bring the flask into the illustration area rather than hiding it under the label. */
 #homeCatGrid #homeExperimentTile{background:linear-gradient(180deg,rgba(4,12,24,.08),rgba(4,12,24,.22) 43%,rgba(4,12,24,.94) 90%),var(--tile-art) center 68% / auto 145% no-repeat,#0d1724}
+/* Collection shelf: improved interim cards until each collection has bespoke art. */
+.collection-card{width:205px;min-height:194px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;border:1px solid rgba(129,187,231,.3);box-shadow:inset 0 1px rgba(255,255,255,.06),0 9px 24px rgba(0,0,0,.25)}
+.collection-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,13,25,.12),rgba(5,13,25,.78) 48%,rgba(5,13,25,.97))}
+.collection-card.cat-grad-sleep{background:url('assets/art/a07-sleep.jpg') center / cover no-repeat,#0b1726}
+.collection-card.cat-grad-light{background:url('assets/art/a04-sunrise-quote.jpg') center / cover no-repeat,#0b1726}
+.collection-card.cat-grad-focus{background:url('assets/art/a12-focus.jpg') center / cover no-repeat,#0b1726}
+.collection-card.cat-grad-stress{background:url('assets/art/a09-stress.jpg') center / cover no-repeat,#0b1726}
+.collection-card.cat-grad-growth{background:url('assets/art/a13-growth.jpg') center / cover no-repeat,#0b1726}
+.collection-card.cat-grad-exercise{background:url('assets/art/a08-exercise.jpg') center / cover no-repeat,#0b1726}
+.collection-card .cc-ic{width:34px;height:34px;border-radius:11px;background:rgba(9,30,48,.62);border:1px solid rgba(141,207,255,.25);color:#a5dbff;margin-bottom:auto}
+.collection-card h4{font-size:16px;color:#fff;margin:10px 0 4px}.collection-card p{font-size:12px;color:#d0deeb;line-height:1.4}.collection-card small{color:#80ccff;margin-top:12px}
+.collection-card:focus-visible{outline-offset:-4px}

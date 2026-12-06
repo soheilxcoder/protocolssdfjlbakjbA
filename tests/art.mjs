@@ -11,4 +11,6 @@ for(const image of images){assert.ok(fs.statSync(path.join(root,'docs',image)).s
 const homeCards=['assets/art/a16-all-protocols.jpg','assets/art/a17-collections.jpg','assets/art/a18-experiments.jpg'];
 const app=fs.readFileSync(path.join(root,'docs/app.js'),'utf8');
 for(const image of homeCards){assert.ok(fs.statSync(path.join(root,'docs',image)).size>0,`missing ${image}`);assert.ok(sw.includes(`'./${image}'`),`not cached: ${image}`);assert.ok(app.includes(image),`not used in app: ${image}`);}
-console.log('PASS: decorative artwork and three home-card images exist and are included in the offline cache');
+const protocolIds=['sleep-1','sleep-2','sleep-3','sleep-4','sleep-5','sleep-6','sleep-7','sleep-8','sleep-9','sleep-11'];
+for(const id of protocolIds){const image=`assets/art/protocols/${id}.jpg`;assert.ok(fs.statSync(path.join(root,'docs',image)).size>0,`missing ${image}`);assert.ok(sw.includes(`'./${image}'`),`not cached: ${image}`);assert.ok(app.includes(`'${id}'`),`not mapped: ${id}`);}
+console.log('PASS: home assets and ten protocol images exist, are mapped, and are cached');
