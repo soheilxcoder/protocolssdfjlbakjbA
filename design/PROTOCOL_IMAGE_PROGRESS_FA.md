@@ -6,9 +6,11 @@
 
 **نوبت ۲:** ۱۰ تصویر دیگر؛ sleep-10، sleep-12 تا sleep-15، ex-1 تا ex-4 و stress-1.
 
-**نوبت ۳:** ۱۰ تصویر دیگر؛ stress-2 تا stress-6 و nut-1 تا nut-5. مجموع: ۳۰ تصویر پروتکل از ۴۷.
+**نوبت ۳:** ۱۰ تصویر دیگر؛ stress-2 تا stress-6 و nut-1 تا nut-5.
 
-**باقی‌مانده: ۱۷ پروتکل و ۶ مجموعه = ۲۳ تصویر، حداقل ۳ نوبت دیگر.** مجموعه‌ها فعلاً طراحی بهبودیافته با تصاویر موجود دارند؛ تصویر اختصاصی آنها هنوز ساخته نشده است.
+**نوبت ۴:** ۱۰ تصویر دیگر؛ nut-6 و nut-7، light-1 تا light-5 و focus-1 تا focus-3. مجموع: ۴۰ تصویر پروتکل از ۴۷.
+
+**باقی‌مانده: ۷ پروتکل و ۶ مجموعه = ۱۳ تصویر، حداقل ۲ نوبت دیگر.** مجموعه‌ها فعلاً طراحی بهبودیافته با تصاویر موجود دارند؛ تصویر اختصاصی آنها هنوز ساخته نشده است.
 
 ## پروتکل‌ها
 
@@ -44,16 +46,16 @@
 | nut-3 | Protein at Every Meal | [ساخته‌شده](../docs/assets/art/protocols/nut-3.jpg) |
 | nut-4 | Fiber Vegetables + Fruit | [ساخته‌شده](../docs/assets/art/protocols/nut-4.jpg) |
 | nut-5 | Healthy Fats at Meals | [ساخته‌شده](../docs/assets/art/protocols/nut-5.jpg) |
-| nut-6 | Fermented Foods | باقی‌مانده |
-| nut-7 | Fatty Fish / Omega-3 | باقی‌مانده |
-| light-1 | Bright Light, First Hour | باقی‌مانده |
-| light-2 | Afternoon Sunlight Buffer | باقی‌مانده |
-| light-3 | No Bright Light Before Bed | باقی‌مانده |
-| light-4 | Daylight on Skin | باقی‌مانده |
-| light-5 | Long-Wavelength Light | باقی‌مانده |
-| focus-1 | Alertness → Focus | باقی‌مانده |
-| focus-2 | Mental Contrasting (WOOP) | باقی‌مانده |
-| focus-3 | Embrace Errors | باقی‌مانده |
+| nut-6 | Fermented Foods | [ساخته‌شده](../docs/assets/art/protocols/nut-6.jpg) |
+| nut-7 | Fatty Fish / Omega-3 | [ساخته‌شده](../docs/assets/art/protocols/nut-7.jpg) |
+| light-1 | Bright Light, First Hour | [ساخته‌شده](../docs/assets/art/protocols/light-1.jpg) |
+| light-2 | Afternoon Sunlight Buffer | [ساخته‌شده](../docs/assets/art/protocols/light-2.jpg) |
+| light-3 | No Bright Light Before Bed | [ساخته‌شده](../docs/assets/art/protocols/light-3.jpg) |
+| light-4 | Daylight on Skin | [ساخته‌شده](../docs/assets/art/protocols/light-4.jpg) |
+| light-5 | Long-Wavelength Light | [ساخته‌شده](../docs/assets/art/protocols/light-5.jpg) |
+| focus-1 | Alertness → Focus | [ساخته‌شده](../docs/assets/art/protocols/focus-1.jpg) |
+| focus-2 | Mental Contrasting (WOOP) | [ساخته‌شده](../docs/assets/art/protocols/focus-2.jpg) |
+| focus-3 | Embrace Errors | [ساخته‌شده](../docs/assets/art/protocols/focus-3.jpg) |
 | focus-4 | Sleep After Learning | باقی‌مانده |
 | focus-5 | Micro-Rests | باقی‌مانده |
 | focus-6 | Mental Rehearsal | باقی‌مانده |
@@ -75,4 +77,4 @@
 
 تصاویر ساخته‌شده در Home، Library، Plan، انتخابگرها، تایم‌لاین، جزئیات و اجرای پروتکل به‌کار می‌روند؛ تا ساخته شدن تصویر اختصاصی، بقیه از تصویر دسته استفاده می‌کنند. راهنمای تنفس جلسهٔ stress-1 حفظ شده است. تصاویر صرفاً تزیینی‌اند، نه توصیه پزشکی یا محتوای کتاب.
 
-پیشنهاد نوبت بعد: nut-6 و nut-7، light-1 تا light-5 و focus-1 تا focus-3 (۱۰ تصویر).
+پیشنهاد نوبت بعد: focus-4 تا focus-6، growth-1 تا growth-4 و سه مجموعه Better Sleep، Morning Routine و Deep Focus (۱۰ تصویر).
