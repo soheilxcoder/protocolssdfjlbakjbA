@@ -2,11 +2,13 @@
 
 درخواست جدید: ۴۷ پروتکل و ۶ مجموعه، حداکثر ۱۰ تصویر در هر نوبت.
 
-**نوبت ۱: ۱۰ تصویر پروتکل ساخته شد.** `sleep-11` به دلیل درخواست صریح کاربر در اولویت قرار گرفت.
+**نوبت ۱:** ۱۰ تصویر پروتکل؛ `sleep-11` به دلیل درخواست صریح کاربر در اولویت قرار گرفت.
 
-**نوبت ۲: ۱۰ تصویر دیگر** شامل sleep-10، sleep-12 تا sleep-15، ex-1 تا ex-4 و stress-1 ساخته و در اپ و کش آفلاین استفاده شد. مجموع: ۲۰ تصویر پروتکل از ۴۷.
+**نوبت ۲:** ۱۰ تصویر دیگر؛ sleep-10، sleep-12 تا sleep-15، ex-1 تا ex-4 و stress-1.
 
-**باقی‌مانده: ۲۷ پروتکل و ۶ مجموعه = ۳۳ تصویر، حداقل ۴ نوبت دیگر.** مجموعه‌ها فعلاً طراحی بهبودیافته با تصاویر موجود دارند؛ تصویر اختصاصی آنها هنوز ساخته نشده است.
+**نوبت ۳:** ۱۰ تصویر دیگر؛ stress-2 تا stress-6 و nut-1 تا nut-5. مجموع: ۳۰ تصویر پروتکل از ۴۷.
+
+**باقی‌مانده: ۱۷ پروتکل و ۶ مجموعه = ۲۳ تصویر، حداقل ۳ نوبت دیگر.** مجموعه‌ها فعلاً طراحی بهبودیافته با تصاویر موجود دارند؛ تصویر اختصاصی آنها هنوز ساخته نشده است.
 
 ## پروتکل‌ها
 
@@ -32,16 +34,16 @@
 | ex-3 | Cardio 3× / Week | [ساخته‌شده](../docs/assets/art/protocols/ex-3.jpg) |
 | ex-4 | Mobility & Flexibility | [ساخته‌شده](../docs/assets/art/protocols/ex-4.jpg) |
 | stress-1 | Physiological Sigh | [ساخته‌شده](../docs/assets/art/protocols/stress-1.jpg) |
-| stress-2 | Deliberate Cold Exposure | باقی‌مانده |
-| stress-3 | NSDR for Stress | باقی‌مانده |
-| stress-4 | Morning Micro-Meditation | باقی‌مانده |
-| stress-5 | Morning Activation Peak | باقی‌مانده |
-| stress-6 | Stress Supplements, Carefully | باقی‌مانده |
-| nut-1 | 90% Whole Foods | باقی‌مانده |
-| nut-2 | Hydration | باقی‌مانده |
-| nut-3 | Protein at Every Meal | باقی‌مانده |
-| nut-4 | Fiber Vegetables + Fruit | باقی‌مانده |
-| nut-5 | Healthy Fats at Meals | باقی‌مانده |
+| stress-2 | Deliberate Cold Exposure | [ساخته‌شده](../docs/assets/art/protocols/stress-2.jpg) |
+| stress-3 | NSDR for Stress | [ساخته‌شده](../docs/assets/art/protocols/stress-3.jpg) |
+| stress-4 | Morning Micro-Meditation | [ساخته‌شده](../docs/assets/art/protocols/stress-4.jpg) |
+| stress-5 | Morning Activation Peak | [ساخته‌شده](../docs/assets/art/protocols/stress-5.jpg) |
+| stress-6 | Stress Supplements, Carefully | [ساخته‌شده](../docs/assets/art/protocols/stress-6.jpg) |
+| nut-1 | 90% Whole Foods | [ساخته‌شده](../docs/assets/art/protocols/nut-1.jpg) |
+| nut-2 | Hydration | [ساخته‌شده](../docs/assets/art/protocols/nut-2.jpg) |
+| nut-3 | Protein at Every Meal | [ساخته‌شده](../docs/assets/art/protocols/nut-3.jpg) |
+| nut-4 | Fiber Vegetables + Fruit | [ساخته‌شده](../docs/assets/art/protocols/nut-4.jpg) |
+| nut-5 | Healthy Fats at Meals | [ساخته‌شده](../docs/assets/art/protocols/nut-5.jpg) |
 | nut-6 | Fermented Foods | باقی‌مانده |
 | nut-7 | Fatty Fish / Omega-3 | باقی‌مانده |
 | light-1 | Bright Light, First Hour | باقی‌مانده |
@@ -73,4 +75,4 @@
 
 تصاویر ساخته‌شده در Home، Library، Plan، انتخابگرها، تایم‌لاین، جزئیات و اجرای پروتکل به‌کار می‌روند؛ تا ساخته شدن تصویر اختصاصی، بقیه از تصویر دسته استفاده می‌کنند. راهنمای تنفس جلسهٔ stress-1 حفظ شده است. تصاویر صرفاً تزیینی‌اند، نه توصیه پزشکی یا محتوای کتاب.
 
-پیشنهاد نوبت بعد: stress-2 تا stress-6 و nut-1 تا nut-5 (۱۰ تصویر).
+پیشنهاد نوبت بعد: nut-6 و nut-7، light-1 تا light-5 و focus-1 تا focus-3 (۱۰ تصویر).
