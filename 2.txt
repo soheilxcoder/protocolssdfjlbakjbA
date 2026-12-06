@@ -1,0 +1,2670 @@
+آره. این بار دقیق‌تر بررسی کردم و چند منبع رایگان/خلاصه‌ی نسبتاً مفصل پیدا کردم و از آن‌ها برای تکمیل معماری استفاده کردم. مهم‌ترینشان Ketabcard است که صراحتاً می‌گوید کتاب ۷ بخش اصلی و ۴۷ پروتکل شماره‌گذاری‌شده دارد، و FlashFeed هم یک پکیج رایگان ۳۵۳ کارت / ۸ درس از محتوای خلاصه‌شده دارد. 
+
+خود Huberman Lab هم ساختار رسمی کتاب را تأیید می‌کند: Sleep، Exercise، Stress Control، Nutrition، Light، Focus/Motivation/Learning و Personal Growth. 
+
+بنابراین این نسخه را دیگر صرفاً «اپ کتاب» نمی‌بینم؛ نسخه نهایی پیشنهادی من باید یک Protocol Operating System باشد.
+
+
+---
+
+1. تعریف نهایی محصول
+
+اسم موقت:
+
+PROTOCOLS
+
+Your Personal Operating System
+
+و اگر بعداً مجوز رسمی نداشتی، برای انتشار عمومی بهتر است برند مستقل انتخاب شود و فقط در توضیحات بگویی:
+
+> Inspired by science-based protocols and the book Protocols
+
+
+
+چون استفاده تجاری از نام، تصویر و محتوای Andrew Huberman/کتاب نیازمند بررسی حقوقی و مجوز است.
+
+هدف:
+
+Book
+  ↓
+Understand
+  ↓
+Choose
+  ↓
+Build Plan
+  ↓
+Execute
+  ↓
+Track
+  ↓
+Review
+  ↓
+Adapt
+
+یعنی مشکل اصلی را حل کنیم:
+
+> «من این چیزها را می‌دانم، ولی دقیقاً امروز چه کار کنم؟»
+
+
+
+
+---
+
+2. چیزی که از خلاصه‌ها فهمیدیم
+
+ساختار کتاب از آن چیزی که در پاسخ قبلی گفتیم دقیق‌تر است.
+
+Ketabcard می‌گوید کتاب ۴۷ پروتکل در ۷ فصل دارد و منطق اصلی آن:
+
+> Behavior First → Molecules/Tools Later
+
+
+
+است؛ یعنی اول رفتارها و پایه‌ها، بعد مکمل‌ها، داروها و ابزارها. 
+
+این باید مستقیماً وارد معماری اپ شود.
+
+مثلاً کاربر اگر Sleep را انتخاب کند، اپ نباید فوراً مکمل پیشنهاد دهد:
+
+Sleep
+ ↓
+Light
+ ↓
+Timing
+ ↓
+Environment
+ ↓
+Behavior
+ ↓
+Recovery
+ ↓
+Only then → supplements/tools
+
+این یکی از مهم‌ترین اصول محصول است.
+
+
+---
+
+3. هفت بخش اصلی اپ
+
+01 — SLEEP
+
+این باید بزرگ‌ترین بخش باشد.
+
+از خلاصه‌های موجود، موضوعات اصلی شامل:
+
+- Morning Light
+- Late Afternoon Light
+- Evening Light
+- Sleep Timing
+- Chronotype
+- Temperature
+- Napping
+- NSDR
+- Caffeine
+- Alcohol
+- Cannabis
+- Screens
+- Jet Lag
+- Supplements
+- Prescription sleep aids
+
+هستند. 
+
+UI دسته:
+
+SLEEP
+
+        🌙
+
+Sleep Foundation
+────────────────
+
+Circadian Rhythm
+Sleep Timing
+Morning Light
+Evening Light
+Temperature
+Caffeine
+Naps
+NSDR
+Jet Lag
+Sleep Environment
+Supplements
+
+
+---
+
+4. Sleep Protocol Engine
+
+این بخش را خیلی هوشمند می‌کنیم.
+
+کاربر:
+
+How is your sleep?
+
+سؤال 1
+
+Do you have trouble falling asleep?
+
+سؤال 2
+
+Do you wake during the night?
+
+سؤال 3
+
+Do you wake too early?
+
+سؤال 4
+
+Do you feel tired after waking?
+
+سؤال 5
+
+What time do you usually wake?
+
+سؤال 6
+
+What time do you usually sleep?
+
+بعد:
+
+Your Sleep System
+
+و اپ به جای یک توصیه کلی، چند محور را نشان می‌دهد:
+
+Circadian Timing       72%
+Sleep Environment      61%
+Sleep Consistency      80%
+Recovery                68%
+
+
+---
+
+5. Exercise
+
+ساختار خلاصه‌شده بسیار مشخص است:
+
+- Walking
+- Resistance Training
+- Cardiovascular Training
+- Mobility/Flexibility
+- Recovery
+
+و برنامه کلی روی فعالیت روزانه، سه جلسه مقاومت، cardio و mobility تأکید دارد. 
+
+پس صفحه:
+
+EXERCISE
+
+Today's Movement
+────────────────
+
+7,842 steps
+
+████████████░
+
+Training
+
+MON
+Lower Body       ✓
+
+WED
+Torso            ✓
+
+FRI
+Shoulders/Arms   ○
+
+Cardio
+○
+
+Mobility
+○
+
+
+---
+
+6. Workout Mode
+
+این قسمت باید از یک health app معمولی خیلی بهتر باشد.
+
+مثلاً:
+
+LOWER BODY
+
+01 / 06
+
+SQUAT
+
+Warm-up
+○
+○
+
+Work Set
+10 reps
+
+Weight
+80 kg
+
+[ START ]
+
+Rest
+01:42
+
+بعد:
+
+How did it feel?
+
+RPE
+1 2 3 4 5 6 7 8 9 10
+
+و:
+
+Add to Training Log
+
+
+---
+
+7. Exercise Progress
+
+برای هر حرکت:
+
+SQUAT
+
+Best
+100 kg × 8
+
+Last
+90 kg × 10
+
+Progress
+↗ +8%
+
+Graph:
+
+Weight
+│
+│         ●
+│      ●
+│   ●
+│ ●
+└────────────
+
+
+---
+
+8. Stress Control
+
+این بخش باید یکی از جذاب‌ترین قسمت‌های اپ شود.
+
+خلاصه‌های موجود چهارچوبی شامل:
+
+- Physiological Sigh
+- Deliberate Cold Exposure
+- NSDR
+- Meditation / micro-meditation
+- Morning arousal/cortisol rhythm
+- supplement section
+
+را نشان می‌دهند. 
+
+صفحه:
+
+STRESS
+
+How are you feeling?
+
+        ●
+     CALM
+       ↑
+       |
+LOW ───┼─── HIGH
+       |
+       ↓
+    OVERLOAD
+
+
+---
+
+9. Emergency Stress Mode
+
+این قابلیت خیلی مهم است.
+
+کاربر اپ را باز می‌کند و:
+
+I'm stressed
+
+می‌زند.
+
+صفحه:
+
+WHAT'S HAPPENING?
+
+● Acute stress
+○ Anxiety
+○ Overwhelm
+○ Anger
+○ Performance pressure
+
+بعد:
+
+1–3 MIN PROTOCOL
+
+Physiological Sigh
+
+Follow the visual guide.
+
+    inhale
+      ↓
+    inhale
+      ↓
+    slow exhale
+
+[ START ]
+
+این قسمت بدون Audio هم کاملاً قابل اجراست.
+
+بعداً Audio اضافه می‌شود.
+
+
+---
+
+10. Breathing Visualizer
+
+به جای متن:
+
+INHALE
+
+یک دایره بزرگ:
+
+╭──────╮
+     ╱          ╲
+    │   INHALE   │
+     ╲          ╱
+       ╰──────╯
+
+دایره بزرگ می‌شود.
+
+بعد:
+
+EXHALE
+
+کوچک می‌شود.
+
+
+---
+
+11. Nutrition
+
+خلاصه‌ها Nutrition را حول چند محور قرار می‌دهند:
+
+- Calories / energy balance
+- Body composition
+- Whole/minimally processed foods
+- Hydration
+- Protein
+- Vegetables/fiber
+- Healthy fats
+- Fermented foods
+- Omega-3
+
+
+
+بنابراین:
+
+NUTRITION
+
+Today's Foundation
+
+Hydration       62%
+Protein         80%
+Whole Foods     74%
+Fiber           55%
+Healthy Fats    68%
+
+
+---
+
+12. Food Logging
+
+ولی من اپ را تبدیل به MyFitnessPal نمی‌کنم.
+
+هدف:
+
+> Protocol adherence
+
+
+
+نه:
+
+> obsessive calorie counting
+
+
+
+پس کاربر مثلاً:
+
+Breakfast
+
+Protein
+✓
+
+Whole food
+✓
+
+Fiber
+○
+
+Hydration
+✓
+
+را ثبت کند.
+
+
+---
+
+13. Hydration
+
+صفحه:
+
+HYDRATION
+
+        1.6 L
+
+████████░░░░
+
+Today's target
+
+2.5 L
+
+[ +250 ml ]
+[ +500 ml ]
+[ +750 ml ]
+
+و اگر کاربر ورزش دارد:
+
+Training Mode
+ON
+
+تا tracker متناسب با فعالیت کار کند.
+
+
+---
+
+14. Light
+
+این قسمت به نظرم می‌تواند امضای بصری اپ باشد.
+
+چون Huberman Lab خودش تأکید زیادی روی Light دارد و خلاصه‌های رایگان هم morning / afternoon / evening light و red light را جدا می‌کنند. 
+
+صفحه:
+
+LIGHT
+
+Your Biological Day
+
+06:45
+☀ Morning Light
+✓
+
+12:30
+☀ Daylight
+✓
+
+17:45
+🌅 Late Afternoon
+○
+
+21:30
+🌙 Dim Light
+○
+
+
+---
+
+15. Dynamic Day Ring
+
+وسط صفحه:
+
+SUN
+             ☀
+        ╭──────────╮
+     ╭──╯          ╰──╮
+   MORNING          EVENING
+     ╰──╮          ╭──╯
+        ╰──────────╯
+             🌙
+
+با زمان واقعی روز حرکت کند.
+
+
+---
+
+16. Focus / Motivation / Learning
+
+خلاصه‌های FlashFeed این بخش را به مواردی مثل:
+
+- alertness
+- focus
+- urgency
+- mental contrasting
+- errors
+- sleep
+- micro-rests
+- self-testing
+- rehearsal
+
+تقسیم می‌کند. 
+
+پس:
+
+FOCUS
+
+Prepare
+   ↓
+Alert
+   ↓
+Focus
+   ↓
+Work
+   ↓
+Errors
+   ↓
+Rest
+   ↓
+Recall
+   ↓
+Sleep
+
+این باید یک Learning Session Engine واقعی داشته باشد.
+
+
+---
+
+17. Focus Session
+
+مثلاً:
+
+DEEP WORK
+
+25:00
+
+████████████
+
+Focus Mode
+
+Notifications
+OFF
+
+Phone
+Away
+
+[ START ]
+
+بعد از پایان:
+
+SESSION COMPLETE
+
+25 min
+
+Focus quality
+1 2 3 4 5
+
+Difficulty
+1 2 3 4 5
+
+What did you learn?
+______________
+
+
+---
+
+18. Learning Mode
+
+این قسمت خیلی جذاب می‌شود.
+
+کاربر می‌گوید:
+
+I'm learning:
+Python
+
+یا:
+
+Physics
+English
+Programming
+Medicine
+Chess
+
+اپ می‌گوید:
+
+LEARNING SESSION
+
+1. Prepare
+2. Focus
+3. Attempt
+4. Make errors
+5. Rest
+6. Recall
+
+و در پایان:
+
+What can you remember
+without looking?
+
+
+---
+
+19. Personal Growth
+
+طبق خلاصه‌های رایگان، این بخش روی:
+
+- present-focused attention
+- understanding what you want
+- expressive writing
+- grief/loss
+
+تمرکز دارد. 
+
+پس UI نباید شبیه:
+
+> motivational quote app
+
+
+
+باشد.
+
+بلکه:
+
+PERSONAL GROWTH
+
+Today
+
+○ Present Awareness
+○ What Do I Actually Want?
+○ Expressive Writing
+○ Reflection
+
+
+---
+
+20. Expressive Writing Mode
+
+صفحه کاملاً مینیمال:
+
+WRITE
+
+What's on your mind?
+
+────────────────────
+
+[ typing area ]
+
+────────────────────
+
+10:00
+
+[ BEGIN ]
+
+بعد:
+
+SESSION COMPLETE
+
+Your entry is private.
+
+[ Save ]
+[ Delete ]
+
+و Encryption برای این بخش باید جدی باشد.
+
+
+---
+
+21. Main Home
+
+حالا می‌رسیم به چیزی که در تصویر قبلی نشان دادم، ولی نسخه کامل‌تر.
+
+Home:
+
+GOOD MORNING
+
+Your biological day
+06:47
+
+────────────────────
+
+TODAY'S PROTOCOLS
+
+☀ Morning Light
+10 min
+[ START ]
+
+💧 Hydration
+500 ml
+[ LOG ]
+
+🧠 Focus
+25 min
+[ START ]
+
+🚶 Movement
+7,000 steps
+[ VIEW ]
+
+────────────────────
+
+YOUR DAY
+
+○○○●○○○○
+
+4 / 7 complete
+
+
+---
+
+22. Home باید Adaptive باشد
+
+صبح:
+
+Good morning
+Your first protocol is ready.
+
+ظهر:
+
+You're halfway through.
+
+شب:
+
+Protect your final hour.
+
+یعنی Home بر اساس ساعت روز تغییر کند.
+
+
+---
+
+23. My Plan
+
+این مهم‌ترین بخش Personalization است.
+
+MY PLAN
+
+06:45
+☀ Morning Light
+
+07:00
+💧 Hydration
+
+09:00
+🧠 Focus
+
+13:00
+🚶 Walk
+
+18:00
+🏋 Exercise
+
+21:30
+🌙 Evening Wind Down
+
+
+---
+
+24. Build My Plan
+
+کاربر:
+
+BUILD MY PLAN
+
+سپس:
+
+Goal
+
+Sleep
+Focus
+Energy
+Performance
+Stress
+Learning
+General Health
+
+Time
+
+5 min
+15 min
+30 min
+60 min+
+
+Experience
+
+Beginner
+Intermediate
+Advanced
+
+Constraints
+
+No gym
+No supplements
+Limited outdoor time
+Night shift
+Travel
+
+
+---
+
+25. Plan Engine
+
+Algorithm:
+
+User Goal
+     ↓
+Constraints
+     ↓
+Baseline
+     ↓
+Available Time
+     ↓
+Foundation Protocols
+     ↓
+Optional Protocols
+     ↓
+Schedule
+
+مثلاً:
+
+Goal: Focus
+
+Foundation
+✓ Sleep
+✓ Morning Light
+
+Core
+✓ Focus Session
+
+Optional
+○ Exercise
+○ NSDR
+
+
+---
+
+26. قانون مهم: بیشتر همیشه بهتر نیست
+
+اگر کاربر ۳۰ پروتکل انتخاب کرد:
+
+اپ باید بگوید:
+
+You selected 17 protocols.
+
+That's probably too much
+to sustain.
+
+Start with 3.
+
+و این با فلسفه خود کتاب هم همخوان است؛ منابع خلاصه‌شده تأکید می‌کنند که هدف تبدیل زندگی به مجموعه‌ای از عادت‌های بی‌پایان نیست. 
+
+
+---
+
+27. Protocol Detail
+
+هر پروتکل استاندارد:
+
+PROTOCOL
+
+Morning Light
+
+Sleep / Circadian
+
+────────────────
+
+WHY
+
+Short explanation
+
+────────────────
+
+WHEN
+
+Morning
+
+────────────────
+
+DURATION
+
+5–10 min
+
+────────────────
+
+HOW
+
+Step 1
+Step 2
+Step 3
+
+────────────────
+
+SCIENCE
+
+[ Learn more ]
+
+────────────────
+
+EVIDENCE
+
+[ View sources ]
+
+────────────────
+
+SAFETY
+
+[ Important ]
+
+[ START ]
+
+
+---
+
+28. Protocol صفحه را به 6 Tab تبدیل کنیم
+
+بالا:
+
+Overview
+Steps
+Science
+Evidence
+Tracking
+Notes
+
+
+---
+
+29. Science
+
+به جای دیوار متن:
+
+LIGHT
+ ↓
+RETINA
+ ↓
+SCN
+ ↓
+CIRCADIAN SYSTEM
+ ↓
+SLEEP / ALERTNESS
+
+کاربر روی هر node بزند.
+
+
+---
+
+30. Evidence
+
+EVIDENCE
+
+Evidence level
+
+●●●●○
+
+Human studies
+✓
+
+Controlled studies
+✓
+
+Mechanistic evidence
+✓
+
+Sources
+01
+02
+03
+
+این Evidence Level باید از methodology مشخص ساخته شود، نه توسط LLM.
+
+
+---
+
+31. Protocol Experiment Mode
+
+این ویژگی را حتماً اضافه می‌کنم.
+
+کاربر:
+
+TEST THIS PROTOCOL
+
+Duration:
+14 days
+
+Baseline:
+7 days
+
+Protocol:
+Morning Light
+
+بعد:
+
+Baseline
+████████
+
+Experiment
+██████████████
+
+و بعد:
+
+RESULT
+
+Sleep quality
++12%
+
+Energy
++7%
+
+Consistency
+92%
+
+با برچسب:
+
+> Personal observation — not proof of causation.
+
+
+
+
+---
+
+32. Change One Thing
+
+یک اصل خیلی مهم که در خلاصه رایگان Ketabcard هم آمده:
+
+> یک چیز را تغییر بده و نتیجه را مشاهده کن. 
+
+
+
+پس:
+
+EXPERIMENT
+
+You changed:
+
+Morning Light
+
+Keep other variables
+as stable as practical.
+
+[ START 14-DAY TEST ]
+
+این می‌تواند اپ را از یک tracker معمولی واقعاً متمایز کند.
+
+
+---
+
+33. Progress
+
+نه یک Health Score مسخره.
+
+بلکه:
+
+PROGRESS
+
+CONSISTENCY
+
+84%
+
+Sleep       82%
+Exercise    76%
+Stress      91%
+Nutrition   68%
+Focus       88%
+Light       94%
+Growth      61%
+
+
+---
+
+34. Biological Timeline
+
+Progress باید Timeline داشته باشد:
+
+MON
+✓ Morning Light
+✓ Focus
+✓ Walk
+
+TUE
+✓ Morning Light
+○ Focus
+✓ Exercise
+
+WED
+✓ Morning Light
+✓ Focus
+✓ Exercise
+
+
+---
+
+35. Weekly Review
+
+هر یکشنبه:
+
+WEEKLY REVIEW
+
+You completed
+
+31 protocols
+
+Consistency
+87%
+
+Best:
+Light
+
+Needs attention:
+Nutrition
+
+بعد:
+
+What changed?
+
+Sleep       +8%
+Energy      +5%
+Focus       +11%
+Stress      -7%
+
+و:
+
+Keep this plan?
+
+
+---
+
+36. Protocol Library
+
+صفحه:
+
+LIBRARY
+
+Search...
+
+────────────────
+
+SLEEP
+15 protocols
+
+EXERCISE
+5 protocols
+
+STRESS
+6 protocols
+
+NUTRITION
+6 protocols
+
+LIGHT
+...
+
+FOCUS
+...
+
+PERSONAL GROWTH
+...
+
+تعداد ۴۷ را از خلاصه Ketabcard به‌عنوان ساختار کتاب در نظر می‌گیریم؛ محتوای دقیق هر پروتکل را باید از نسخه‌ای که مجاز به استفاده از آن هستی وارد کنیم. 
+
+
+---
+
+37. Search فوق‌العاده مهم است
+
+مثلاً:
+
+"sleep"
+
+نتیجه:
+
+Morning Light
+Caffeine
+Temperature
+NSDR
+Screens
+Jet Lag
+
+یا:
+
+"stress right now"
+
+نتیجه:
+
+Physiological Sigh
+NSDR
+Micro Meditation
+
+
+---
+
+38. Smart Search
+
+Search باید intent را بفهمد.
+
+مثلاً:
+
+> «شب خوابم نمی‌بره»
+
+
+
+به:
+
+Sleep → Difficulty Falling Asleep
+
+برود.
+
+اما AI نباید خودش محتوای پزشکی جدید اختراع کند.
+
+
+---
+
+39. Collections
+
+COLLECTIONS
+
+Better Sleep
+────────────
+7 protocols
+
+Morning Routine
+────────────
+5 protocols
+
+Deep Focus
+────────────
+6 protocols
+
+Stress Reset
+────────────
+4 protocols
+
+Travel
+────────────
+5 protocols
+
+
+---
+
+40. Calendar
+
+DECEMBER
+
+M T W T F S S
+
+● ● ● ○ ● ● ●
+● ● ○ ● ● ● ●
+
+هر روز:
+
+3 / 5 protocols
+
+
+---
+
+41. Streak
+
+خیلی مینیمال:
+
+CONSISTENCY
+
+12 DAYS
+
+Current
+
+Longest
+21 days
+
+نه آتش و سکه و بازی‌سازی کودکانه.
+
+
+---
+
+42. Notification Engine
+
+Notificationها بر اساس Protocol:
+
+☀ Morning Light
+
+Your morning protocol
+is ready.
+
+نه:
+
+> BRO!!! YOU'RE LOSING YOUR STREAK!!!
+
+
+
+لحن:
+
+Scientific + Calm + Premium
+
+
+---
+
+43. Notification Intelligence
+
+اگر کاربر 5 روز پشت سر هم Protocol را انجام نداد:
+
+Your plan may be too demanding.
+
+Want to reduce it
+from 6 → 3 protocols?
+
+
+---
+
+44. Audio Architecture
+
+فعلاً:
+
+Audio = null
+
+اما Database از اول:
+
+Protocol
+ ├── text
+ ├── visual
+ ├── timer
+ ├── audio?
+ └── video?
+
+باشد.
+
+بعداً:
+
+▶ Guided Protocol
+
+اضافه می‌شود.
+
+
+---
+
+45. Audio نسخه آینده
+
+مثلاً Physiological Sigh:
+
+GUIDED
+
+00:23
+
+Visual
+●
+
+Audio
+▶
+
+[ Pause ]
+
+برای NSDR:
+
+10 min
+20 min
+30 min
+
+و Audio Asset جدا.
+
+
+---
+
+46. AI Coach
+
+AI را اینجا اضافه می‌کنیم:
+
+ASK PROTOCOL AI
+
+مثلاً:
+
+> چرا این پروتکل صبح است؟
+
+
+
+AI فقط از:
+
+Approved Content
++
+Book-derived Knowledge
++
+Verified References
+
+جواب بدهد.
+
+
+---
+
+47. AI باید Source-aware باشد
+
+هر پاسخ:
+
+Based on:
+
+Protocol X
+Reference Y
+
+و اگر چیزی در Knowledge Base نیست:
+
+> I don't have enough source material to answer that reliably.
+
+
+
+این فوق‌العاده مهم است.
+
+
+---
+
+48. AI نباید پزشک شود
+
+حتماً:
+
+AI COACH
+
+Educational guidance only.
+
+Not a diagnosis.
+Not medical advice.
+
+و برای موارد حساس:
+
+Consult a qualified professional.
+
+
+---
+
+49. Supplement System
+
+این بخش را جدا می‌کنم:
+
+FOUNDATION
+──────────
+Sleep
+Exercise
+Nutrition
+Light
+Stress
+
+TOOLS
+──────────
+Supplements
+Devices
+Advanced interventions
+
+و همیشه:
+
+Foundation First
+
+این با ساختار خلاصه‌های کتاب کاملاً هماهنگ است. 
+
+
+---
+
+50. Supplement UI
+
+نباید:
+
+BUY THIS NOW
+
+باشد.
+
+بلکه:
+
+SUPPLEMENT
+
+Evidence
+●●●○○
+
+Purpose
+...
+
+Considerations
+...
+
+Interactions
+...
+
+Talk to a professional
+
+
+---
+
+51. Safety System
+
+هر پروتکل یک Safety Level:
+
+LOW
+
+یا:
+
+CAUTION
+
+یا:
+
+PROFESSIONAL GUIDANCE
+
+مثلاً Cold Exposure:
+
+⚠ Safety
+
+Cold exposure can carry
+risks for some people.
+
+Read safety guidance
+before starting.
+
+
+---
+
+52. Red Flag Engine
+
+اگر کاربر مثلاً:
+
+- بیماری
+- دارو
+- pregnancy
+- cardiovascular condition
+- injury
+
+را وارد کند، بعضی Protocolها:
+
+REQUIRES REVIEW
+
+شوند.
+
+نه اینکه اپ خودش تشخیص پزشکی بدهد.
+
+
+---
+
+53. Profile
+
+PROFILE
+
+Goals
+Sleep
+Focus
+Performance
+
+Schedule
+06:45 wake
+
+Experience
+Intermediate
+
+Constraints
+No gym
+
+
+---
+
+54. Onboarding نهایی
+
+Screen 1
+
+YOUR BODY
+HAS A SYSTEM.
+
+Let's build yours.
+
+Screen 2
+
+What do you want to improve?
+
+Screen 3
+
+Sleep
+Focus
+Energy
+Performance
+Stress
+Learning
+
+Screen 4
+
+How much time do you have?
+
+Screen 5
+
+When do you wake?
+
+Screen 6
+
+When do you sleep?
+
+Screen 7
+
+How active are you?
+
+Screen 8
+
+Your plan is ready.
+
+
+---
+
+55. Home Navigation
+
+پایین:
+
+┌────────────────────────────────┐
+│ Home Library Plan Progress Me │
+└────────────────────────────────┘
+
+من ۵ tab می‌گذارم.
+
+
+---
+
+56. Me
+
+داخل:
+
+Me
+
+Profile
+Goals
+Settings
+Experiments
+Saved
+Data
+Privacy
+
+
+---
+
+57. Design Language
+
+طبق تصویری که ساختیم:
+
+Background
+
+#05070A
+
+Surface
+
+#0C1118
+
+Card
+
+#101822
+
+Border
+
+rgba(255,255,255,.08)
+
+Primary
+
+Electric Blue
+
+Secondary
+
+White
+
+Sleep
+
+Deep Blue
+
+Light
+
+Warm Gold
+
+Exercise
+
+Orange
+
+Stress
+
+Violet
+
+Nutrition
+
+Green
+
+Focus
+
+Cyan
+
+Growth
+
+Magenta
+
+
+---
+
+58. Buttons
+
+Primary:
+
+╭────────────────────────╮
+│      START PROTOCOL    │
+╰────────────────────────╯
+
+ارتفاع:
+
+52–56px
+
+Radius:
+
+16px
+
+نه pill خیلی گرد.
+
+
+---
+
+59. Cards
+
+20px radius
+18–20px padding
+1px subtle border
+very soft shadow
+
+
+---
+
+60. Typography
+
+English:
+
+Inter / SF Pro
+
+Persian:
+
+Vazirmatn
+
+عنوان:
+
+28–34px
+
+Section:
+
+18–22px
+
+Body:
+
+14–16px
+
+
+---
+
+61. Visual Identity
+
+نکته مهم:
+
+Brain را همه جا استفاده نکن.
+
+به جای آن:
+
+Sleep
+
+موج + moon
+
+Light
+
+Sun rays
+
+Stress
+
+Breathing circle
+
+Focus
+
+Converging particles
+
+Exercise
+
+Kinetic lines
+
+Nutrition
+
+Molecular / organic pattern
+
+Growth
+
+Branching neural paths
+
+این باعث می‌شود اپ حرفه‌ای‌تر از یک «اپ Huberman fan» به نظر برسد.
+
+
+---
+
+62. Motion Design
+
+وقتی Protocol شروع می‌شود:
+
+Idle
+ ↓
+Activate
+ ↓
+Focus
+ ↓
+Complete
+
+Transitions:
+
+250–450ms
+
+Timer:
+
+smooth
+
+Particle system:
+
+60fps
+
+ولی هیچ animation نباید usability را خراب کند.
+
+
+---
+
+63. Home Hero
+
+این قسمت از عکس قبلی را نگه می‌داریم ولی حرفه‌ای‌تر:
+
+GOOD MORNING
+
+06:47
+
+YOUR FIRST PROTOCOL
+
+MORNING LIGHT
+
+Start your biological day.
+
+10 min
+
+        [ START ]
+
+پس‌زمینه:
+
+یک نور طلایی بسیار ظریف که به تدریج حرکت کند.
+
+
+---
+
+64. Dynamic Background
+
+بر اساس زمان:
+
+Morning
+
+Gold / Blue
+
+Day
+
+Blue / Cyan
+
+Evening
+
+Orange / Violet
+
+Night
+
+Deep Blue / Black
+
+یعنی خود UI با ساعت روز تغییر کند.
+
+
+---
+
+65. Protocol Completion Animation
+
+وقتی تمام شد:
+
+100%
+
+      ●
+    ╱   ╲
+   ●     ●
+    ╲   ╱
+      ●
+
+PROTOCOL COMPLETE
+
+بعد:
+
++1 consistency
+
+نه سکه.
+
+
+---
+
+66. Progress Visualization
+
+برای هر Category:
+
+Sleep
+████████░░ 82%
+
+Light
+█████████░ 91%
+
+Focus
+███████░░░ 74%
+
+
+---
+
+67. Experiment Dashboard
+
+این می‌تواند یکی از Premium Features باشد:
+
+EXPERIMENTS
+
+Morning Light
+Day 12 / 14
+
+Sleep
++11%
+
+Energy
++7%
+
+Status
+ON TRACK
+
+
+---
+
+68. Data Architecture
+
+مدل اصلی:
+
+User
+Profile
+Goal
+Category
+Protocol
+ProtocolStep
+ProtocolEvidence
+Reference
+Schedule
+UserProtocol
+Completion
+Session
+CheckIn
+Experiment
+Metric
+JournalEntry
+Notification
+AudioAsset
+Collection
+Subscription
+
+
+---
+
+69. Protocol Schema
+
+Protocol
+├── id
+├── title
+├── category
+├── goal
+├── summary
+├── duration
+├── frequency
+├── timing
+├── difficulty
+├── steps[]
+├── evidence[]
+├── safety[]
+├── references[]
+├── visualAsset
+├── audioAsset?
+├── version
+└── publishedAt
+
+
+---
+
+70. Protocol Versioning
+
+حتماً:
+
+Protocol v1.0
+Protocol v1.1
+Protocol v2.0
+
+چون ممکن است source یا evidence تغییر کند.
+
+
+---
+
+71. CMS
+
+ادمین:
+
+Dashboard
+
+Protocols
+Categories
+Evidence
+References
+Collections
+Users
+Experiments
+Notifications
+AI Knowledge
+
+
+---
+
+72. Protocol Editor
+
+CREATE PROTOCOL
+
+Title
+Category
+Goal
+
+Duration
+Frequency
+Timing
+
+Steps
+
++ Add Step
+
+Evidence
+
++ Add Reference
+
+Safety
+
++ Add Warning
+
+Visual
+
+Audio
+
+Publish
+
+
+---
+
+73. Content Pipeline
+
+من این workflow را پیشنهاد می‌کنم:
+
+BOOK
+ ↓
+USER-OWNED SOURCE
+ ↓
+CONTENT EXTRACTION
+ ↓
+PROTOCOL STRUCTURING
+ ↓
+FACT CHECK
+ ↓
+REFERENCE MAPPING
+ ↓
+MEDICAL/SAFETY REVIEW
+ ↓
+CMS
+ ↓
+APP
+
+خلاصه‌های رایگان فقط برای ساختاردهی و cross-check باشند، نه منبع اصلی محتوای قابل انتشار.
+
+
+---
+
+74. چرا؟
+
+چون مثلاً Ketabcard می‌گوید ۴۷ پروتکل وجود دارد. 
+
+اما اگر ما تمام متن آن خلاصه یا کتاب را برداریم و داخل اپ بگذاریم، اپ عملاً تبدیل به یک بازنشر محتوای شخص ثالث می‌شود.
+
+بهتر است:
+
+Structure از Summary
+
+و
+
+Exact Content از نسخه‌ای که حق استفاده‌اش را داری
+
+بیاید.
+
+
+---
+
+75. نسخه V1 کامل
+
+من برای V1 این‌ها را کامل می‌کنم:
+
+Core
+
+- Onboarding
+- Profile
+- Goals
+- Library
+- Search
+- Categories
+- Protocol Detail
+- Protocol Execution
+- Timer
+- Completion
+- My Plan
+- Calendar
+- Progress
+- Check-ins
+- Experiments
+- Favorites
+- Collections
+- Notifications
+- Settings
+
+Content
+
+7 Categories
+
+47 Protocol Entities
+
+Science
+
+Evidence
+
+Safety
+
+References
+
+Engine
+
+Personalization
+
+Scheduling
+
+Consistency
+
+Experiment tracking
+
+Recommendation
+
+
+---
+
+76. چیزهایی که V1 نمی‌سازیم
+
+فعلاً:
+
+❌ Audio
+
+❌ Voice AI
+
+❌ Wearables
+
+❌ Apple Health
+
+❌ Google Health Connect
+
+❌ Smartwatch
+
+❌ Marketplace
+
+❌ Supplement store
+
+❌ Social network
+
+❌ Community
+
+این‌ها محصول را از هسته اصلی دور می‌کنند.
+
+
+---
+
+77. V2
+
+بعد:
+
+Health Connect
+Apple Health
+Wearables
+Sleep data
+HRV
+Resting HR
+Steps
+Exercise data
+
+
+---
+
+78. V3
+
+AI Coach
+Adaptive Plans
+Voice
+Audio Protocols
+NSDR library
+Guided sessions
+Smart experiments
+
+
+---
+
+79. V4
+
+اگر محصول واقعاً رشد کرد:
+
+Wearable data
+        ↓
+Personal model
+        ↓
+Protocol recommendation
+        ↓
+Experiment
+        ↓
+Outcome
+        ↓
+Adaptive plan
+
+یعنی:
+
+Personal Protocol Engine
+
+
+---
+
+80. تفاوت محصول با اپ‌های معمولی
+
+اپ معمولی:
+
+Habit
+✓
+Habit
+✓
+Habit
+✓
+
+اپ تو:
+
+Why?
+ ↓
+Protocol
+ ↓
+When?
+ ↓
+How?
+ ↓
+Do
+ ↓
+Measure
+ ↓
+Experiment
+ ↓
+Learn
+
+این خیلی ارزشمندتر است.
+
+
+---
+
+81. یک قابلیت خیلی مهم: «Why am I doing this?»
+
+هر Protocol یک دکمه:
+
+Why?
+
+مثلاً:
+
+WHY?
+
+This protocol targets:
+Circadian timing
+
+Primary goal:
+Sleep
+
+Expected role:
+...
+
+بعد:
+
+How?
+
+و:
+
+Evidence
+
+سه لایه:
+
+WHY
+HOW
+EVIDENCE
+
+این به نظرم باید امضای UX محصول باشد.
+
+
+---
+
+82. یک قابلیت مهم دیگر: «Today»
+
+کاربر اصلاً مجبور نیست کتاب را بشناسد.
+
+فقط:
+
+TODAY
+
+☀ 10 min
+🧠 25 min
+🚶 20 min
+🌙 30 min
+
+را می‌بیند.
+
+در نتیجه:
+
+کتاب تبدیل به سیستم اجرایی می‌شود.
+
+
+---
+
+83. صفحه Protocol باید این ترتیب را داشته باشد
+
+TITLE
+
+GOAL
+
+WHY
+
+WHEN
+
+TIME
+
+HOW
+
+[ START ]
+
+SCIENCE
+
+EVIDENCE
+
+SAFETY
+
+REFERENCES
+
+TRACK
+
+نه اینکه اول ۵ صفحه متن علمی نمایش دهد.
+
+
+---
+
+84. مهم‌ترین اصل UX
+
+هر Protocol باید حداکثر در:
+
+10–15 ثانیه
+
+قابل شروع باشد.
+
+یعنی:
+
+Open
+ ↓
+Understand
+ ↓
+Start
+
+نه:
+
+Open
+ ↓
+Read
+ ↓
+Scroll
+ ↓
+Read
+ ↓
+Scroll
+ ↓
+Read
+ ↓
+Find button
+
+
+---
+
+85. ساختار نهایی Navigation
+
+PROTOCOLS
+                      │
+       ┌──────────────┼──────────────┐
+       │              │              │
+      HOME         LIBRARY          PLAN
+       │              │              │
+       │        ┌─────┴─────┐        │
+       │      Search     Category    │
+       │              │              │
+       └──────────┬───┴──────────────┘
+                  │
+              PROTOCOL
+                  │
+        ┌─────────┼─────────┐
+        │         │         │
+       WHY       HOW     EVIDENCE
+                  │
+                START
+                  │
+              SESSION
+                  │
+              COMPLETE
+                  │
+               TRACK
+                  │
+               PROGRESS
+                  │
+              EXPERIMENT
+
+
+---
+
+86. کل اپ از نظر تعداد Screen
+
+Core
+
+1. Splash
+2. Welcome
+3. Goal Selection
+4. Baseline
+5. Schedule
+6. Plan Generated
+7. Home
+8. Library
+9. Search
+10. Category
+11. Protocol Detail
+12. Science
+13. Evidence
+14. Safety
+15. Protocol Execution
+16. Timer
+17. Completion
+18. My Plan
+19. Calendar
+20. Progress
+21. Weekly Review
+22. Experiment
+23. Experiment Detail
+24. Check-in
+25. Collections
+26. Favorites
+27. Profile
+28. Notifications
+29. Settings
+
+حدود:
+
+29 Screen اصلی
+
+و تعداد زیادی Modal/Bottom Sheet.
+
+
+---
+
+87. Bottom Sheets
+
+مثلاً:
+
+Add Protocol
+
+Change Schedule
+
+Why this protocol?
+
+Evidence
+
+Safety
+
+Log completion
+
+Rate session
+
+
+---
+
+88. نسخه‌ای که من واقعاً می‌ساختم
+
+اگر خودم قرار بود این پروژه را از صفر بسازم:
+
+Phase 1
+
+Design System
+
+- colors
+- typography
+- icons
+- cards
+- buttons
+- animation
+- navigation
+
+Phase 2
+
+Content Engine
+
+7 categories
+
+47 protocol records
+
+Evidence schema
+
+Safety schema
+
+Phase 3
+
+Core App
+
+Home
+
+Library
+
+Protocol
+
+Execution
+
+Plan
+
+Progress
+
+Phase 4
+
+Personalization
+
+Goals
+
+Baseline
+
+Plan engine
+
+Recommendations
+
+Phase 5
+
+Experiments
+
+Baseline
+
+14-day experiment
+
+Metrics
+
+Review
+
+Phase 6
+
+Polish
+
+Animations
+
+Neural visuals
+
+Dynamic day/night
+
+Performance
+
+Offline
+
+Phase 7
+
+Audio-ready
+
+بدون اینکه فعلاً Audio تولید کنیم.
+
+
+---
+
+89. چیزی که الان پیدا کردم و می‌توانیم استفاده کنیم
+
+برای ساخت Content Map حداقل این منابع رایگان وجود دارند:
+
+- Ketabcard — خلاصه رایگان، ساختار ۷ فصل و اشاره به ۴۷ پروتکل. 
+- FlashFeed — خلاصه رایگان به شکل ۳۵۳ کارت و ۸ درس، که موضوعات هر هفت بخش را تا حد خوبی پوشش می‌دهد. 
+- InstaPage — خلاصه فصل‌به‌فصل رایگان؛ بخش‌های Sleep، Exercise، Stress و Nutrition جزئیات بیشتری دارد. 
+- Littler Books — خلاصه دیگری با جزئیات قابل استفاده برای استخراج ساختار پروتکل‌ها. 
+- و مهم‌تر از همه، Huberman Lab ساختار رسمی هفت‌گانه کتاب را تأیید می‌کند. 
+
+
+---
+
+90. نتیجه نهایی
+
+بنابراین من نسخه کامل محصول را این‌طور تعریف می‌کنم:
+
+PROTOCOL OS
+
+PROTOCOL OS
+
+             ┌───────────────┐
+             │     TODAY     │
+             └───────┬───────┘
+                     │
+        ┌────────────┼────────────┐
+        ↓            ↓            ↓
+      SLEEP       MOVEMENT      FOCUS
+        ↓            ↓            ↓
+      LIGHT       TRAINING     LEARNING
+        └────────────┼────────────┘
+                     ↓
+                  STRESS
+                     ↓
+                NUTRITION
+                     ↓
+               PERSONAL GROWTH
+                     ↓
+                  TRACKING
+                     ↓
+                EXPERIMENTS
+                     ↓
+                 PROGRESS
+                     ↓
+               ADAPTATION
+
+و Audio اصلاً مانع ساخت نسخه اول نیست. از همان ابتدا architecture را Audio-ready می‌گذاریم، ولی V1 کاملاً با text + visual + timer + guided interaction کار می‌کند.
+
+یک نکته خیلی مهم
+
+من الان می‌توانم یک قدم دیگر هم جلو بروم و این را از «Product Plan» تبدیل کنم به سند اجرایی واقعی برای ساخت اپ: یعنی برای هر ۴۷ Protocol یک رکورد دقیق طراحی کنیم، مشخص کنیم در کدام Category است، هدفش چیست، چه نوع UI می‌خواهد، Timer دارد یا نه، چه Metricی باید Track شود، چه Safety Warningی دارد، چه نوع Evidence دارد، چه Notificationهایی لازم دارد و دقیقاً در Home/Plan چطور نمایش داده شود.
+
+برای محتوای دقیق آن ۴۷ مورد، بهترین کار این است که خود کتابی که گفتی داری را هم در اختیارم بگذاری؛ آن‌وقت می‌توانم آن را با همین خلاصه‌های رایگان تطبیق بدهم و یک Content Specification کامل و منبع‌محور بسازم، بدون اینکه مجبور شویم متن کتاب را کورکورانه از منابع غیررسمی بازسازی کنیم.
