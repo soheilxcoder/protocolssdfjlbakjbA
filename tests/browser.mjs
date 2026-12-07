@@ -45,12 +45,11 @@ for(const id of ['sleep-1','sleep-2','sleep-3','sleep-4','sleep-5','sleep-6','sl
   assert.ok((await thumb.evaluate(el=>getComputedStyle(el).backgroundImage)).includes(`/protocols/${id}.jpg`),`${id} has a dedicated library image`);
   assert.equal(await thumb.locator('svg').count(),0,`${id} should not have a moon icon over its photograph`);
 }
-for(const id of ['better-sleep','morning-routine','deep-focus']){
+for(const id of ['better-sleep','morning-routine','deep-focus','stress-reset','travel','foundation']){
   const card=page.locator(`#collectionRow [data-collection="${id}"]`);
   assert.ok((await card.evaluate(el=>getComputedStyle(el).backgroundImage)).includes(`/collections/${id}.jpg`),`${id} has its own cover`);
   await card.click();assert.ok(await page.locator('#sheetRoot .proto-row').count()>0,`${id} opens its protocols`);await page.keyboard.press('Escape');
 }
-assert.match(await page.locator('#collectionRow [data-collection="stress-reset"]').evaluate(el=>getComputedStyle(el).backgroundImage),/a09-stress.jpg/,'remaining collections keep their temporary artwork');
 await page.locator('#libSearch').fill('morning sunlight');assert.equal(await page.locator('#libList [data-open]').first().getAttribute('data-open'),'sleep-1');
 await page.locator('#libSearch').fill('');await page.locator('.library-filters summary').click();await page.locator('#libDiff').selectOption('Beginner');assert.ok(await page.locator('#libList [data-open]').count()<47);await page.locator('#libDiff').selectOption('');
 await page.locator('#libNoEquip').click();assert.equal(await page.locator('#libNoEquip').getAttribute('aria-pressed'),'true');await page.locator('#libNoEquip').click();await page.locator('.library-filters summary').click();
@@ -102,7 +101,7 @@ await page.locator('[data-tab=home]').click();await check('home');assert.equal(a
 for(let i=0;i<await page.locator('#todayList .today-item').count();i++) assert.equal(await noOverlap(`#todayList .today-item:nth-child(${i+1})`),true,'light mode controls should not overlap');
 const lightCard=await page.locator('#dayRingCard').evaluate(el=>getComputedStyle(el).backgroundImage);assert.match(lightCard,/a05-daily-hero/,'rhythm card artwork must remain visible in light mode');
 await page.locator('[data-tab=library]').click();await check('library');
-for(const id of ['better-sleep','morning-routine','deep-focus']) assert.ok((await page.locator(`#collectionRow [data-collection="${id}"]`).evaluate(el=>getComputedStyle(el).backgroundImage)).includes(`/collections/${id}.jpg`),`${id} cover in light theme`);
+for(const id of ['better-sleep','morning-routine','deep-focus','stress-reset','travel','foundation']) assert.ok((await page.locator(`#collectionRow [data-collection="${id}"]`).evaluate(el=>getComputedStyle(el).backgroundImage)).includes(`/collections/${id}.jpg`),`${id} cover in light theme`);
 await page.locator('[data-tab=community]').click();await check('community');
 const communityText=await page.locator('.community-notice p').evaluate(el=>getComputedStyle(el).color);assert.equal(communityText,'rgb(73, 101, 127)','community notice must remain legible in light mode');
 await page.locator('[data-tab=me]').click();await check('me');
@@ -120,7 +119,7 @@ await welcome.goto(base,{waitUntil:'domcontentloaded'});await welcome.waitForTim
 for(let step=0;step<5;step++) await welcome.locator('.ob-step.active .ob-next').click();
 await welcome.locator('#obFinish').click();await welcome.locator('#view-home.active').waitFor();
 await welcome.evaluate(()=>Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(new Error('service worker not ready')),10000))]));
-for(const image of ['a15-premium.jpg','a16-all-protocols.jpg','a17-collections.jpg','a18-experiments.jpg','protocols/sleep-14.jpg','protocols/ex-1.jpg','protocols/stress-1.jpg','protocols/stress-2.jpg','protocols/nut-2.jpg','protocols/nut-6.jpg','protocols/light-1.jpg','protocols/focus-1.jpg','protocols/focus-4.jpg','protocols/growth-4.jpg','collections/better-sleep.jpg','collections/morning-routine.jpg','collections/deep-focus.jpg']){const cached=await welcome.evaluate(async image=>!!(await caches.match(`./assets/art/${image}`)),image);assert.equal(cached,true,`offline artwork cache: ${image}`);}
+for(const image of ['a15-premium.jpg','a16-all-protocols.jpg','a17-collections.jpg','a18-experiments.jpg','protocols/sleep-14.jpg','protocols/ex-1.jpg','protocols/stress-1.jpg','protocols/stress-2.jpg','protocols/nut-2.jpg','protocols/nut-6.jpg','protocols/light-1.jpg','protocols/focus-1.jpg','protocols/focus-4.jpg','protocols/growth-4.jpg','collections/better-sleep.jpg','collections/morning-routine.jpg','collections/deep-focus.jpg','collections/stress-reset.jpg','collections/travel.jpg','collections/foundation.jpg']){const cached=await welcome.evaluate(async image=>!!(await caches.match(`./assets/art/${image}`)),image);assert.equal(cached,true,`offline artwork cache: ${image}`);}
 await onboarding.setOffline(true);await welcome.reload({waitUntil:'domcontentloaded'});await welcome.waitForTimeout(2200);await welcome.locator('#view-home.active').waitFor();
-for(const image of ['protocols/growth-4.jpg','collections/deep-focus.jpg']){const ok=await welcome.evaluate(async image=>{const r=await fetch(`./assets/art/${image}`);return r.ok && (await r.blob()).size>0;},image);assert.equal(ok,true,`offline image fetch: ${image}`);}
+for(const image of ['protocols/growth-4.jpg','collections/deep-focus.jpg','collections/stress-reset.jpg','collections/travel.jpg','collections/foundation.jpg']){const ok=await welcome.evaluate(async image=>{const r=await fetch(`./assets/art/${image}`);return r.ok && (await r.blob()).size>0;},image);assert.equal(ok,true,`offline image fetch: ${image}`);}
 await browser.close();console.log('PASS: Chromium onboarding, navigation, timer, check-in, CMS, sheet escape, gallery, responsive layout, light theme, Persian and offline reload');

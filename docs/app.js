@@ -135,7 +135,7 @@ const catColor = id => CATEGORIES.find(c=>c.id===id)?.color || '#168BFF';
 const CAT_ART = {sleep:'a07-sleep.jpg', exercise:'a08-exercise.jpg', stress:'a09-stress.jpg', nutrition:'a10-nutrition.jpg', light:'a11-light.jpg', focus:'a12-focus.jpg', growth:'a13-growth.jpg'};
 // Dedicated artwork is added incrementally; a category thumbnail remains the fallback.
 const PROTOCOL_ART = Object.fromEntries(['sleep-1','sleep-2','sleep-3','sleep-4','sleep-5','sleep-6','sleep-7','sleep-8','sleep-9','sleep-10','sleep-11','sleep-12','sleep-13','sleep-14','sleep-15','ex-1','ex-2','ex-3','ex-4','stress-1','stress-2','stress-3','stress-4','stress-5','stress-6','nut-1','nut-2','nut-3','nut-4','nut-5','nut-6','nut-7','light-1','light-2','light-3','light-4','light-5','focus-1','focus-2','focus-3','focus-4','focus-5','focus-6','growth-1','growth-2','growth-3','growth-4'].map(id=>[id,`assets/art/protocols/${id}.jpg`]));
-const COLLECTION_ART = Object.fromEntries(['better-sleep','morning-routine','deep-focus'].map(id=>[id,`assets/art/collections/${id}.jpg`]));
+const COLLECTION_ART = Object.fromEntries(['better-sleep','morning-routine','deep-focus','stress-reset','travel','foundation'].map(id=>[id,`assets/art/collections/${id}.jpg`]));
 const thumbStyle = p => PROTOCOL_ART[p.id]
   ? `background:url('${PROTOCOL_ART[p.id]}') center / cover no-repeat,${catColor(p.cat)}`
   : CAT_ART[p.cat]

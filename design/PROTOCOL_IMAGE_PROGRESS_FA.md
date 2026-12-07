@@ -12,7 +12,9 @@
 
 **نوبت ۵:** ۷ تصویر پروتکل focus-4 تا focus-6 و growth-1 تا growth-4 و ۳ تصویر مجموعه Better Sleep، Morning Routine و Deep Focus. مجموع: ۴۷ از ۴۷ پروتکل و ۳ از ۶ مجموعه.
 
-**باقی‌مانده: ۳ مجموعه = ۳ تصویر، یک نوبت دیگر.** سه مجموعهٔ باقی‌مانده فعلاً تصویر دستهٔ موقت دارند.
+**نوبت ۶:** سه تصویر مجموعهٔ Stress Reset، Travel & Jet Lag و 21-Day Foundation ساخته شدند.
+
+**تکمیل: ۴۷ از ۴۷ پروتکل و ۶ از ۶ مجموعه تصویر اختصاصی دارند؛ تصویری باقی نمانده است.**
 
 ## پروتکل‌ها
 
@@ -58,25 +60,23 @@
 | focus-1 | Alertness → Focus | [ساخته‌شده](../docs/assets/art/protocols/focus-1.jpg) |
 | focus-2 | Mental Contrasting (WOOP) | [ساخته‌شده](../docs/assets/art/protocols/focus-2.jpg) |
 | focus-3 | Embrace Errors | [ساخته‌شده](../docs/assets/art/protocols/focus-3.jpg) |
-| focus-4 | Sleep After Learning | باقی‌مانده |
-| focus-5 | Micro-Rests | باقی‌مانده |
-| focus-6 | Mental Rehearsal | باقی‌مانده |
-| growth-1 | Present-Tethered Awareness | باقی‌مانده |
-| growth-2 | Design Your Best Life (Hollis) | باقی‌مانده |
-| growth-3 | Expressive Writing | باقی‌مانده |
-| growth-4 | Reframing Loss & Grief | باقی‌مانده |
+| focus-4 | Sleep After Learning | [ساخته‌شده](../docs/assets/art/protocols/focus-4.jpg) |
+| focus-5 | Micro-Rests | [ساخته‌شده](../docs/assets/art/protocols/focus-5.jpg) |
+| focus-6 | Mental Rehearsal | [ساخته‌شده](../docs/assets/art/protocols/focus-6.jpg) |
+| growth-1 | Present-Tethered Awareness | [ساخته‌شده](../docs/assets/art/protocols/growth-1.jpg) |
+| growth-2 | Design Your Best Life (Hollis) | [ساخته‌شده](../docs/assets/art/protocols/growth-2.jpg) |
+| growth-3 | Expressive Writing | [ساخته‌شده](../docs/assets/art/protocols/growth-3.jpg) |
+| growth-4 | Reframing Loss & Grief | [ساخته‌شده](../docs/assets/art/protocols/growth-4.jpg) |
 
 ## مجموعه‌ها
 
 | شناسه | مجموعه | وضعیت تصویر اختصاصی |
 |---|---|---|
-| better-sleep | Better Sleep | باقی‌مانده |
-| morning-routine | Morning Routine | باقی‌مانده |
-| deep-focus | Deep Focus | باقی‌مانده |
-| stress-reset | Stress Reset | باقی‌مانده |
-| travel | Travel & Jet Lag | باقی‌مانده |
-| foundation | 21-Day Foundation | باقی‌مانده |
+| better-sleep | Better Sleep | [ساخته‌شده](../docs/assets/art/collections/better-sleep.jpg) |
+| morning-routine | Morning Routine | [ساخته‌شده](../docs/assets/art/collections/morning-routine.jpg) |
+| deep-focus | Deep Focus | [ساخته‌شده](../docs/assets/art/collections/deep-focus.jpg) |
+| stress-reset | Stress Reset | [ساخته‌شده](../docs/assets/art/collections/stress-reset.jpg) |
+| travel | Travel & Jet Lag | [ساخته‌شده](../docs/assets/art/collections/travel.jpg) |
+| foundation | 21-Day Foundation | [ساخته‌شده](../docs/assets/art/collections/foundation.jpg) |
 
-تصاویر ساخته‌شده در Home، Library، Plan، انتخابگرها، تایم‌لاین، جزئیات و اجرای پروتکل به‌کار می‌روند؛ تا ساخته شدن تصویر اختصاصی، بقیه از تصویر دسته استفاده می‌کنند. راهنمای تنفس جلسهٔ stress-1 حفظ شده است. تصاویر صرفاً تزیینی‌اند، نه توصیه پزشکی یا محتوای کتاب.
-
-نوبت بعد: سه مجموعهٔ باقی‌مانده Stress Reset، Travel & Jet Lag و 21-Day Foundation (۳ تصویر).
+تصاویر پروتکل‌ها در Home، Library، Plan، انتخابگرها، تایم‌لاین، جزئیات و اجرای پروتکل به‌کار می‌روند و هر مجموعه تصویر اختصاصی خود را در کتابخانه دارد. راهنمای تنفس جلسهٔ stress-1 حفظ شده است. تصاویر صرفاً تزیینی‌اند، نه توصیه پزشکی یا محتوای کتاب.
