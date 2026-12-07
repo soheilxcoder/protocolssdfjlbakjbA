@@ -486,7 +486,6 @@ function openProtocol(pid){
     <div class="pd-body">
       <p class="pd-cat" style="color:${c.color}">${c.num} · ${esc(c.name.toUpperCase())} · PROTOCOL ${p.n}</p>
       <h2 class="pd-title">${esc(p.title)}</h2>
-      <p class="muted" style="font-size:13.5px">In the book: “${esc(p.book)}”</p>
       <p class="pd-summary" style="margin-top:10px">${esc(p.summary)}</p>
       <div class="pd-meta">
         <span class="meta-chip">${icon('clock')} ${p.dur}</span>
@@ -519,8 +518,6 @@ function openProtocol(pid){
         ${p.ev === 0 ? `<p><b>Not independently reviewed.</b> This summary has been checked against the book, but the book’s cited studies and broader clinical claims have not yet been independently evaluated.</p>` : `<p><b>${esc(p.evl)}</b> · Editorial estimate ${p.ev}/5; not an independent evidence assessment.</p>
         <div class="ev-dots">${[1,2,3,4,5].map(i=>`<span class="${i<=p.ev?'on':''}"></span>`).join('')}</div>
         <p class="muted small-text">Study types and strength of evidence have not been independently verified.</p>`}
-        <h4 style="margin-top:20px">REFERENCES</h4>
-        ${p.refs.map((r,i)=>`<div class="ref-item"><b>[${i+1}]</b><span>${esc(r)}</span></div>`).join('')}
       </section>
       <section class="pd-sec" id="pdSafety"><div class="safety-box"><h4>SAFETY / CONSIDERATIONS</h4><p>${esc(p.safety)}</p></div>
       <p style="margin-top:12px;font-size:13px">Educational information only — not medical advice. Consult a qualified healthcare professional when appropriate.</p></section>
@@ -563,7 +560,7 @@ function openProtocol(pid){
         const ab = $('#sciActivate'); if(ab) ab.onclick = ()=>{ $('#premiumBtn')?.click(); };
         return;
       }
-      box.textContent = 'Sources: ' + p.refs.join(' · ');
+      box.textContent = '';
       return;
     }
     if(sciLevel==='simple'){ box.textContent = SIMPLE_SCI[sciNode.toLowerCase()] || p.summary; return; }
@@ -1344,7 +1341,7 @@ function openAskAI(){
       <b>Why:</b> ${esc(p.why)}<br><br>
       <b>How:</b> ${p.steps.slice(0,2).map((st,i)=>`${i+1}. ${esc(st[0])}`).join(' · ')}${p.steps.length>2?' …':''}<br>
       ${sensitive?`<br><b>Safety:</b> ${esc(p.safety)}<br>`:''}
-      <br><b>Based on:</b> Protocol “${esc(p.title)}” · ${esc(p.refs[0])}${hit.others.length?`<br>Also relevant: ${hit.others.map(x=>esc(x.title)).join(', ')}`:''}
+      <br><b>Based on:</b> Protocol “${esc(p.title)}” ${hit.others.length?`<br>Also relevant: ${hit.others.map(x=>esc(x.title)).join(', ')}`:''}
       <br><br><small>Educational guidance only — not medical advice, not a diagnosis. For personal decisions, consult a qualified professional.</small>
     </div>`;
   };
