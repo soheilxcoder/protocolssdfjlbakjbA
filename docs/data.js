@@ -399,7 +399,7 @@ const PROTOCOLS = [
   refs:["Huberman, Protocols — Focus Protocol 5; PDF pages 461–463; primary studies not independently reviewed"] },
 { id:"focus-6", n:6, cat:"focus", title:"Mental Rehearsal", book:"Increase Retention of New Skills and Information with Mental Rehearsal",
   goal:"Retain by recalling", summary:"Book protocol: after a learning bout, spend 1–5 minutes testing yourself. Recall without looking, then check gaps. For physical skills, rehearse the steps in your mind.",
-  why:"The book cites a 2006 study (Roediger & Karpicke) in which reflection and self-testing beat repeated reading for retention. The book's wider claims are not independently verified here.",
+  why:"The book cites a 2006 study (Roediger & Karpicke) in which reflection and self-testing beat repeated reading for retention. The book's wider claims are not independently verified here. Checked against the original paper (Roediger & Karpicke, Psychological Science, 2006): repeated studying beat testing on a 5-minute test, but testing beat studying on tests 2 days and 1 week later; the effect is about delayed retention, and the study used short prose passages.",
   steps:[["Recall without looking","Close the material and write or say what you remember.","3","Struggling to recall is the practice."],
    ["Mental walkthrough","For physical skills, rehearse the steps in your mind, in first person.","3","Use it alongside real practice."],
    ["Check and log gaps","Compare with the source and note what you missed.","2","Feedback closes the loop."]],
