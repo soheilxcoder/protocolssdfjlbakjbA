@@ -1,5 +1,5 @@
 /* Protocols OS — offline cache (app shell) */
-const CACHE = 'protocols-os-v16';
+const CACHE = 'protocols-os-v17';
 const ASSETS = ['./', './index.html', './styles.css', './data.js', './app.js', './icon.svg', './manifest.webmanifest',
   './assets/art/a01-neural-ambient.jpg', './assets/art/a02-neural-brain.jpg', './assets/art/a03-focus-introduction.jpg',
   './assets/art/a04-sunrise-quote.jpg', './assets/art/a05-daily-hero.jpg', './assets/art/a06-session-sunrise.jpg',
@@ -10,7 +10,9 @@ const ASSETS = ['./', './index.html', './styles.css', './data.js', './app.js', '
   './assets/art/protocols/sleep-1.jpg', './assets/art/protocols/sleep-2.jpg', './assets/art/protocols/sleep-3.jpg', './assets/art/protocols/sleep-4.jpg', './assets/art/protocols/sleep-5.jpg', './assets/art/protocols/sleep-6.jpg', './assets/art/protocols/sleep-7.jpg', './assets/art/protocols/sleep-8.jpg', './assets/art/protocols/sleep-9.jpg', './assets/art/protocols/sleep-11.jpg',
   './assets/art/protocols/sleep-10.jpg', './assets/art/protocols/sleep-12.jpg', './assets/art/protocols/sleep-13.jpg', './assets/art/protocols/sleep-14.jpg', './assets/art/protocols/sleep-15.jpg', './assets/art/protocols/ex-1.jpg', './assets/art/protocols/ex-2.jpg', './assets/art/protocols/ex-3.jpg', './assets/art/protocols/ex-4.jpg', './assets/art/protocols/stress-1.jpg',
   './assets/art/protocols/stress-2.jpg', './assets/art/protocols/stress-3.jpg', './assets/art/protocols/stress-4.jpg', './assets/art/protocols/stress-5.jpg', './assets/art/protocols/stress-6.jpg', './assets/art/protocols/nut-1.jpg', './assets/art/protocols/nut-2.jpg', './assets/art/protocols/nut-3.jpg', './assets/art/protocols/nut-4.jpg', './assets/art/protocols/nut-5.jpg',
-  './assets/art/protocols/nut-6.jpg', './assets/art/protocols/nut-7.jpg', './assets/art/protocols/light-1.jpg', './assets/art/protocols/light-2.jpg', './assets/art/protocols/light-3.jpg', './assets/art/protocols/light-4.jpg', './assets/art/protocols/light-5.jpg', './assets/art/protocols/focus-1.jpg', './assets/art/protocols/focus-2.jpg', './assets/art/protocols/focus-3.jpg'];
+  './assets/art/protocols/nut-6.jpg', './assets/art/protocols/nut-7.jpg', './assets/art/protocols/light-1.jpg', './assets/art/protocols/light-2.jpg', './assets/art/protocols/light-3.jpg', './assets/art/protocols/light-4.jpg', './assets/art/protocols/light-5.jpg', './assets/art/protocols/focus-1.jpg', './assets/art/protocols/focus-2.jpg', './assets/art/protocols/focus-3.jpg',
+  './assets/art/protocols/focus-4.jpg', './assets/art/protocols/focus-5.jpg', './assets/art/protocols/focus-6.jpg', './assets/art/protocols/growth-1.jpg', './assets/art/protocols/growth-2.jpg', './assets/art/protocols/growth-3.jpg', './assets/art/protocols/growth-4.jpg',
+  './assets/art/collections/better-sleep.jpg', './assets/art/collections/morning-routine.jpg', './assets/art/collections/deep-focus.jpg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
