@@ -52,4 +52,15 @@
 
 ## وضعیت بررسی نسخهٔ کتاب
 
-صفحات ۱ تا ۳۳۷ فایل PDF خوانده شده و همهٔ پروتکل‌های خواب، ورزش، کنترل استرس و تغذیه در اپ با آن بازبینی اولیه شده‌اند. ارجاعات مقالات و ادعاهای علمی هنوز مستقلاً ارزیابی نشده‌اند؛ برای محدوده و برنامهٔ ادامه، `BOOK_READING_PROGRESS_FA.md` و `APP_BOOK_ALIGNMENT_PLAN_FA.md` را ببینید. فایل PDF در سایت منتشر نمی‌شود.
+صفحات ۱ تا ۳۸۷ فایل PDF خوانده شده و همهٔ پروتکل‌های خواب، ورزش، کنترل استرس، تغذیه و نور در اپ با آن بازبینی اولیه شده‌اند. ارجاعات مقالات و ادعاهای علمی هنوز مستقلاً ارزیابی نشده‌اند؛ برای محدوده و برنامهٔ ادامه، `BOOK_READING_PROGRESS_FA.md` و `APP_BOOK_ALIGNMENT_PLAN_FA.md` را ببینید. فایل PDF در سایت منتشر نمی‌شود.
+
+
+## منابع مستقل محدود برای ایمنی نور
+
+- American Academy of Dermatology، ویتامین D و محافظت در برابر UV: https://www.aad.org/media/stats-vitamin-d — به‌جای تجویز UV، غذا و در صورت نیاز مکمل و محافظت از پوست مطرح است.
+- NHS، اختلال عاطفی فصلی: https://www.nhs.uk/mental-health/conditions/seasonal-affective-disorder-sad/ — احتیاط در بیماری چشم و داروهای حساس‌کننده به نور، و عدم قطعیت شواهد اثر نوردرمانی.
+- Mayo Clinic، انتخاب جعبه نور: https://www.mayoclinic.org/diseases-conditions/seasonal-affective-disorder/in-depth/seasonal-affective-disorder-treatment/art-20048298 — مشورت تخصصی و احتمال تحریک مانیا در اختلال دوقطبی.
+- FDA، سند Valeda: https://www.accessdata.fda.gov/cdrh_docs/reviews/DEN230083.pdf — یک دستگاه نسخه‌ای برای گروه و بیماری مشخص با احتیاط‌های خاص، نه تأیید کلی تاباندن نور به چشم یا دستگاه‌های خانگی.
+- FDA، خطرات برخی فناوری‌های نوری در کاربرد شکل‌دهی بدن: https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/non-invasive-body-contouring-technologies — هشدارهای وابسته به دستگاه دربارهٔ چشم و سوختگی.
+
+این منابع فقط برای بررسی محدود ایمنی انتخاب شدند؛ مطالعات و ادعاهای فصل نور و کتاب به‌طور نظام‌مند ارزیابی نشده‌اند.

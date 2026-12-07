@@ -479,7 +479,7 @@ function openProtocol(pid){
   $('#pdCrumb').textContent = c.name;
   $('#pdSave').innerHTML = `<span style="color:${isFav?'#FFC24B':'inherit'};display:flex">${icon('bookmark')}</span>`;
   $('#pdShare').innerHTML = icon('share');
-  const safetyLevel = (pid==='stress-2'||SUPPLEMENT_IDS.includes(pid)||pid==='sleep-10') ? 'PROFESSIONAL GUIDANCE' : (['ex-2','ex-3','sleep-1','sleep-2','sleep-3','sleep-5','sleep-6','sleep-7','sleep-8','sleep-11','sleep-12','sleep-13','sleep-14','sleep-15','ex-1','ex-4','stress-1','stress-3','stress-4','stress-5','nut-1','nut-2','nut-3','nut-4','nut-5','nut-6','nut-7'].includes(pid) ? 'CAUTION' : 'LOW');
+  const safetyLevel = (pid==='stress-2'||pid==='light-5'||SUPPLEMENT_IDS.includes(pid)||pid==='sleep-10') ? 'PROFESSIONAL GUIDANCE' : (['ex-2','ex-3','sleep-1','sleep-2','sleep-3','sleep-5','sleep-6','sleep-7','sleep-8','sleep-11','sleep-12','sleep-13','sleep-14','sleep-15','ex-1','ex-4','stress-1','stress-3','stress-4','stress-5','nut-1','nut-2','nut-3','nut-4','nut-5','nut-6','nut-7','light-1','light-2','light-3','light-4'].includes(pid) ? 'CAUTION' : 'LOW');
   const alternatives = PROTOCOLS.filter(x=>x.cat===p.cat && x.id!==pid).sort((a,b)=>b.ev-a.ev).slice(0,3);
   $('#pdContent').innerHTML = `
     <div class="pd-hero grad-${p.cat}${['sleep-1','light-1'].includes(p.id)?' art-morning':''}"${PROTOCOL_ART[p.id]?` style="background:linear-gradient(180deg,rgba(5,7,10,.04),rgba(5,7,10,.4)),url('${PROTOCOL_ART[p.id]}') center / cover no-repeat"`:""}>${PROTOCOL_ART[p.id]?'':`<span class="pdh-icon">${icon(['sleep-1','light-1'].includes(p.id)?'sun':c.icon)}</span>`}</div>
@@ -516,7 +516,7 @@ function openProtocol(pid){
         <div class="sci-detail" id="sciDetail">${esc(SCI_DETAIL[p.sci[0].toLowerCase()] || `${p.sci[0]} starts the pathway this protocol uses. ${p.why}`)}</div>
       </section>
       <section class="pd-sec" id="pdEvidence"><h4>EVIDENCE</h4>
-        ${p.ev === 0 ? `<p><b>Not independently reviewed.</b> This summary has been checked against the book, but its cited studies and clinical claims have not yet been evaluated.</p>` : `<p><b>${esc(p.evl)}</b> · Editorial estimate ${p.ev}/5; not an independent evidence assessment.</p>
+        ${p.ev === 0 ? `<p><b>Not independently reviewed.</b> This summary has been checked against the book, but the book’s cited studies and broader clinical claims have not yet been independently evaluated.</p>` : `<p><b>${esc(p.evl)}</b> · Editorial estimate ${p.ev}/5; not an independent evidence assessment.</p>
         <div class="ev-dots">${[1,2,3,4,5].map(i=>`<span class="${i<=p.ev?'on':''}"></span>`).join('')}</div>
         <p class="muted small-text">Study types and strength of evidence have not been independently verified.</p>`}
         <h4 style="margin-top:20px">REFERENCES</h4>
@@ -535,6 +535,7 @@ function openProtocol(pid){
   const fl = S.safetyFlags || {};
   const needsReview =
     (pid==='stress-2' && (fl.heart||fl.bp||fl.pregnancy)) ||
+    (pid==='light-5' && (fl.medication||fl.pregnancy)) ||
     (SUPPLEMENT_IDS.includes(pid) && (fl.medication||fl.pregnancy||fl.heart)) ||
     ((pid==='ex-2'||pid==='ex-3') && (fl.injury||fl.heart));
   if(needsReview){
@@ -885,7 +886,7 @@ function buildPlanIds(goal, minutes, constraints={}, exp='Beginner'){
   if(constraints.noGym) ids = ids.map(id=> id==='ex-2'||id==='ex-3' ? 'ex-1' : id);
   if(constraints.limitedOutdoor){
     ids = ids.map(id=> (id==='light-2'||id==='sleep-2') ? 'stress-4' : id);
-    notes.push('Limited outdoor time: late-afternoon light items swapped for indoor alternatives. Keep a bright lamp near where you wake, and get daylight whenever you can.');
+    notes.push('Limited outdoor time: late-afternoon light items swapped for indoor alternatives. Use comfortable indoor lighting and daylight through a window when practical; bright-light therapy is optional and requires appropriate safety advice.');
   }
   if(constraints.travel){
     // Generic light slots can conflict with direction-dependent jet-lag timing.
