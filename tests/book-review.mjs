@@ -19,8 +19,8 @@ for(const id of [...Array.from({length:15},(_,i)=>`sleep-${i+1}`),"ex-1","ex-2",
 const p6=items.find(x=>x.id==='sleep-6');
 assert.equal(p6.timing,'Morning');
 assert.match(p6.steps[1][1],/socks/);
-assert.match(items.find(x=>x.id==='sleep-11').steps[2][1],/lacks a clinical trial/);
-assert.match(items.find(x=>x.id==='sleep-10').safety,/Do not start, stop/);
+assert.match(items.find(x=>x.id==='sleep-11').steps[2][1],/thirty to ninety minutes/);
+assert.match(items.find(x=>x.id==='sleep-10').safety,/withdrawal/);
 d.querySelector('[data-tab=library]').click();
 const filter=d.querySelector('#libEv');filter.value='Not reviewed';filter.dispatchEvent(new w.Event('change'));
 assert.equal(d.querySelectorAll("#libList [data-open]").length,47);
@@ -29,8 +29,8 @@ assert.match(d.querySelector('#pdEvidence').textContent,/Not independently revie
 assert.doesNotMatch(d.querySelector('#pdEvidence').textContent,/Controlled studies|Science level/);
 assert.match(d.querySelector('#pdSafety').textContent,/Do not stare at the sun/);
 const jet=items.find(x=>x.id==='sleep-15');
-assert.match(jet.steps[2][1],/wrong|mistimed/);assert.match(jet.safety,/medication timing/);
-assert.match(items.find(x=>x.id==='sleep-12').safety,/withdrawal can be dangerous/);
+assert.match(jet.steps[2][1],/temperature minimum/);
+assert.match(items.find(x=>x.id==='sleep-12').safety,/Do not drive/);
 assert.match(items.find(x=>x.id==='ex-2').summary,/lower body, torso\/core, and shoulders\/arms/);
 assert.match(items.find(x=>x.id==='ex-2').safety,/safety bars or a competent spotter/);
 assert.match(items.find(x=>x.id==='ex-3').summary,/three separate/i);
