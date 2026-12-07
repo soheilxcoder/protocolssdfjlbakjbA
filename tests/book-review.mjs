@@ -35,9 +35,9 @@ assert.match(items.find(x=>x.id==='ex-2').summary,/lower body, torso\/core, and 
 assert.match(items.find(x=>x.id==='ex-2').safety,/safety bars or a competent spotter/);
 assert.match(items.find(x=>x.id==='ex-3').summary,/three separate/i);
 assert.match(items.find(x=>x.id==='ex-4').steps[3][1],/hip/i);
-assert.match(items.find(x=>x.id==='stress-2').safety,/Never hyperventilate or hold your breath/);
-assert.match(items.find(x=>x.id==='stress-5').safety,/Grapefruit and licorice/);
-assert.match(items.find(x=>x.id==='stress-6').steps[2][3],/does not prescribe a dose/);
+assert.match(items.find(x=>x.id==='stress-2').safety,/Never do cyclic hyperventilation/);
+assert.match(items.find(x=>x.id==='stress-5').safety,/Licorice root and grapefruit/);
+assert.match(items.find(x=>x.id==='stress-6').steps[0][1],/200 to 300 mg/);
 for(const [ms,label] of [[0,'INHALE'],[3000,'SMALL TOP-UP'],[4000,'EXHALE SLOWLY'],[10000,'INHALE'],[24000,'EXHALE SLOWLY'],[30000,'BREATHE NORMALLY']]) assert.equal(w.eval(`sighPhaseAt(${ms}).label`),label);
 assert.equal(w.eval('sighPhaseAt(30000).done'),true);
 assert.match(items.find(x=>x.id==='nut-1').summary,/not an individualized requirement/);
