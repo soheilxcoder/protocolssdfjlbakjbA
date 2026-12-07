@@ -236,11 +236,8 @@ function renderHome(){
   }).join('') + `<p class="muted small-text">Consistency = days active in the last 7. No single “health score” — just honest signals.</p>`;
   // hydration
   const ml = S.water[todayISO()]||0;
-  const hydTarget = 2500 + (todayDone().some(id=>['ex-1','ex-2','ex-3'].includes(id)) ? 500 : 0);
   const imperial = S.settings.units==='imperial';
   $('#hydAmount').textContent = imperial ? `${Math.round(ml/29.5735)} fl oz` : `${(ml/1000).toFixed(2).replace(/0$/, '')} L`;
-  $('#hydBar').style.width = `${Math.min(100, ml/hydTarget*100)}%`;
-  const ht = $('#hydTarget'); if(ht) ht.textContent = imperial ? `Reference target: ${Math.round(hydTarget/29.5735)} fl oz${hydTarget>2500?' · training day':''}` : `Reference target: ${(hydTarget/1000).toFixed(1)} L${hydTarget>2500?' · training day':''}`;
   $$('.hyd-btns button').forEach(b=>{ const amount=imperial ? `${Math.round(b.dataset.ml/29.5735)} oz` : `${b.dataset.ml} ml`; b.innerHTML=`<span class="hyd-plus" aria-hidden="true">+</span><span>${amount}</span>`; b.setAttribute('aria-label', `Log ${amount} water`); });
   renderDayRing(); renderFoodCard();
 }
@@ -265,7 +262,7 @@ function renderDayRing(){
 function renderFoodCard(){
   const el = $('#foodCard'); if(!el) return;
   const t = todayISO(); const cur = S.food[t] || {};
-  const rows = [['protein','Protein at meals','anchor each full meal'],['whole','Mostly whole foods','90% unprocessed goal'],['fiber','Vegetables + fiber','fibrous veg & fruit'],['fats','Healthy fats','at most meals'],['water','Hydration on track','see card above']];
+  const rows = [['protein','Protein foods','choose foods that suit you'],['whole','Varied foods','choose practical, satisfying meals'],['fiber','Fiber foods','produce, beans, grains and more'],['fats','Dietary fats','choose sources that suit you'],['water','Hydration','log water above if useful']];
   const pct7 = k => { let a=0; for(let i=0;i<7;i++){ if(S.food[todayISO(addDays(new Date(),-i))]?.[k]) a++; } return Math.round(a/7*100); };
   el.innerHTML = `<div class="hydrate-head"><h4>Today's Foundation</h4><span>Protocol adherence</span></div>` +
     rows.map(([k,label,sub])=>`<button class="food-row ${cur[k]?'on':''}" data-food="${k}"><span>${label}<br><small class="muted">${sub} · ${pct7(k)}% this week</small></span><span class="fd-check">✓</span></button>`).join('') +
@@ -482,7 +479,7 @@ function openProtocol(pid){
   $('#pdCrumb').textContent = c.name;
   $('#pdSave').innerHTML = `<span style="color:${isFav?'#FFC24B':'inherit'};display:flex">${icon('bookmark')}</span>`;
   $('#pdShare').innerHTML = icon('share');
-  const safetyLevel = (pid==='stress-2'||SUPPLEMENT_IDS.includes(pid)||pid==='sleep-10') ? 'PROFESSIONAL GUIDANCE' : (['ex-2','ex-3','sleep-1','sleep-2','sleep-3','sleep-5','sleep-6','sleep-7','sleep-8','sleep-11','sleep-12','sleep-13','sleep-14','sleep-15','ex-1','ex-4','stress-1','stress-3','stress-4','stress-5'].includes(pid) ? 'CAUTION' : 'LOW');
+  const safetyLevel = (pid==='stress-2'||SUPPLEMENT_IDS.includes(pid)||pid==='sleep-10') ? 'PROFESSIONAL GUIDANCE' : (['ex-2','ex-3','sleep-1','sleep-2','sleep-3','sleep-5','sleep-6','sleep-7','sleep-8','sleep-11','sleep-12','sleep-13','sleep-14','sleep-15','ex-1','ex-4','stress-1','stress-3','stress-4','stress-5','nut-1','nut-2','nut-3','nut-4','nut-5','nut-6','nut-7'].includes(pid) ? 'CAUTION' : 'LOW');
   const alternatives = PROTOCOLS.filter(x=>x.cat===p.cat && x.id!==pid).sort((a,b)=>b.ev-a.ev).slice(0,3);
   $('#pdContent').innerHTML = `
     <div class="pd-hero grad-${p.cat}${['sleep-1','light-1'].includes(p.id)?' art-morning':''}"${PROTOCOL_ART[p.id]?` style="background:linear-gradient(180deg,rgba(5,7,10,.04),rgba(5,7,10,.4)),url('${PROTOCOL_ART[p.id]}') center / cover no-repeat"`:""}>${PROTOCOL_ART[p.id]?'':`<span class="pdh-icon">${icon(['sleep-1','light-1'].includes(p.id)?'sun':c.icon)}</span>`}</div>
@@ -1448,7 +1445,7 @@ const FA_DICT = {
   "Protocol Categories":"دسته‌بندی پروتکل‌ها","See All ›":"مشاهده همه ›","Today's Protocols":"پروتکل‌های امروز","My Plan ›":"برنامه من ›",
   "Stressed right now?":"الان استرس داری؟","1–3 physiological sighs · under a minute":"۱ تا ۳ تنفس آرام‌ساز · کمتر از یک دقیقه",
   "Your Biological Day":"روز بیولوژیک تو","Consistency":"ثبات","Progress ›":"پیشرفت ›",
-  "Hydration":"آب‌رسانی","Today's target 2.5 L":"هدف امروز ۲٫۵ لیتر","Today's Foundation":"پایه امروز",
+  "Hydration":"آب‌رسانی","Water logged only, not total fluid intake. Needs vary; follow any medical fluid limit.":"فقط آب ثبت‌شده نمایش داده می‌شود، نه کل مایعات. نیاز افراد متفاوت است؛ محدودیت مایعات تجویزشده را رعایت کن.","Today's Foundation":"پایه امروز",
   "All":"همه","Favorites":"علاقه‌مندی‌ها","Completed":"کامل‌شده‌ها","Any duration":"هر مدتی",
   "Under 10 min":"کمتر از ۱۰ دقیقه","Under 20 min":"کمتر از ۲۰ دقیقه","30+ min":"۳۰+ دقیقه","Any level":"هر سطحی",
   "Behavior first · tools later":"اول رفتار، بعد ابزار","Collections":"مجموعه‌ها","All Protocols":"همه پروتکل‌ها","Experiments":"آزمایش‌ها",

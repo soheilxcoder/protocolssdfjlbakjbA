@@ -825,7 +825,6 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
 .hydration-title{display:flex;align-items:center;gap:11px}.hydration-title h4{font-size:16px}.hydration-title small{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.12em;margin-top:3px}
 .hydration-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:rgba(22,139,255,.14);color:#64c7ff;border:1px solid rgba(68,172,255,.23)}
 .hydration-icon svg{width:22px;height:22px}.hydration-amount{font-size:19px;letter-spacing:-.02em;color:#77caff;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
-.hydrate-card .hydration-bar{height:7px;margin-bottom:9px}.hydration-bar span{box-shadow:0 0 12px rgba(63,180,255,.6)}
 #hydTarget{font-size:12px;line-height:1.4}
 .hyd-btns{gap:8px;margin-top:15px}.hyd-btns button{min-width:0;min-height:48px;height:auto;padding:7px 4px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;font-size:12px;color:#c5e8ff;background:linear-gradient(155deg,rgba(30,118,196,.32),rgba(10,46,78,.52));border:1px solid rgba(92,181,255,.35)}
 .hyd-plus{display:grid;place-items:center;width:22px;height:22px;border-radius:8px;background:rgba(92,187,255,.17);font-size:17px;line-height:1;font-weight:500;flex:none}
