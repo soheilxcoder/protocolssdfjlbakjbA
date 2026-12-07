@@ -572,18 +572,18 @@ html[data-lang="fa"] body{font-family:var(--font-fa)}
 #tabbar .tab{min-width:0}#tabbar .tab small{font-size:10px;white-space:nowrap}@media(max-width:350px){#tabbar{padding-left:2px;padding-right:2px}#tabbar .tab small{font-size:9px}}
 
 /* Generated artwork is decorative: controls and text stay live and accessible. */
-#splash{background:linear-gradient(180deg,rgba(5,7,10,.58),rgba(5,7,10,.82)),url("assets/art/a01-neural-ambient.jpg") center / cover no-repeat, #05070A}
-.ob-hero.visual-focus{background:linear-gradient(180deg,rgba(5,7,10,.25),rgba(5,7,10,.55)),url("assets/art/a03-focus-introduction.jpg") center / cover no-repeat, #061321}
-.quote-scene{background:linear-gradient(180deg,rgba(2,9,20,.62),rgba(2,9,20,.4)),url("assets/art/a04-sunrise-quote.jpg") center / cover no-repeat, #101822}
+#splash{background:linear-gradient(180deg,rgba(5,7,10,.58),rgba(5,7,10,.82)),url("assets/art/a01-neural-ambient.webp") center / cover no-repeat, #05070A}
+.ob-hero.visual-focus{background:linear-gradient(180deg,rgba(5,7,10,.25),rgba(5,7,10,.55)),url("assets/art/a03-focus-introduction.webp") center / cover no-repeat, #061321}
+.quote-scene{background:linear-gradient(180deg,rgba(2,9,20,.62),rgba(2,9,20,.4)),url("assets/art/a04-sunrise-quote.webp") center / cover no-repeat, #101822}
 .quote-scene .quote-sun{display:none}
-.hero-visual.art-morning{background:linear-gradient(180deg,rgba(5,7,10,.05),rgba(5,7,10,.4)),url("assets/art/a05-daily-hero.jpg") center / cover no-repeat, #101822}
-.session-stage.art-morning{background:linear-gradient(180deg,rgba(5,7,10,.05),rgba(5,7,10,.45)),url("assets/art/a06-session-sunrise.jpg") center / cover no-repeat, #101822}
+.hero-visual.art-morning{background:linear-gradient(180deg,rgba(5,7,10,.05),rgba(5,7,10,.4)),url("assets/art/a05-daily-hero.webp") center / cover no-repeat, #101822}
+.session-stage.art-morning{background:linear-gradient(180deg,rgba(5,7,10,.05),rgba(5,7,10,.45)),url("assets/art/a06-session-sunrise.webp") center / cover no-repeat, #101822}
 .hero-visual.art-morning .hv-icon,.session-stage.art-morning .ss-icon{opacity:.72}
-.cat-tile[data-cat="sleep"] .ct-ic{background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.3)),url("assets/art/a07-sleep.jpg") center / cover no-repeat!important}
-.cat-tile[data-cat="exercise"] .ct-ic{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.35)),url("assets/art/a08-exercise.jpg") center / cover no-repeat!important}
-.cat-tile[data-cat="stress"] .ct-ic{background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.3)),url("assets/art/a09-stress.jpg") center / cover no-repeat!important}
-.cat-tile[data-cat="nutrition"] .ct-ic{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.35)),url("assets/art/a10-nutrition.jpg") center / cover no-repeat!important}
-.cat-tile[data-cat="light"] .ct-ic{background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.4)),url("assets/art/a11-light.jpg") center / cover no-repeat!important}
+.cat-tile[data-cat="sleep"] .ct-ic{background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.3)),url("assets/art/a07-sleep.webp") center / cover no-repeat!important}
+.cat-tile[data-cat="exercise"] .ct-ic{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.35)),url("assets/art/a08-exercise.webp") center / cover no-repeat!important}
+.cat-tile[data-cat="stress"] .ct-ic{background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.3)),url("assets/art/a09-stress.webp") center / cover no-repeat!important}
+.cat-tile[data-cat="nutrition"] .ct-ic{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.35)),url("assets/art/a10-nutrition.webp") center / cover no-repeat!important}
+.cat-tile[data-cat="light"] .ct-ic{background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.4)),url("assets/art/a11-light.webp") center / cover no-repeat!important}
 .cat-tile[data-cat] .ct-ic svg{filter:drop-shadow(0 1px 4px #000)}
 
 /* Visual redesign: restrained neural depth, live content and controls. */
@@ -598,7 +598,7 @@ html[data-lang="fa"] body{font-family:var(--font-fa)}
 .card{border-color:var(--border);background:linear-gradient(155deg,rgba(30,46,65,.24),transparent 56%),var(--card)}
 .btn-primary{letter-spacing:-.01em;box-shadow:0 6px 20px rgba(22,139,255,.25)}
 .btn-primary:focus-visible,.btn-ghost:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #70c8ff;outline-offset:3px}
-.splash-logo-mark{width:180px;height:180px;border-radius:30px;background:url("assets/art/a02-neural-brain.jpg") center/cover no-repeat;filter:drop-shadow(0 0 20px rgba(22,139,255,.35))}
+.splash-logo-mark{width:180px;height:180px;border-radius:30px;background:url("assets/art/a02-neural-brain.webp") center/cover no-repeat;filter:drop-shadow(0 0 20px rgba(22,139,255,.35))}
 .splash-logo-mark svg{opacity:0}
 .hero-card{border-radius:22px;border-color:rgba(141,188,235,.15)}
 .hero-visual{height:168px}.hero-body{padding:18px 18px 20px}
@@ -606,8 +606,8 @@ html[data-lang="fa"] body{font-family:var(--font-fa)}
 .hero-foot{margin-top:18px}.hero-time{font-size:12px}
 .cat-grid{gap:9px}.cat-tile{border-radius:16px;padding:14px 7px 12px;gap:8px;background:linear-gradient(160deg,rgba(24,47,72,.38),transparent 66%),var(--card)}
 .cat-tile .ct-ic{width:48px;height:48px;border:1px solid rgba(255,255,255,.1)}
-.cat-tile[data-cat="focus"] .ct-ic{background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.4)),url("assets/art/a12-focus.jpg") center/cover no-repeat!important}
-.cat-tile[data-cat="growth"] .ct-ic{background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.4)),url("assets/art/a13-growth.jpg") center/cover no-repeat!important}
+.cat-tile[data-cat="focus"] .ct-ic{background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.4)),url("assets/art/a12-focus.webp") center/cover no-repeat!important}
+.cat-tile[data-cat="growth"] .ct-ic{background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.4)),url("assets/art/a13-growth.webp") center/cover no-repeat!important}
 .today-item,.proto-row{background:linear-gradient(140deg,rgba(30,48,69,.28),transparent 75%),var(--card);border-color:rgba(155,195,235,.1)}
 .today-item{padding:12px}.today-meta strong,.proto-meta strong{letter-spacing:-.015em}
 #libTabs,.tabs-row{overflow-x:auto;scrollbar-width:none;overscroll-behavior-inline:contain;padding-bottom:4px}
@@ -616,20 +616,20 @@ html[data-lang="fa"] body{font-family:var(--font-fa)}
 .search-wrap:focus-within{border-color:#4fb0ff;box-shadow:0 0 0 2px rgba(22,139,255,.2)}
 .proto-thumb::after{background:linear-gradient(180deg,transparent,rgba(0,0,0,.25))}.proto-thumb svg{filter:drop-shadow(0 1px 4px #000)}
 .pd-hero{height:240px;border-bottom:1px solid var(--border)}
-.pd-hero.grad-sleep{background:linear-gradient(180deg,rgba(5,7,10,.12),rgba(5,7,10,.5)),url("assets/art/a07-sleep.jpg") center/cover no-repeat,#101822}
-.pd-hero.grad-exercise{background:linear-gradient(180deg,rgba(5,7,10,.12),rgba(5,7,10,.5)),url("assets/art/a08-exercise.jpg") center/cover no-repeat,#101822}
-.pd-hero.grad-stress{background:linear-gradient(180deg,rgba(5,7,10,.12),rgba(5,7,10,.5)),url("assets/art/a09-stress.jpg") center/cover no-repeat,#101822}
-.pd-hero.grad-nutrition{background:linear-gradient(180deg,rgba(5,7,10,.12),rgba(5,7,10,.5)),url("assets/art/a10-nutrition.jpg") center/cover no-repeat,#101822}
-.pd-hero.grad-light{background:linear-gradient(180deg,rgba(5,7,10,.12),rgba(5,7,10,.5)),url("assets/art/a11-light.jpg") center/cover no-repeat,#101822}
-.pd-hero.grad-focus{background:linear-gradient(180deg,rgba(5,7,10,.12),rgba(5,7,10,.5)),url("assets/art/a12-focus.jpg") center/cover no-repeat,#101822}
-.pd-hero.grad-growth{background:linear-gradient(180deg,rgba(5,7,10,.12),rgba(5,7,10,.5)),url("assets/art/a13-growth.jpg") center/cover no-repeat,#101822}
+.pd-hero.grad-sleep{background:linear-gradient(180deg,rgba(5,7,10,.12),rgba(5,7,10,.5)),url("assets/art/a07-sleep.webp") center/cover no-repeat,#101822}
+.pd-hero.grad-exercise{background:linear-gradient(180deg,rgba(5,7,10,.12),rgba(5,7,10,.5)),url("assets/art/a08-exercise.webp") center/cover no-repeat,#101822}
+.pd-hero.grad-stress{background:linear-gradient(180deg,rgba(5,7,10,.12),rgba(5,7,10,.5)),url("assets/art/a09-stress.webp") center/cover no-repeat,#101822}
+.pd-hero.grad-nutrition{background:linear-gradient(180deg,rgba(5,7,10,.12),rgba(5,7,10,.5)),url("assets/art/a10-nutrition.webp") center/cover no-repeat,#101822}
+.pd-hero.grad-light{background:linear-gradient(180deg,rgba(5,7,10,.12),rgba(5,7,10,.5)),url("assets/art/a11-light.webp") center/cover no-repeat,#101822}
+.pd-hero.grad-focus{background:linear-gradient(180deg,rgba(5,7,10,.12),rgba(5,7,10,.5)),url("assets/art/a12-focus.webp") center/cover no-repeat,#101822}
+.pd-hero.grad-growth{background:linear-gradient(180deg,rgba(5,7,10,.12),rgba(5,7,10,.5)),url("assets/art/a13-growth.webp") center/cover no-repeat,#101822}
 .pd-hero .pdh-icon{opacity:.42;width:90px;height:90px}.pd-title{letter-spacing:-.04em}
 .pd-tabs{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px)}
 .session-stage{box-shadow:0 14px 30px rgba(0,0,0,.22)}.timer-ring-box{filter:drop-shadow(0 0 14px rgba(22,139,255,.24))}
-.community-notice{background:linear-gradient(90deg,rgba(5,11,20,.98) 25%,rgba(5,11,20,.77)),url("assets/art/a14-community.jpg") center right/cover no-repeat,#0c1118;color:#f2f6fc}
+.community-notice{background:linear-gradient(90deg,rgba(5,11,20,.98) 25%,rgba(5,11,20,.77)),url("assets/art/a14-community.webp") center right/cover no-repeat,#0c1118;color:#f2f6fc}
 .community-notice p{color:#bbcbdb}.community-topic{border-color:rgba(116,176,229,.14)}
-.premium-card{background:linear-gradient(180deg,rgba(20,13,5,.72),rgba(11,15,21,.97) 67%),url("assets/art/a15-premium.jpg") center 20%/cover no-repeat,#0c1118}
-.premium-visual{width:150px;height:125px;border-radius:20px;background:url("assets/art/a15-premium.jpg") center/cover no-repeat;filter:none}
+.premium-card{background:linear-gradient(180deg,rgba(20,13,5,.72),rgba(11,15,21,.97) 67%),url("assets/art/a15-premium.webp") center 20%/cover no-repeat,#0c1118}
+.premium-visual{width:150px;height:125px;border-radius:20px;background:url("assets/art/a15-premium.webp") center/cover no-repeat;filter:none}
 .premium-visual svg{opacity:0}
 #tabbar{padding-top:9px;background:color-mix(in srgb,var(--surface) 94%,transparent)}
 .tab{min-height:44px;justify-content:center}.tab.active{color:var(--primary2)}
@@ -652,14 +652,14 @@ html[data-lang="fa"] body{font-family:var(--font-fa)}
 .baseline-row{margin:18px 0}.rate-row button,.seg-row button{min-height:46px}.field-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}
 .cat-hero{min-height:150px;box-shadow:0 15px 30px rgba(0,0,0,.2)}
 .cat-hero .ch-icon{opacity:.46}.cat-hero h2,.cat-hero p,.cat-hero .ch-num{position:relative;z-index:1;text-shadow:0 1px 5px rgba(0,0,0,.65)}
-.cat-grad-sleep.cat-hero{background:linear-gradient(90deg,rgba(4,10,22,.96),rgba(4,10,22,.35)),url("assets/art/a07-sleep.jpg") center/cover no-repeat,#101822}
-.cat-grad-exercise.cat-hero{background:linear-gradient(90deg,rgba(4,10,22,.96),rgba(4,10,22,.35)),url("assets/art/a08-exercise.jpg") center/cover no-repeat,#101822}
-.cat-grad-stress.cat-hero{background:linear-gradient(90deg,rgba(4,10,22,.96),rgba(4,10,22,.35)),url("assets/art/a09-stress.jpg") center/cover no-repeat,#101822}
-.cat-grad-nutrition.cat-hero{background:linear-gradient(90deg,rgba(4,10,22,.96),rgba(4,10,22,.35)),url("assets/art/a10-nutrition.jpg") center/cover no-repeat,#101822}
-.cat-grad-light.cat-hero{background:linear-gradient(90deg,rgba(4,10,22,.96),rgba(4,10,22,.35)),url("assets/art/a11-light.jpg") center/cover no-repeat,#101822}
-.cat-grad-focus.cat-hero{background:linear-gradient(90deg,rgba(4,10,22,.96),rgba(4,10,22,.35)),url("assets/art/a12-focus.jpg") center/cover no-repeat,#101822}
-.cat-grad-growth.cat-hero{background:linear-gradient(90deg,rgba(4,10,22,.96),rgba(4,10,22,.35)),url("assets/art/a13-growth.jpg") center/cover no-repeat,#101822}
-.pd-hero.art-morning{background:linear-gradient(180deg,rgba(5,7,10,.06),rgba(5,7,10,.45)),url("assets/art/a05-daily-hero.jpg") center/cover no-repeat,#101822}
+.cat-grad-sleep.cat-hero{background:linear-gradient(90deg,rgba(4,10,22,.96),rgba(4,10,22,.35)),url("assets/art/a07-sleep.webp") center/cover no-repeat,#101822}
+.cat-grad-exercise.cat-hero{background:linear-gradient(90deg,rgba(4,10,22,.96),rgba(4,10,22,.35)),url("assets/art/a08-exercise.webp") center/cover no-repeat,#101822}
+.cat-grad-stress.cat-hero{background:linear-gradient(90deg,rgba(4,10,22,.96),rgba(4,10,22,.35)),url("assets/art/a09-stress.webp") center/cover no-repeat,#101822}
+.cat-grad-nutrition.cat-hero{background:linear-gradient(90deg,rgba(4,10,22,.96),rgba(4,10,22,.35)),url("assets/art/a10-nutrition.webp") center/cover no-repeat,#101822}
+.cat-grad-light.cat-hero{background:linear-gradient(90deg,rgba(4,10,22,.96),rgba(4,10,22,.35)),url("assets/art/a11-light.webp") center/cover no-repeat,#101822}
+.cat-grad-focus.cat-hero{background:linear-gradient(90deg,rgba(4,10,22,.96),rgba(4,10,22,.35)),url("assets/art/a12-focus.webp") center/cover no-repeat,#101822}
+.cat-grad-growth.cat-hero{background:linear-gradient(90deg,rgba(4,10,22,.96),rgba(4,10,22,.35)),url("assets/art/a13-growth.webp") center/cover no-repeat,#101822}
+.pd-hero.art-morning{background:linear-gradient(180deg,rgba(5,7,10,.06),rgba(5,7,10,.45)),url("assets/art/a05-daily-hero.webp") center/cover no-repeat,#101822}
 .complete-wrap{padding-top:40px}.complete-ring{width:138px;height:138px;background:radial-gradient(circle,rgba(22,139,255,.16),transparent 70%);filter:drop-shadow(0 0 15px rgba(22,139,255,.25))}
 .complete-title{letter-spacing:-.035em}.complete-stats{width:100%;gap:8px}.complete-stats .cs{flex:1;min-width:0;padding:14px 8px}
 .plan-timeline{gap:10px}.plan-item{border-color:rgba(155,195,235,.1);background:linear-gradient(140deg,rgba(30,48,69,.28),transparent 75%),var(--card)}
@@ -719,8 +719,8 @@ html[data-lang="fa"] body{font-family:var(--font-fa)}
 .checkin-row .cr-head{gap:12px;line-height:1.4}.checkin-row .cr-head small{font-weight:400}.checkin-row .rate-row{gap:8px}
 .checkin-row .rate-row button{min-width:0;min-height:44px;border-radius:13px;font-variant-numeric:tabular-nums}
 .sheet textarea.journal{background:rgba(5,14,25,.55);border-color:rgba(141,184,225,.2)}
-.community-empty{position:relative;overflow:hidden;text-align:center;padding:26px 20px;background:linear-gradient(180deg,rgba(10,27,45,.88),rgba(9,18,30,.96)),url("assets/art/a14-community.jpg") center/cover no-repeat,#101822}
-.community-empty::before{content:"";display:block;width:75px;height:75px;margin:0 auto 16px;border-radius:24px;border:1px solid rgba(101,183,255,.3);background:url("assets/art/a14-community.jpg") center/cover no-repeat;box-shadow:0 0 26px rgba(22,139,255,.18)}
+.community-empty{position:relative;overflow:hidden;text-align:center;padding:26px 20px;background:linear-gradient(180deg,rgba(10,27,45,.88),rgba(9,18,30,.96)),url("assets/art/a14-community.webp") center/cover no-repeat,#101822}
+.community-empty::before{content:"";display:block;width:75px;height:75px;margin:0 auto 16px;border-radius:24px;border:1px solid rgba(101,183,255,.3);background:url("assets/art/a14-community.webp") center/cover no-repeat;box-shadow:0 0 26px rgba(22,139,255,.18)}
 .community-empty strong{color:#f2f6fc;font-size:17px}.community-empty p{color:#c3d1df;max-width:300px;margin:8px auto 0}
 .profile-card{border-color:rgba(128,179,226,.17)}.profile-card .avatar{box-shadow:0 0 0 3px rgba(34,143,244,.13),0 0 20px rgba(22,139,255,.16)}
 .premium-card{position:relative;overflow:hidden;text-align:left;border-color:rgba(255,196,94,.45);box-shadow:inset 0 1px 0 rgba(255,224,158,.15),0 14px 34px rgba(0,0,0,.24)}
@@ -800,7 +800,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
 .stress-banner{box-shadow:inset 0 1px rgba(255,255,255,.04),0 12px 25px rgba(0,0,0,.12)}
 
 /* Daily rhythm is a schedule visualization, not a sensor reading. */
-.dayring-card{position:relative;overflow:hidden;text-align:left;padding:18px 18px 15px;border-color:rgba(119,181,232,.2);background:linear-gradient(180deg,rgba(9,26,46,.72),rgba(9,18,30,.96)),url('assets/art/a05-daily-hero.jpg') center / cover no-repeat,#0c1827}
+.dayring-card{position:relative;overflow:hidden;text-align:left;padding:18px 18px 15px;border-color:rgba(119,181,232,.2);background:linear-gradient(180deg,rgba(9,26,46,.72),rgba(9,18,30,.96)),url('assets/art/a05-daily-hero.webp') center / cover no-repeat,#0c1827}
 .dayring-intro{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .dayring-kicker{color:#b7d7ef;font-size:10px;font-weight:800;letter-spacing:.14em}
 .dayring-now{color:#97d8ff;font-size:10px;font-weight:800;letter-spacing:.04em}
@@ -853,7 +853,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
 /* Keep the original category artwork visible; one small, unboxed line icon sits away from its subject. */
 #homeCatGrid .cat-tile[data-cat] .ct-ic,#homeCatGrid .utility-tile .ct-ic{position:static;background:none!important;border:0;box-shadow:none;filter:none}
 #homeCatGrid .cat-tile[data-cat] .ct-ic svg,#homeCatGrid .utility-tile .ct-ic svg{display:block;position:absolute;top:9px;right:9px;width:18px;height:18px;filter:drop-shadow(0 1px 3px #00101e) drop-shadow(0 0 6px rgba(76,187,255,.9))}
-[data-theme="light"] .dayring-card{background:linear-gradient(180deg,rgba(9,26,46,.72),rgba(9,18,30,.96)),url('assets/art/a05-daily-hero.jpg') center / cover no-repeat,#0c1827;border-color:rgba(28,91,150,.22);box-shadow:0 6px 22px rgba(25,55,90,.1)}
+[data-theme="light"] .dayring-card{background:linear-gradient(180deg,rgba(9,26,46,.72),rgba(9,18,30,.96)),url('assets/art/a05-daily-hero.webp') center / cover no-repeat,#0c1827;border-color:rgba(28,91,150,.22);box-shadow:0 6px 22px rgba(25,55,90,.1)}
 /* Light surfaces need their own text colors when dark artwork is replaced. */
 [data-theme="light"] .community-notice{background:linear-gradient(145deg,#f6fbff,#e9f4ff);border-color:rgba(37,116,182,.19);color:#10283d}
 [data-theme="light"] .community-notice p{color:#49657f}
@@ -865,12 +865,12 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
 /* Collection shelf: improved interim cards until each collection has bespoke art. */
 .collection-card{width:205px;min-height:194px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;border:1px solid rgba(129,187,231,.3);box-shadow:inset 0 1px rgba(255,255,255,.06),0 9px 24px rgba(0,0,0,.25)}
 .collection-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,13,25,.12),rgba(5,13,25,.78) 48%,rgba(5,13,25,.97))}
-.collection-card.cat-grad-sleep{background:url('assets/art/a07-sleep.jpg') center / cover no-repeat,#0b1726}
-.collection-card.cat-grad-light{background:url('assets/art/a04-sunrise-quote.jpg') center / cover no-repeat,#0b1726}
-.collection-card.cat-grad-focus{background:url('assets/art/a12-focus.jpg') center / cover no-repeat,#0b1726}
-.collection-card.cat-grad-stress{background:url('assets/art/a09-stress.jpg') center / cover no-repeat,#0b1726}
-.collection-card.cat-grad-growth{background:url('assets/art/a13-growth.jpg') center / cover no-repeat,#0b1726}
-.collection-card.cat-grad-exercise{background:url('assets/art/a08-exercise.jpg') center / cover no-repeat,#0b1726}
+.collection-card.cat-grad-sleep{background:url('assets/art/a07-sleep.webp') center / cover no-repeat,#0b1726}
+.collection-card.cat-grad-light{background:url('assets/art/a04-sunrise-quote.webp') center / cover no-repeat,#0b1726}
+.collection-card.cat-grad-focus{background:url('assets/art/a12-focus.webp') center / cover no-repeat,#0b1726}
+.collection-card.cat-grad-stress{background:url('assets/art/a09-stress.webp') center / cover no-repeat,#0b1726}
+.collection-card.cat-grad-growth{background:url('assets/art/a13-growth.webp') center / cover no-repeat,#0b1726}
+.collection-card.cat-grad-exercise{background:url('assets/art/a08-exercise.webp') center / cover no-repeat,#0b1726}
 .collection-card .cc-ic{width:34px;height:34px;border-radius:11px;background:rgba(9,30,48,.62);border:1px solid rgba(141,207,255,.25);color:#a5dbff;margin-bottom:auto}
 .collection-card h4{font-size:16px;color:#fff;margin:10px 0 4px}.collection-card p{font-size:12px;color:#d0deeb;line-height:1.4}.collection-card small{color:#80ccff;margin-top:12px}
 .collection-card:focus-visible{outline-offset:-4px}

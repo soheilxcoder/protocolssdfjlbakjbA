@@ -132,10 +132,10 @@ document.addEventListener('click', e=>{
 
 /* ---------------- Shared render helpers ---------------- */
 const catColor = id => CATEGORIES.find(c=>c.id===id)?.color || '#168BFF';
-const CAT_ART = {sleep:'a07-sleep.jpg', exercise:'a08-exercise.jpg', stress:'a09-stress.jpg', nutrition:'a10-nutrition.jpg', light:'a11-light.jpg', focus:'a12-focus.jpg', growth:'a13-growth.jpg'};
+const CAT_ART = {sleep:'a07-sleep.webp', exercise:'a08-exercise.webp', stress:'a09-stress.webp', nutrition:'a10-nutrition.webp', light:'a11-light.webp', focus:'a12-focus.webp', growth:'a13-growth.webp'};
 // Dedicated artwork is added incrementally; a category thumbnail remains the fallback.
-const PROTOCOL_ART = Object.fromEntries(['sleep-1','sleep-2','sleep-3','sleep-4','sleep-5','sleep-6','sleep-7','sleep-8','sleep-9','sleep-10','sleep-11','sleep-12','sleep-13','sleep-14','sleep-15','ex-1','ex-2','ex-3','ex-4','stress-1','stress-2','stress-3','stress-4','stress-5','stress-6','nut-1','nut-2','nut-3','nut-4','nut-5','nut-6','nut-7','light-1','light-2','light-3','light-4','light-5','focus-1','focus-2','focus-3','focus-4','focus-5','focus-6','growth-1','growth-2','growth-3','growth-4'].map(id=>[id,`assets/art/protocols/${id}.jpg`]));
-const COLLECTION_ART = Object.fromEntries(['better-sleep','morning-routine','deep-focus','stress-reset','travel','foundation'].map(id=>[id,`assets/art/collections/${id}.jpg`]));
+const PROTOCOL_ART = Object.fromEntries(['sleep-1','sleep-2','sleep-3','sleep-4','sleep-5','sleep-6','sleep-7','sleep-8','sleep-9','sleep-10','sleep-11','sleep-12','sleep-13','sleep-14','sleep-15','ex-1','ex-2','ex-3','ex-4','stress-1','stress-2','stress-3','stress-4','stress-5','stress-6','nut-1','nut-2','nut-3','nut-4','nut-5','nut-6','nut-7','light-1','light-2','light-3','light-4','light-5','focus-1','focus-2','focus-3','focus-4','focus-5','focus-6','growth-1','growth-2','growth-3','growth-4'].map(id=>[id,`assets/art/protocols/${id}.webp`]));
+const COLLECTION_ART = Object.fromEntries(['better-sleep','morning-routine','deep-focus','stress-reset','travel','foundation'].map(id=>[id,`assets/art/collections/${id}.webp`]));
 const thumbStyle = p => PROTOCOL_ART[p.id]
   ? `background:url('${PROTOCOL_ART[p.id]}') center / cover no-repeat,${catColor(p.cat)}`
   : CAT_ART[p.cat]
@@ -196,9 +196,9 @@ function renderHome(){
   $('#homeCatGrid').innerHTML = CATEGORIES.map(c=>{
     const n = PROTOCOLS.filter(p=>p.cat===c.id).length;
     return `<button class="cat-tile" data-cat="${c.id}" style="--tile-art:url('assets/art/${CAT_ART[c.id]}')"><span class="ct-ic" style="background:linear-gradient(145deg,${c.color},${c.color2})">${icon(c.icon)}</span><small>${esc(c.name.split(',')[0].replace('Focus, Motivation & Learning','Focus & Learning'))}</small><span class="ct-count">${c.num} · ${n} protocols</span></button>`;
-  }).join('') + `<button class="cat-tile utility-tile" data-goto="library" style="--tile-art:url('assets/art/a16-all-protocols.jpg')"><span class="ct-ic" style="background:linear-gradient(145deg,#168BFF,#0C2A52)">${icon('layers')}</span><small>All Protocols</small><span class="ct-count">47 · complete</span></button>
-  <button class="cat-tile utility-tile" id="homeCollectionsTile" style="--tile-art:url('assets/art/a17-collections.jpg')"><span class="ct-ic" style="background:linear-gradient(145deg,#F472B6,#5C1740)">${icon('bookmark')}</span><small>Collections</small><span class="ct-count">6 curated</span></button>
-  <button class="cat-tile utility-tile" id="homeExperimentTile" style="--tile-art:url('assets/art/a18-experiments.jpg')"><span class="ct-ic" style="background:linear-gradient(145deg,#3ECF8E,#14532D)">${icon('flask')}</span><small>Experiments</small><span class="ct-count">14-day tests</span></button>`;
+  }).join('') + `<button class="cat-tile utility-tile" data-goto="library" style="--tile-art:url('assets/art/a16-all-protocols.webp')"><span class="ct-ic" style="background:linear-gradient(145deg,#168BFF,#0C2A52)">${icon('layers')}</span><small>All Protocols</small><span class="ct-count">47 · complete</span></button>
+  <button class="cat-tile utility-tile" id="homeCollectionsTile" style="--tile-art:url('assets/art/a17-collections.webp')"><span class="ct-ic" style="background:linear-gradient(145deg,#F472B6,#5C1740)">${icon('bookmark')}</span><small>Collections</small><span class="ct-count">6 curated</span></button>
+  <button class="cat-tile utility-tile" id="homeExperimentTile" style="--tile-art:url('assets/art/a18-experiments.webp')"><span class="ct-ic" style="background:linear-gradient(145deg,#3ECF8E,#14532D)">${icon('flask')}</span><small>Experiments</small><span class="ct-count">14-day tests</span></button>`;
   $$('#homeCatGrid [data-cat]').forEach(b=>b.onclick=()=>openCategory(b.dataset.cat));
   const ct = $('#homeCollectionsTile'); if(ct) ct.onclick = ()=>{ showView('library'); setTimeout(()=>$('#collectionRow')?.scrollIntoView({behavior:'smooth'}),80); };
   const et = $('#homeExperimentTile'); if(et) et.onclick = ()=>{ showView('progress'); setTimeout(()=>$('#newExpBtn')?.scrollIntoView({behavior:'smooth'}),80); };

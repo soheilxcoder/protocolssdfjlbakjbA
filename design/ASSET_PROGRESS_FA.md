@@ -4,21 +4,21 @@
 
 | شناسه | دارایی | مسیر | وضعیت |
 |---|---|---|---|
-| A01 | پس‌زمینه عصبی | [`a01-neural-ambient.jpg`](../docs/assets/art/a01-neural-ambient.jpg) | ساخته و در Splash استفاده شده |
-| A02 | مغز عصبی | [`brain-concept.png`](brain-concept.png) / [`a02-neural-brain.jpg`](../docs/assets/art/a02-neural-brain.jpg) | نمونه نوبت قبل؛ نسخه JPEG بهینه در Splash استفاده شده |
-| A03 | تمرکز / معرفی | [`a03-focus-introduction.jpg`](../docs/assets/art/a03-focus-introduction.jpg) | ساخته و در معرفی استفاده شده |
-| A04 | منظره نقل‌قول | [`a04-sunrise-quote.jpg`](../docs/assets/art/a04-sunrise-quote.jpg) | ساخته و در صفحه نقل‌قول استفاده شده |
-| A05 | طلوع برای Hero | [`a05-daily-hero.jpg`](../docs/assets/art/a05-daily-hero.jpg) | ساخته و برای پروتکل‌های نور صبح در Home استفاده شده |
-| A06 | طلوع برای Session | [`a06-session-sunrise.jpg`](../docs/assets/art/a06-session-sunrise.jpg) | ساخته و برای پروتکل‌های نور صبح در اجرا استفاده شده |
-| A07 | Sleep | [`a07-sleep.jpg`](../docs/assets/art/a07-sleep.jpg) | ساخته و در کاشی دسته استفاده شده |
-| A08 | Exercise | [`a08-exercise.jpg`](../docs/assets/art/a08-exercise.jpg) | ساخته و در کاشی دسته استفاده شده |
-| A09 | Stress | [`a09-stress.jpg`](../docs/assets/art/a09-stress.jpg) | ساخته و در کاشی دسته استفاده شده |
-| A10 | Nutrition | [`a10-nutrition.jpg`](../docs/assets/art/a10-nutrition.jpg) | ساخته و در کاشی دسته استفاده شده |
-| A11 | Light | [`a11-light.jpg`](../docs/assets/art/a11-light.jpg) | ساخته و در کاشی دسته استفاده شده |
-| A12 | Focus | [`a12-focus.jpg`](../docs/assets/art/a12-focus.jpg) | ساخته و در کاشی و جزئیات دسته استفاده شده |
-| A13 | Growth | [`a13-growth.jpg`](../docs/assets/art/a13-growth.jpg) | ساخته و در کاشی و جزئیات دسته استفاده شده |
-| A14 | Community | [`a14-community.jpg`](../docs/assets/art/a14-community.jpg) | ساخته و در اعلان عمومی انجمن استفاده شده |
-| A15 | Premium | [`a15-premium.jpg`](../docs/assets/art/a15-premium.jpg) | ساخته و در کارت Premium استفاده شده |
+| A01 | پس‌زمینه عصبی | [`a01-neural-ambient.webp`](../docs/assets/art/a01-neural-ambient.webp) | ساخته و در Splash استفاده شده |
+| A02 | مغز عصبی | [`brain-concept.png`](brain-concept.png) / [`a02-neural-brain.webp`](../docs/assets/art/a02-neural-brain.webp) | نمونه نوبت قبل؛ نسخه JPEG بهینه در Splash استفاده شده |
+| A03 | تمرکز / معرفی | [`a03-focus-introduction.webp`](../docs/assets/art/a03-focus-introduction.webp) | ساخته و در معرفی استفاده شده |
+| A04 | منظره نقل‌قول | [`a04-sunrise-quote.webp`](../docs/assets/art/a04-sunrise-quote.webp) | ساخته و در صفحه نقل‌قول استفاده شده |
+| A05 | طلوع برای Hero | [`a05-daily-hero.webp`](../docs/assets/art/a05-daily-hero.webp) | ساخته و برای پروتکل‌های نور صبح در Home استفاده شده |
+| A06 | طلوع برای Session | [`a06-session-sunrise.webp`](../docs/assets/art/a06-session-sunrise.webp) | ساخته و برای پروتکل‌های نور صبح در اجرا استفاده شده |
+| A07 | Sleep | [`a07-sleep.webp`](../docs/assets/art/a07-sleep.webp) | ساخته و در کاشی دسته استفاده شده |
+| A08 | Exercise | [`a08-exercise.webp`](../docs/assets/art/a08-exercise.webp) | ساخته و در کاشی دسته استفاده شده |
+| A09 | Stress | [`a09-stress.webp`](../docs/assets/art/a09-stress.webp) | ساخته و در کاشی دسته استفاده شده |
+| A10 | Nutrition | [`a10-nutrition.webp`](../docs/assets/art/a10-nutrition.webp) | ساخته و در کاشی دسته استفاده شده |
+| A11 | Light | [`a11-light.webp`](../docs/assets/art/a11-light.webp) | ساخته و در کاشی دسته استفاده شده |
+| A12 | Focus | [`a12-focus.webp`](../docs/assets/art/a12-focus.webp) | ساخته و در کاشی و جزئیات دسته استفاده شده |
+| A13 | Growth | [`a13-growth.webp`](../docs/assets/art/a13-growth.webp) | ساخته و در کاشی و جزئیات دسته استفاده شده |
+| A14 | Community | [`a14-community.webp`](../docs/assets/art/a14-community.webp) | ساخته و در اعلان عمومی انجمن استفاده شده |
+| A15 | Premium | [`a15-premium.webp`](../docs/assets/art/a15-premium.webp) | ساخته و در کارت Premium استفاده شده |
 
 **پیشرفت دارایی‌ها:** ۱۵ از ۱۵ تصویر آماده است؛ برای فهرست A01–A15 نوبت دیگری لازم نیست. تصویر A02 نوبت قبل ساخته و به JPEG بهینه برای اپ تبدیل شده است.
 
@@ -31,12 +31,12 @@
 
 ## نوبت دوم: موکاپ‌های ساخته‌شده
 
-- [UI-S08 Home](../docs/design/mockups/ui-s08-home.jpg)
-- [UI-S09 Library](../docs/design/mockups/ui-s09-library.jpg)
-- [UI-S11 Protocol](../docs/design/mockups/ui-s11-protocol.jpg)
-- [UI-S12 Session](../docs/design/mockups/ui-s12-session.jpg)
-- [UI-S15 Progress](../docs/design/mockups/ui-s15-progress.jpg)
-- [UI-S16 Community](../docs/design/mockups/ui-s16-community.jpg)
+- [UI-S08 Home](../docs/design/mockups/ui-s08-home.webp)
+- [UI-S09 Library](../docs/design/mockups/ui-s09-library.webp)
+- [UI-S11 Protocol](../docs/design/mockups/ui-s11-protocol.webp)
+- [UI-S12 Session](../docs/design/mockups/ui-s12-session.webp)
+- [UI-S15 Progress](../docs/design/mockups/ui-s15-progress.webp)
+- [UI-S16 Community](../docs/design/mockups/ui-s16-community.webp)
 
 موکاپ‌ها تصویرسازی هوش مصنوعی و صرفاً پیشنهاد ظاهری هستند. متن‌ها، اعداد، ترتیب تب‌ها یا توصیه‌های پزشکی احتمالی در تصاویر ممکن است ساختگی یا نادرست باشند و به معنی محتوای محصول، دادهٔ واقعی یا توصیه پزشکی نیستند. کد محصول نباید این متن‌ها را کپی کند.
 
@@ -45,7 +45,7 @@
 
 ## نوبت سوم: ۱۰ موکاپ جدید و تست مرورگر
 
-[پوسته S01](../docs/design/mockups/ui-s01-shell.jpg) · [Splash S02](../docs/design/mockups/ui-s02-splash.jpg) · [معرفی S03](../docs/design/mockups/ui-s03-welcome.jpg) · [نقل‌قول S04](../docs/design/mockups/ui-s04-quote.jpg) · [اهداف S05](../docs/design/mockups/ui-s05-goals.jpg) · [Baseline S06](../docs/design/mockups/ui-s06-baseline.jpg) · [زمان‌بندی S07](../docs/design/mockups/ui-s07-schedule.jpg) · [دسته S10](../docs/design/mockups/ui-s10-category.jpg) · [پایان S13](../docs/design/mockups/ui-s13-complete.jpg) · [برنامه S14](../docs/design/mockups/ui-s14-plan.jpg).
+[پوسته S01](../docs/design/mockups/ui-s01-shell.webp) · [Splash S02](../docs/design/mockups/ui-s02-splash.webp) · [معرفی S03](../docs/design/mockups/ui-s03-welcome.webp) · [نقل‌قول S04](../docs/design/mockups/ui-s04-quote.webp) · [اهداف S05](../docs/design/mockups/ui-s05-goals.webp) · [Baseline S06](../docs/design/mockups/ui-s06-baseline.webp) · [زمان‌بندی S07](../docs/design/mockups/ui-s07-schedule.webp) · [دسته S10](../docs/design/mockups/ui-s10-category.webp) · [پایان S13](../docs/design/mockups/ui-s13-complete.webp) · [برنامه S14](../docs/design/mockups/ui-s14-plan.webp).
 
 موضوع‌های S17 تا S24 در نوبت چهارم ساخته شدند. بعضی موضوع‌ها شامل چند حالت‌اند و شمارش ۲۴ صرفاً یک موکاپ برای هر موضوع است.
 
@@ -56,7 +56,7 @@ Chromium واقعی به‌صورت headless: آنبوردینگ، Home، Librar
 
 ## نوبت چهارم: موکاپ‌های نهایی و تطبیق رابط
 
-[Me S17](../docs/design/mockups/ui-s17-me.jpg) · [Editor S18](../docs/design/mockups/ui-s18-editor.jpg) · [Sheet S19](../docs/design/mockups/ui-s19-sheet.jpg) · [Plan sheet S20](../docs/design/mockups/ui-s20-plan-sheet.jpg) · [Check-in S21](../docs/design/mockups/ui-s21-checkin.jpg) · [Sleep utility S22](../docs/design/mockups/ui-s22-utilities.jpg) · [Share preview S23](../docs/design/mockups/ui-s23-share-preview.jpg) · [Empty state S24](../docs/design/mockups/ui-s24-empty.jpg). هر ۲۴ تصویر در گالری `docs/design/` هم در GitHub Pages نمایش داده می‌شوند.
+[Me S17](../docs/design/mockups/ui-s17-me.webp) · [Editor S18](../docs/design/mockups/ui-s18-editor.webp) · [Sheet S19](../docs/design/mockups/ui-s19-sheet.webp) · [Plan sheet S20](../docs/design/mockups/ui-s20-plan-sheet.webp) · [Check-in S21](../docs/design/mockups/ui-s21-checkin.webp) · [Sleep utility S22](../docs/design/mockups/ui-s22-utilities.webp) · [Share preview S23](../docs/design/mockups/ui-s23-share-preview.webp) · [Empty state S24](../docs/design/mockups/ui-s24-empty.webp). هر ۲۴ تصویر در گالری `docs/design/` هم در GitHub Pages نمایش داده می‌شوند.
 
 در اپ واقعی، دکمه‌های اصلی/ثانویه، chips، سوئیچ، منو، hero، کارت‌ها، sheet، check-in، empty state، Me و Editor از نو استایل‌دهی شدند. محتوای زنده و کنترل‌های واقعی جایگزین عکس UI نشده‌اند. تطبیق با موکاپ‌ها **پیکسل‌به‌پیکسل کامل نیست** و بررسی و تکمیل همهٔ حالت‌ها، صفحه‌ها و دستگاه‌ها همچنان لازم است.
 
@@ -75,7 +75,7 @@ Chromium واقعی به‌صورت headless: آنبوردینگ، Home، Librar
 به درخواست کاربر تصویر اختصاصی قبلی هر هفت دسته به کارت‌های خانه برگشت؛ آیکن خطی کوچک در گوشه قرار گرفت تا تصویر زیر آن و کنترل‌ها روی هم نیفتند. تصاویر سه کارت دیگر تغییری نکرده‌اند. مسیر هر هفت کارت و نمایش در تم روشن و تیره آزموده شد.
 
 ### تصاویر اختصاصی سه کارت پایانی خانه
-در این نوبت سه تصویر تازه برای All Protocols، Collections و Experiments ساخته و در `docs/assets/art/a16-all-protocols.jpg`، `a17-collections.jpg` و `a18-experiments.jpg` استفاده شدند. هر کارت مانند هفت دسته، تصویر اختصاصی تمام‌کارت و آیکن کوچک گوشه دارد؛ تصاویر در کش آفلاین نیز ثبت شده‌اند. برای این درخواست تصویر دیگری باقی نمانده است (۰ نوبت باقی‌مانده).
+در این نوبت سه تصویر تازه برای All Protocols، Collections و Experiments ساخته و در `docs/assets/art/a16-all-protocols.webp`، `a17-collections.webp` و `a18-experiments.webp` استفاده شدند. هر کارت مانند هفت دسته، تصویر اختصاصی تمام‌کارت و آیکن کوچک گوشه دارد؛ تصاویر در کش آفلاین نیز ثبت شده‌اند. برای این درخواست تصویر دیگری باقی نمانده است (۰ نوبت باقی‌مانده).
 
 ### تصاویر اختصاصی هر پروتکل و مجموعه — درخواست جدید
 پیگیری مستقل ۴۷ پروتکل و ۶ مجموعه در [`PROTOCOL_IMAGE_PROGRESS_FA.md`](PROTOCOL_IMAGE_PROGRESS_FA.md) است. نوبت نخست ۱۰ تصویر (پروتکل‌های sleep-1 تا sleep-9 و sleep-11) تولید، در اپ و کش آفلاین وارد شد؛ ۴۳ تصویر و دست‌کم ۵ نوبت دیگر باقی است. برای همهٔ پروتکل‌ها و مجموعه‌های هنوز تکمیل‌نشده از تصویر دسته به‌عنوان جایگزین موقت استفاده می‌شود.
@@ -94,3 +94,6 @@ Chromium واقعی به‌صورت headless: آنبوردینگ، Home، Librar
 
 ### تصاویر اختصاصی مجموعه‌ها — نوبت ششم و تکمیل درخواست
 سه تصویر اختصاصی Stress Reset، Travel & Jet Lag و 21-Day Foundation به اپ و کش آفلاین اضافه شدند. هر ۴۷ پروتکل و هر ۶ مجموعه اکنون تصویر مجزا دارند. نمایش و بازشدن هر شش مجموعه، تم روشن و تیره، عرض‌های ۳۲۰ و ۳۹۰ و بارگذاری تصاویر جدید در حالت آفلاین با آزمون Chromium بررسی شد. آزمون همهٔ دستگاه‌ها و کنترل‌ها را پوشش نمی‌دهد. جدول دقیق در [`PROTOCOL_IMAGE_PROGRESS_FA.md`](PROTOCOL_IMAGE_PROGRESS_FA.md) است.
+
+### بهینه‌سازی تصاویر WebP
+۷۱ تصویر اپ و ۲۴ تصویر گالری با حفظ ابعاد به WebP با فشرده‌سازی اتلافی (کیفیت ۸۰) تبدیل و ارجاع‌ها به‌روز شدند؛ آیکن برداری SVG حفظ شد. حجم تصاویر اپ از ۴٫۸۱ به ۲٫۸۲ MiB (۴۱٫۳٪ کاهش)، گالری از ۲٫۷۱ به ۱٫۳۰ MiB (۵۲٪ کاهش) و مجموع از ۷٫۵۱ به ۴٫۱۲ MiB (۴۵٫۲٪ کاهش) رسید. این مقایسه حجم فایل‌هاست، نه اندازه‌گیری زمان بارگذاری. کش آفلاین به نسخهٔ ۱۹ ارتقا یافت. آزمون مرورگر رمزگشایی ۲۴ تصویر گالری و هر ۷۱ تصویر اپ در حالت آفلاین را پوشش می‌دهد؛ آفلاین بودن گالری جزو این آزمون نیست.
