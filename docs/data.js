@@ -378,7 +378,7 @@ const PROTOCOLS = [
   refs:["Huberman, Protocols — Focus Protocol 3; PDF pages 452–458; primary studies not independently reviewed"] },
 { id:"focus-4", n:4, cat:"focus", title:"Sleep After Learning", book:"Prioritize Sleep the Night After a Learning Bout",
   goal:"Consolidate with sleep", summary:"Book protocol: get adequate sleep the night after a learning bout, when the book says consolidation happens. Optional: 10–30 minutes of NSDR after learning.",
-  why:"The book cites sleep-replay research and a 'night after learning' effect, and says the most relevant sleep stage depends on the skill. Not independently reviewed here.",
+  why:"The book cites sleep-replay research and a 'night after learning' effect, and says the most relevant sleep stage depends on the skill. A broad review (Rasch and Born, Physiological Reviews, 2013) supports the general idea that sleep helps memory consolidation, with slow-wave sleep emphasized, and notes that effects vary between people. The review's evidence is mostly from lab studies, so the book's specific timing advice is a practical extrapolation.",
   steps:[["Plan hard practice earlier","Avoid intense learning right before bed; leave the night for sleep.","1","Timing is part of practice."],
    ["Protect the night","Keep your normal wind-down and sleep schedule.","2","Use the sleep protocols."],
    ["NSDR after learning (optional)","10–30 minutes of non-sleep deep rest at any point after the bout.","10","NSDR is not a substitute for sleep."],
