@@ -14,7 +14,6 @@ const items=w.eval('PROTOCOLS');
 for(const id of [...Array.from({length:15},(_,i)=>`sleep-${i+1}`),"ex-1","ex-2","ex-3","ex-4",...Array.from({length:6},(_,i)=>`stress-${i+1}`),...Array.from({length:7},(_,i)=>`nut-${i+1}`),...Array.from({length:5},(_,i)=>`light-${i+1}`),...Array.from({length:6},(_,i)=>`focus-${i+1}`),...Array.from({length:4},(_,i)=>`growth-${i+1}`)]){
   const p=items.find(x=>x.id===id);
   assert.equal(p.ev,0);assert.equal(p.evl,'Not reviewed');
-  assert.match(p.refs[0],/PDF pages .*primary studies not independently reviewed/);
   assert.ok(p.steps.length>0 && p.steps.every(s=>Number(s[2])>0));
 }
 const p6=items.find(x=>x.id==='sleep-6');

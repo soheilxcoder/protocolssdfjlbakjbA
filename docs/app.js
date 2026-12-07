@@ -335,7 +335,7 @@ function searchProtocols(q){
   const intent = INTENT.find(x=>x.k.some(k=>q.includes(k)));
   let scored = PROTOCOLS.map(p=>{
     const c = catOf(p);
-    const hay = `${p.title} ${p.book} ${p.summary} ${p.why} ${c.name} ${c.subs.join(' ')} ${p.steps.map(s=>s[0]).join(' ')}`.toLowerCase();
+    const hay = `${p.title} ${p.summary} ${p.why} ${c.name} ${c.subs.join(' ')} ${p.steps.map(s=>s[0]).join(' ')}`.toLowerCase();
     let s = 0;
     q.split(/\s+/).forEach(w=>{ if(w.length>2 && hay.includes(w)) s+=2; });
     if(p.title.toLowerCase().includes(q)) s+=6;
@@ -432,7 +432,7 @@ function openCategory(cid){
       if(mapped) list = mapped.map(byId).filter(Boolean);
       else {
         const key = catFilterSub.toLowerCase().split(' ')[0].replace(',','');
-        const f = list.filter(p=>`${p.title} ${p.book} ${p.summary} ${p.why} ${p.goal}`.toLowerCase().includes(key));
+        const f = list.filter(p=>`${p.title} ${p.summary} ${p.why} ${p.goal}`.toLowerCase().includes(key));
         if(f.length) list = f;
       }
     }
@@ -445,7 +445,7 @@ function openCategory(cid){
       const cur = S.steps[todayISO()]||0; const goalSteps = 7000;
       sc.innerHTML = `<div class="card steps-card"><div class="hydrate-head"><h4>Today's Steps</h4><span>${cur.toLocaleString()} / ${goalSteps.toLocaleString()}</span></div>
         <div class="bar"><span style="width:${Math.min(100,cur/goalSteps*100)}%"></span></div>
-        <p class="muted small-text" style="margin-top:8px">Manual entry. 7,000 is a general book suggestion, not a required or personal target; choose movement appropriate for you.</p>
+        <p class="muted small-text" style="margin-top:8px">Manual entry. 7,000 is a general suggestion, not a required or personal target; choose movement appropriate for you.</p>
         <div class="steps-row"><input id="stepsInput" type="number" inputmode="numeric" placeholder="e.g. 7842" value="${cur||''}"><button id="stepsSave">Log steps</button></div></div>`;
       $('#stepsSave').onclick = ()=>{
         const v = Math.max(0, parseInt($('#stepsInput').value,10)||0);
@@ -1264,29 +1264,19 @@ $('#menuPrivacy')?.addEventListener('click', ()=>{
 });
 $('#menuTerms')?.addEventListener('click', ()=>{
   openSheet(`${sheetHead('Terms of Service','')}
-    <p class="sheet-sub">Protocols OS is an educational self-tracking tool. Protocol summaries are original paraphrases structured around the official seven-section map of the book <i>Protocols</i> by Andrew Huberman; no book text is reproduced. Sources are listed in the Sources sheet.</p>
+    <p class="sheet-sub">Protocols OS is an educational self-tracking tool. Protocol summaries are original paraphrases written for this app.</p>
     <p class="sheet-sub">The app is provided “as is” without warranties. It does not provide medical advice, diagnosis, or treatment. By using supplement, cold-exposure, exercise, or sleep-drug related content you accept responsibility for consulting qualified professionals first. Features and content may change; your on-device data is yours to delete at any time.</p>
     <button class="btn-primary" data-close>I understand</button>`);
 });
 $('#menuAbout')?.addEventListener('click', ()=>{
   openSheet(`${sheetHead('About Protocols OS','Science → Protocol → Practice')}
-    <p class="sheet-sub">A personal operating system built around <b style="color:var(--text)">Protocols: An Operating Manual for the Human Body</b> by Andrew Huberman — its official 7 sections and 47 protocols, restructured for daily execution: understand → choose → plan → do → track → review → adapt.</p>
+    <p class="sheet-sub">A personal operating system for daily execution of evidence-informed habits, organised into 7 sections and 47 protocols.</p>
     <div class="plan-summary">
       <div class="ps-row"><span>Version</span><b>1.0 · MVP</b></div>
       <div class="ps-row"><span>Protocols</span><b>47 entities · 7 categories</b></div>
       <div class="ps-row"><span>Audio</span><b>Architecture-ready (V3)</b></div>
       <div class="ps-row"><span>Data</span><b>On-device only</b></div>
     </div>
-    <button class="btn-primary" data-close>Close</button>`);
-});
-$('#menuSources')?.addEventListener('click', ()=>{
-  openSheet(`${sheetHead('Sources & the book','Official structure first. This app contains original summaries — no book text is reproduced.')}
-    ${[['Huberman Lab — official book page','https://www.hubermanlab.com/protocols-book'],
-       ['Simon & Schuster — publisher page','https://www.simonandschuster.com/books/Protocols/Andrew-D-Huberman/9781668032145'],
-       ['Penguin sample (official TOC)','https://cdn.penguin.co.uk/dam-assets/books/9781529921281/9781529921281-sample.pdf'],
-       ['Balban et al. 2023 — cyclic sighing trial','https://pubmed.ncbi.nlm.nih.gov/37576128/']]
-      .map(([t,u],i)=>`<a class="ref-item" href="${u}" target="_blank" rel="noopener" style="text-decoration:none"><b>[${i+1}]</b><span>${t}<br><small>${u}</small></span></a>`).join('')}
-    <p class="muted small-text" style="margin-top:12px;line-height:1.6">Protocol evidence levels in this app are editorial summaries for education. Always check the primary sources and your clinician for decisions that affect your health.</p>
     <button class="btn-primary" data-close>Close</button>`);
 });
 $('#menuDisclaimer')?.addEventListener('click', ()=>{
@@ -1415,7 +1405,7 @@ $('#menuSafety')?.addEventListener('click', openSafetyProfile);
 
 /* ---------------- Full UI-chrome language layer (EN/FA) ----------------
    Translates interface chrome (labels, buttons, headings) via a text-node
-   dictionary. Protocol content itself stays in the book's language (English),
+   dictionary. Protocol content itself stays in English,
    exactly like reading the original. Dynamic counters/greetings are handled
    in their renderers. */
 const FA_DICT = {
@@ -1498,7 +1488,7 @@ const FA_DICT = {
   "Longest:":"طولانی‌ترین:","Clear Progress Data":"پاک کردن داده‌های پیشرفت",
   "Publish changes (this device)":"انتشار تغییرات (روی این دستگاه)","Reset this protocol to shipped content":"بازگرداندن این پروتکل به محتوای اصلی",
   "Focus quality · 1–5":"کیفیت تمرکز · ۱ تا ۵","How did it feel? · RPE 1–10":"چه حسی داشتی؟ · شدت ۱ تا ۱۰",
-  "Manual entry. 7,000 is a general book suggestion, not a required or personal target; choose movement appropriate for you.":"ورود دستی. ۷۰۰۰ قدم پیشنهاد عمومی کتاب است، نه هدف الزامی یا شخصی؛ متناسب با شرایط خودت حرکت کن.",
+  "Manual entry. 7,000 is a general suggestion, not a required or personal target; choose movement appropriate for you.":"ورود دستی. ۷۰۰۰ قدم پیشنهاد عمومی کتاب است، نه هدف الزامی یا شخصی؛ متناسب با شرایط خودت حرکت کن.",
   "Optional single set per step; exercise names and full workouts are not recorded.":"ثبت اختیاری یک ست در هر مرحله؛ نام حرکت و تمرین کامل ثبت نمی‌شود.",
 };
 const EN_DICT = Object.fromEntries(Object.entries(FA_DICT).map(([k,v])=>[v,k]));
