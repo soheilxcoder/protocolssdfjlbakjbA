@@ -11,7 +11,7 @@ await new Promise(r=>setTimeout(r,2200));
 const w=dom.window, d=w.document;
 d.querySelector('#obSkip').click();
 const items=w.eval('PROTOCOLS');
-for(const id of [...Array.from({length:15},(_,i)=>`sleep-${i+1}`),"ex-1","ex-2","ex-3","ex-4",...Array.from({length:6},(_,i)=>`stress-${i+1}`),...Array.from({length:7},(_,i)=>`nut-${i+1}`),...Array.from({length:5},(_,i)=>`light-${i+1}`)]){
+for(const id of [...Array.from({length:15},(_,i)=>`sleep-${i+1}`),"ex-1","ex-2","ex-3","ex-4",...Array.from({length:6},(_,i)=>`stress-${i+1}`),...Array.from({length:7},(_,i)=>`nut-${i+1}`),...Array.from({length:5},(_,i)=>`light-${i+1}`),...Array.from({length:6},(_,i)=>`focus-${i+1}`),...Array.from({length:4},(_,i)=>`growth-${i+1}`)]){
   const p=items.find(x=>x.id===id);
   assert.equal(p.ev,0);assert.equal(p.evl,'Not reviewed');
   assert.match(p.refs[0],/PDF pages .*primary studies not independently reviewed/);
@@ -24,7 +24,7 @@ assert.match(items.find(x=>x.id==='sleep-11').steps[2][1],/lacks a clinical tria
 assert.match(items.find(x=>x.id==='sleep-10').safety,/Do not start, stop/);
 d.querySelector('[data-tab=library]').click();
 const filter=d.querySelector('#libEv');filter.value='Not reviewed';filter.dispatchEvent(new w.Event('change'));
-assert.equal(d.querySelectorAll('#libList [data-open]').length,37);
+assert.equal(d.querySelectorAll("#libList [data-open]").length,47);
 d.querySelector('#libList [data-open="sleep-1"]').click();
 assert.match(d.querySelector('#pdEvidence').textContent,/Not independently reviewed/);
 assert.doesNotMatch(d.querySelector('#pdEvidence').textContent,/Controlled studies|Science level/);
