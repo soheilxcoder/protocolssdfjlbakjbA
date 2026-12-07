@@ -367,7 +367,7 @@ const PROTOCOLS = [
   refs:["Huberman, Protocols — Focus Protocol 2; PDF pages 441–450; primary studies not independently reviewed"] },
 { id:"focus-3", n:3, cat:"focus", title:"Embrace Errors", book:"Embrace Errors to Improve Your Performance",
   goal:"Use mistakes as data", summary:"Book protocol: practise slightly beyond your current ability, aiming for about 15% errors for thinking tasks and about 30% for physical skills. Do not make errors on purpose.",
-  why:"The book argues that the gap between current ability and the goal drives learning. The error-rate targets come from a 2019 modelling study cited by the book, not yet independently checked here.",
+  why:"The book argues that the gap between current ability and the goal drives learning. The 15% figure matches a 2019 modelling study (Wilson et al., Nature Communications) of simple two-choice learning in neural networks and models. That study does not test human motor skills, so the book's 30% motor target is not supported by it.",
   steps:[["Pick the right difficulty","Choose a task you get right most of the time but miss sometimes. About 15% errors for thinking tasks, about 30% for physical skills.","2","No gap, no learning; too hard is not useful either."],
    ["Make a genuine attempt","Try the real task before checking. Do not make mistakes on purpose.","5","Genuine attempts create useful errors."],
    ["Locate the gap","Name exactly what went wrong and what to change next.","2","Specific feedback closes the loop."],
