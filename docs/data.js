@@ -433,7 +433,7 @@ const PROTOCOLS = [
   refs:["Huberman, Protocols — Growth Protocol 2; PDF pages 482–496; primary studies not independently reviewed"] },
 { id:"growth-3", n:3, cat:"growth", title:"Expressive Writing", book:"Resolve Inner Pain Points Through Expressive Writing",
   goal:"Write through what hurts", summary:"Book protocol: write for up to 20 minutes a day for four consecutive days about a challenging experience: what happened, what you felt then, what you feel now, and lasting effects. No editing; no one else reads it.",
-  why:"The book cites Pennebaker's expressive-writing research and says it is not a cure, and that therapy is often needed. The studies have not been independently checked here.",
+  why:"The book cites Pennebaker's expressive-writing research and says it is not a cure, and that therapy is often needed. The 2004 meta-analysis of nine studies (Frisina et al.) found a small benefit (d≈0.19), larger for physical than psychological outcomes. A 2006 meta-analysis of 146 randomized studies (Frattaroli) found a small average effect (d≈0.15). Writing about upsetting events can also increase distress in the short term, so the effect is modest and not guaranteed.",
   steps:[["Choose one challenging experience","Pick one you can approach safely today. If it feels too much, choose a smaller one or stop.","1","Start smaller if needed."],
    ["Write for up to 20 minutes","Cover what happened, what you felt then, what you feel now, and any lasting effects. Set a timer and stop at 20 minutes.","15","Honest, not polished."],
    ["Close deliberately","Stop, breathe, and do something grounding.","2","Endings matter."],
