@@ -356,7 +356,7 @@ const PROTOCOLS = [
   refs:["Huberman, Protocols — Focus Protocol 1; PDF pages 401–408; primary studies not independently reviewed"] },
 { id:"focus-2", n:2, cat:"focus", title:"Mental Contrasting (WOOP)", book:"Use Mental Contrasting to Achieve a “State of Urgency” and Reach Your Goals",
   goal:"Turn a wish into a plan", summary:"Book protocol: Wish, Outcome, Obstacles, Plan (WOOP). Contrast the goal with realistic obstacles, then write if-then plans. About ten minutes.",
-  why:"The book cites Oettingen's research: too much positive fantasy can reduce effort, while contrasting the goal with obstacles is linked to starting and persisting. The author's own use is personal experience.",
+  why:"The book cites Oettingen's research: too much positive fantasy can reduce effort, while contrasting the goal with obstacles is linked to starting and persisting. The author's own use is personal experience. Meta-analyses of mental contrasting with implementation intentions (Wang et al., Front Psychol, 2021: 21 studies, g≈0.34; Cross and Sheffield, 2019, for health behaviour: g≈0.28) report small-to-moderate effects, with some publication bias likely and stronger effects in face-to-face interventions than in written ones.",
   steps:[["Wish","Name a specific skill, credential, or proficiency you want.","1","Specific beats 'be happy'."],
    ["Outcome","Briefly picture how you want to feel once it is done.","2","Keep it short; the book warns against long fantasy."],
    ["Obstacles","Write the realistic inner obstacles: tiredness, avoidance, frustration.","3","Be honest about how you will react."],
