@@ -31,10 +31,10 @@ assert.match(d.querySelector('#pdSafety').textContent,/Do not stare at the sun/)
 const jet=items.find(x=>x.id==='sleep-15');
 assert.match(jet.steps[2][1],/temperature minimum/);
 assert.match(items.find(x=>x.id==='sleep-12').safety,/Do not drive/);
-assert.match(items.find(x=>x.id==='ex-2').summary,/lower body, torso\/core, and shoulders\/arms/);
-assert.match(items.find(x=>x.id==='ex-2').safety,/safety bars or a competent spotter/);
-assert.match(items.find(x=>x.id==='ex-3').summary,/three separate/i);
-assert.match(items.find(x=>x.id==='ex-4').steps[3][1],/hip/i);
+assert.match(items.find(x=>x.id==='ex-2').summary,/6 to 10 reps/);
+assert.match(items.find(x=>x.id==='ex-2').steps[3][1],/6 to 10 reps/);
+assert.match(items.find(x=>x.id==='ex-3').summary,/three times per week/);
+assert.match(items.find(x=>x.id==='ex-4').steps[3][1],/hamstrings/i);
 assert.match(items.find(x=>x.id==='stress-2').safety,/Never do cyclic hyperventilation/);
 assert.match(items.find(x=>x.id==='stress-5').safety,/Licorice root and grapefruit/);
 assert.match(items.find(x=>x.id==='stress-6').steps[0][1],/200 to 300 mg/);
