@@ -286,8 +286,8 @@
 
 ## دستهٔ ۱۰: حذف ارجاع به کتاب و پژوهشگر از متن اپ
 
-- عبارت‌های «کتاب می‌گوید/نشان می‌دهد/توصیه می‌کند» در `why`، `summary` و `safety` به جملهٔ مستقیم تبدیل شدند (ex-2، ex-3، stress-2، stress-4، light-2، focus-1، focus-2، focus-3، focus-4، focus-6، growth-1، growth-2، growth-4).
-- نام پژوهشگر «Oettingen» از متن `why` focus-2 حذف شد. نام WOOP و Mental contrasting (اصطلاح روان‌شناسی) باقی ماند.
-- «In one study» در sleep-4 حذف شد.
-- هشدار سنی focus-6: «کودکان زیر ۱۸ سال از نوشیدنی انرژی‌زا و pre-workout دوری کنند» (صفحهٔ ۴۵۰ به بعد).
+- عبارت‌های «کتاب می‌گوید/نشان می‌دهد/توصیه می‌کند» به جملهٔ مستقیم تبدیل شدند: ex-2 (`why`)، stress-1 (`why`)، stress-2 (`why`)، stress-5 (`why`)، stress-6 (`why`)، light-4 (`why`)، light-5 (`why`)، focus-2 (`summary`)، focus-5 (`why`)، growth-2 (`why`).
+- نام پژوهشگر «Oettingen» از `why` ‏focus-2 حذف شد. اصطلاح‌های WOOP و Mental contrasting باقی ماندند.
+- «In one study» در `why` ‏sleep-4 حذف شد.
+- در `safety` ‏focus-1 هشدار سنی اضافه شد: کودکان زیر ۱۸ سال از نوشیدنی انرژی‌زا و pre-workout دوری کنند.
 - عنوان‌های فصل (از جمله «Apply James Hollis's Guide…» در growth-2) عنوان رسمی فصل کتاب‌اند و نگه داشته شدند.
