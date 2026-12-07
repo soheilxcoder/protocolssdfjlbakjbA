@@ -459,16 +459,16 @@ function openCategory(cid){
 /* ---------------- PROTOCOL DETAIL ---------------- */
 let currentPid = null;
 const SCI_DETAIL = {
-  'retina':'Light-sensitive cells in the eye send timing signals to the brain — this is why windows and dim indoor light are weak substitutes for daylight.',
-  'suprachiasmatic nucleus (scn)':'The brain\'s master clock. It coordinates cortisol, temperature, and melatonin rhythms across the whole body.',
-  'scn':'The brain\'s master clock (suprachiasmatic nucleus), coordinating hormone and temperature rhythms.',
-  'circadian clock':'Your internal ~24-hour timing system. Nearly every protocol in this app ultimately works by setting, protecting, or reinforcing it.',
-  'circadian system':'The network of clocks in brain and body that schedule alertness, sleep, hormones, and metabolism.',
-  'melatonin onset':'The evening rise of melatonin signals biological night. Dim light protects it; bright light delays it.',
-  'cortisol peak':'The healthy morning peak of cortisol supports daytime energy — the goal is high morning, low night, not "low cortisol" all day.',
-  'core temperature ↓':'Falling core temperature is a direct sleepiness signal. Cool rooms and warm showers (which speed later cooling) exploit it.',
-  'sleep pressure':'Wakefulness builds pressure to sleep (adenosine). Naps and caffeine manipulate this pressure — use them deliberately.',
-  'adenosine receptors blocked':'Caffeine masks sleep pressure without removing it, which is why timing cutoffs matter more than willpower.',
+  'retina':'Light-sensitive cells in the retina send timing signals to the brain, which is why daylight is much stronger than indoor light.',
+  'suprachiasmatic nucleus (scn)':'The suprachiasmatic nucleus (SCN) is the master circadian clock. It coordinates the activities of the cells and organs of the body into a twenty-four-hour rhythm.',
+  'scn':'The suprachiasmatic nucleus (SCN) is the master circadian clock that coordinates the body\'s twenty-four-hour rhythm.',
+  'circadian clock':'The circadian clock is the body\'s roughly twenty-four-hour timing system. Sleep results from this clock together with sleep pressure from adenosine.',
+  'circadian system':'The circadian system is the set of clocks in the brain and body that schedule the body\'s twenty-four-hour rhythms.',
+  'melatonin onset':'Melatonin rises in the evening as the body prepares for sleep. Light in the evening can suppress and delay this rise.',
+  'cortisol peak':'Cortisol is essential to health and energy. The aim is for cortisol to be high at the right times, not elevated at the wrong ones.',
+  'core temperature ↓':'Core body temperature falls as sleep approaches, and this drop makes it easier to fall asleep.',
+  'sleep pressure':'Sleep pressure builds gradually during waking hours, mainly due to adenosine accumulation. The longer you are awake, the greater the pressure to sleep.',
+  'adenosine receptors blocked':'Caffeine is an adenosine antagonist: it occupies adenosine receptors, so the pressure to sleep from adenosine is masked while the caffeine is active.',
 };
 function openProtocol(pid){
   const p = byId(pid); if(!p) return; currentPid = pid;
