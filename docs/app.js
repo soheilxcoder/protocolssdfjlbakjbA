@@ -515,7 +515,7 @@ function openProtocol(pid){
         <div class="sci-detail" id="sciDetail">${esc(SCI_DETAIL[p.sci[0].toLowerCase()] || `${p.sci[0]} starts the pathway this protocol uses. ${p.why}`)}</div>
       </section>
       <section class="pd-sec" id="pdEvidence"><h4>EVIDENCE</h4>
-        ${p.ev === 0 ? `<p><b>Not independently reviewed.</b> This summary has been checked against the book, but the book’s cited studies and broader clinical claims have not yet been independently evaluated.</p>` : `<p><b>${esc(p.evl)}</b> · Editorial estimate ${p.ev}/5; not an independent evidence assessment.</p>
+        ${p.ev === 0 ? `<p><b>Not independently reviewed.</b> The cited studies and broader clinical claims have not yet been independently evaluated.</p>` : `<p><b>${esc(p.evl)}</b> · Editorial estimate ${p.ev}/5; not an independent evidence assessment.</p>
         <div class="ev-dots">${[1,2,3,4,5].map(i=>`<span class="${i<=p.ev?'on':''}"></span>`).join('')}</div>
         <p class="muted small-text">Study types and strength of evidence have not been independently verified.</p>`}
       </section>

@@ -69,7 +69,7 @@ d.querySelector('[data-tab=library]').click();filter.value='Not reviewed';filter
 d.querySelector('#libList [data-open="light-5"]').click();
 assert.match(d.querySelector('#pdSafety').textContent,/do not expose your eyes/i);
 assert.match(d.querySelector('.pd-meta').textContent,/PROFESSIONAL GUIDANCE/);
-assert.match(d.querySelector('#pdEvidence').textContent,/book’s cited studies/);
+assert.match(d.querySelector('#pdEvidence').textContent,/cited studies and broader clinical claims/);
 const plan=w.eval("buildPlanIds('sleep', 30, {travel:true}, 'Beginner')");
 assert.ok(plan.picked.includes('sleep-15'));assert.ok(!plan.picked.includes('sleep-1'));assert.match(plan.notes.join(' '),/placeholders/);
 assert.ok(!items.find(x=>x.id==='travel') );
