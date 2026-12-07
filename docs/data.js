@@ -422,7 +422,7 @@ const PROTOCOLS = [
   refs:["Huberman, Protocols — Growth Protocol 1; PDF pages 474–481; primary studies not independently reviewed"] },
 { id:"growth-2", n:2, cat:"growth", title:"Shut Up. Suit Up. Show Up.", book:"Apply James Hollis’s Guide to Creating Your Best Life",
   goal:"Align inner and outer life", summary:"Book protocol (Hollis, as presented by the author): daily gratitude for something you would normally miss, a ritual to switch between roles, showing up for one role, and 10 minutes alone away from phone and social media.",
-  why:"The book argues that fulfilling outward roles supports self-respect, and that regular solitude helps separate your own values from others' expectations. The cited studies have not been checked here.",
+  why:"The book argues that fulfilling outward roles supports self-respect, and that regular solitude helps separate your own values from others' expectations. The gratitude element draws on Emmons and McCullough (2003; 192 undergraduates, weekly diaries for nine weeks, three groups). The gratitude group rated life more favourably and reported fewer physical symptoms than the hassles group, but the sample was students and the measures were self-reported. Other cited studies have not been checked here.",
   steps:[["Shut Up: notice a gift","Spend 1–5 minutes on something you are grateful for that you would normally miss.","3","Not a simple gratitude list."],
    ["Suit Up: ritual switch","Use the same short ritual between roles, such as a long exhale and a set phrase.","2","Same ritual every time."],
    ["Show Up: one role","Complete one responsibility fully today.","2","Action builds self-respect."],
