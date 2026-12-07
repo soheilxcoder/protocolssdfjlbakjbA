@@ -329,7 +329,7 @@ const INTENT = [
   {k:['can\'t sleep','cant sleep','insomnia','خوابم نمیبره','خواب'], cat:'sleep'},
   {k:['focus before studying','study','studying','exam'], ids:['focus-1','focus-6','focus-5'], cat:'focus'},
   {k:['tired','energy','انرژی'], cat:'light'},
-  {k:['jet lag','travel','flight'], ids:['sleep-15','sleep-1'], cat:'sleep'},
+  {k:['jet lag','travel','flight'], ids:['sleep-15'], cat:'sleep'},
   {k:['caffeine','coffee'], ids:['sleep-11']},
   {k:['nap','nsdr','rest'], ids:['sleep-8','sleep-7']},
 ];
@@ -445,10 +445,10 @@ function openCategory(cid){
   const sc = $('#catStepsCard');
   if(sc){
     if(cid==='exercise'){
-      const cur = S.steps[todayISO()]||0; const goalSteps = 8000;
+      const cur = S.steps[todayISO()]||0; const goalSteps = 7000;
       sc.innerHTML = `<div class="card steps-card"><div class="hydrate-head"><h4>Today's Steps</h4><span>${cur.toLocaleString()} / ${goalSteps.toLocaleString()}</span></div>
         <div class="bar"><span style="width:${Math.min(100,cur/goalSteps*100)}%"></span></div>
-        <p class="muted small-text" style="margin-top:8px">Manual entry — type your watch/phone count. No device connection needed.</p>
+        <p class="muted small-text" style="margin-top:8px">Manual entry. 7,000 is a general book suggestion, not a required or personal target; choose movement appropriate for you.</p>
         <div class="steps-row"><input id="stepsInput" type="number" inputmode="numeric" placeholder="e.g. 7842" value="${cur||''}"><button id="stepsSave">Log steps</button></div></div>`;
       $('#stepsSave').onclick = ()=>{
         const v = Math.max(0, parseInt($('#stepsInput').value,10)||0);
@@ -482,7 +482,7 @@ function openProtocol(pid){
   $('#pdCrumb').textContent = c.name;
   $('#pdSave').innerHTML = `<span style="color:${isFav?'#FFC24B':'inherit'};display:flex">${icon('bookmark')}</span>`;
   $('#pdShare').innerHTML = icon('share');
-  const safetyLevel = (pid==='stress-2'||SUPPLEMENT_IDS.includes(pid)||pid==='sleep-10') ? 'PROFESSIONAL GUIDANCE' : (['ex-2','ex-3','sleep-1','sleep-2','sleep-3','sleep-5','sleep-6','sleep-7','sleep-8','sleep-11'].includes(pid) ? 'CAUTION' : 'LOW');
+  const safetyLevel = (pid==='stress-2'||SUPPLEMENT_IDS.includes(pid)||pid==='sleep-10') ? 'PROFESSIONAL GUIDANCE' : (['ex-2','ex-3','sleep-1','sleep-2','sleep-3','sleep-5','sleep-6','sleep-7','sleep-8','sleep-11','sleep-12','sleep-13','sleep-14','sleep-15','ex-1'].includes(pid) ? 'CAUTION' : 'LOW');
   const alternatives = PROTOCOLS.filter(x=>x.cat===p.cat && x.id!==pid).sort((a,b)=>b.ev-a.ev).slice(0,3);
   $('#pdContent').innerHTML = `
     <div class="pd-hero grad-${p.cat}${['sleep-1','light-1'].includes(p.id)?' art-morning':''}"${PROTOCOL_ART[p.id]?` style="background:linear-gradient(180deg,rgba(5,7,10,.04),rgba(5,7,10,.4)),url('${PROTOCOL_ART[p.id]}') center / cover no-repeat"`:""}>${PROTOCOL_ART[p.id]?'':`<span class="pdh-icon">${icon(['sleep-1','light-1'].includes(p.id)?'sun':c.icon)}</span>`}</div>
@@ -663,14 +663,11 @@ function renderSessionStep(){
     const show = p.id==='ex-2';
     wl.style.display = show ? 'flex' : 'none';
     if(show){
-      const entries = (S.workout[sess.pid]||[]).filter(x=>x.weight>0);
-      const last = entries.slice(-1)[0];
-      const best = entries.reduce((m,x)=> (x.weight>(m?.weight||0)?x:m), null);
       const imp = S.settings.units==='imperial';
-      const fmtW = kg => imp ? `${Math.round(kg*2.20462)}lb` : `${kg}kg`;
       const wl2 = $('#workoutLog label'); if(wl2 && wl2.firstChild) wl2.firstChild.textContent = imp ? 'Weight (lb)' : 'Weight (kg)';
-      $('#wkWeight').value = last ? (imp ? Math.round(last.weight*2.20462) : last.weight) : ''; $('#wkReps').value = last?.reps ?? '';
-      $('#wkNote').textContent = best ? `best: ${fmtW(best.weight)} × ${best.reps} · last: ${fmtW(last.weight)} × ${last.reps}` : '';
+      // Do not copy an unrelated exercise's load into the next step or log it again.
+      $('#wkWeight').value = ''; $('#wkReps').value = '';
+      $('#wkNote').textContent = 'Optional single set per step; exercise names and full workouts are not recorded.';
     }
   }
 }
@@ -883,9 +880,11 @@ function buildPlanIds(goal, minutes, constraints={}, exp='Beginner'){
     notes.push('Limited outdoor time: late-afternoon light items swapped for indoor alternatives. Keep a bright lamp near where you wake, and get daylight whenever you can.');
   }
   if(constraints.travel){
+    // Generic light slots can conflict with direction-dependent jet-lag timing.
+    ids = ids.filter(id=>!['sleep-1','sleep-2','light-1','light-2'].includes(id));
     if(!ids.includes('sleep-15')) ids.unshift('sleep-15');
     ids = ids.map(id=> id==='ex-3' ? 'ex-1' : id);
-    notes.push('Travel mode: jet-lag anchors added; hard cardio swapped for walking you can do anywhere.');
+    notes.push('Travel mode: review the jet-lag guide before scheduling light. Plan times are placeholders, not a personalized light schedule; existing routines may need adjustment.');
   }
   if(exp==='Beginner'){
     ids = ids.filter(id=>byId(id).diff!=='Advanced').map(id=> id==='ex-2' ? 'ex-1' : id);
@@ -1330,7 +1329,7 @@ function openAskAI(){
       return;
     }
     const p = hit.top;
-    const sensitive = /(safe|dose|supplement|cold|pregnancy|medication|heart|blood pressure)/i.test(q);
+    const sensitive = p.id==='sleep-15' || /(safe|dose|supplement|cold|pregnancy|medication|heart|blood pressure)/i.test(q);
     box.innerHTML = `<div class="ask-answer">
       <b>${esc(p.title)}</b> (${esc(catOf(p).name)}) — ${esc(p.summary)}<br><br>
       <b>Why:</b> ${esc(p.why)}<br><br>
@@ -1493,7 +1492,8 @@ const FA_DICT = {
   "Longest:":"طولانی‌ترین:","Clear Progress Data":"پاک کردن داده‌های پیشرفت",
   "Publish changes (this device)":"انتشار تغییرات (روی این دستگاه)","Reset this protocol to shipped content":"بازگرداندن این پروتکل به محتوای اصلی",
   "Focus quality · 1–5":"کیفیت تمرکز · ۱ تا ۵","How did it feel? · RPE 1–10":"چه حسی داشتی؟ · شدت ۱ تا ۱۰",
-  "Manual entry — type your watch/phone count. No device connection needed.":"ورود دستی — تعداد ساعت/گوشی‌ات را بنویس. نیازی به اتصال دستگاه نیست.",
+  "Manual entry. 7,000 is a general book suggestion, not a required or personal target; choose movement appropriate for you.":"ورود دستی. ۷۰۰۰ قدم پیشنهاد عمومی کتاب است، نه هدف الزامی یا شخصی؛ متناسب با شرایط خودت حرکت کن.",
+  "Optional single set per step; exercise names and full workouts are not recorded.":"ثبت اختیاری یک ست در هر مرحله؛ نام حرکت و تمرین کامل ثبت نمی‌شود.",
 };
 const EN_DICT = Object.fromEntries(Object.entries(FA_DICT).map(([k,v])=>[v,k]));
 function translateTextNodes(lang){
