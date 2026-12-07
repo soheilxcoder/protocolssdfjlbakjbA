@@ -174,4 +174,4 @@
 - `docs/app.js`: خط «In the book» از جزئیات پروتکل، فهرست REFERENCES، نمایش «Sources:» در بخش شواهد، و «refs[0]» در پاسخ Protocol AI حذف شد.
 - `docs/index.html`: دکمهٔ «Sources & Book» از منوی About حذف شد.
 - `npm test` و تست مرورگر PASS.
-- جملهٔ «checked against the book» و هشدارهای ایمنی افزوده طبق آخرین پاسخ کاربر نگه داشته شدند.
+- جملهٔ «checked against the book» و هشدارهای ایمنی افزوده در این پاسخ تأیید نشده‌اند؛ فعلاً بدون تغییر مانده‌اند و تصمیم دربارهٔ آن‌ها باز است.
