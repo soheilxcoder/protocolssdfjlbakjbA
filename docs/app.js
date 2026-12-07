@@ -482,11 +482,8 @@ function openProtocol(pid){
   $('#pdCrumb').textContent = c.name;
   $('#pdSave').innerHTML = `<span style="color:${isFav?'#FFC24B':'inherit'};display:flex">${icon('bookmark')}</span>`;
   $('#pdShare').innerHTML = icon('share');
-  const safetyLevel = (pid==='stress-2'||SUPPLEMENT_IDS.includes(pid)||pid==='sleep-10') ? 'PROFESSIONAL GUIDANCE' : (['ex-2','ex-3'].includes(pid) ? 'CAUTION' : 'LOW');
+  const safetyLevel = (pid==='stress-2'||SUPPLEMENT_IDS.includes(pid)||pid==='sleep-10') ? 'PROFESSIONAL GUIDANCE' : (['ex-2','ex-3','sleep-1','sleep-2','sleep-3','sleep-5','sleep-6','sleep-7','sleep-8','sleep-11'].includes(pid) ? 'CAUTION' : 'LOW');
   const alternatives = PROTOCOLS.filter(x=>x.cat===p.cat && x.id!==pid).sort((a,b)=>b.ev-a.ev).slice(0,3);
-  const evBars = [
-    ['Human studies', p.ev>=3], ['Controlled studies', p.ev>=4], ['Mechanistic evidence', p.ev>=2],
-  ];
   $('#pdContent').innerHTML = `
     <div class="pd-hero grad-${p.cat}${['sleep-1','light-1'].includes(p.id)?' art-morning':''}"${PROTOCOL_ART[p.id]?` style="background:linear-gradient(180deg,rgba(5,7,10,.04),rgba(5,7,10,.4)),url('${PROTOCOL_ART[p.id]}') center / cover no-repeat"`:""}>${PROTOCOL_ART[p.id]?'':`<span class="pdh-icon">${icon(['sleep-1','light-1'].includes(p.id)?'sun':c.icon)}</span>`}</div>
     <div class="pd-body">
@@ -522,9 +519,9 @@ function openProtocol(pid){
         <div class="sci-detail" id="sciDetail">${esc(SCI_DETAIL[p.sci[0].toLowerCase()] || `${p.sci[0]} starts the pathway this protocol uses. ${p.why}`)}</div>
       </section>
       <section class="pd-sec" id="pdEvidence"><h4>EVIDENCE</h4>
-        <p><b>${esc(p.evl)}</b> · Science level ${p.ev}/5</p>
+        ${p.ev === 0 ? `<p><b>Not independently reviewed.</b> This summary has been checked against the book, but its cited studies and clinical claims have not yet been evaluated.</p>` : `<p><b>${esc(p.evl)}</b> · Editorial estimate ${p.ev}/5; not an independent evidence assessment.</p>
         <div class="ev-dots">${[1,2,3,4,5].map(i=>`<span class="${i<=p.ev?'on':''}"></span>`).join('')}</div>
-        ${evBars.map(([label,ok])=>`<p style="padding:5px 0">${ok?'✓':'○'} &nbsp;${label}</p>`).join('')}
+        <p class="muted small-text">Study types and strength of evidence have not been independently verified.</p>`}
         <h4 style="margin-top:20px">REFERENCES</h4>
         ${p.refs.map((r,i)=>`<div class="ref-item"><b>[${i+1}]</b><span>${esc(r)}</span></div>`).join('')}
       </section>
