@@ -513,7 +513,7 @@ function openProtocol(pid){
       </section>
       <section class="pd-sec" id="pdScience"><h4>THE SCIENCE — TAP EACH NODE</h4>
         <div class="seg-row sci-seg" id="sciSeg">
-          <button data-level="simple">Simple</button><button data-level="detailed" class="sel">Detailed</button><button data-level="research">Research ${''}</button>
+          <button data-level="simple">Simple</button><button data-level="detailed" class="sel">Detailed</button>
         </div>
         <div class="sci-chain">${p.sci.map((n,i)=>`${i?'<div class="sci-arrow">↓</div>':''}<button class="sci-node ${i===0?'sel':''}" data-node="${esc(n)}">${esc(n)}</button>`).join('')}</div>
         <div class="sci-detail" id="sciDetail">${esc(SCI_DETAIL[p.sci[0].toLowerCase()] || `${p.sci[0]} starts the pathway this protocol uses. ${p.why}`)}</div>

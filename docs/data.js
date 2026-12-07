@@ -319,7 +319,7 @@ const PROTOCOLS = [
   sci:["Mental contrasting", "Urgency", "Obstacles", "Goal"] },
 { id:"focus-3", n:3, cat:"focus", title:"Embrace Errors to Improve Your Performance",
   goal:"Use mistakes as data", summary:"Work at a difficulty just beyond your current ability, so that about 15 percent of attempts are errors for cognitive skills and about 30 percent for motor skills. Do not make errors on purpose.",
-  why:"Errors that come from genuine attempts are the signal for plasticity. If you can already do something proficiently, nothing changes; the gap between your ability and your goal drives learning.",
+  why:"Errors that come from genuine attempts are the signal for plasticity. If you can do something with proficiency, your nervous system will not change; the gap between your ability and your goal drives learning.",
   steps:[["Choose a level just beyond your ability","Strive for a difficulty slightly beyond what you can currently do.","2"],["Aim for the right error rate","Target an error rate of 15 to 30 percent: about 15 percent for cognitive skills and about 30 percent for motor skills.","3"],["Make genuine attempts","Push past what you think you can do and use your mistakes as learning tools. Do not make errors deliberately.","5"]],
   dur:"Per session", mins:10, freq:"Per session", timing:"Work", diff:"Intermediate", ev:0, evl:"Not reviewed",
   safety:"",
