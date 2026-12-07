@@ -519,7 +519,7 @@ function openProtocol(pid){
         <div class="ev-dots">${[1,2,3,4,5].map(i=>`<span class="${i<=p.ev?'on':''}"></span>`).join('')}</div>
         <p class="muted small-text">Study types and strength of evidence have not been independently verified.</p>`}
       </section>
-      <section class="pd-sec" id="pdSafety"><div class="safety-box"><h4>SAFETY / CONSIDERATIONS</h4><p>${esc(p.safety)}</p></div>
+      <section class="pd-sec" id="pdSafety">${p.safety?`<div class="safety-box"><h4>SAFETY / CONSIDERATIONS</h4><p>${esc(p.safety)}</p></div>`:''}
       <p style="margin-top:12px;font-size:13px">Educational information only — not medical advice. Consult a qualified healthcare professional when appropriate.</p></section>
       <section class="pd-sec"><h4>ALTERNATIVES &amp; RELATED</h4><div class="proto-list">${alternatives.map(protoRow).join('')}</div></section>
       <section class="pd-sec" id="pdTrack"><h4>MY TRACKING</h4>
