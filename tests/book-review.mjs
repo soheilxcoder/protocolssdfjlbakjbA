@@ -40,12 +40,12 @@ assert.match(items.find(x=>x.id==='stress-5').safety,/Licorice root and grapefru
 assert.match(items.find(x=>x.id==='stress-6').steps[0][1],/200 to 300 mg/);
 for(const [ms,label] of [[0,'INHALE'],[3000,'SMALL TOP-UP'],[4000,'EXHALE SLOWLY'],[10000,'INHALE'],[24000,'EXHALE SLOWLY'],[30000,'BREATHE NORMALLY']]) assert.equal(w.eval(`sighPhaseAt(${ms}).label`),label);
 assert.equal(w.eval('sighPhaseAt(30000).done'),true);
-assert.match(items.find(x=>x.id==='nut-1').summary,/not an individualized requirement/);
-assert.match(items.find(x=>x.id==='nut-2').safety,/excessive water/);
-assert.match(items.find(x=>x.id==='nut-3').steps[1][1],/need not occur in the same meal/);
-assert.match(items.find(x=>x.id==='nut-4').steps[1][1],/whole grains/);
-assert.match(items.find(x=>x.id==='nut-6').safety,/warfarin/);
-assert.match(items.find(x=>x.id==='nut-7').safety,/atrial fibrillation/);
+assert.match(items.find(x=>x.id==='nut-1').steps[0][1],/single-ingredient/);
+assert.match(items.find(x=>x.id==='nut-2').steps[2][1],/before bedtime/);
+assert.match(items.find(x=>x.id==='nut-3').steps[0][1],/30 to 50 grams/);
+assert.match(items.find(x=>x.id==='nut-4').steps[2][1],/35 g/);
+assert.match(items.find(x=>x.id==='nut-6').steps[0][1],/fermented/);
+assert.match(items.find(x=>x.id==='nut-7').safety,/mercury/);
 assert.match(d.querySelector('#hydTarget').textContent,/not total fluid intake/);
 assert.equal(d.querySelector('#hydBar'),null);
 assert.doesNotMatch(d.querySelector('#foodCard').textContent,/90% unprocessed goal/);
