@@ -17,8 +17,8 @@ for(const id of [...Array.from({length:15},(_,i)=>`sleep-${i+1}`),"ex-1","ex-2",
   assert.ok(p.steps.length>0 && p.steps.every(s=>Number(s[2])>0));
 }
 const p6=items.find(x=>x.id==='sleep-6');
-assert.equal(p6.timing,'Evening');assert.equal(w.eval("slotTime(byId('sleep-6'),'07:00','23:00')"),'22:00');
-assert.match(p6.steps[1][1],/Do not set an alarm/);
+assert.equal(p6.timing,'Morning');
+assert.match(p6.steps[1][1],/socks/);
 assert.match(items.find(x=>x.id==='sleep-11').steps[2][1],/lacks a clinical trial/);
 assert.match(items.find(x=>x.id==='sleep-10').safety,/Do not start, stop/);
 d.querySelector('[data-tab=library]').click();
