@@ -444,7 +444,7 @@ const PROTOCOLS = [
   refs:["Huberman, Protocols — Growth Protocol 3; PDF pages 497–501; primary studies not independently reviewed"] },
 { id:"growth-4", n:4, cat:"growth", title:"Reframing Loss & Grief", book:"Reframe Loss to Effectively Move Through Grief",
   goal:"Move through grief", summary:"Book protocol: spend 10–30 minutes a day feeling your attachment without trying to reduce it, avoid 'if only' loops, and use rituals. The book frames grief as yearning for a reward that is no longer there.",
-  why:"The book cites brain-imaging work (O'Connor, UCLA) and counterfactual-thinking research. Those studies are small and not checked here; the idea that the brain needs time to update its expectations is the book's interpretation.",
+  why:"The book cites brain-imaging work (O'Connor, UCLA) and counterfactual-thinking research. The O'Connor et al. (NeuroImage, 2008) study compared 11 women with complicated grief and 12 without; those with complicated grief showed reward-area activity to grief cues that tracked self-reported yearning. It was very small, correlational, and did not test treatment. The idea that the brain needs time to update its expectations is the book's interpretation, not a tested finding.",
   steps:[["Feel the attachment","Spend 10–30 minutes a day with the memory of the person, animal, or object. Do not try to reduce the feeling.","10","Let it be felt."],
    ["Notice 'if only'","When what-if thoughts come, name them and return to the feeling of loss.","2","Counterfactual loops can prolong grief."],
    ["Keep a ritual","A candle, a photo, a letter, or a visit to a grave.","3","Rituals help separate the person from the new reality."],
