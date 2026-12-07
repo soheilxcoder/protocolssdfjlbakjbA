@@ -423,7 +423,7 @@ const PROTOCOLS = [
   goal:"Align inner and outer life", summary:"Book protocol (Hollis, as presented by the author): daily gratitude for something you would normally miss, a ritual to switch between roles, showing up for one role, and 10 minutes alone away from phone and social media.",
   why:"The book argues that fulfilling outward roles supports self-respect, and that regular solitude helps separate your own values from others' expectations. The cited studies have not been checked here.",
   steps:[["Shut Up: notice a gift","Spend a few minutes on something you are grateful for that you would normally miss; the book says even a short gratitude practice helps.","3","Not a simple gratitude list."],
-   ["Suit Up: ritual switch","Use the same short ritual between roles, such as a long exhale and a set phrase.","2","Same ritual every time."],
+   ["Suit Up: ritual switch","The book suggests a task-switching protocol that you ritualize: a repeatable short routine that marks the move between roles, such as a long exhale and a set phrase (app example).","2","Same ritual every time."],
    ["Show Up: one role","Complete one responsibility fully today.","2","Action builds self-respect."],
    ["Step out of stimulus-response","10 minutes alone with a non-social activity such as drawing, reading or sitting. No phone or social media.","10","Close your eyes and ask how you feel."]],
   dur:"About 15–20 min", mins:17, freq:"Daily", timing:"Any", diff:"Intermediate", ev:0, evl:"Not reviewed",
