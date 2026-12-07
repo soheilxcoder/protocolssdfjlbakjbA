@@ -467,6 +467,10 @@ const SCI_DETAIL = {
   'melatonin onset':'Melatonin rises in the evening as the body prepares for sleep. Light in the evening can suppress and delay this rise.',
   'cortisol peak':'Cortisol is essential to health and energy. The aim is for cortisol to be high at the right times, not elevated at the wrong ones.',
   'core temperature ↓':'Core body temperature falls as sleep approaches, and this drop makes it easier to fall asleep.',
+  'suprachiasmatic nucleus':'The suprachiasmatic nucleus (SCN) is the master circadian clock. It coordinates the activities of the cells and organs of the body into a twenty-four-hour rhythm.',
+  'cortisol':'Cortisol is essential to health and energy. The aim is for it to be high at the right times, not elevated at the wrong ones.',
+  'melatonin':'Melatonin rises in the evening as the body prepares for sleep. Light in the evening can suppress and delay this rise.',
+  'adenosine':'Adenosine builds up during waking hours and drives sleep pressure. Caffeine is an adenosine antagonist that blocks its receptors.',
   'sleep pressure':'Sleep pressure builds gradually during waking hours, mainly due to adenosine accumulation. The longer you are awake, the greater the pressure to sleep.',
   'adenosine receptors blocked':'Caffeine is an adenosine antagonist: it occupies adenosine receptors, so the pressure to sleep from adenosine is masked while the caffeine is active.',
 };
@@ -539,18 +543,7 @@ function openProtocol(pid){
     const sb = $('#pdSafety'); if(sb) sb.insertAdjacentHTML('afterbegin', '<div class="req-review">⚠ <b>Requires review.</b> Your Safety Profile flags a relevant consideration for this protocol. Read the safety guidance below and talk to a qualified professional before starting.</div>');
   }
   // science nodes + 3 depth levels (Simple / Detailed / Research[Premium])
-  const SIMPLE_SCI = {
-    'retina':'Your eyes send the day/night signal to your brain clock.',
-    'suprachiasmatic nucleus (scn)':'The brain clock that schedules energy, hormones, and sleep.',
-    'scn':'Your brain clock. It sets the timing for the whole body.',
-    'circadian clock':'Your internal 24-hour timer for alertness and sleepiness.',
-    'circadian system':'All your body clocks working together on a 24-hour schedule.',
-    'melatonin onset':'The evening sleepiness signal. Dim light protects it.',
-    'cortisol peak':'The healthy morning energy peak. High morning, low night is the goal.',
-    'core temperature ↓':'Cooling down is one of the main signals that it is time to sleep.',
-    'sleep pressure':'The longer you are awake, the sleepier you get. Caffeine can mask this.',
-    'adenosine receptors blocked':'Caffeine hides sleepiness without removing the need for sleep.',
-  };
+
   let sciLevel = 'detailed', sciNode = p.sci[0];
   const refreshSci = ()=>{
     const box = $('#sciDetail'); if(!box) return;
@@ -563,7 +556,7 @@ function openProtocol(pid){
       box.textContent = '';
       return;
     }
-    if(sciLevel==='simple'){ box.textContent = SIMPLE_SCI[sciNode.toLowerCase()] || p.summary; return; }
+    if(sciLevel==='simple'){ const d = SCI_DETAIL[sciNode.toLowerCase()]; box.textContent = d ? d.split('. ')[0].replace(/\.?$/,'.') : p.summary; return; }
     box.textContent = SCI_DETAIL[sciNode.toLowerCase()] || `${sciNode} — a link in this protocol's pathway. ${p.why}`;
   };
   $$('#pdContent .sci-node').forEach(n=>n.onclick=()=>{
