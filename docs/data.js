@@ -389,7 +389,7 @@ const PROTOCOLS = [
   refs:["Huberman, Protocols — Focus Protocols 4 and 1; PDF pages 459–460, 409; primary studies not independently reviewed"] },
 { id:"focus-5", n:5, cat:"focus", title:"Micro-Rests", book:"Incorporate Micro Rests into Your Learning Bouts",
   goal:"Pause to learn faster", summary:"Book protocol: take short rests between attempts, about 5–30 seconds for motor skills and 5–10 minutes for cognitive learning, with no phone.",
-  why:"The book cites small studies suggesting that rests allow practised circuits to replay. The book's 'ten to twenty times faster' replay figure is not verified here.",
+  why:"The book cites small studies suggesting that rests allow practised circuits to replay. Related studies (Bönstrup et al., Current Biology, 2019; Buch et al., Cell Reports, 2021) found most early gains in a typing task occurred during 10-second rests, and that compressed replay during rest was roughly 20 times faster than real-time movement. These were small lab studies with short tasks, so the book's wider 'ten to twenty times' claim and the 5–10 minute cognitive rest advice are not established by them.",
   steps:[["Work in short bouts","Do focused attempts for a few minutes.","5","Bouts, not marathons."],
    ["Rest without input","Motor skills: 5–30 seconds. Cognitive learning: 5–10 minutes. Do nothing; no phone.","1","Rest means no input."],
    ["Vary the rest","Start with continuous attempts; when errors begin, pause every third or fifth attempt, at random times if you like.","5","Irregular timing is the book's suggestion."]],
