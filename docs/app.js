@@ -484,7 +484,7 @@ function openProtocol(pid){
   $('#pdContent').innerHTML = `
     <div class="pd-hero grad-${p.cat}${['sleep-1','light-1'].includes(p.id)?' art-morning':''}"${PROTOCOL_ART[p.id]?` style="background:linear-gradient(180deg,rgba(5,7,10,.04),rgba(5,7,10,.4)),url('${PROTOCOL_ART[p.id]}') center / cover no-repeat"`:""}>${PROTOCOL_ART[p.id]?'':`<span class="pdh-icon">${icon(['sleep-1','light-1'].includes(p.id)?'sun':c.icon)}</span>`}</div>
     <div class="pd-body">
-      <p class="pd-cat" style="color:${c.color}">${c.num} · ${esc(c.name.toUpperCase())} · PROTOCOL ${p.n}</p>
+      <p class="pd-cat" style="color:${c.color}">${c.num} · ${esc(c.name.toUpperCase())} </p>
       <h2 class="pd-title">${esc(p.title)}</h2>
       <p class="pd-summary" style="margin-top:10px">${esc(p.summary)}</p>
       <div class="pd-meta">
@@ -505,7 +505,7 @@ function openProtocol(pid){
       </nav>
       <section class="pd-sec" id="pdWhy"><h4>WHY IT MATTERS</h4><p>${esc(p.why)}</p></section>
       <section class="pd-sec" id="pdHow"><h4>THE PROTOCOL</h4>
-        ${p.steps.map((s,i)=>`<div class="step-item"><span class="step-num">${i+1}</span><div><strong>${esc(s[0])}</strong><p>${esc(s[1])}</p><span class="step-mins">${s[2]} MIN</span></div></div>`).join('')}
+        ${p.steps.map((s,i)=>`<div class="step-item"><span class="step-num" aria-hidden="true">•</span><div><strong>${esc(s[0])}</strong><p>${esc(s[1])}</p><span class="step-mins">${s[2]} MIN</span></div></div>`).join('')}
       </section>
       <section class="pd-sec" id="pdScience"><h4>THE SCIENCE — TAP EACH NODE</h4>
         <div class="seg-row sci-seg" id="sciSeg">
