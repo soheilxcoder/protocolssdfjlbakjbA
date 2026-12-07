@@ -126,7 +126,7 @@ const PROTOCOLS = [
   sci:["Cannabis", "REM sleep", "CBD", "THC"] },
 { id:"sleep-14", n:14, cat:"sleep", title:"Avoid Screens Within an Hour or More Before Bedtime",
   goal:"End the day without alerts", summary:"Keep screens out of the bedroom at night, and avoid electronic information for at least an hour before bed. If you use a screen before sleep, dim it or use its red mode.",
-  why:"Light from phones and other screens can disrupt your circadian clock. Short-wavelength light is especially potent at suppressing melatonin.",
+  why:"Light from phones and other screens can disrupt your circadian clock. Blue light in particular poses a risk to sleep, and LED screens can interrupt melatonin production.",
   steps:[["Keep screens out of the bedroom","Avoid screens in the bedroom at night. This includes phones, laptops, tablets and TV screens.","1"],["Avoid information in the last hour","Avoid consuming information on an electronic device within an hour, at least, of bedtime.","1"],["Dim the screen","If you read or watch content on a screen in the hour before sleep, dim the screen: lower the brightness and/or activate the red screen function.","1"],["Blocking glasses","You can also wear blue and green (short-wavelength) blocking glasses.","1"]],
   dur:"60 min window", mins:3, freq:"Nightly", timing:"Evening", diff:"Beginner", ev:0, evl:"Not reviewed",
   safety:"",
