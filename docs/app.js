@@ -612,6 +612,7 @@ function openProtocol(pid){
         <div class="ps-row"><span>Primary goal</span><b>${esc(p.goal)}</b></div>
         <div class="ps-row"><span>When</span><b>${esc(p.timing)} · ${esc(p.freq)}</b></div>
         <div class="ps-row"><span>Evidence</span><b>${esc(p.evl)} (${p.ev}/5)</b></div>
+        ${p.bookCheck?'<div class="ps-row"><span>Book text</span><b>Checked against the book; open items may remain</b></div>':''}
         <div class="ps-row"><span>Foundation first?</span><b>${SUPPLEMENT_IDS.includes(pid)?'Tool — after foundations':'Foundation behavior'}</b></div>
       </div>
       <p class="muted" style="line-height:1.65">${esc(p.why)}</p>
