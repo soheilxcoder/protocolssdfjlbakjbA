@@ -299,12 +299,12 @@ $$('.hyd-btns button').forEach(b=>b.addEventListener('click', ()=>{
 $('#stressBanner').addEventListener('click', ()=>{
   const routes = [
     ['Acute stress','stress-1','Physiological Sigh · under a minute'],
-    ['Anxiety','stress-1','Physiological Sigh · then Micro-Meditation if it persists'],
-    ['Overwhelm','stress-3','NSDR Reset · 10–20 min'],
+    ['Anxiety','stress-1','Physiological Sigh · seek support for persistent anxiety'],
+    ['Overwhelm','stress-3','NSDR Rest · 10–30 min'],
     ['Anger','stress-1','Physiological Sigh · long exhales first'],
     ['Performance pressure','focus-1','Alertness → Focus setup · 5 min'],
   ];
-  openSheet(`${sheetHead("What's happening?",'Pick the closest one — we will start the right 1–3 minute protocol.')}
+  openSheet(`${sheetHead("What's happening?",'Choose an optional practice; timings vary. For persistent symptoms, seek professional support.')}
     <div class="proto-list">${routes.map(([label,pid,desc])=>{ const p=byId(pid); return `<button class="proto-row" data-route="${pid}"><span class="proto-thumb" style="${thumbStyle(p)}">${thumbIcon(p)}</span><span class="proto-meta"><strong>${label}</strong><small>${desc}</small></span><span class="proto-chev">›</span></button>`; }).join('')}</div>
     <button class="btn-ghost" id="stressAll" style="width:100%;margin-top:12px">All Stress Control protocols</button>`);
   $$('#sheetRoot [data-route]').forEach(b=>b.onclick=()=>{ closeSheet(); startSession(b.dataset.route); });
@@ -482,7 +482,7 @@ function openProtocol(pid){
   $('#pdCrumb').textContent = c.name;
   $('#pdSave').innerHTML = `<span style="color:${isFav?'#FFC24B':'inherit'};display:flex">${icon('bookmark')}</span>`;
   $('#pdShare').innerHTML = icon('share');
-  const safetyLevel = (pid==='stress-2'||SUPPLEMENT_IDS.includes(pid)||pid==='sleep-10') ? 'PROFESSIONAL GUIDANCE' : (['ex-2','ex-3','sleep-1','sleep-2','sleep-3','sleep-5','sleep-6','sleep-7','sleep-8','sleep-11','sleep-12','sleep-13','sleep-14','sleep-15','ex-1'].includes(pid) ? 'CAUTION' : 'LOW');
+  const safetyLevel = (pid==='stress-2'||SUPPLEMENT_IDS.includes(pid)||pid==='sleep-10') ? 'PROFESSIONAL GUIDANCE' : (['ex-2','ex-3','sleep-1','sleep-2','sleep-3','sleep-5','sleep-6','sleep-7','sleep-8','sleep-11','sleep-12','sleep-13','sleep-14','sleep-15','ex-1','ex-4','stress-1','stress-3','stress-4','stress-5'].includes(pid) ? 'CAUTION' : 'LOW');
   const alternatives = PROTOCOLS.filter(x=>x.cat===p.cat && x.id!==pid).sort((a,b)=>b.ev-a.ev).slice(0,3);
   $('#pdContent').innerHTML = `
     <div class="pd-hero grad-${p.cat}${['sleep-1','light-1'].includes(p.id)?' art-morning':''}"${PROTOCOL_ART[p.id]?` style="background:linear-gradient(180deg,rgba(5,7,10,.04),rgba(5,7,10,.4)),url('${PROTOCOL_ART[p.id]}') center / cover no-repeat"`:""}>${PROTOCOL_ART[p.id]?'':`<span class="pdh-icon">${icon(['sleep-1','light-1'].includes(p.id)?'sun':c.icon)}</span>`}</div>
@@ -645,7 +645,7 @@ function renderSessionStep(){
   stage.className = `session-stage grad-${p.cat}${['sleep-1','light-1'].includes(p.id)?' art-morning':''}`;
   stage.style.background = PROTOCOL_ART[p.id] ? `linear-gradient(180deg,rgba(5,7,10,${isBreath?'.48':'.06'}),rgba(5,7,10,${isBreath?'.55':'.28'})),url('${PROTOCOL_ART[p.id]}') center / cover no-repeat` : '';
   if(isBreath){
-    stage.innerHTML = `<div class="breath-circle in" id="breathCircle"><span id="breathLabel">INHALE</span></div>`;
+    stage.innerHTML = `<div class="breath-circle in" id="breathCircle"><span id="breathLabel" aria-live="polite">INHALE</span></div>`;
     startBreathing();
   } else {
     stopBreathing();
@@ -671,15 +671,26 @@ function renderSessionStep(){
     }
   }
 }
+// Three optional guided sighs: the visual pace is illustrative, never mandatory.
+function sighPhaseAt(ms){
+  if(ms >= 30000) return {label:'BREATHE NORMALLY', cls:'rest', done:true};
+  const phase = Math.max(0, ms)%10000;
+  if(phase < 3000) return {label:'INHALE', cls:'in', done:false};
+  if(phase < 4000) return {label:'SMALL TOP-UP', cls:'sip', done:false};
+  return {label:'EXHALE SLOWLY', cls:'out', done:false};
+}
 function startBreathing(){
   stopBreathing();
-  let phase = 0; // 0 in, 1 out
-  breathInt = setInterval(()=>{
-    const c = $('#breathCircle'), l = $('#breathLabel'); if(!c) return stopBreathing();
-    phase = 1-phase;
-    c.className = `breath-circle ${phase? 'out':'in'}`;
-    if(l) l.textContent = phase? 'EXHALE SLOWLY' : 'INHALE ×2';
-  }, 4000);
+  const start = Date.now();
+  const update = ()=>{
+    const c = $('#breathCircle'), l = $('#breathLabel');
+    if(!c || !l) return stopBreathing();
+    const phase = sighPhaseAt(Date.now()-start);
+    c.className = `breath-circle ${phase.cls}`;
+    if(l.textContent !== phase.label) l.textContent = phase.label;
+    if(phase.done) stopBreathing();
+  };
+  update(); breathInt = setInterval(update, 200);
 }
 function stopBreathing(){ if(breathInt){ clearInterval(breathInt); breathInt=null; } }
 function fmtClock(sec){ sec=Math.max(0,Math.round(sec)); return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`; }

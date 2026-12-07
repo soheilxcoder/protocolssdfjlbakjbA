@@ -11,7 +11,7 @@ await new Promise(r=>setTimeout(r,2200));
 const w=dom.window, d=w.document;
 d.querySelector('#obSkip').click();
 const items=w.eval('PROTOCOLS');
-for(const id of [...Array.from({length:15},(_,i)=>`sleep-${i+1}`),"ex-1","ex-2"]){
+for(const id of [...Array.from({length:15},(_,i)=>`sleep-${i+1}`),"ex-1","ex-2","ex-3","ex-4",...Array.from({length:6},(_,i)=>`stress-${i+1}`)]){
   const p=items.find(x=>x.id===id);
   assert.equal(p.ev,0);assert.equal(p.evl,'Not reviewed');
   assert.match(p.refs[0],/PDF pages .*primary studies not independently reviewed/);
@@ -24,7 +24,7 @@ assert.match(items.find(x=>x.id==='sleep-11').steps[2][1],/lacks a clinical tria
 assert.match(items.find(x=>x.id==='sleep-10').safety,/Do not start, stop/);
 d.querySelector('[data-tab=library]').click();
 const filter=d.querySelector('#libEv');filter.value='Not reviewed';filter.dispatchEvent(new w.Event('change'));
-assert.equal(d.querySelectorAll('#libList [data-open]').length,17);
+assert.equal(d.querySelectorAll('#libList [data-open]').length,25);
 d.querySelector('#libList [data-open="sleep-1"]').click();
 assert.match(d.querySelector('#pdEvidence').textContent,/Not independently reviewed/);
 assert.doesNotMatch(d.querySelector('#pdEvidence').textContent,/Controlled studies|Science level/);
@@ -34,6 +34,13 @@ assert.match(jet.steps[2][1],/wrong|mistimed/);assert.match(jet.safety,/medicati
 assert.match(items.find(x=>x.id==='sleep-12').safety,/withdrawal can be dangerous/);
 assert.match(items.find(x=>x.id==='ex-2').summary,/lower body, torso\/core, and shoulders\/arms/);
 assert.match(items.find(x=>x.id==='ex-2').safety,/safety bars or a competent spotter/);
+assert.match(items.find(x=>x.id==='ex-3').summary,/three separate/i);
+assert.match(items.find(x=>x.id==='ex-4').steps[3][1],/hip/i);
+assert.match(items.find(x=>x.id==='stress-2').safety,/Never hyperventilate or hold your breath/);
+assert.match(items.find(x=>x.id==='stress-5').safety,/Grapefruit and licorice/);
+assert.match(items.find(x=>x.id==='stress-6').steps[2][3],/does not prescribe a dose/);
+for(const [ms,label] of [[0,'INHALE'],[3000,'SMALL TOP-UP'],[4000,'EXHALE SLOWLY'],[10000,'INHALE'],[24000,'EXHALE SLOWLY'],[30000,'BREATHE NORMALLY']]) assert.equal(w.eval(`sighPhaseAt(${ms}).label`),label);
+assert.equal(w.eval('sighPhaseAt(30000).done'),true);
 const plan=w.eval("buildPlanIds('sleep', 30, {travel:true}, 'Beginner')");
 assert.ok(plan.picked.includes('sleep-15'));assert.ok(!plan.picked.includes('sleep-1'));assert.match(plan.notes.join(' '),/placeholders/);
 assert.ok(!items.find(x=>x.id==='travel') );
@@ -48,4 +55,4 @@ const logs=JSON.parse(w.localStorage.getItem('protocolsOs.v1')).workout['ex-2'];
 assert.match(d.querySelector('#wkNote').textContent,/exercise names and full workouts are not recorded/);
 assert.deepEqual(errors,[]);
 dom.window.close();
-console.log('PASS: 15 sleep and 2 exercise book checks, safety, travel planning, evidence, and non-duplicated workout logs');
+console.log('PASS: 15 sleep, 4 exercise and 6 stress book checks, safety, travel planning, evidence, and non-duplicated workout logs');
