@@ -295,11 +295,11 @@ $$('.hyd-btns button').forEach(b=>b.addEventListener('click', ()=>{
 }));
 $('#stressBanner').addEventListener('click', ()=>{
   const routes = [
-    ['Acute stress','stress-1','Physiological Sigh · under a minute'],
-    ['Anxiety','stress-1','Physiological Sigh · seek support for persistent anxiety'],
-    ['Overwhelm','stress-3','NSDR Rest · 10–30 min'],
-    ['Anger','stress-1','Physiological Sigh · long exhales first'],
-    ['Performance pressure','focus-1','Alertness → Focus setup · 5 min'],
+    ['Acute stress','stress-1','Do One to Three Physiological Sighs to Reduce Stress Fast · under a minute'],
+    ['Anxiety','stress-1','Do One to Three Physiological Sighs to Reduce Stress Fast · seek support for persistent anxiety'],
+    ['Overwhelm','stress-3','Do Non-Sleep Deep Rest (NSDR) to Buffer Against Stress · 10–30 min'],
+    ['Anger','stress-1','Do One to Three Physiological Sighs to Reduce Stress Fast · long exhales first'],
+    ['Performance pressure','focus-1','Shift into a State of Alertness and Focus · 5 min'],
   ];
   openSheet(`${sheetHead("What's happening?",'Choose an optional practice; timings vary. For persistent symptoms, seek professional support.')}
     <div class="proto-list">${routes.map(([label,pid,desc])=>{ const p=byId(pid); return `<button class="proto-row" data-route="${pid}"><span class="proto-thumb" style="${thumbStyle(p)}">${thumbIcon(p)}</span><span class="proto-meta"><strong>${label}</strong><small>${desc}</small></span><span class="proto-chev">›</span></button>`; }).join('')}</div>
@@ -1459,7 +1459,7 @@ const FA_DICT = {
   "Restore Purchase":"بازیابی خرید","Today":"امروز","Expressive Writing":"نوشتن اکسپرسیو",
   "Ask Protocol AI":"از هوش مصنوعی پروتکل بپرس","Sleep System":"سیستم خواب","Safety Profile":"پروفایل ایمنی","Saved Protocols":"پروتکل‌های ذخیره‌شده",
   "Settings":"تنظیمات","Notifications":"اعلان‌ها","Dark Mode":"حالت تاریک","Appearance":"ظاهر","Dark":"تاریک","Light":"روشن","System":"سیستم",
-  "Language":"زبان","Download Quality":"کیفیت دانلود","About":"درباره","About the App":"درباره اپ","Sources & Book":"منابع و کتاب",
+  "Language":"زبان","Download Quality":"کیفیت دانلود","About":"درباره","About the App":"درباره اپ",
   "Medical Disclaimer":"سلب مسئولیت پزشکی","Clear Progress Data":"پاک کردن داده‌های پیشرفت","Delete All My Data":"حذف همه داده‌های من",
   "Start timer":"شروع تایمر","Save entry":"ذخیره نوشته","Discard text":"دور انداختن متن","Save Check-in":"ذخیره چک‌این",
   "Save Goals":"ذخیره هدف‌ها","Rebuild My Plan →":"بازسازی پلن ←","Apply Plan":"اعمال پلن","Ask":"بپرس",
@@ -1488,7 +1488,7 @@ const FA_DICT = {
   "Longest:":"طولانی‌ترین:","Clear Progress Data":"پاک کردن داده‌های پیشرفت",
   "Publish changes (this device)":"انتشار تغییرات (روی این دستگاه)","Reset this protocol to shipped content":"بازگرداندن این پروتکل به محتوای اصلی",
   "Focus quality · 1–5":"کیفیت تمرکز · ۱ تا ۵","How did it feel? · RPE 1–10":"چه حسی داشتی؟ · شدت ۱ تا ۱۰",
-  "Manual entry. 7,000 is a general suggestion, not a required or personal target; choose movement appropriate for you.":"ورود دستی. ۷۰۰۰ قدم پیشنهاد عمومی کتاب است، نه هدف الزامی یا شخصی؛ متناسب با شرایط خودت حرکت کن.",
+  "Manual entry. 7,000 is a general suggestion, not a required or personal target; choose movement appropriate for you.":"ورود دستی. ۷۰۰۰ قدم پیشنهاد عمومی است، نه هدف الزامی یا شخصی؛ متناسب با شرایط خودت حرکت کن.",
   "Optional single set per step; exercise names and full workouts are not recorded.":"ثبت اختیاری یک ست در هر مرحله؛ نام حرکت و تمرین کامل ثبت نمی‌شود.",
 };
 const EN_DICT = Object.fromEntries(Object.entries(FA_DICT).map(([k,v])=>[v,k]));
