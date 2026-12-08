@@ -66,7 +66,7 @@ function defaultPlan(wake='06:45', bed='22:30'){
   ];
 }
 function freshState(){
-  const S = { onboarded:false, name:'Soheil', goals:['sleep','focus'], baseline:{sleep:3,energy:3,focus:3,stress:3,exercise:'1–2x/week'},
+  const S = { onboarded:false, name:'', goals:['sleep','focus'], baseline:{sleep:3,energy:3,focus:3,stress:3,exercise:'1–2x/week'},
     wake:'06:45', bed:'22:30', minutesDay:15, exp:'Beginner', plan:defaultPlan(), favs:['sleep-1','stress-1'],
     done:{}, checkins:{}, water:{}, notes:{}, journal:[], experiments:[],
     settings:{ notif:true, appearance:'dark', lang:'en', dlq:'High' }, demo:false };
@@ -175,9 +175,10 @@ function renderHome(){
   const h = new Date().getHours();
   const fa = S.settings.lang==='fa';
   const greet = fa ? (h<5?'هنوز بیداری؟':h<12?'صبح بخیر':h<18?'ظهر بخیر':'عصر بخیر') : (h<5 ? 'Still up?' : h<12 ? 'Good morning' : h<18 ? 'Good afternoon' : 'Good evening');
-  $('#homeGreeting').textContent = fa ? `${greet}، ${S.name.split(' ')[0]}` : `${greet}, ${S.name.split(' ')[0]}`;
+  const firstName = (S.name||'').trim().split(' ')[0];
+  $('#homeGreeting').textContent = firstName ? (fa ? `${greet}، ${firstName}` : `${greet}, ${firstName}`) : greet;
   $('#homeSub').textContent = fa ? (h<12?'اولین پروتکل امروز آماده است.':h<18?'نصف روزت گذشته است.':'از ساعت پایانی روزت محافظت کن.') : (h<12 ? 'Your first protocol is ready.' : h<18 ? "You're halfway through your day." : 'Protect your final hour.');
-  $('#homeAvatar').textContent = (S.name[0]||'S').toUpperCase();
+  $('#homeAvatar').textContent = (S.name||'').trim() ? S.name.trim()[0].toUpperCase() : '•';
   const amb = h<6 ? 'rgba(70,90,255,.15)' : h<12 ? 'rgba(255,180,60,.14)' : h<17 ? 'rgba(22,139,255,.16)' : h<21 ? 'rgba(255,120,60,.13)' : 'rgba(90,80,255,.14)';
   document.documentElement.style.setProperty('--amb-a', amb);
   // hero: first not-done plan item
@@ -313,7 +314,7 @@ $('#homeBellBtn').addEventListener('click', ()=>{
   const done = todayDone();
   const remaining = S.plan.filter(x=>!done.includes(x.id));
   openSheet(`${sheetHead('Reminders','Calm, minimal, and only about what you planned.')}
-    ${S.settings.notif ? (remaining.length? remaining.map(x=>{const p=byId(x.id);return `<div class="hist-item"><span class="h-date">${x.time}</span><span class="h-name">${esc(p.title)}</span><button class="mini-start" data-start="${p.id}">Start</button></div>`}).join('') : '<p class="muted">All planned protocols done today. Nothing pending.</p>')
+    ${S.settings.notif ? (remaining.length? remaining.map(x=>{const p=byId(x.id);return `<div class="hist-item"><span class="h-date">${x.time}</span><span class="h-name">${esc(p.title)}<small style="display:block;opacity:.7">${esc(p.steps[0]?.[0]||'')}</small></span><button class="mini-start" data-start="${p.id}">Start</button></div>`}).join('') : '<p class="muted">All planned protocols done today. Nothing pending.</p>')
     : '<div class="warn-box">Notifications are off. Turn them on in Me → Settings.</div>'}
     <button class="btn-primary" data-close>Got it</button>`);
   $$('#sheetRoot [data-start]').forEach(b=>b.onclick=()=>{ closeSheet(); startSession(b.dataset.start); });
@@ -458,22 +459,14 @@ function openCategory(cid){
 
 /* ---------------- PROTOCOL DETAIL ---------------- */
 let currentPid = null;
-const SCI_DETAIL = {
-  'retina':'Light-sensitive cells in the retina send timing signals to the brain, which is why daylight is much stronger than indoor light.',
-  'suprachiasmatic nucleus (scn)':'The suprachiasmatic nucleus (SCN) is the master circadian clock. It coordinates the activities of the cells and organs of the body into a twenty-four-hour rhythm.',
-  'scn':'The suprachiasmatic nucleus (SCN) is the master circadian clock that coordinates the body\'s twenty-four-hour rhythm.',
-  'circadian clock':'The circadian clock is the body\'s roughly twenty-four-hour timing system. Sleep results from this clock together with sleep pressure from adenosine.',
-  'circadian system':'The circadian system is the set of clocks in the brain and body that schedule the body\'s twenty-four-hour rhythms.',
-  'melatonin onset':'Melatonin rises in the evening as the body prepares for sleep. Light in the evening can suppress and delay this rise.',
-  'cortisol peak':'Cortisol is essential to health and energy. The aim is for cortisol to be high at the right times, not elevated at the wrong ones.',
-  'core temperature ↓':'Core body temperature falls as sleep approaches, and this drop makes it easier to fall asleep.',
-  'suprachiasmatic nucleus':'The suprachiasmatic nucleus (SCN) is the master circadian clock. It coordinates the activities of the cells and organs of the body into a twenty-four-hour rhythm.',
-  'cortisol':'Cortisol is essential to health and energy. The aim is for it to be high at the right times, not elevated at the wrong ones.',
-  'melatonin':'Melatonin rises in the evening as the body prepares for sleep. Light in the evening can suppress and delay this rise.',
-  'adenosine':'Adenosine builds up during waking hours and drives sleep pressure. Caffeine is an adenosine antagonist that blocks its receptors.',
-  'sleep pressure':'Sleep pressure builds gradually during waking hours, mainly due to adenosine accumulation. The longer you are awake, the greater the pressure to sleep.',
-  'adenosine receptors blocked':'Caffeine is an adenosine antagonist: it occupies adenosine receptors, so the pressure to sleep from adenosine is masked while the caffeine is active.',
-};
+
+/* Science text comes only from this protocol's own book-based sciInfo. No shared or generated fallback. */
+function sciText(p, node, level){
+  const info = (p.sciInfo||{})[node] || '';
+  if(!info) return '';
+  if(level==='simple') return info.split(/(?<=\.)\s/)[0];
+  return info;
+}
 function openProtocol(pid){
   const p = byId(pid); if(!p) return; currentPid = pid;
   const c = catOf(p);
@@ -499,7 +492,6 @@ function openProtocol(pid){
         <span class="meta-chip">${icon('shield')} ${safetyLevel}</span>
         <span class="meta-chip">${icon('check')} ${doneCount}× done</span>
       </div>
-      <p class="muted small-text" style="margin-top:12px">Protocol v1.0 · Updated Dec 2026 · Educational summary — see Evidence & Safety below.</p>
       <div class="pd-actions">
         <button class="btn-ghost" id="pdTestBtn">${icon('flask')} Test 14 days</button>
         <button class="btn-ghost" id="pdWhyBtn">${icon('lightbulb')} Why am I doing this?</button>
@@ -516,7 +508,7 @@ function openProtocol(pid){
           <button data-level="simple">Simple</button><button data-level="detailed" class="sel">Detailed</button>
         </div>
         <div class="sci-chain">${p.sci.map((n,i)=>`${i?'<div class="sci-arrow">↓</div>':''}<button class="sci-node ${i===0?'sel':''}" data-node="${esc(n)}">${esc(n)}</button>`).join('')}</div>
-        <div class="sci-detail" id="sciDetail">${esc(SCI_DETAIL[p.sci[0].toLowerCase()] || `${p.sci[0]} starts the pathway this protocol uses. ${p.why}`)}</div>
+        <div class="sci-detail" id="sciDetail">${esc(sciText(p, p.sci[0], 'detailed'))}</div>
       </section>
       <section class="pd-sec" id="pdEvidence"><h4>EVIDENCE</h4>
         ${p.ev === 0 ? `<p><b>Not independently reviewed.</b> The cited studies and broader clinical claims have not yet been independently evaluated.</p>` : `<p><b>${esc(p.evl)}</b> · Editorial estimate ${p.ev}/5; not an independent evidence assessment.</p>
@@ -547,17 +539,7 @@ function openProtocol(pid){
   let sciLevel = 'detailed', sciNode = p.sci[0];
   const refreshSci = ()=>{
     const box = $('#sciDetail'); if(!box) return;
-    if(sciLevel==='research'){
-      if(!S.premium){
-        box.innerHTML = `🔒 <b>Research level is a Premium feature.</b> Premium is free during beta and activates instantly on this device.<br><button class="link-btn" id="sciActivate" style="margin-top:8px">Activate Premium →</button>`;
-        const ab = $('#sciActivate'); if(ab) ab.onclick = ()=>{ $('#premiumBtn')?.click(); };
-        return;
-      }
-      box.textContent = '';
-      return;
-    }
-    if(sciLevel==='simple'){ const d = SCI_DETAIL[sciNode.toLowerCase()]; box.textContent = d ? d.split('. ')[0].replace(/\.?$/,'.') : p.summary; return; }
-    box.textContent = SCI_DETAIL[sciNode.toLowerCase()] || `${sciNode} — a link in this protocol's pathway. ${p.why}`;
+    box.textContent = sciText(p, sciNode, sciLevel);
   };
   $$('#pdContent .sci-node').forEach(n=>n.onclick=()=>{
     $$('#pdContent .sci-node').forEach(x=>x.classList.toggle('sel', x===n));
@@ -614,7 +596,7 @@ function openProtocol(pid){
 let sess = null, timerInt = null, breathInt = null;
 function startSession(pid){
   const p = byId(pid); if(!p) return;
-  sess = { pid, idx:0, remaining:p.steps[0][2]*60, total:p.steps[0][2]*60, running:false };
+  sess = { pid, idx:0, remaining:(Number(p.steps[0][2])||0)*60, total:(Number(p.steps[0][2])||0)*60, running:false };
   navStack.push(currentView());
   renderSessionStep();
   showView('session', false);
@@ -641,8 +623,15 @@ function renderSessionStep(){
   }
   $('#sessionTitle').textContent = step[0];
   $('#sessionDesc').textContent = step[1];
-  $('#sessionInsight').innerHTML = `<span class="in-ic">${icon('lightbulb')}</span><div><strong>KEY INSIGHT</strong><p>${esc(step[3])}</p></div>`;
-  sess.total = step[2]*60; sess.remaining = sess.total; sess.running = false;
+  const insight = $('#sessionInsight');
+  if(step[3]){ insight.style.display=''; insight.innerHTML = `<span class="in-ic">${icon('lightbulb')}</span><div><strong>KEY INSIGHT</strong><p>${esc(step[3])}</p></div>`; }
+  else { insight.style.display='none'; insight.innerHTML=''; }
+  // A timer appears only for steps whose book text gives a duration to perform.
+  const timedMins = Number(step[2])||0;
+  const timed = timedMins > 0;
+  $('#timerWrap').style.display = timed ? '' : 'none';
+  sess.total = timedMins*60; sess.remaining = sess.total; sess.running = false;
+  stopSessionTimer();
   updateTimerUI();
   $('#timerToggle').textContent = '▶ Start Timer';
   $('#sessionNext').textContent = sess.idx===p.steps.length-1 ? 'Finish Protocol ✓' : 'Next Step →';
@@ -869,8 +858,22 @@ const GOALS = [
   {id:'growth',label:'Personal Growth',icon:'trend',color:'#F472B6'},{id:'nutrition',label:'Nutrition',icon:'apple',color:'#3ECF8E'},
   {id:'light',label:'Light',icon:'sun',color:'#FFC24B'},{id:'general',label:'General Health',icon:'heart',color:'#168BFF'},
 ];
-function buildPlanIds(goal, minutes, constraints={}, exp='Beginner'){
-  let ids = [...(GOAL_MAP[goal]||GOAL_MAP.general)];
+const planConstraints = () => ({});
+function buildPlanIds(goals, minutes, constraints={}, exp='Beginner', baseline=null){
+  const goalList = (Array.isArray(goals)?goals:[goals]).filter(Boolean);
+  if(!goalList.length) goalList.push('general');
+  const goal = goalList[0];
+  // Every chosen goal contributes its protocols; the baseline adds the weakest areas.
+  const extraGoals = [];
+  if(baseline){
+    if(Number(baseline.sleep)<=2) extraGoals.push('sleep');
+    if(Number(baseline.energy)<=2) extraGoals.push('energy');
+    if(Number(baseline.focus)<=2) extraGoals.push('focus');
+    if(Number(baseline.stress)>=4) extraGoals.push('stress');
+  }
+  const seen = new Set(); let ids = [];
+  [...goalList, ...extraGoals].forEach(g=> (GOAL_MAP[g]||[]).forEach(id=>{ if(!seen.has(id)){ seen.add(id); ids.push(id); } }));
+  const weakCats = new Set(extraGoals.map(g=>({sleep:'sleep',energy:'sleep',focus:'focus',stress:'stress'})[g]));
   const notes = [];
   if(constraints.noSupplements) ids = ids.filter(id=>!SUPPLEMENT_IDS.includes(id));
   if(constraints.noGym) ids = ids.map(id=> id==='ex-2'||id==='ex-3' ? 'ex-1' : id);
@@ -891,7 +894,7 @@ function buildPlanIds(goal, minutes, constraints={}, exp='Beginner'){
   }
   if(exp==='Advanced' && goal==='performance' && !ids.includes('ex-3')) ids.push('ex-3');
   ids = [...new Set(ids)];
-  ids.sort((a,b)=> FOUNDATION_FIRST.indexOf(byId(a).cat) - FOUNDATION_FIRST.indexOf(byId(b).cat));
+  ids.sort((a,b)=> ((weakCats.has(byId(a).cat)?0:1) - (weakCats.has(byId(b).cat)?0:1)) || (FOUNDATION_FIRST.indexOf(byId(a).cat) - FOUNDATION_FIRST.indexOf(byId(b).cat)));
   const limit = minutes<=5?2: minutes<=15?4: minutes<=30?5:6;
   const picked = ids.slice(0,limit);
   return { picked, total:ids.length, limit, notes };
@@ -914,7 +917,7 @@ function openBuildPlanSheet(){
     <div id="bpPreview" style="margin-top:18px"></div>
     <button class="btn-primary" id="bpApply">Apply Plan</button>`);
   const preview = ()=>{
-    const {picked,total,limit,notes} = buildPlanIds(goal, mins, cons, exp);
+    const {picked,total,limit,notes} = buildPlanIds([goal], mins, cons, exp, S.baseline);
     $('#bpPreview').innerHTML = `
       ${total>limit?`<div class="warn-box">That goal could fill ${total} protocols. That's probably too much to sustain — start with ${limit}. You can add more later.</div>`:''}
       ${notes.map(n=>`<div class="warn-box" style="background:rgba(22,139,255,.08);border-color:rgba(22,139,255,.3)">ℹ ${n}</div>`).join('')}
@@ -928,7 +931,7 @@ function openBuildPlanSheet(){
   $$('#bpExp button').forEach(b=>b.onclick=()=>{ exp=b.dataset.v; $$('#bpExp button').forEach(x=>x.classList.toggle('sel',x===b)); });
   $$('#bpCons [data-c]').forEach(b=>b.onclick=()=>{ const k=b.dataset.c; cons[k]=!cons[k]; b.classList.toggle('sel', !!cons[k]); preview(); });
   $('#bpApply').onclick = ()=>{
-    const {picked} = buildPlanIds(goal, mins, cons, exp);
+    const {picked} = buildPlanIds([goal], mins, cons, exp, S.baseline);
     const wake = cons.nightShift ? '14:00' : S.wake;
     S.plan = spreadTimes(picked.map(id=>({ id, time: slotTime(byId(id), wake, S.bed) })));
     S.goals = [goal]; S.minutesDay = mins; S.exp = exp; save(); closeSheet();
@@ -1152,7 +1155,7 @@ function applyAppearance(v){
   $$('#setAppearance button').forEach(b=>b.classList.toggle('sel', b.dataset.v===v));
 }
 function renderMe(){
-  $('#meAvatar').textContent = (S.name[0]||'S').toUpperCase();
+  $('#meAvatar').textContent = (S.name||'').trim() ? S.name.trim()[0].toUpperCase() : '•';
   const ni = $('#meName'); if(document.activeElement!==ni) ni.value = S.name;
   const goalLabels = S.goals.map(g=>GOALS.find(x=>x.id===g)?.label||g).join(' · ');
   $('#meMeta').innerHTML = `Goals: ${esc(goalLabels)}<br>Wake ${S.wake} · ${S.minutesDay} min/day · ${esc(S.exp)}`;
@@ -1165,16 +1168,47 @@ function renderMe(){
   if(pb) pb.textContent = S.premium ? 'Manage Premium' : '♛ Go Premium';
   $('#dlQuality').textContent = `${S.settings.dlq} ›`;
 }
-$('#meName')?.addEventListener('change', e=>{ S.name = e.target.value.trim()||'Soheil'; save(); renderMe(); renderHome(); toast('Name saved'); });
+$('#meName')?.addEventListener('change', e=>{ S.name = e.target.value.trim(); save(); renderMe(); renderHome(); toast('Name saved'); });
+/* Reminders: each planned protocol gets one reminder at its planned time, naming the first real step.
+   The app has no server, so reminders are sent while the app is open in the browser. */
+function reminderText(item){
+  const p = byId(item.id); if(!p) return null;
+  const first = p.steps[0] || [p.title, p.summary];
+  return { title: `${item.time} · ${p.title}`, body: `${first[0]}: ${first[1]}`, id: p.id };
+}
+function checkReminders(){
+  if(!S || !S.settings?.notif || !S.plan?.length) return;
+  if(!('Notification' in window) || Notification.permission !== 'granted') return;
+  const now = new Date(), nowMin = now.getHours()*60 + now.getMinutes();
+  const today = todayISO(now);
+  S.notified = S.notified || {};
+  if(!S.notified[today]) S.notified = { [today]: {} };
+  const done = todayDone();
+  S.plan.forEach(item=>{
+    if(done.includes(item.id) || S.notified[today][item.id]) return;
+    if(minsOf(item.time) > nowMin) return;
+    const r = reminderText(item); if(!r) return;
+    S.notified[today][item.id] = true; save();
+    try{ new Notification(r.title, { body: r.body, tag: `plan-${r.id}` }); }catch(e){}
+    toast(`${r.title} — ${r.body.slice(0,60)}`);
+  });
+}
+setInterval(checkReminders, 60000);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) checkReminders(); });
 $('#setNotif')?.addEventListener('click', async ()=>{
-  S.settings.notif=!S.settings.notif; save(); renderMe();
-  if(S.settings.notif && 'Notification' in window){
-    try{
-      const perm = await Notification.requestPermission();
-      if(perm==='granted'){ new Notification('Protocols OS', { body:'Reminders on. Your next protocol is in My Plan.' }); toast('Reminders on ✓'); }
-      else toast('Reminders on in-app (browser permission not granted)');
-    }catch(e){ toast('Reminders on (in-app)'); }
-  } else toast(S.settings.notif?'Reminders on':'Reminders off');
+  S.settings.notif = !S.settings.notif; save(); renderMe();
+  if(!S.settings.notif){ toast('Reminders off'); return; }
+  if(!('Notification' in window)){ toast('This browser does not support reminders. Plan times still show in My Plan.'); return; }
+  try{
+    const perm = await Notification.requestPermission();
+    if(perm==='granted'){
+      const next = S.plan.map(x=>({x, m:minsOf(x.time)})).sort((a,b)=>a.m-b.m).map(o=>o.x)[0];
+      const r = next ? reminderText(next) : null;
+      new Notification('Protocols OS', { body: r ? `Reminders on. Next: ${r.title}` : 'Reminders on. Add protocols to My Plan to get reminders.' });
+      toast('Reminders on ✓');
+      checkReminders();
+    } else toast('Browser notifications are blocked. Reminders still show in the bell panel while the app is open.');
+  }catch(e){ toast('Reminders on (in-app only)'); }
 });
 $('#setDark')?.addEventListener('click', ()=>applyAppearance(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 $$('#setAppearance button').forEach(b=>b.addEventListener('click', ()=>{ applyAppearance(b.dataset.v); renderMe(); }));
@@ -1437,7 +1471,6 @@ const FA_DICT = {
   "Add to My Plan":"افزودن به برنامه من","Start Protocol":"شروع پروتکل","Why am I doing this?":"چرا این کار را می‌کنم؟","Test 14 days":"تست ۱۴روزه",
   "WHY IT MATTERS":"چرا مهم است","THE PROTOCOL":"پروتکل","THE SCIENCE — TAP EACH NODE":"علم — هر گره را لمس کن",
   "EVIDENCE":"شواهد","REFERENCES":"منابع","SAFETY / CONSIDERATIONS":"ایمنی / نکات مهم","MY TRACKING":"پیگیری من",
-  "Protocol v1.0 · Updated Dec 2026 · Educational summary — see Evidence & Safety below.":"پروتکل نسخه ۱٫۰ · به‌روزرسانی دسامبر ۲۰۲۶ · خلاصه آموزشی — شواهد و ایمنی را پایین ببین.",
   "Start Timer":"شروع تایمر","Resume":"ادامه","Pause":"توقف","Skip step":"رد کردن قدم","Next Step →":"قدم بعدی ←","Finish Protocol ✓":"پروتکل تمام شد ✓","KEY INSIGHT":"نکته کلیدی",
   "PROTOCOL COMPLETE":"پروتکل کامل شد","Nice work.":"آفرین.","Done":"تمام","View Progress":"مشاهده پیشرفت",
   "steps":"قدم","invested":"دقیقه","today":"امروز",
@@ -1583,11 +1616,12 @@ $('#cmsSearch')?.addEventListener('input', e=>renderCmsList(e.target.value));
 /* ---------------- ONBOARDING ---------------- */
 let obStep = 0, obGoals = new Set(S.goals?.length?S.goals:['sleep']), obBase = {...S.baseline};
 function renderOnboarding(){
-  $('#obDots').innerHTML = [0,1,2,3,4,5].map(i=>`<span class="${i===obStep?'on':''}"></span>`).join('');
+  $('#obDots').innerHTML = [0,1,2,3,4,5,6].map(i=>`<span class="${i===obStep?'on':''}"></span>`).join('');
   $$('.ob-step').forEach(s=>s.classList.toggle('active', Number(s.dataset.step)===obStep));
   $('#obBack').style.visibility = obStep===0?'hidden':'visible';
-  $('#obSkip').style.visibility = obStep>=5?'hidden':'visible';
-  if(obStep===2){
+  $('#obSkip').style.visibility = obStep>=6?'hidden':'visible';
+  if(obStep===1){ const ni=$('#obName'); if(ni && document.activeElement!==ni) ni.value = S.name||''; }
+  if(obStep===3){
     $('#goalGrid').innerHTML = GOALS.map(g=>`<button class="goal-card ${obGoals.has(g.id)?'sel':''}" data-og="${g.id}"><span class="g-ic" style="background:${g.color}">${icon(g.icon)}</span>${g.label}</button>`).join('');
     $$('#goalGrid [data-og]').forEach(b=>b.onclick=()=>{
       const id=b.dataset.og;
@@ -1595,7 +1629,7 @@ function renderOnboarding(){
       b.classList.toggle('sel', obGoals.has(id));
     });
   }
-  if(obStep===3){
+  if(obStep===4){
     const rows = [['sleep','Sleep','How would you rate your sleep?'],['energy','Energy','How is your daytime energy?'],['focus','Focus','How is your ability to focus?'],['stress','Stress','How stressed do you usually feel? (5 = very)']];
     $('#baselineWrap').innerHTML = rows.map(([k,label,sub])=>`
       <div class="baseline-row"><div class="b-head"><strong>${label}</strong><span>${sub}</span></div>
@@ -1605,14 +1639,14 @@ function renderOnboarding(){
     $$('#baselineWrap [data-base] button').forEach(b=>b.onclick=()=>{ const k=b.parentElement.dataset.base; obBase[k]=Number(b.dataset.v); $$('#baselineWrap [data-base="'+k+'"] button').forEach(x=>x.classList.toggle('sel',x===b)); });
     $$('#obExSeg button').forEach(b=>b.onclick=()=>{ obBase.exercise=b.dataset.v; $$('#obExSeg button').forEach(x=>x.classList.toggle('sel',x===b)); });
   }
-  if(obStep===4){
+  if(obStep===5){
     $$('#obTimeSeg button').forEach(b=>b.classList.toggle('sel', Number(b.dataset.v)===(S.minutesDay||15)));
     $$('#obExpSeg button').forEach(b=>b.classList.toggle('sel', b.dataset.v===(S.exp||'Beginner')));
   }
-  if(obStep===5){
-    const goal = [...obGoals][0]||'general';
-    const {picked} = buildPlanIds(goal, S.minutesDay||15, {});
-    const gLabel = GOALS.find(g=>g.id===goal)?.label||'General Health';
+  if(obStep===6){
+    const goals = [...obGoals];
+    const {picked} = buildPlanIds(goals, S.minutesDay||15, planConstraints(), S.exp||'Beginner', S.baseline);
+    const gLabel = goals.map(g=>GOALS.find(x=>x.id===g)?.label||g).join(' · ')||'General Health';
     $('#planSummary').innerHTML = `
       <div class="ps-row"><span>Primary goal</span><b>${gLabel}</b></div>
       <div class="ps-row"><span>Daily commitment</span><b>${S.minutesDay} min/day</b></div>
@@ -1621,10 +1655,11 @@ function renderOnboarding(){
     S._pendingPlan = picked;
   }
 }
-function obGo(n){ obStep = Math.max(0, Math.min(5, n)); renderOnboarding(); }
+function obGo(n){ obStep = Math.max(0, Math.min(6, n)); renderOnboarding(); }
 $$('.ob-next').forEach(b=>b.addEventListener('click', ()=>{
-  if(obStep===2 && !obGoals.size){ toast('Choose at least one goal'); return; }
-  if(obStep===4){
+  if(obStep===1){ const nm=($('#obName').value||'').trim(); if(!nm){ toast('Please enter your name'); return; } S.name=nm; save(); }
+  if(obStep===3 && !obGoals.size){ toast('Choose at least one goal'); return; }
+  if(obStep===5){
     S.wake = $('#obWake').value || '06:45'; S.bed = $('#obBed').value || '22:30';
     S.minutesDay = Number($('#obTimeSeg .sel')?.dataset.v || 15);
     S.exp = $('#obExpSeg .sel')?.dataset.v || 'Beginner';
@@ -1635,8 +1670,7 @@ $$('.ob-next').forEach(b=>b.addEventListener('click', ()=>{
 $('#obBack')?.addEventListener('click', ()=>obGo(obStep-1));
 $('#obSkip')?.addEventListener('click', ()=>{ S.onboarded = true; if(!S.plan?.length) S.plan = defaultPlan(S.wake,S.bed); save(); enterApp(); });
 $('#obFinish')?.addEventListener('click', ()=>{
-  const goal = [...obGoals][0]||'general';
-  const {picked} = buildPlanIds(goal, S.minutesDay||15, {});
+  const {picked} = buildPlanIds([...obGoals], S.minutesDay||15, planConstraints(), S.exp||'Beginner', S.baseline);
   S.plan = spreadTimes(picked.map(id=>({id, time:slotTime(byId(id), S.wake, S.bed)})));
   S.onboarded = true; save(); enterApp();
   toast('Welcome to your protocol system ✓');
@@ -1774,7 +1808,7 @@ function enterApp(){
   showScreen('app');
   applyAppearance(S.settings.appearance || 'dark');
   if(S.settings.lang==='fa') applyLang('fa');
-  renderAll(); showView('home', false); checkPlanLink();
+  renderAll(); showView('home', false); checkPlanLink(); checkReminders();
 }
 function boot(){
   paintIcons();
