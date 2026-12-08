@@ -393,7 +393,7 @@ const PROTOCOLS = [
   sciInfo:{
     "Microbiome and diet": "The specific makeup of the microbiome, including its diversity, changes according to diet and environment.",
     "Gut-brain axis": "The gut-brain axis is the connection between cells in the digestive tract and specific areas of the brain.",
-    "Exercise and microbiome": "Exercise also affects the microbiome, and moderate-to-high-intensity exercise has been studied for this effect.",
+    "Exercise and microbiome": "Moderate-to-high-intensity exercise for thirty to ninety minutes, at least three times per week for at least two months, is likely to change the gut microbiome.",
     "Fermented foods": "Low-sugar fermented foods such as sauerkraut or kimchi promote microbiome health."
   } },
 { id:"nut-7", n:7, cat:"nutrition", title:"Consume Fatty Ocean Fish and/or Consider Omega-3 Supplements", summary:"Eat fatty cold-water fish once or twice a week, or take fish oil, krill oil or algae oil, to aim for about 1,000 mg of EPA per day.",
