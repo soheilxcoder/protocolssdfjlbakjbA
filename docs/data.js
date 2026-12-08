@@ -380,7 +380,7 @@ const PROTOCOLS = [
   sci:["Unsaturated fats", "Olive oil", "Omega-3 fats", "Fear of fat"],
   sciInfo:{
     "Unsaturated fats": "Fats are broadly divided into saturated and unsaturated, and most of your fat should be unsaturated.",
-    "Olive oil": "Olive oil is on the list of healthy foods, next to salmon, eggs and vegetables.",
+    "Olive oil": "Olive oil and avocado oil are unsaturated fats; about 30 to 35 percent of calories from mostly unsaturated fat gives the benefits of fat without weight gain.",
     "Omega-3 fats": "Omega-3 polyunsaturated fats are present in fatty ocean fish, such as salmon with the skin.",
     "Fear of fat": "Fat was feared largely on the basis of history; low-fat products often replaced fat with ultra-processed foods."
   } },
