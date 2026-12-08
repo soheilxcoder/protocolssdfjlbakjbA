@@ -67,7 +67,7 @@ function defaultPlan(wake='06:45', bed='22:30'){
 }
 function freshState(){
   const S = { onboarded:false, name:'', goals:['sleep','focus'], baseline:{sleep:3,energy:3,focus:3,stress:3,exercise:'1–2x/week'},
-    wake:'06:45', bed:'22:30', minutesDay:15, exp:'Beginner', plan:defaultPlan(), favs:['sleep-1','stress-1'],
+    wake:'06:45', bed:'22:30', dailyCount:3, exp:'Beginner', plan:defaultPlan(), favs:['sleep-1','stress-1'],
     done:{}, checkins:{}, water:{}, notes:{}, journal:[], experiments:[],
     settings:{ notif:true, appearance:'dark', lang:'en', dlq:'High' }, demo:false };
   return S;
@@ -163,10 +163,15 @@ function spreadTimes(items){
   return sorted;
 }
 function slotTime(p, wake, bed){
+  // Single additions start one hour after waking; spreadTimes keeps them apart.
+  return timeStr((minsOf(wake)+60) % 1440);
+}
+// Spread the chosen protocols evenly from shortly after waking until shortly before bed.
+function spreadEven(ids, wake, bed){
   const w = minsOf(wake), b = minsOf(bed);
-  const map = { Morning:w, Afternoon:w+390, Evening:b-60, Night:b-30, Work:w+135, Meals:w+60, Travel:w+120, 'All day':w+330, Flexible:17*60, Anytime:w+540 };
-  const key = map[p.timing];
-  return timeStr(((key !== undefined ? key : w+180) % 1440 + 1440) % 1440);
+  const start = w + 30, end = Math.max(start + 60, b - 60);
+  const n = ids.length;
+  return ids.map((id,i)=>({ id, time: timeStr(Math.round((start + (n<=1 ? 0 : (end-start)*i/(n-1))) % 1440)) }));
 }
 
 /* ---------------- HOME ---------------- */
@@ -842,7 +847,8 @@ const GOALS = [
   {id:'light',label:'Light',icon:'sun',color:'#FFC24B'},{id:'general',label:'General Health',icon:'heart',color:'#168BFF'},
 ];
 const planConstraints = () => ({});
-function buildPlanIds(goals, minutes, constraints={}, exp='Beginner', baseline=null){
+const ADVANCED_IDS = [...SUPPLEMENT_IDS, 'stress-2', 'sleep-10'];
+function buildPlanIds(goals, count, constraints={}, exp='Beginner', baseline=null){
   const goalList = (Array.isArray(goals)?goals:[goals]).filter(Boolean);
   if(!goalList.length) goalList.push('general');
   const goal = goalList[0];
@@ -872,24 +878,24 @@ function buildPlanIds(goals, minutes, constraints={}, exp='Beginner', baseline=n
     notes.push('Travel mode: review the jet-lag guide before scheduling light. Plan times are placeholders, not a personalized light schedule; existing routines may need adjustment.');
   }
   if(exp==='Beginner'){
-    ids = ids.filter(id=>byId(id).diff!=='Advanced').map(id=> id==='ex-2' ? 'ex-1' : id);
+    ids = ids.filter(id=>!ADVANCED_IDS.includes(id)).map(id=> id==='ex-2' ? 'ex-1' : id);
     notes.push('Beginner path: advanced protocols (supplements, prescription aids, cold plunges) are held back until foundations are steady.');
   }
   if(exp==='Advanced' && goal==='performance' && !ids.includes('ex-3')) ids.push('ex-3');
   ids = [...new Set(ids)];
   ids.sort((a,b)=> ((weakCats.has(byId(a).cat)?0:1) - (weakCats.has(byId(b).cat)?0:1)) || (FOUNDATION_FIRST.indexOf(byId(a).cat) - FOUNDATION_FIRST.indexOf(byId(b).cat)));
-  const limit = minutes<=5?2: minutes<=15?4: minutes<=30?5:6;
+  const limit = Math.max(1, Math.min(6, Number(count)||3));
   const picked = ids.slice(0,limit);
   return { picked, total:ids.length, limit, notes };
 }
 function openBuildPlanSheet(){
-  let goal='sleep', mins=S.minutesDay||15, exp=S.exp||'Beginner';
+  let goal='sleep', count=S.dailyCount||3, exp=S.exp||'Beginner';
   const cons = {};
   openSheet(`${sheetHead('Build My Plan','A recommendation system — not medical advice. You stay in control.')}
     <label class="field-label">Primary goal</label>
     <div class="constraint-row" id="bpGoals">${GOALS.map(g=>`<button class="chip ${g.id===goal?'sel':''}" data-g="${g.id}">${g.label}</button>`).join('')}</div>
-    <label class="field-label">How much time per day?</label>
-    <div class="seg-row" id="bpMins">${[5,15,30,60].map(v=>`<button data-v="${v}" class="${v===mins?'sel':''}">${v===60?'60+':v} min</button>`).join('')}</div>
+    <label class="field-label">How many protocols a day?</label>
+    <div class="seg-row" id="bpMins">${[2,3,4,5].map(v=>`<button data-v="${v}" class="${v===count?'sel':''}">${v}</button>`).join('')}</div>
     <label class="field-label">Experience</label>
     <div class="seg-row" id="bpExp">${['Beginner','Intermediate','Advanced'].map(v=>`<button data-v="${v}" class="${v===exp?'sel':''}">${v}</button>`).join('')}</div>
     <label class="field-label">Constraints</label>
@@ -900,7 +906,7 @@ function openBuildPlanSheet(){
     <div id="bpPreview" style="margin-top:18px"></div>
     <button class="btn-primary" id="bpApply">Apply Plan</button>`);
   const preview = ()=>{
-    const {picked,total,limit,notes} = buildPlanIds([goal], mins, cons, exp, S.baseline);
+    const {picked,total,limit,notes} = buildPlanIds([goal], count, cons, exp, S.baseline);
     $('#bpPreview').innerHTML = `
       ${total>limit?`<div class="warn-box">That goal could fill ${total} protocols. That's probably too much to sustain — start with ${limit}. You can add more later.</div>`:''}
       ${notes.map(n=>`<div class="warn-box" style="background:rgba(22,139,255,.08);border-color:rgba(22,139,255,.3)">ℹ ${n}</div>`).join('')}
@@ -910,14 +916,14 @@ function openBuildPlanSheet(){
   };
   preview();
   $$('#bpGoals [data-g]').forEach(b=>b.onclick=()=>{ goal=b.dataset.g; $$('#bpGoals [data-g]').forEach(x=>x.classList.toggle('sel',x===b)); preview(); });
-  $$('#bpMins button').forEach(b=>b.onclick=()=>{ mins=Number(b.dataset.v); $$('#bpMins button').forEach(x=>x.classList.toggle('sel',x===b)); preview(); });
+  $$('#bpMins button').forEach(b=>b.onclick=()=>{ count=Number(b.dataset.v); $$('#bpMins button').forEach(x=>x.classList.toggle('sel',x===b)); preview(); });
   $$('#bpExp button').forEach(b=>b.onclick=()=>{ exp=b.dataset.v; $$('#bpExp button').forEach(x=>x.classList.toggle('sel',x===b)); });
   $$('#bpCons [data-c]').forEach(b=>b.onclick=()=>{ const k=b.dataset.c; cons[k]=!cons[k]; b.classList.toggle('sel', !!cons[k]); preview(); });
   $('#bpApply').onclick = ()=>{
-    const {picked} = buildPlanIds([goal], mins, cons, exp, S.baseline);
+    const {picked} = buildPlanIds([goal], count, cons, exp, S.baseline);
     const wake = cons.nightShift ? '14:00' : S.wake;
-    S.plan = spreadTimes(picked.map(id=>({ id, time: slotTime(byId(id), wake, S.bed) })));
-    S.goals = [goal]; S.minutesDay = mins; S.exp = exp; save(); closeSheet();
+    S.plan = spreadEven(picked, wake, S.bed);
+    S.goals = [goal]; S.dailyCount = count; S.exp = exp; save(); closeSheet();
     renderPlan(); renderHome(); toast('Your plan is ready ✓'); showView('plan');
   };
 }
@@ -1141,7 +1147,7 @@ function renderMe(){
   $('#meAvatar').textContent = (S.name||'').trim() ? S.name.trim()[0].toUpperCase() : '•';
   const ni = $('#meName'); if(document.activeElement!==ni) ni.value = S.name;
   const goalLabels = S.goals.map(g=>GOALS.find(x=>x.id===g)?.label||g).join(' · ');
-  $('#meMeta').innerHTML = `Goals: ${esc(goalLabels)}<br>Wake ${S.wake} · ${S.minutesDay} min/day · ${esc(S.exp)}`;
+  $('#meMeta').innerHTML = `Goals: ${esc(goalLabels)}<br>Wake ${S.wake} · ${S.dailyCount||3} protocols/day · ${esc(S.exp)}`;
   $('#setNotif').classList.toggle('on', !!S.settings.notif);
   $$('#setLang button').forEach(b=>b.classList.toggle('sel', b.dataset.v===S.settings.lang));
   $$('#setUnits button').forEach(b=>b.classList.toggle('sel', b.dataset.v===(S.settings.units||'metric')));
@@ -1623,16 +1629,16 @@ function renderOnboarding(){
     $$('#obExSeg button').forEach(b=>b.onclick=()=>{ obBase.exercise=b.dataset.v; $$('#obExSeg button').forEach(x=>x.classList.toggle('sel',x===b)); });
   }
   if(obStep===5){
-    $$('#obTimeSeg button').forEach(b=>b.classList.toggle('sel', Number(b.dataset.v)===(S.minutesDay||15)));
+    $$('#obTimeSeg button').forEach(b=>b.classList.toggle('sel', Number(b.dataset.v)===(S.dailyCount||3)));
     $$('#obExpSeg button').forEach(b=>b.classList.toggle('sel', b.dataset.v===(S.exp||'Beginner')));
   }
   if(obStep===6){
     const goals = [...obGoals];
-    const {picked} = buildPlanIds(goals, S.minutesDay||15, planConstraints(), S.exp||'Beginner', S.baseline);
+    const {picked} = buildPlanIds(goals, S.dailyCount||3, planConstraints(), S.exp||'Beginner', S.baseline);
     const gLabel = goals.map(g=>GOALS.find(x=>x.id===g)?.label||g).join(' · ')||'General Health';
     $('#planSummary').innerHTML = `
       <div class="ps-row"><span>Primary goal</span><b>${gLabel}</b></div>
-      <div class="ps-row"><span>Daily commitment</span><b>${S.minutesDay} min/day</b></div>
+      <div class="ps-row"><span>Protocols per day</span><b>${S.dailyCount||3}</b></div>
       <div class="ps-row"><span>Recommended protocols</span><b>${picked.length}</b></div>
       ${picked.map(id=>{const p=byId(id);return `<div class="ps-row"><span>${esc(p.title)}</span></div>`}).join('')}`;
     S._pendingPlan = picked;
@@ -1644,7 +1650,7 @@ $$('.ob-next').forEach(b=>b.addEventListener('click', ()=>{
   if(obStep===3 && !obGoals.size){ toast('Choose at least one goal'); return; }
   if(obStep===5){
     S.wake = $('#obWake').value || '06:45'; S.bed = $('#obBed').value || '22:30';
-    S.minutesDay = Number($('#obTimeSeg .sel')?.dataset.v || 15);
+    S.dailyCount = Number($('#obTimeSeg .sel')?.dataset.v || 3);
     S.exp = $('#obExpSeg .sel')?.dataset.v || 'Beginner';
     S.goals = [...obGoals]; S.baseline = {...obBase};
   }
@@ -1653,8 +1659,8 @@ $$('.ob-next').forEach(b=>b.addEventListener('click', ()=>{
 $('#obBack')?.addEventListener('click', ()=>obGo(obStep-1));
 $('#obSkip')?.addEventListener('click', ()=>{ S.onboarded = true; if(!S.plan?.length) S.plan = defaultPlan(S.wake,S.bed); save(); enterApp(); });
 $('#obFinish')?.addEventListener('click', ()=>{
-  const {picked} = buildPlanIds([...obGoals], S.minutesDay||15, planConstraints(), S.exp||'Beginner', S.baseline);
-  S.plan = spreadTimes(picked.map(id=>({id, time:slotTime(byId(id), S.wake, S.bed)})));
+  const {picked} = buildPlanIds([...obGoals], S.dailyCount||3, planConstraints(), S.exp||'Beginner', S.baseline);
+  S.plan = spreadEven(picked, S.wake, S.bed);
   S.onboarded = true; save(); enterApp();
   toast('Welcome to your protocol system ✓');
 });

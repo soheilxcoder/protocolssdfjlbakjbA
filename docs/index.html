@@ -95,13 +95,13 @@
         <label class="field-label" for="obBed">Usual bedtime</label>
         <input type="time" id="obBed" value="22:30">
       </div>
-      <label class="field-label">How much time can you commit?</label>
+      <label class="field-label">How many protocols a day?</label>
       <div class="seg-row" id="obTimeSeg">
-        <button data-val="5">5 min</button><button data-val="15" class="sel">15 min</button><button data-val="30">30 min</button><button data-val="60">60+ min</button>
+        <button data-v="2">2</button><button data-v="3" class="sel">3</button><button data-v="4">4</button><button data-v="5">5</button>
       </div>
       <label class="field-label">Exercise experience</label>
       <div class="seg-row" id="obExpSeg">
-        <button data-val="Beginner" class="sel">Beginner</button><button data-val="Intermediate">Intermediate</button><button data-val="Advanced">Advanced</button>
+        <button data-v="Beginner" class="sel">Beginner</button><button data-v="Intermediate">Intermediate</button><button data-v="Advanced">Advanced</button>
       </div>
       <button class="btn-primary ob-next">Build My Plan</button>
     </div>
@@ -369,7 +369,7 @@
           <div class="avatar big" id="meAvatar">•</div>
           <div class="profile-info">
             <input id="meName" class="name-input" value="" placeholder="Your name" aria-label="Your name">
-            <p class="muted" id="meMeta">Goals: Sleep · Focus<br>Wake 06:45 · 15 min/day</p>
+            <p class="muted" id="meMeta">Goals: Sleep · Focus<br>Wake 06:45 · 3 protocols/day</p>
           </div>
           <button class="btn-ghost small-btn" id="meEditGoals">Goals</button>
         </div>
