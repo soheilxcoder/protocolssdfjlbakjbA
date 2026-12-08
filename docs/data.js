@@ -33,11 +33,10 @@ const CATEGORIES = [
 /* steps: [title, description, minutes, keyInsight] */
 const PROTOCOLS = [
 /* ---------------- 01 SLEEP (15) ---------------- */
-{ id:"sleep-1", n:1, cat:"sleep", title:"View Sunlight as Soon as Possible After Waking",
-  goal:"Anchor your circadian clock", summary:"Get morning sunlight in your eyes as soon as possible after waking, for at least five to ten minutes, ideally within the first thirty to sixty minutes.",
+{ id:"sleep-1", n:1, cat:"sleep", title:"View Sunlight as Soon as Possible After Waking", summary:"Get morning sunlight in your eyes as soon as possible after waking, for at least five to ten minutes, ideally within the first thirty to sixty minutes.",
   why:"Morning sunlight raises cortisol after waking, and morning light shuts off melatonin production, the hormone that promotes sleepiness.",
   steps:[["Go outside in the morning","Get morning sunlight in your eyes as soon as possible after waking. Go outside and look in the direction of the sun for at least five to ten minutes each morning.","10"],["Aim for the first hour","Your goal is to get sunlight in your eyes within the first thirty to sixty minutes of waking.",""],["Keep the view clear","View the sun without physical barriers such as awnings or buildings. Do not wear a brimmed hat or sunglasses. Viewing through a window or windshield filters out many relevant wavelengths.",""],["Wait for sunrise or use daylight","If you wake before sunrise, wait for the sun to rise. On overcast days, daylight still comes through once the sun is up, so view it anyway.",""]],
-  dur:"5–30+ min", mins:10, freq:"Daily", timing:"Morning", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"Do not stare at the sun. Never force your eyes to stay open; allow your natural squint and blink reflexes to protect your eyes.",
   sci:["Retina", "Suprachiasmatic nucleus", "Cortisol", "Melatonin"],
   sciInfo:{
@@ -46,11 +45,10 @@ const PROTOCOLS = [
     "Cortisol": "Cortisol is essential to health and energy; it becomes a problem only when it is elevated at the wrong time of day.",
     "Melatonin": "Morning light shuts off melatonin production, the hormone that promotes sleepiness."
   } },
-{ id:"sleep-2", n:2, cat:"sleep", title:"View Sunlight in the Late Afternoon",
-  goal:"Buffer evening artificial light", summary:"Get sunlight in your eyes in the late afternoon or early evening: ideally ten to fifteen minutes outdoors before sunset, facing west, without sunglasses, a brimmed hat or a window.",
+{ id:"sleep-2", n:2, cat:"sleep", title:"View Sunlight in the Late Afternoon", summary:"Get sunlight in your eyes in the late afternoon or early evening: ideally ten to fifteen minutes outdoors before sunset, facing west, without sunglasses, a brimmed hat or a window.",
   why:"After sundown, extremely little bright light is enough to suppress melatonin and shift your circadian clock. Late-day sunlight partly protects against some effects of artificial light at night.",
   steps:[["Go outside before sunset","Go outside in the late afternoon or early evening and spend at least ten to fifteen minutes there before the sun sets. Seeing the sunset is a bonus.","10"],["Face west","If possible, face or walk west toward the sun.",""],["Keep the view direct","View the sun directly, not through a window or windshield, and without sunglasses or a brimmed hat. A rooftop or a short walk can give an unobscured view.",""],["Especially on overcast days","Do this protocol especially on overcast days.",""]],
-  dur:"10–15 min", mins:12, freq:"Daily", timing:"Afternoon", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Afternoon sunlight", "Melatonin", "Retina", "Artificial light at night"],
   sciInfo:{
@@ -59,11 +57,10 @@ const PROTOCOLS = [
     "Retina": "The same light-sensitive retinal cells carry afternoon light signals to the clock.",
     "Artificial light at night": "Late-day sunlight partly protects against some negative effects of artificial light at night."
   } },
-{ id:"sleep-3", n:3, cat:"sleep", title:"Avoid Viewing Bright Lights in the Final Hour Before Bedtime",
-  goal:"Let melatonin rise on time", summary:"After sundown, limit nighttime light: dim the lights, use soft amber or red light indoors, or use candlelight. Keep cortisol low and melatonin high in the final hours before sleep.",
+{ id:"sleep-3", n:3, cat:"sleep", title:"Avoid Viewing Bright Lights in the Final Hour Before Bedtime", summary:"After sundown, limit nighttime light: dim the lights, use soft amber or red light indoors, or use candlelight. Keep cortisol low and melatonin high in the final hours before sleep.",
   why:"LED lighting carries a risk to the circadian cycle. Shifting to amber or red lighting in the final hours before sleep can make a marked difference for some people's ability to fall and stay asleep.",
   steps:[["Dim the lights","After sundown, dim the lights in your home, or wherever you are, in the hours before sleep.",""],["Use red or amber light","Use soft amber or red light for indoor lighting after dark. These do not spike cortisol or suppress melatonin as much as many bright white LED lights do.",""],["Use a switchable lamp","Use a small portable lamp or bulb that can be switched from bright white to yellow to red, for example to find the bathroom at night.",""],["Candlelight","Use candlelight, and blow it out before you go to sleep.",""]],
-  dur:"Last hour", mins:3, freq:"Nightly", timing:"Evening", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Short-wavelength light", "Melatonin", "Retina", "Circadian clock"],
   sciInfo:{
@@ -72,11 +69,10 @@ const PROTOCOLS = [
     "Retina": "Light entering the eyes in the evening signals the clock, so dim, amber or red light is the aim in the final hours.",
     "Circadian clock": "LED lighting carries a risk to the circadian cycle; amber or red lighting can make a marked difference for some people."
   } },
-{ id:"sleep-4", n:4, cat:"sleep", title:"Find Your Ideal To-Sleep and Wake-Up Times and Strive to Adhere to Them",
-  goal:"Make timing predictable", summary:"Find your chronotype and keep a consistent sleep-wake schedule. Most people sleep between 10 p.m. and midnight and wake between 6 and 8 a.m.; get at least six to eight hours of sleep.",
+{ id:"sleep-4", n:4, cat:"sleep", title:"Find Your Ideal To-Sleep and Wake-Up Times and Strive to Adhere to Them", summary:"Find your chronotype and keep a consistent sleep-wake schedule. Most people sleep between 10 p.m. and midnight and wake between 6 and 8 a.m.; get at least six to eight hours of sleep.",
   why:"Some people sleep best going to bed late and sleeping in, and others prefer early nights and early mornings. A week of camping with only sunlight and campfire light aligned participants' sleep with sunrise and sunset, and their differences in chronotype faded.",
   steps:[["Find your chronotype","Notice whether you are a late-night person, an early-morning person, or somewhere in between. Most people fall in between.",""],["Choose a schedule","Most people prefer going to sleep between 10:00 p.m. and midnight and waking between 6:00 and 8:00 a.m. As long as you sleep six to eight hours, pick a sleep-wake schedule that works for you.",""],["Stick to it","Try to stick to your schedule. Even shifting slightly closer to your chronotype gives you much more restorative sleep.",""]],
-  dur:"4 min setup", mins:4, freq:"Daily", timing:"All day", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Chronotype", "Circadian clock", "Sunrise and sunset", "Sleep architecture"],
   sciInfo:{
@@ -85,11 +81,10 @@ const PROTOCOLS = [
     "Sunrise and sunset": "A week of camping with only sunlight and campfire light aligned participants' sleep with sunrise and sunset.",
     "Sleep architecture": "The architecture of each sleep-wake cycle influences both sleeping and waking states."
   } },
-{ id:"sleep-5", n:5, cat:"sleep", title:"Lower Your Core Body Temperature at Night",
-  goal:"Drop core temperature to fall asleep", summary:"Keep your bedroom between 65 and 68 degrees Fahrenheit, and no more than 70. Warm your hands and feet before bed, then expose them to the cool air and avoid socks.",
+{ id:"sleep-5", n:5, cat:"sleep", title:"Lower Your Core Body Temperature at Night", summary:"Keep your bedroom between 65 and 68 degrees Fahrenheit, and no more than 70. Warm your hands and feet before bed, then expose them to the cool air and avoid socks.",
   why:"A cooler room helps sleep. Warming the hands and feet before bed triggers a drop in core body temperature, and the skin of the hands and feet is a primary way the body sheds heat.",
   steps:[["Cool the bedroom","Keep your bedroom between 65 and 68 degrees Fahrenheit, and a maximum of 70 degrees.",""],["Warm your extremities","Take a hot shower or bath, use a sauna, or wash your face with very warm water before bed, to warm your hands and feet.",""],["Expose your hands and feet","Make sure your feet and hands can be exposed from under the covers. Untuck the sheets at the foot and sides of the bed.",""],["Skip socks","Avoid wearing socks while you sleep, especially if you tend to wake in the middle of the night. People who run very cold at night may skip this recommendation.",""]],
-  dur:"10 min prep", mins:12, freq:"Nightly", timing:"Evening", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Core body temperature", "Melatonin", "Thermoregulation", "Deep and REM sleep"],
   sciInfo:{
@@ -98,11 +93,10 @@ const PROTOCOLS = [
     "Thermoregulation": "Thermoregulation, the maintenance of core body temperature, is crucial for both falling and staying asleep.",
     "Deep and REM sleep": "Core temperature affects how much deep and REM sleep you get in a given night."
   } },
-{ id:"sleep-6", n:6, cat:"sleep", title:"Increase Your Core Body Temperature in the Final One to Two Hours of Sleep Before You Wake Up",
-  goal:"Wake up warmer and more alert", summary:"Raise your core body temperature in the final one to two hours before you wake: program your heating to rise one to three degrees and keep warm clothing by your bed.",
+{ id:"sleep-6", n:6, cat:"sleep", title:"Increase Your Core Body Temperature in the Final One to Two Hours of Sleep Before You Wake Up", summary:"Raise your core body temperature in the final one to two hours before you wake: program your heating to rise one to three degrees and keep warm clothing by your bed.",
   why:"Raising core body temperature in the hours before waking increases the amount of REM sleep you get and helps you wake feeling energized.",
   steps:[["Program the heating","If your heating can be set to different times, program it to rise one to three degrees above your room temperature, starting one to two hours before your wake-up time.",""],["Keep clothing by your bed","Keep socks, sweats or even a knit cap by your bed.",""],["Wake early, warm up, return to sleep","If you wake one to two hours before your preferred wake-up time, or in the middle of the night to use the bathroom, put these on and go back to sleep until your preferred wake-up time.",""]],
-  dur:"2 min setup", mins:4, freq:"Daily", timing:"Morning", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Warming before waking", "Heat and sleep", "REM sleep", "Waking energy"],
   sciInfo:{
@@ -111,11 +105,10 @@ const PROTOCOLS = [
     "REM sleep": "Raising core temperature before waking increases the amount of REM sleep you get.",
     "Waking energy": "Waking warm helps you lean into the day feeling energized."
   } },
-{ id:"sleep-7", n:7, cat:"sleep", title:"Nap (Correctly) to Offset Minor Sleep Deficits",
-  goal:"Recover without grogginess", summary:"If you nap, keep it short: about fifteen to twenty minutes for an energy boost, and no more than about twenty minutes in general. Avoid late-day naps that interfere with your night's sleep.",
+{ id:"sleep-7", n:7, cat:"sleep", title:"Nap (Correctly) to Offset Minor Sleep Deficits", summary:"If you nap, keep it short: about fifteen to twenty minutes for an energy boost, and no more than about twenty minutes in general. Avoid late-day naps that interfere with your night's sleep.",
   why:"Napping can increase focus and learning. Sleep spindles in early N2 sleep help process new learning, and a brief nap of about twenty minutes reaches N2 sleep.",
   steps:[["Keep it short","If you need a nap, keep it to no more than about twenty minutes, and avoid naps longer than ninety minutes.","20"],["Avoid late naps","Avoid late-day naps that interfere with your nighttime sleep. Note how groggy you feel afterward and whether you can still fall asleep at your regular bedtime.",""],["Energy boost","For an energy boost to sustain focus and drive for the rest of the day, aim for a fifteen- to twenty-minute nap. Five to ten minutes gives a mild boost that does not last long.",""],["After heavy emotions","After heavy emotions, such as from a loss, a rejection or an argument, aim for a longer nap, but no longer than ninety minutes. You may feel groggy after about forty-five minutes, because sleep is cut off before REM.",""],["If you are sleep-deprived","If you are sleep-deprived for any reason, a nap of thirty, sixty or even ninety minutes is fine. Avoid longer naps, which can split your circadian rhythm.",""],["Consider NSDR instead","If you have trouble falling asleep at night, consider non-sleep deep rest (NSDR) instead of napping.",""]],
-  dur:"15–20 min", mins:22, freq:"As needed", timing:"Afternoon", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["REM sleep", "Afternoon temperature shift", "Sleep spindles", "Napping views"],
   sciInfo:{
@@ -124,11 +117,10 @@ const PROTOCOLS = [
     "Sleep spindles": "Sleep spindles in early N2 sleep help process new learning, and a brief nap of about twenty minutes reaches N2 sleep.",
     "Napping views": "Experts disagree on napping; it is fine if you follow a few simple constraints, and no nap is needed if you do not crave one."
   } },
-{ id:"sleep-8", n:8, cat:"sleep", title:"Use Non-Sleep Deep Rest (NSDR) to Offset Sleep Deficits (and to Get Better at Falling and Staying Asleep at Night)",
-  goal:"Restore without sleeping", summary:"Use non-sleep deep rest (NSDR) when you feel tired or have slept poorly. It can take as little as ten minutes; longer sessions of twenty to sixty minutes can be even more effective.",
+{ id:"sleep-8", n:8, cat:"sleep", title:"Use Non-Sleep Deep Rest (NSDR) to Offset Sleep Deficits (and to Get Better at Falling and Staying Asleep at Night)", summary:"Use non-sleep deep rest (NSDR) when you feel tired or have slept poorly. It can take as little as ten minutes; longer sessions of twenty to sixty minutes can be even more effective.",
   why:"NSDR restores mental and physical vigor, is fast, safe and free, and there is evidence it can improve focus and learning. It is not meditation, breathwork or a nap; you stay awake without focusing on planning or action.",
   steps:[["Do NSDR when tired","Do NSDR when you feel tired and need to restore mental and physical vigor. It takes as little as ten minutes; longer versions of twenty, thirty or even sixty minutes can be even more effective.","10"],["After a poor night","If you did not get enough sleep the night before, do NSDR first thing in the morning. If you do not have time then, do it in the midmorning or afternoon; it will still help.",""],["At night","If you have trouble falling asleep, or wake in the night and cannot fall back asleep, do NSDR. It is far better than tossing and turning and worrying about the sleep you are not getting.",""]],
-  dur:"10–30 min", mins:12, freq:"As needed", timing:"Anytime", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["NSDR", "Self-directed relaxation", "Sleep deficit", "Vigor"],
   sciInfo:{
@@ -137,11 +129,10 @@ const PROTOCOLS = [
     "Sleep deficit": "NSDR can help offset sleep deficits and improve falling and staying asleep at night.",
     "Vigor": "NSDR restores mental and physical vigor without sleep inertia."
   } },
-{ id:"sleep-9", n:9, cat:"sleep", title:"Consider Supplements to Support Sleep",
-  goal:"Use tools only after foundations", summary:"Consider a small supplement stack about thirty minutes before sleep, after behavioral tools: magnesium L-threonate or bisglycinate 145–250 mg, apigenin 50 mg, theanine 100–200 mg, and melatonin only 0.5–1.5 mg. Consult your physician first.",
+{ id:"sleep-9", n:9, cat:"sleep", title:"Consider Supplements to Support Sleep", summary:"Consider a small supplement stack about thirty minutes before sleep, after behavioral tools: magnesium L-threonate or bisglycinate 145–250 mg, apigenin 50 mg, theanine 100–200 mg, and melatonin only 0.5–1.5 mg. Consult your physician first.",
   why:"There is no pill to replace poor sleep habits, so behavioral tools come first. Supplements can interact with medicines, and product quality varies.",
   steps:[["Start with behavioral tools","There is simply no pill to replace poor sleep habits. Try behavioral tools first.",""],["Consult your physician","Consult your physician to make sure any supplement is safe for you and does not interfere with medications you take. Buy supplements from reputable brands.",""],["Magnesium, apigenin, theanine","Take 145 to 250 mg of magnesium L-threonate or magnesium bisglycinate (interchangeable for sleep), 50 mg of apigenin, and 100 to 200 mg of theanine, about thirty minutes before sleep. Do not take theanine if you tend to have vivid dreams.",""],["Melatonin, only at low doses","Melatonin at 0.5 to 1.5 mg of rapid release, or sustained release, about thirty minutes before sleep. These are much lower doses of melatonin than you commonly see recommended.",""]],
-  dur:"Review 5 min", mins:7, freq:"Occasional", timing:"Evening", diff:"Advanced", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"Talk to a physician before taking any of these. Melatonin can be problematic for children and adolescents who are still growing; talk to a physician first. Some people experience digestive issues or gut discomfort with magnesium L-threonate.",
   sci:["Behavioral tools first", "Evidence", "Interactions", "Melatonin dose"],
   sciInfo:{
@@ -150,11 +141,10 @@ const PROTOCOLS = [
     "Interactions": "Supplements can interact with medicines and product quality varies, so discuss them with your doctor first.",
     "Melatonin dose": "Melatonin is used only at low doses of 0.5 to 1.5 mg, and only after talking with your doctor."
   } },
-{ id:"sleep-10", n:10, cat:"sleep", title:"Approach Prescription Sleep Drugs with Caution",
-  goal:"Understand trade-offs before use", summary:"If sleep problems persist after the behavioral and stress-management protocols, talk to your doctor; cognitive behavioral therapy has shown efficacy. Avoid prescription sleep aids unless your physician prescribes them as a last resort.",
+{ id:"sleep-10", n:10, cat:"sleep", title:"Approach Prescription Sleep Drugs with Caution", summary:"If sleep problems persist after the behavioral and stress-management protocols, talk to your doctor; cognitive behavioral therapy has shown efficacy. Avoid prescription sleep aids unless your physician prescribes them as a last resort.",
   why:"Prescription sleep aids can cause side effects such as confusion and daytime drowsiness, and some may harm sleep architecture and glymphatic function. Trazodone and DORAs appear safer, but dependence and withdrawal can still occur.",
   steps:[["Talk to your doctor","If you are still struggling after the prior sleep protocols and the stress-management protocols, talk to your doctor. There may be an underlying health condition, or your sleep issues may warrant more intensive treatment.",""],["Consider cognitive behavioral therapy","Cognitive behavioral therapy has shown efficacy for sustained sleep disturbance.",""],["Stay away from prescription sleep aids","Stay away from prescription sleep aids if you can. They are best avoided unless your physician prescribes them as a last resort.",""]],
-  dur:"5 min prep", mins:8, freq:"As needed", timing:"Any", diff:"Advanced", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"Talk to your doctor before starting or stopping any prescription sleep aid. Dependence can develop, and withdrawal carries its own side effects.",
   sci:["Prescription sleep aids", "Trazodone and DORAs", "Talk to a doctor", "Cognitive behavioral therapy"],
   sciInfo:{
@@ -163,11 +153,10 @@ const PROTOCOLS = [
     "Talk to a doctor": "If sleep problems persist, talk to your doctor before using any sleep aid.",
     "Cognitive behavioral therapy": "Cognitive behavioral therapy has shown efficacy for sleep problems."
   } },
-{ id:"sleep-11", n:11, cat:"sleep", title:"Adjust Your Caffeine Schedule to Improve Your Sleep",
-  goal:"Protect tonight's sleep", summary:"Avoid caffeine in the eight to ten hours before bed, or twelve hours if you are sensitive. If you crash in the afternoon, try delaying your first caffeine thirty to ninety minutes after waking.",
+{ id:"sleep-11", n:11, cat:"sleep", title:"Adjust Your Caffeine Schedule to Improve Your Sleep", summary:"Avoid caffeine in the eight to ten hours before bed, or twelve hours if you are sensitive. If you crash in the afternoon, try delaying your first caffeine thirty to ninety minutes after waking.",
   why:"Caffeine is a stimulant with a long half-life. Even people who fall asleep after drinking coffee may not be getting their best sleep.",
   steps:[["Set a caffeine cutoff","Avoid caffeine in the eight to ten hours before bed. Caffeine should be avoided late in the day, especially if you have trouble falling asleep.",""],["Adjust for sensitivity","Some people who are especially caffeine sensitive may need to avoid caffeine in the twelve hours before bedtime.",""],["Delay the morning caffeine","If you tend to experience an energy crash in the afternoon despite sleeping well, consider delaying caffeine until thirty to ninety minutes after waking up.",""]],
-  dur:"1 min decision", mins:3, freq:"Daily", timing:"Morning", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Caffeine", "Adenosine", "Sleep pressure", "Sleep quality"],
   sciInfo:{
@@ -176,11 +165,10 @@ const PROTOCOLS = [
     "Sleep pressure": "Adenosine builds up through the day, creating the homeostatic sleep drive.",
     "Sleep quality": "Caffeine taken late in the day can reduce sleep quality even when you do fall asleep."
   } },
-{ id:"sleep-12", n:12, cat:"sleep", title:"Avoid Alcohol Within Eight Hours Before Sleep",
-  goal:"Avoid fragmented sleep", summary:"Do not use alcohol as a sleep aid. If you drink, avoid alcohol within eight hours of the time you plan to sleep.",
+{ id:"sleep-12", n:12, cat:"sleep", title:"Avoid Alcohol Within Eight Hours Before Sleep", summary:"Do not use alcohol as a sleep aid. If you drink, avoid alcohol within eight hours of the time you plan to sleep.",
   why:"Alcohol severely disrupts the sequence of sleep. It reduces both deep sleep and REM sleep, so even if it helps you fall asleep, sleep quality suffers. Zero is better than any.",
   steps:[["Do not use alcohol as a sleep aid","Alcohol should not be used as a sleep aid. Even if you sleep seven to eight hours after drinking, it reduces deep sleep and REM sleep.",""],["Avoid alcohol within eight hours","If you drink, avoid alcohol within eight hours of the time you plan to be asleep. This reduces the amount of alcohol in your body by bedtime.",""],["If you drink close to bedtime","Drink sufficient water before going to sleep and after waking, and take electrolytes if you can.",""]],
-  dur:"1 min decision", mins:3, freq:"When drinking", timing:"Evening", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"Do not drink if you are driving, experiencing any kind of dependency, or too young to drink. Adolescents are at particular risk of turning to alcohol as a sleep aid.",
   sci:["Alcohol as a sedative", "REM sleep", "Deep sleep", "Zero is better"],
   sciInfo:{
@@ -189,11 +177,10 @@ const PROTOCOLS = [
     "Deep sleep": "Alcohol reduces deep sleep as well as REM sleep, so sleep quality suffers even when it helps you fall asleep.",
     "Zero is better": "Zero to two drinks a week is considered fine for nonalcoholic adults without confounding medical issues, but zero is better than any."
   } },
-{ id:"sleep-13", n:13, cat:"sleep", title:"Avoid Cannabis as a Sleep Aid",
-  goal:"Avoid borrowed sleep", summary:"Do not use cannabis to fall asleep or to return to sleep after night wakings. Cannabis potently reduces REM sleep. Any CBD benefit for sleep is mainly due to reduced anxiety, and higher doses act as a sedative.",
+{ id:"sleep-13", n:13, cat:"sleep", title:"Avoid Cannabis as a Sleep Aid", summary:"Do not use cannabis to fall asleep or to return to sleep after night wakings. Cannabis potently reduces REM sleep. Any CBD benefit for sleep is mainly due to reduced anxiety, and higher doses act as a sedative.",
   why:"Cannabis potently reduces REM sleep. Some evidence exists for CBD and sleep, but its effects are mainly due to reduced anxiety it causes.",
   steps:[["Do not use cannabis for sleep","Do not use cannabis specifically for sleep. It should not be used to facilitate falling asleep or returning to sleep after night wakings.",""],["Understand CBD","CBD at higher dosages, such as 160 mg or more, is more of a sedative. The dose that works as a sleep aid varies with body weight and other factors.",""]],
-  dur:"4 min review", mins:4, freq:"As needed", timing:"Evening", diff:"Intermediate", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["THC", "CBD", "REM sleep", "Dose"],
   sciInfo:{
@@ -202,11 +189,10 @@ const PROTOCOLS = [
     "REM sleep": "Cannabis potently reduces REM sleep.",
     "Dose": "The CBD dose that is an effective sleep aid varies, so it is not a simple fixed amount."
   } },
-{ id:"sleep-14", n:14, cat:"sleep", title:"Avoid Screens Within an Hour or More Before Bedtime",
-  goal:"End the day without alerts", summary:"Keep screens out of the bedroom at night, and avoid electronic information for at least an hour before bed. If you use a screen before sleep, dim it or use its red mode.",
+{ id:"sleep-14", n:14, cat:"sleep", title:"Avoid Screens Within an Hour or More Before Bedtime", summary:"Keep screens out of the bedroom at night, and avoid electronic information for at least an hour before bed. If you use a screen before sleep, dim it or use its red mode.",
   why:"Light from phones and other screens can disrupt your circadian clock. Blue light in particular poses a risk to sleep, and LED screens can interrupt melatonin production.",
   steps:[["Keep screens out of the bedroom","Avoid screens in the bedroom at night. This includes phones, laptops, tablets and TV screens.",""],["Avoid information in the last hour","Avoid consuming information on an electronic device within an hour, at least, of bedtime.",""],["Dim the screen","If you read or watch content on a screen in the hour before sleep, dim the screen: lower the brightness and/or activate the red screen function.",""],["Blocking glasses","You can also wear blue and green (short-wavelength) blocking glasses.",""]],
-  dur:"60 min window", mins:3, freq:"Nightly", timing:"Evening", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Screen use before bed", "Blue light", "Dim and red modes", "Blocking glasses"],
   sciInfo:{
@@ -215,11 +201,10 @@ const PROTOCOLS = [
     "Dim and red modes": "Lower the screen brightness or activate the red screen function in the hour before sleep.",
     "Blocking glasses": "Blue and green (short-wavelength) blocking glasses are an option when screens cannot be avoided."
   } },
-{ id:"sleep-15", n:15, cat:"sleep", title:"A Tip Sheet for Avoiding Jet Lag",
-  goal:"Shift your clock on purpose", summary:"Use light, caffeine and exercise to shift your body clock before, during and after travel. Eastward travel means shifting earlier, and westward travel means shifting later.",
+{ id:"sleep-15", n:15, cat:"sleep", title:"A Tip Sheet for Avoiding Jet Lag", summary:"Use light, caffeine and exercise to shift your body clock before, during and after travel. Eastward travel means shifting earlier, and westward travel means shifting later.",
   why:"Five factors shift the circadian clock: light, temperature, meal times, exercise and social factors, in descending order of influence. Light timing relative to your temperature minimum is the key tool.",
   steps:[["Before traveling east","Starting two days before you leave, wake thirty to forty-five minutes earlier than usual and view bright sunlight or bright artificial light as soon as you wake. Drink caffeine early, and exercise within sixty minutes of the new earlier wake-up time.",""],["Before traveling west","Shift everything thirty to forty-five minutes later: a slightly later wake-up time, caffeine and workouts. Still avoid caffeine in the eight to ten hours before bedtime, and view bright artificial light one to two hours after sunset.",""],["Time your light to your temperature minimum","Your temperature minimum occurs about two hours before your usual wake-up time. Bright light in the one to two hours after it shifts your clock earlier, which suits eastward travel. Bright light in the one to two hours before it shifts your clock later, which suits westward travel.",""],["Eat on the local schedule","When you arrive, eat breakfast, lunch and dinner at the local times, even if you are not hungry. The sooner you get on the local meal schedule, the better.",""]],
-  dur:"Trip planning", mins:7, freq:"Per trip", timing:"Travel", diff:"Intermediate", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Temperature minimum", "Circadian clock", "Jet lag", "Meal times"],
   sciInfo:{
@@ -230,11 +215,10 @@ const PROTOCOLS = [
   } },
 
 /* ---------------- 02 EXERCISE (4) ---------------- */
-{ id:"ex-1", n:1, cat:"exercise", title:"Walk as Much as Possible Each Day",
-  goal:"Build daily movement volume", summary:"Walk as much as you can each day. Walk for five to ten minutes after meals, and walk or pace for at least five minutes for every thirty minutes of sitting or standing. Seven thousand steps a day is a good goal, and ten thousand is even better.",
+{ id:"ex-1", n:1, cat:"exercise", title:"Walk as Much as Possible Each Day", summary:"Walk as much as you can each day. Walk for five to ten minutes after meals, and walk or pace for at least five minutes for every thirty minutes of sitting or standing. Seven thousand steps a day is a good goal, and ten thousand is even better.",
   why:"Walking after meals is when its health benefits are amplified, and breaking up long periods of sitting with movement is part of the same approach. Step counters are helpful but not necessary.",
   steps:[["Walk after meals","Walk for five to ten minutes after meals, when the health benefits of this activity are amplified.","5"],["Break up sitting","Walk or pace for at least five minutes for every thirty minutes of sitting or standing.","5"],["Consider a walk-and-work desk","If you need to be at a desk for long stretches, a sit-stand desk may be a good investment. Even better is a walk-and-work desk with a treadmill that fits below.",""],["Track your steps","Seven thousand steps per day is a good goal, and ten thousand is even better. Accelerometers, step counters or your phone can help you keep track, but are not necessary.",""]],
-  dur:"5–10 min + breaks", mins:17, freq:"Daily", timing:"All day", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["AMPK", "Walking", "Sitting", "Daily steps"],
   sciInfo:{
@@ -243,11 +227,10 @@ const PROTOCOLS = [
     "Sitting": "Walking or pacing for at least five minutes for every thirty minutes of sitting or standing counters long periods of sitting.",
     "Daily steps": "Seven thousand steps per day is a good goal, and ten thousand is even better."
   } },
-{ id:"ex-2", n:2, cat:"exercise", title:"Resistance Train Three Times per Week",
-  goal:"Strength & muscle, 3 sessions/week", summary:"Do resistance training three times every seven days, with sessions of about sixty minutes: 4 to 9 work sets per muscle group, 2 to 3 exercises per muscle group, and 6 to 10 reps for compound exercises or 8 to 15 for isolation exercises, taken to failure.",
+{ id:"ex-2", n:2, cat:"exercise", title:"Resistance Train Three Times per Week", summary:"Do resistance training three times every seven days, with sessions of about sixty minutes: 4 to 9 work sets per muscle group, 2 to 3 exercises per muscle group, and 6 to 10 reps for compound exercises or 8 to 15 for isolation exercises, taken to failure.",
   why:"Resistance training builds strength and muscle through progressive overload. Sixty to eighty minutes of effortful, highly focused work sets is more than enough; hard training that goes longer tends to be more fatiguing than is conducive for recovery.",
   steps:[["Plan three sessions a week","Follow a weekly template with three resistance training sessions every seven days: lower body on one day, torso on another, and shoulders, arms and core on a third. Cardiovascular training and rest fill the other days.",""],["Warm up","Begin with a brief whole-body warm-up of about five minutes, then one to three warm-up sets per exercise. Most people do fifteen to twenty reps on the first warm-up set, then add resistance for fewer reps.","5"],["Choose compound and isolation exercises","For each major muscle group, do at least one compound (multi-joint) exercise and one isolation (one-joint) exercise. A third compound movement can be added if needed.",""],["Work sets","Do 2 to 3 work sets per exercise, usually 2, with 4 to 9 total work sets per muscle group. Aim for failure after 6 to 10 reps for compound exercises or 8 to 15 reps for isolation exercises. Rest 2 to 5 minutes between work sets; compound exercises typically get 3 to 5 minutes and isolation exercises 90 seconds to 3 minutes.",""],["Progressive overload","Once you can perform 10 reps of a compound exercise, or 10 to 15 of an isolation exercise, in perfect form, increase the weight for that exercise in the next workout.",""]],
-  dur:"About 40–80 min", mins:48, freq:"3× / week", timing:"Flexible", diff:"Intermediate", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Muscle", "Progressive overload", "Compound exercise", "Isolation exercise"],
   sciInfo:{
@@ -256,11 +239,10 @@ const PROTOCOLS = [
     "Compound exercise": "Each major muscle group gets at least one compound (multi-joint) exercise.",
     "Isolation exercise": "Each major muscle group also gets at least one isolation (one-joint) exercise."
   } },
-{ id:"ex-3", n:3, cat:"exercise", title:"Do Cardiovascular Training Three Times per Week",
-  goal:"Build a sustainable cardio routine", summary:"Do cardiovascular training three times per week, with three sessions of different intensity: a long, low-intensity session of 45 to 75 minutes; a moderate session of 25 to 30 minutes; and a brief, high-intensity session of 6 to 17 minutes.",
+{ id:"ex-3", n:3, cat:"exercise", title:"Do Cardiovascular Training Three Times per Week", summary:"Do cardiovascular training three times per week, with three sessions of different intensity: a long, low-intensity session of 45 to 75 minutes; a moderate session of 25 to 30 minutes; and a brief, high-intensity session of 6 to 17 minutes.",
   why:"Each cardiovascular session targets a different adaptation, and intensity is scaled inversely with duration: the long session is low intensity and the brief session is high intensity.",
   steps:[["Long, low-intensity session","Day 1: cardiovascular training for 45 to 75 minutes at low intensity.","45"],["Moderate session","Day 5: cardiovascular training for 25 to 30 minutes at moderate intensity.","25"],["Brief, high-intensity session","Day 6: cardiovascular training for 6 to 17 minutes at high intensity.","6"]],
-  dur:"15–75 min per session", mins:31, freq:"3× / week", timing:"Flexible", diff:"Intermediate", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Cardiovascular adaptation", "Intensity", "Session duration", "Specific adaptation"],
   sciInfo:{
@@ -269,11 +251,10 @@ const PROTOCOLS = [
     "Session duration": "Three sessions a week last about 45 to 75, 25 to 30, and 6 to 17 minutes.",
     "Specific adaptation": "Each of the three sessions is planned to stimulate a different specific adaptation."
   } },
-{ id:"ex-4", n:4, cat:"exercise", title:"Incorporate Brief Mobility and Flexibility Work Two to Four Times per Week",
-  goal:"Practice comfortable mobility", summary:"Do four mobility movements for about ten minutes, two to four times a week: a deep sumo squat with torso twist, a knee behind the glutes stretch, a reverse tabletop, and the Founder pose.",
+{ id:"ex-4", n:4, cat:"exercise", title:"Incorporate Brief Mobility and Flexibility Work Two to Four Times per Week", summary:"Do four mobility movements for about ten minutes, two to four times a week: a deep sumo squat with torso twist, a knee behind the glutes stretch, a reverse tabletop, and the Founder pose.",
   why:"Wrist, back, knee, hip and shoulder injuries are common. The movements described here help ensure mobility in those areas.",
   steps:[["Deep sumo squat, torso twist and look up","Set your feet a few inches wider than your shoulders and squat as far as you can. Place your elbows against the insides of your knees, bring your hands to prayer position, twist your torso and look up at your index finger for three to ten seconds. Repeat three times for each side.",""],["Knees behind your glutes","In a standing lunge, bend the front knee and keep the rear leg straight or a bit bent, focusing on stretching the hip flexors of the rear leg. Repeat for each side three times.",""],["Reverse tabletop","Sit with your feet in front of you, knees bent and palms down beside your hips. Slowly push your pelvis up so the tops of your legs and torso are parallel to the floor, with your knees at a 90-degree angle.",""],["Founder pose","Stand with your feet a bit wider than your shoulders, toes pointing slightly out, and stand as tall as you can. This pose emphasizes the hamstrings, glutes, lower and upper back, and thoracic muscles.",""]],
-  dur:"About 10 min", mins:10, freq:"2–4× / week", timing:"Flexible", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Mobility", "Range of motion", "Hip flexors", "Shoulder extension"],
   sciInfo:{
@@ -284,11 +265,10 @@ const PROTOCOLS = [
   } },
 
 /* ---------------- 03 STRESS CONTROL (6) ---------------- */
-{ id:"stress-1", n:1, cat:"stress", title:"Do One to Three Physiological Sighs to Reduce Stress Fast",
-  goal:"Try a brief calming breath", summary:"Breathe in through the nose until the lungs are full, take a second sharp inhale through the nose, then exhale slowly through the mouth until the lungs are empty. Repeat up to three times in succession, as needed.",
+{ id:"stress-1", n:1, cat:"stress", title:"Do One to Three Physiological Sighs to Reduce Stress Fast", summary:"Breathe in through the nose until the lungs are full, take a second sharp inhale through the nose, then exhale slowly through the mouth until the lungs are empty. Repeat up to three times in succession, as needed.",
   why:"Breathing and state of mind influence each other, and specific breathing patterns connect to the brainstem circuits that modulate norepinephrine release. The physiological sigh is a fast and effective way to deliberately calm down.",
   steps:[["Inhale through the nose","Inhale deeply through the nose until the lungs are full; the belly should expand while you inhale.",""],["Second sharp inhale","Inhale sharply a second time through the nose to maximally inflate the lungs.",""],["Slow exhale","Exhale slowly through the mouth until the lungs are empty.",""],["Repeat if needed","Repeat this in-in-out pattern up to three times in succession, as needed to reduce your level of autonomic arousal.",""]],
-  dur:"Under a minute", mins:1, freq:"In the moment", timing:"Anytime", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Physiological sigh", "Norepinephrine", "Brainstem", "Locus coeruleus"],
   sciInfo:{
@@ -297,11 +277,10 @@ const PROTOCOLS = [
     "Brainstem": "Neurons in the brainstem that control breathing also extend down into the spinal cord.",
     "Locus coeruleus": "Norepinephrine is released from specific brain locations, including the locus coeruleus."
   } },
-{ id:"stress-2", n:2, cat:"stress", title:"Use Deliberate Cold Exposure to Raise Your Stress Threshold",
-  goal:"Consider cold exposure cautiously", summary:"Put yourself in uncomfortably cold water three to seven times per week, as a cold shower or an ice bath. Choose either a timed session of one to three minutes or a count of mental \"walls\" to climb over.",
+{ id:"stress-2", n:2, cat:"stress", title:"Use Deliberate Cold Exposure to Raise Your Stress Threshold", summary:"Put yourself in uncomfortably cold water three to seven times per week, as a cold shower or an ice bath. Choose either a timed session of one to three minutes or a count of mental \"walls\" to climb over.",
   why:"Deliberate cold exposure increases your stress threshold rather than only reducing the intensity of the stress response. For most people, somewhere between 40 and 50 degrees Fahrenheit works well.",
   steps:[["Choose the cold water","Use a cold shower or an ice bath. The water should be uncomfortably cold: enough to trigger the impulse to get out, but safe for up to three minutes.",""],["Choose the duration","Option A: a timed session of one to three minutes. Option B: decide in advance a number of \"walls\" to climb over, where each wall is a moment you feel the impulse to exit and stay instead.","3"],["Frequency","Do this three to seven times per week. If the water burns or causes a headache, it is probably too cold.",""]],
-  dur:"Brief, optional", mins:3, freq:"2–4× / week", timing:"Flexible", diff:"Advanced", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"Staying in the cold much longer than the protocol describes could be unsafe. Wait at least six hours after resistance training before deliberate cold exposure, or do it before training, or on another day. Never do cyclic hyperventilation before or during deliberate cold exposure, or near water.",
   sci:["Stress threshold", "Norepinephrine", "Dopamine", "Metabolism claims"],
   sciInfo:{
@@ -310,11 +289,10 @@ const PROTOCOLS = [
     "Dopamine": "Dopamine is released in the brain and body and changes the activity of neural circuits along with norepinephrine.",
     "Metabolism claims": "The data are not strong enough to support claims that cold exposure increases metabolism."
   } },
-{ id:"stress-3", n:3, cat:"stress", title:"Do Non-Sleep Deep Rest (NSDR) to Buffer Against Stress",
-  goal:"Rest during stressful periods", summary:"Do a non-sleep deep rest (NSDR) session of ten to thirty minutes. Sit or, ideally, lie down in a quiet place and listen to a scripted session. Ideally do it once per day.",
+{ id:"stress-3", n:3, cat:"stress", title:"Do Non-Sleep Deep Rest (NSDR) to Buffer Against Stress", summary:"Do a non-sleep deep rest (NSDR) session of ten to thirty minutes. Sit or, ideally, lie down in a quiet place and listen to a scripted session. Ideally do it once per day.",
   why:"NSDR is particularly potent for limiting unhealthy stress. It restores mental and physical energy without sleep inertia, and it can be especially useful during high-stress periods that last weeks or longer.",
   steps:[["Find a quiet place","Sit or, ideally, lie down in a quiet place.",""],["Listen to a scripted session","Play a scripted NSDR session for ten to thirty minutes.","10"],["Repeat daily","Ideally do NSDR once per day. It is beneficial to reduce stress at any point, and it is especially useful in high-stress periods.",""]],
-  dur:"10–30 min", mins:12, freq:"As needed", timing:"Anytime", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["NSDR session", "Sleep inertia", "High-stress periods", "Unhealthy stress"],
   sciInfo:{
@@ -323,11 +301,10 @@ const PROTOCOLS = [
     "High-stress periods": "NSDR is especially useful in high-stress periods lasting weeks or longer, such as intense work or school, or deadlines.",
     "Unhealthy stress": "NSDR is particularly potent for limiting unhealthy stress."
   } },
-{ id:"stress-4", n:4, cat:"stress", title:"Do a Micro Meditation Immediately After Waking Up",
-  goal:"Practice attentive awareness", summary:"Do a five-minute daily meditation, ideally before getting out of bed in the morning. If you feel an urge to get up before five minutes have passed, stay put.",
+{ id:"stress-4", n:4, cat:"stress", title:"Do a Micro Meditation Immediately After Waking Up", summary:"Do a five-minute daily meditation, ideally before getting out of bed in the morning. If you feel an urge to get up before five minutes have passed, stay put.",
   why:"Mindfulness-based meditation practices buffer against stress and anxiety, which share an elevated sympathetic tone that exceeds the demands of the stressor. The aim is not to clear the mind but to build the capacity to sit with the stress that meditation itself can trigger.",
   steps:[["Sit for five minutes","Practise a five-minute meditation, ideally before getting out of bed.","5"],["Stay with the urge to get up","If you feel an urgency to get out of bed before five minutes have elapsed, stay put.",""],["Practise sitting with stress","Let the session build resilience: sit with the stress that meditation can trigger, rather than trying to clear your mind.",""]],
-  dur:"About 5 min", mins:7, freq:"Daily", timing:"Morning", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Meditation", "Sympathetic tone", "Autonomic nervous system", "Anxiety"],
   sciInfo:{
@@ -336,11 +313,10 @@ const PROTOCOLS = [
     "Autonomic nervous system": "The autonomic nervous system has two arms: the parasympathetic and the sympathetic nervous systems.",
     "Anxiety": "Even brief daily sessions reduce anxiety; the aim is to build the capacity to sit with stress that meditation can trigger."
   } },
-{ id:"stress-5", n:5, cat:"stress", title:"Boost Your Morning Cortisol and Catecholamine Peak",
-  goal:"Support a practical morning routine", summary:"Stack three to four of the morning triggers that raise cortisol and catecholamines: bright light, hydration and caffeine, morning exercise, and a cold exposure or cyclic hyperventilation. Limit these triggers at night.",
+{ id:"stress-5", n:5, cat:"stress", title:"Boost Your Morning Cortisol and Catecholamine Peak", summary:"Stack three to four of the morning triggers that raise cortisol and catecholamines: bright light, hydration and caffeine, morning exercise, and a cold exposure or cyclic hyperventilation. Limit these triggers at night.",
   why:"Cortisol and the catecholamines adrenaline and norepinephrine are often thought of as stress chemicals. Stacking morning triggers can raise the morning cortisol and catecholamine peak. Dopamine is the third catecholamine.",
   steps:[["Get bright light","Get bright light, ideally sunlight, in your eyes for about ten minutes as soon as possible after waking. If you wake before sunrise, wait for the sun or use a 10,000 lux light.","10"],["Hydrate and have caffeine","Drink 16 to 32 ounces of water and consume caffeine within the first two hours of your day: 100 to 400 mg depending on body weight and tolerance. A strong cup of coffee or yerba maté has 150 to 200 mg.",""],["Exercise in the morning","Do cardiovascular or resistance training within the first two to three hours of waking, the closer to waking the better. If you cannot, take a brief walk, do jumping jacks, skip rope, or light calisthenics for five to ten minutes.",""],["Cold exposure before training","Do one of the deliberate cold exposure protocols, which takes one to three minutes, before resistance training rather than after. A cold shower also works.","3"],["Alternative: cyclic hyperventilation","Do 25 to 30 deep, vigorous inhales through the nose, each followed by a passive exhale through the mouth. Then exhale fully and hold for 30 to 60 seconds. Repeat for two to three more rounds.","1"]],
-  dur:"About 10 min", mins:12, freq:"Daily", timing:"Morning", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"Never do cyclic hyperventilation before or during deliberate cold exposure, near water, while driving, operating machinery, or doing anything that demands attention. Licorice root and grapefruit can raise blood pressure or cause fluid retention at high doses; use the minimal effective dose and consult your doctor first.",
   sci:["Cortisol", "Catecholamines", "Adrenal release", "Dopamine"],
   sciInfo:{
@@ -349,11 +325,10 @@ const PROTOCOLS = [
     "Adrenal release": "Adrenaline and cortisol are released from the adrenal glands.",
     "Dopamine": "Dopamine escaped the stress-chemical label but is usually thought of as purely a pleasure chemical, which is also incorrect."
   } },
-{ id:"stress-6", n:6, cat:"stress", title:"Consider Specific Supplements to Help Offset Excessive Stress",
-  goal:"Discuss stress support safely", summary:"Consider a combination of supplements for severe or prolonged stress: ashwagandha, L-theanine, phosphatidylserine, or rhodiola rosea. Behavioral protocols remain the foundation, and consult a physician before taking any of them.",
+{ id:"stress-6", n:6, cat:"stress", title:"Consider Specific Supplements to Help Offset Excessive Stress", summary:"Consider a combination of supplements for severe or prolonged stress: ashwagandha, L-theanine, phosphatidylserine, or rhodiola rosea. Behavioral protocols remain the foundation, and consult a physician before taking any of them.",
   why:"These supplements can increase parasympathetic activation and reduce sympathetic activation, directly or indirectly. They may help during periods such as two or three nights of poor sleep due to emotional strain, or when behavioral changes are not enough.",
   steps:[["Ashwagandha","200 to 300 mg, one to two times per 24 hours, taken only in the afternoon and/or evening.",""],["L-theanine","100 mg or 200 mg, one to three times per day. If you drink caffeine regularly or are under unusually high stress, take it with your caffeine.",""],["Phosphatidylserine","400 to 800 mg once per day, anytime after 4:00 p.m.",""],["Rhodiola rosea","200 mg, once or twice per day.",""]],
-  dur:"Review 5 min", mins:7, freq:"Occasional", timing:"Any", diff:"Advanced", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"Consult a physician before using these supplements, and make sure there is no dangerous interaction and that the product is reliable. Do not take ashwagandha above 600 mg per day for more than a few weeks without taking at least a few weeks off. Choose products with third-party testing.",
   sci:["Ashwagandha", "L-theanine", "Phosphatidylserine", "Rhodiola rosea"],
   sciInfo:{
@@ -364,11 +339,10 @@ const PROTOCOLS = [
   } },
 
 /* ---------------- 04 NUTRITION (7) ---------------- */
-{ id:"nut-1", n:1, cat:"nutrition", title:"90 Percent or More of the Food You Eat Should Be Unprocessed or Minimally Processed",
-  goal:"Build flexible, nourishing meals", summary:"Center meals and snacks on single-ingredient, non-processed foods. Avoid packaged multi-ingredient foods and sugary sauces, keep nut butters moderate, and choose plain dairy.",
+{ id:"nut-1", n:1, cat:"nutrition", title:"90 Percent or More of the Food You Eat Should Be Unprocessed or Minimally Processed", summary:"Center meals and snacks on single-ingredient, non-processed foods. Avoid packaged multi-ingredient foods and sugary sauces, keep nut butters moderate, and choose plain dairy.",
   why:"Eating whole, minimally processed foods is linked to disease prevention, longevity, cognition, mood, energy and healthy weight management. Processed foods are linked to obesity, high blood pressure, heart disease, gastrointestinal disorders and cancer.",
   steps:[["Eat single-ingredient foods","Eat and cook with single-ingredient, non-processed foods such as meat, fish, eggs, poultry, fruit, vegetables, rice, lentils, beans, oatmeal, pasta, olive oil, avocado oil and, in small portions, butter. Spices, seasonings and salt are fine.",""],["Avoid packaged foods","Avoid ready-to-eat packaged foods and most pre-packaged sauces and condiments, which typically contain a fair amount of added sugar. Read nutrition labels.",""],["Keep nut butters moderate","Consume nut butters in moderation. Some contain processed oils and added sugar. If you are trying to lose body fat, abstain from nut butters entirely.",""],["Choose plain dairy","Eat full-fat yogurt, cottage cheese and other dairy in plain flavors. For taste, add fruit, a drizzle of honey, or a pinch of cinnamon rather than added sugar.",""]],
-  dur:"Per meal", mins:5, freq:"Daily", timing:"Meals", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Ultra-processed foods", "Processed foods and health", "Gut health"],
   sciInfo:{
@@ -376,11 +350,10 @@ const PROTOCOLS = [
     "Processed foods and health": "Processed foods are linked to obesity, high blood pressure, heart disease, gastrointestinal disorders and cancer.",
     "Gut health": "Whole foods support a healthy gut, and the gut microbiome is a focal point of current health research."
   } },
-{ id:"nut-2", n:2, cat:"nutrition", title:"Stay Hydrated",
-  goal:"Stay hydrated in a way that fits you", summary:"Drink 18 to 24 ounces of water on waking, and about 80 ounces across the first ten hours of the day. Add water during exercise using the Galpin Equation.",
+{ id:"nut-2", n:2, cat:"nutrition", title:"Stay Hydrated", summary:"Drink 18 to 24 ounces of water on waking, and about 80 ounces across the first ten hours of the day. Add water during exercise using the Galpin Equation.",
   why:"Water is essential for every biological process. Hydrating properly can immediately improve energy, focus and general well-being; hydration is rarely discussed compared with dehydration.",
   steps:[["Water on waking","Drink 18 to 24 ounces of water first thing in the morning, before anything else, including coffee or other caffeine.",""],["Spread water across the day","Aim for about 80 ounces, roughly 2.4 liters, across the first ten hours of the day. You do not need 8 ounces every hour; the earlier in the day the better.",""],["Ease off before bed","Avoid a lot of water in the hours before bedtime, so you wake as infrequently as possible to use the bathroom.",""],["Water during exercise","Galpin Equation: body weight in pounds divided by 30 gives the ounces to drink every 15 to 20 minutes of workout time. For a 150-pound person, that is 5 ounces every 15 to 20 minutes.",""]],
-  dur:"Throughout the day", mins:3, freq:"Daily", timing:"All day", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Hydration", "Water in biology", "Body water", "Hydration beyond heat"],
   sciInfo:{
@@ -389,11 +362,10 @@ const PROTOCOLS = [
     "Body water": "By one estimate, an adult human is about 62 percent water.",
     "Hydration beyond heat": "Hydration matters not only in hot or dry environments, and under-hydration reduced performance in small studies."
   } },
-{ id:"nut-3", n:3, cat:"nutrition", title:"Eat High CP:C Ratio Protein at Each Full Meal",
-  goal:"Include protein sources that suit you", summary:"Eat 30 to 50 grams of high complete-protein-to-calorie-ratio food at each meal or snack. Aim for about 1 gram of protein per pound of body weight per day.",
+{ id:"nut-3", n:3, cat:"nutrition", title:"Eat High CP:C Ratio Protein at Each Full Meal", summary:"Eat 30 to 50 grams of high complete-protein-to-calorie-ratio food at each meal or snack. Aim for about 1 gram of protein per pound of body weight per day.",
   why:"Complete proteins contain all nine amino acids that the body cannot make itself. The body uses them to maintain a healthy immune system, produce certain hormones, and maintain and increase muscle mass.",
   steps:[["30 to 50 grams per eating occasion","Include 30 to 50 grams of high complete-protein-to-calorie-ratio foods at each meal or snack.",""],["Daily goal","Aim for a daily total of about 1 gram of protein per pound of body weight. This is the cornerstone of your diet.",""],["Choose high CP:C sources","Poultry, lean red meat, fish and shellfish are the best sources for animal-based diets. Eggs, whey protein, plain full-fat Greek yogurt and cottage cheese also work. Plant options include beans with rice, lentils, soy, seitan and quinoa, which have a less favorable ratio.",""],["Limit nut butters","Nuts, nut butters and most cheeses are calorie dense and are not high-quality protein sources. If you eat nut butter, limit it to a few tablespoons per week, with only nuts and salt as ingredients.",""]],
-  dur:"Per meal", mins:4, freq:"Daily", timing:"Meals", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Amino acids", "Complete proteins", "Muscle", "Immune system"],
   sciInfo:{
@@ -402,11 +374,10 @@ const PROTOCOLS = [
     "Muscle": "These proteins help the body maintain and increase muscle mass.",
     "Immune system": "Complete proteins help maintain a healthy immune system, produce certain hormones, and maintain muscle mass."
   } },
-{ id:"nut-4", n:4, cat:"nutrition", title:"Choose Fibrous Vegetables and (Some) Fruit as Your Major Sources of Carbohydrates",
-  goal:"Add varied sources of fiber", summary:"Make vegetables the second major foundation of your diet and fruit the third. Aim for at least 35 g of fiber a day for men and at least 25 g a day for women.",
+{ id:"nut-4", n:4, cat:"nutrition", title:"Choose Fibrous Vegetables and (Some) Fruit as Your Major Sources of Carbohydrates", summary:"Make vegetables the second major foundation of your diet and fruit the third. Aim for at least 35 g of fiber a day for men and at least 25 g a day for women.",
   why:"Vegetables and fruit provide vitamins, minerals and flavonoids. Fiber comes in insoluble, soluble and prebiotic forms, each with its own role, and higher fiber intake is linked to a lower risk of metabolic syndrome and coronary heart disease.",
   steps:[["Vegetables as the second foundation","Build meals around vegetables, the second major foundation of your diet.",""],["Fruit as the third foundation","Add fruit as the third major foundation of your diet.",""],["Fiber targets and sources","Aim for at least 35 g of fiber a day for men and at least 25 g for women. Vary your sources: root vegetables and fruit with edible seeds for insoluble fiber; avocados, carrots and Brussels sprouts for soluble fiber; apples, asparagus, onions and garlic for prebiotic fiber.",""],["Chew vegetables well","Chew vegetables well so they digest properly.",""]],
-  dur:"Per meal", mins:5, freq:"Daily", timing:"Meals", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Fiber types", "Soluble fiber", "Insoluble fiber", "Prebiotic fiber"],
   sciInfo:{
@@ -415,11 +386,10 @@ const PROTOCOLS = [
     "Insoluble fiber": "Insoluble fiber does not dissolve in water and is present in root vegetables and fruits with edible seeds; it helps with stool formation.",
     "Prebiotic fiber": "Prebiotic fiber feeds the bacteria in the gut."
   } },
-{ id:"nut-5", n:5, cat:"nutrition", title:"Consume Healthy Fats as Part of Most Meals and Snacks",
-  goal:"Include a variety of dietary fats", summary:"Make most of your fat unsaturated, using olive oil and avocado oil, and include omega-3 fats from fatty ocean fish or supplements.",
+{ id:"nut-5", n:5, cat:"nutrition", title:"Consume Healthy Fats as Part of Most Meals and Snacks", summary:"Make most of your fat unsaturated, using olive oil and avocado oil, and include omega-3 fats from fatty ocean fish or supplements.",
   why:"Fat was feared for decades on the basis of history more than science. Low-fat products often replaced nutritious fats with ultra-processed foods that were worse than the fat they replaced.",
   steps:[["Mostly unsaturated fats","Most of your fat intake should come from unsaturated fats, such as olives, avocados, olive oil and avocado oil.",""],["Cook and dress with olive oil","Cook with olive oil and use it for salad dressing. For recipes that need a higher smoke point, use avocado oil.",""],["Include omega-3 fats","Eat omega-3 polyunsaturated fats from fatty ocean fish such as salmon with the skin, or from fish oil and krill supplements. See Nutrition Protocol 7.",""]],
-  dur:"Per meal", mins:3, freq:"Daily", timing:"Meals", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Unsaturated fats", "Olive oil", "Omega-3 fats", "Fear of fat"],
   sciInfo:{
@@ -428,11 +398,10 @@ const PROTOCOLS = [
     "Omega-3 fats": "Omega-3 polyunsaturated fats are present in fatty ocean fish, such as salmon with the skin.",
     "Fear of fat": "Fat was feared largely on the basis of history; low-fat products often replaced fat with ultra-processed foods."
   } },
-{ id:"nut-6", n:6, cat:"nutrition", title:"Consume Low-Sugar Fermented Foods",
-  goal:"Explore fermented foods if appropriate", summary:"Eat two to four servings of low-sugar fermented foods per day, such as sauerkraut, kimchi, kefir, miso or natto, to support a healthy gut microbiome.",
+{ id:"nut-6", n:6, cat:"nutrition", title:"Consume Low-Sugar Fermented Foods", summary:"Eat two to four servings of low-sugar fermented foods per day, such as sauerkraut, kimchi, kefir, miso or natto, to support a healthy gut microbiome.",
   why:"The gut microbiome is shaped by diet, environment and exercise, and it supports all bodily functions, including brain function through the gut-brain axis.",
   steps:[["Two to four servings daily","Eat two to four servings of low-sugar fermented foods per day.",""],["Choose refrigerated options","Choose foods such as sauerkraut, kimchi, pickles in brine that require refrigeration, kefir, low-sugar kombucha, miso and natto.",""]],
-  dur:"With a meal", mins:3, freq:"Daily", timing:"Meals", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Microbiome and diet", "Gut-brain axis", "Exercise and microbiome", "Fermented foods"],
   sciInfo:{
@@ -441,11 +410,10 @@ const PROTOCOLS = [
     "Exercise and microbiome": "Exercise also affects the microbiome, and moderate-to-high-intensity exercise has been studied for this effect.",
     "Fermented foods": "Low-sugar fermented foods such as sauerkraut or kimchi promote microbiome health."
   } },
-{ id:"nut-7", n:7, cat:"nutrition", title:"Consume Fatty Ocean Fish and/or Consider Omega-3 Supplements",
-  goal:"Explore food sources of omega-3", summary:"Eat fatty cold-water fish once or twice a week, or take fish oil, krill oil or algae oil, to aim for about 1,000 mg of EPA per day.",
+{ id:"nut-7", n:7, cat:"nutrition", title:"Consume Fatty Ocean Fish and/or Consider Omega-3 Supplements", summary:"Eat fatty cold-water fish once or twice a week, or take fish oil, krill oil or algae oil, to aim for about 1,000 mg of EPA per day.",
   why:"Humans cannot make omega-3 fatty acids and must get them from the diet. Omega-3s have been linked to memory, cognition, mental health and heart health.",
   steps:[["Fatty cold-water fish weekly","Eat fatty, cold-water fish once or twice a week, such as salmon with the skin, sardines, mackerel or herring.",""],["Fish, krill or algae oil","Take fish oil or krill oil, or algae oil if you are vegan.",""],["Aim for about 1,000 mg of EPA","Aim for 1,000 milligrams of EPA per day. For most people, 1 gram per day is enough; some people benefit from 2 to 3 grams.",""],["Choose lower-mercury fish","Prefer cold-water fish with lower mercury levels, such as sardines and herring.",""]],
-  dur:"Per week", mins:4, freq:"Weekly", timing:"Meals", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"King mackerel, swordfish and bigeye tuna are among the fish with the highest mercury levels. Some people may ask their doctor to prescribe an omega-3 product.",
   sci:["Omega-3s", "EPA", "Mercury", "Low-mercury fish"],
   sciInfo:{
@@ -456,11 +424,10 @@ const PROTOCOLS = [
   } },
 
 /* ---------------- 05 LIGHT (5) ---------------- */
-{ id:"light-1", n:1, cat:"light", title:"View Bright Light in the First Hour After Waking to (Further) Increase Your Morning Cortisol Levels",
-  goal:"Use daylight as a timing cue", summary:"View bright light in the first hour after waking: morning sunlight as soon as possible, or a 10,000 lux light if the sun is not out. Ten to thirty minutes is a good general rule.",
+{ id:"light-1", n:1, cat:"light", title:"View Bright Light in the First Hour After Waking to (Further) Increase Your Morning Cortisol Levels", summary:"View bright light in the first hour after waking: morning sunlight as soon as possible, or a 10,000 lux light if the sun is not out. Ten to thirty minutes is a good general rule.",
   why:"Viewing bright light in the first hour after waking significantly elevates post-waking cortisol, which is highly beneficial when it occurs in the first hour of the day.",
   steps:[["View morning sunlight","Get morning sunlight in your eyes as soon as possible after waking. If the sun has not risen or is otherwise inaccessible, view a 10,000 lux artificial light.",""],["Choose the duration","Ten to thirty minutes is a good general rule: about ten minutes on clear mornings, twenty on partially cloudy days, and thirty on very overcast days. Even five minutes is better than none.","10"],["Use a 10,000 lux light if needed","Sit about one to two feet from a 10,000 lux light for at least ten minutes in the first hour after waking. It is not a replacement for sunlight, so once the sun is up, get five to twenty minutes of sunlight as well.","10"]],
-  dur:"5–30 min when practical", mins:7, freq:"Daily", timing:"Morning", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Lux", "Retina", "Cortisol", "Duration"],
   sciInfo:{
@@ -469,11 +436,10 @@ const PROTOCOLS = [
     "Cortisol": "Bright light in the first hour after waking raises cortisol, which is highly beneficial at that time of day.",
     "Duration": "About ten minutes on clear mornings, twenty on partially cloudy days, and thirty on very overcast days."
   } },
-{ id:"light-2", n:2, cat:"light", title:"View Sunlight in the Late Afternoon and/or Early Evening to Help Buffer Against Negative Effects of Artificial Light at Night",
-  goal:"Enjoy late-day daylight safely", summary:"View sunlight in the afternoon and early evening for five to thirty minutes, facing the setting sun without sunglasses or a brimmed hat. Do not replace it with a 10,000 lux light.",
+{ id:"light-2", n:2, cat:"light", title:"View Sunlight in the Late Afternoon and/or Early Evening to Help Buffer Against Negative Effects of Artificial Light at Night", summary:"View sunlight in the afternoon and early evening for five to thirty minutes, facing the setting sun without sunglasses or a brimmed hat. Do not replace it with a 10,000 lux light.",
   why:"Melatonin begins to rise in the late afternoon and early evening, and bright light suppresses it. Late-day sunlight helps buffer the effects of artificial light at night.",
   steps:[["Go outside in the afternoon","View sunlight in the afternoon and early evening for five to thirty minutes.","5"],["Face the setting sun","Take off your sunglasses (eyeglasses and contacts are fine) and face the direction of the setting sun. Do not wear a brimmed hat.",""],["Blink, do not stare","Do not stare at the sun; blink as needed.",""],["Do not use a 10,000 lux light instead","Do not replace late-afternoon or evening sunlight with a 10,000 lux artificial light. It is too bright, and its wavelengths can disrupt your sleep-wake cycle.",""]],
-  dur:"5–30 min when practical", mins:12, freq:"Daily", timing:"Afternoon", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Vitamin D", "Afternoon sunlight", "Melatonin", "Full-spectrum sunlight"],
   sciInfo:{
@@ -482,11 +448,10 @@ const PROTOCOLS = [
     "Melatonin": "Melatonin begins to rise in the late afternoon and early evening, and bright light suppresses it.",
     "Full-spectrum sunlight": "Indoor lighting, even full-spectrum bulbs, does not replace sunlight."
   } },
-{ id:"light-3", n:3, cat:"light", title:"Avoid Viewing Bright Light One Hour Before Your Bedtime",
-  goal:"Keep evenings comfortably dim", summary:"In the hour before bedtime, use only as much artificial light as you need, and avoid bright short-wavelength light from screens, white LEDs and fluorescent lights.",
+{ id:"light-3", n:3, cat:"light", title:"Avoid Viewing Bright Light One Hour Before Your Bedtime", summary:"In the hour before bedtime, use only as much artificial light as you need, and avoid bright short-wavelength light from screens, white LEDs and fluorescent lights.",
   why:"Short-wavelength light stimulates cortisol release and inhibits melatonin. Melatonin, the hormone that promotes sleepiness, is potently inhibited by viewing bright light at any time of day or night.",
   steps:[["Use only necessary light","In the hour before bedtime, use only as much artificial light as necessary to safely carry out your nighttime activities. Keep this until you wake the next morning.",""],["Avoid short-wavelength light","Avoid bright short-wavelength light, including blue-looking lights, bright white LEDs, fluorescent lights and screens.",""],["Consider specific lenses","If you cannot avoid bright short-wavelength light, consider short-wavelength light-blocking lenses. These are specific lenses, not simply blue blockers.",""]],
-  dur:"Last hour before bed", mins:3, freq:"Nightly", timing:"Evening", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Short-wavelength light", "Evening wakefulness", "Lenses", "Cortisol and melatonin"],
   sciInfo:{
@@ -495,11 +460,10 @@ const PROTOCOLS = [
     "Lenses": "Short-wavelength-blocking glasses are an option when bright short-wavelength light cannot be avoided.",
     "Cortisol and melatonin": "Bright LEDs, fluorescent lights and screens emit many short wavelengths that stimulate cortisol and inhibit melatonin."
   } },
-{ id:"light-4", n:4, cat:"light", title:"Expose Your Upper and Lower Body Skin to Sunlight During the Day",
-  goal:"Plan safe outdoor time", summary:"Get twenty to thirty minutes of outdoor sunlight on your skin at least three times per week, ideally every day, wearing minimal clothing and avoiding sunburn.",
+{ id:"light-4", n:4, cat:"light", title:"Expose Your Upper and Lower Body Skin to Sunlight During the Day", summary:"Get twenty to thirty minutes of outdoor sunlight on your skin at least three times per week, ideally every day, wearing minimal clothing and avoiding sunburn.",
   why:"Sunlight on the skin triggers vitamin D production. Artificial light can serve as a health-promoting supplement on days when you cannot get enough sunlight, but it does not replace sunlight.",
   steps:[["Outdoor sunlight on your skin","Get twenty to thirty minutes of outdoor sunlight exposure to your skin at least three times per week, and ideally every day.","20"],["Wear minimal clothing","Wear the minimum clothing that keeps you comfortable and is appropriate for your environment, without covering your entire body. Do not wear a hat during this time.",""],["Avoid sunburn","Avoid sunburn. Any amount of sunburn is bad for you. If you will be outside when UV is strong, use protection, such as a mineral sunscreen with zinc oxide as the active ingredient.",""]],
-  dur:"Before outdoor activity", mins:3, freq:"Regularly", timing:"Daytime", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"Excessive UV light causes sunburn and increases the risk of certain forms of skin cancer. Do not stare at the sun.",
   sci:["Melatonin", "Short-wavelength light", "Blood pressure", "LED lighting"],
   sciInfo:{
@@ -508,11 +472,10 @@ const PROTOCOLS = [
     "Blood pressure": "Nighttime bright light increases blood pressure and heart rate.",
     "LED lighting": "LED lighting is short-wavelength enriched and disrupts the circadian rhythm."
   } },
-{ id:"light-5", n:5, cat:"light", title:"Expose Your Skin and Eyes to Long Wavelength Light (Red, Near-IR, and Infrared)",
-  goal:"Understand light-device limitations", summary:"Use a long-wavelength light device for ten to thirty minutes, three to seven days per week, covering as much of your skin, face and head as you can.",
+{ id:"light-5", n:5, cat:"light", title:"Expose Your Skin and Eyes to Long Wavelength Light (Red, Near-IR, and Infrared)", summary:"Use a long-wavelength light device for ten to thirty minutes, three to seven days per week, covering as much of your skin, face and head as you can.",
   why:"Long-wavelength (red and near-infrared) light has been studied for skin appearance, exercise recovery and vision. Evidence for slowing vision loss is gaining support.",
   steps:[["Use a long-wavelength light device","Use a long-wavelength-light (LWL) device for ten to thirty minutes, three to seven days per week.","10"],["Cover as much skin as you can","For general health effects, illuminate the largest area of your skin, face and head that you can.",""],["Optional vision protocol","For vision health, expose your face to long-wavelength light from a concentrated red light source for five to ten minutes once or twice per week, within three hours of waking.",""],["Eyes","You may close your eyes; long-wavelength light reaches the eyes through the eyelids unless you wear sunglasses. Never force yourself to stare at the sun; blink as needed.",""]],
-  dur:"Review 4 min", mins:4, freq:"Optional", timing:"Anytime", diff:"Advanced", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"Use a concentrated red light source, not a laser. Do not stare at the sun; blink as needed.",
   sci:["Infrared", "Mitochondria", "Near-infrared", "Vision"],
   sciInfo:{
@@ -524,11 +487,10 @@ const PROTOCOLS = [
 
 /* ---------------- 06 FOCUS / LEARNING (6) ---------------- */
 /* Evidence is not independently reviewed (ev:0). */
-{ id:"focus-1", n:1, cat:"focus", title:"Shift into a State of Alertness and Focus",
-  goal:"Focus on purpose", summary:"Get alert and focused but not stressed, using foundational, behavioral or pharmacological tools. Put your phone away, even out of sight in a bag.",
+{ id:"focus-1", n:1, cat:"focus", title:"Shift into a State of Alertness and Focus", summary:"Get alert and focused but not stressed, using foundational, behavioral or pharmacological tools. Put your phone away, even out of sight in a bag.",
   why:"Getting alert and focused is the first step of SDAP. Having the phone in the room, even in a bag behind or under your chair, reduces the ability to focus on cognitive tasks and increases the energy that focus takes.",
   steps:[["Get alert, not stressed","Reach a state of elevated autonomic (sympathetic) arousal, but not stress. Use tools from three categories: foundational, behavioral, and pharmacological.",""],["Put your phone away","Put the phone in another room or out of reach, not just face down.",""]],
-  dur:"5 min setup", mins:5, freq:"Per learning bout", timing:"Work", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"Some pharmacological tools are prescription drugs, and amphetamines were made illegal for non-prescription use in the early 1970s. Children under eighteen should avoid energy drinks and pre-workout formulas.",
   sci:["Arousal", "Alertness", "Phone in the room", "Focus on the material"],
   sciInfo:{
@@ -537,11 +499,10 @@ const PROTOCOLS = [
     "Phone in the room": "Having a phone in the room, even in a bag behind or under your chair, reduces your ability to focus.",
     "Focus on the material": "SDAP requires you to focus on the material at hand."
   } },
-{ id:"focus-2", n:2, cat:"focus", title:"Use Mental Contrasting to Achieve a “State of Urgency” and Reach Your Goals",
-  goal:"Turn a wish into a plan", summary:"Use WOOP: write your Wish, Outcome, Obstacles and Plan. It works best if you record your answers, and it works for both short- and long-term goals.",
+{ id:"focus-2", n:2, cat:"focus", title:"Use Mental Contrasting to Achieve a “State of Urgency” and Reach Your Goals", summary:"Use WOOP: write your Wish, Outcome, Obstacles and Plan. It works best if you record your answers, and it works for both short- and long-term goals.",
   why:"Mental contrasting creates a state of urgency by contrasting the goal visualization with the obstacles to reaching it. Too much positive thinking about the goal can undermine motivation.",
   steps:[["Wish","Name the big, overall goal: the skills, credentials, or proficiencies you want. Avoid general aims such as wanting to be happy and successful.",""],["Outcome","Describe what you want to feel once you have achieved the goal. Daydream freely at this step.",""],["Obstacles","Be hyperrealistic about the obstacles you expect, and how you will feel and react when they arise.",""],["Plan","Write if-then statements for each obstacle. These are action steps.",""]],
-  dur:"10 min", mins:10, freq:"Per goal; reread when stuck", timing:"Any", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Mental contrasting", "Urgency", "Obstacles", "Positive thinking"],
   sciInfo:{
@@ -550,11 +511,10 @@ const PROTOCOLS = [
     "Obstacles": "Too much positive thinking can undermine motivation just as easily as it increases it.",
     "Positive thinking": "Positive thinking and visualization are great, but they are not enough on their own."
   } },
-{ id:"focus-3", n:3, cat:"focus", title:"Embrace Errors to Improve Your Performance",
-  goal:"Use mistakes as data", summary:"Work at a difficulty just beyond your current ability, so that about 15 percent of attempts are errors for cognitive skills and about 30 percent for motor skills. Do not make errors on purpose.",
+{ id:"focus-3", n:3, cat:"focus", title:"Embrace Errors to Improve Your Performance", summary:"Work at a difficulty just beyond your current ability, so that about 15 percent of attempts are errors for cognitive skills and about 30 percent for motor skills. Do not make errors on purpose.",
   why:"Errors that come from genuine attempts are the signal for plasticity. If you can do something with proficiency, your nervous system will not change; the gap between your ability and your goal drives learning.",
   steps:[["Choose a level just beyond your ability","Strive for a difficulty slightly beyond what you can currently do.",""],["Aim for the right error rate","Target an error rate of 15 to 30 percent: about 15 percent for cognitive skills and about 30 percent for motor skills.",""],["Make genuine attempts","Push past what you think you can do and use your mistakes as learning tools. Do not make errors deliberately.",""]],
-  dur:"Per session", mins:10, freq:"Per session", timing:"Work", diff:"Intermediate", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Ability gap", "Error rate", "Genuine attempts"],
   sciInfo:{
@@ -562,11 +522,10 @@ const PROTOCOLS = [
     "Error rate": "Studies show the right difficulty produces an error rate of 15 to 30 percent: about 30 percent for motor skills and about 15 percent for cognitive skills.",
     "Genuine attempts": "Errors from genuine attempts to learn are the signal for plasticity."
   } },
-{ id:"focus-4", n:4, cat:"focus", title:"Prioritize Sleep the Night After a Learning Bout",
-  goal:"Consolidate with sleep", summary:"Get adequate sleep the night after a learning bout. You can also practise 10 to 30 minutes of NSDR at any point after a learning bout.",
+{ id:"focus-4", n:4, cat:"focus", title:"Prioritize Sleep the Night After a Learning Bout", summary:"Get adequate sleep the night after a learning bout. You can also practise 10 to 30 minutes of NSDR at any point after a learning bout.",
   why:"During sleep the brain replays the firing patterns of what you tried to learn, including errors to avoid. REM sleep on the first night after a learning bout appears most crucial, which is known as the night after learning effect.",
   steps:[["Sleep the night after learning","Get adequate sleep the night after a learning bout, since that is when plasticity occurs.",""],["NSDR after learning","Practise ten to thirty minutes of NSDR at any point after the learning bout.","10"]],
-  dur:"Night", mins:10, freq:"After learning days", timing:"Night", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Errors", "Plasticity", "Neuromodulators", "Night after learning"],
   sciInfo:{
@@ -575,11 +534,10 @@ const PROTOCOLS = [
     "Neuromodulators": "Neuromodulators can act as a highlighter pen for certain experiences, but most information is still forgotten.",
     "Night after learning": "REM sleep on the first night after a learning bout appears most crucial."
   } },
-{ id:"focus-5", n:5, cat:"focus", title:"Incorporate Micro Rests into Your Learning Bouts",
-  goal:"Pause to learn faster", summary:"Pause between repetitions while practising. Rest for 5 to 30 seconds for motor skills, or 5 to 10 minutes for cognitive learning, doing nothing at all: no checking your phone.",
+{ id:"focus-5", n:5, cat:"focus", title:"Incorporate Micro Rests into Your Learning Bouts", summary:"Pause between repetitions while practising. Rest for 5 to 30 seconds for motor skills, or 5 to 10 minutes for cognitive learning, doing nothing at all: no checking your phone.",
   why:"Waking micro rests increase repetition density at the level of neural circuit activation, and they induce ten to twenty times accelerated replay of the firing pattern related to what you are learning.",
   steps:[["Practise in bouts","Pause now and then between repetitions as you practise a new motor or cognitive skill.",""],["Rest for motor skills","Rest for five to thirty seconds and do nothing at all, with no checking your phone.","0.5"],["Rest for cognitive learning","Rest for five to ten minutes and do nothing at all, with no checking your phone.","5"]],
-  dur:"Per session", mins:11, freq:"Per session", timing:"Work", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Replay", "Learning consolidation", "Micro rests", "Repetition density"],
   sciInfo:{
@@ -588,11 +546,10 @@ const PROTOCOLS = [
     "Micro rests": "Waking micro rests induce ten to twenty times accelerated replay of the firing pattern related to what you are learning.",
     "Repetition density": "Micro rests increase repetition density at the level of neural circuit activation."
   } },
-{ id:"focus-6", n:6, cat:"focus", title:"Increase Retention of New Skills and Information with Mental Rehearsal",
-  goal:"Retain by recalling", summary:"After a learning bout, spend one to five minutes testing yourself on what you did and did not retain or comprehend. For motor skills, think about where you were challenged and made errors.",
+{ id:"focus-6", n:6, cat:"focus", title:"Increase Retention of New Skills and Information with Mental Rehearsal", summary:"After a learning bout, spend one to five minutes testing yourself on what you did and did not retain or comprehend. For motor skills, think about where you were challenged and made errors.",
   why:"All of learning is anti-forgetting: most information is forgotten, and testing yourself is the final step of SDAP because it shows what you do and do not remember or understand.",
   steps:[["Test yourself","For cognitive skills and new information, test yourself on the exact same material, informally in your head or more formally with a friend or ChatGPT.",""],["Review challenges and errors","For motor skills, think about where you were challenged and made errors.",""]],
-  dur:"1–5 min", mins:5, freq:"After each bout", timing:"Any", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Retention", "Mental rehearsal", "Self-testing", "Forgetting"],
   sciInfo:{
@@ -603,11 +560,10 @@ const PROTOCOLS = [
   } },
 
 /* ---------------- 07 PERSONAL GROWTH (4) ---------------- */
-{ id:"growth-1", n:1, cat:"growth", title:"Replace Mind Wandering with Present-Tethered Awareness",
-  goal:"Return attention to now", summary:"Periodically ask yourself whether your thoughts are focused on what you are doing and where you are, or on the past or future. If they are elsewhere, return them to the present with questions about your surroundings.",
+{ id:"growth-1", n:1, cat:"growth", title:"Replace Mind Wandering with Present-Tethered Awareness", summary:"Periodically ask yourself whether your thoughts are focused on what you are doing and where you are, or on the past or future. If they are elsewhere, return them to the present with questions about your surroundings.",
   why:"A better mood gives access to more focus and creativity, and a cynical mindset limits problem-solving. Questions that can only be answered in the present return your perception to the here and now.",
   steps:[["Check where your thoughts are","Throughout the day, ask yourself whether your thoughts are focused on what you are doing and where you are, or on the past or future. Be honest in your response.",""],["Re-tether to the present","If your thoughts are elsewhere, ask questions anchored in your surroundings, such as: How cold or warm is it in this room? What does it smell like? How many people in line in front of me are on their phone?",""]],
-  dur:"5 min", mins:7, freq:"Daily", timing:"Any", diff:"Beginner", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Mind wandering", "Present-tethered questions", "Mood"],
   sciInfo:{
@@ -615,11 +571,10 @@ const PROTOCOLS = [
     "Present-tethered questions": "Questions about your surroundings can only be answered in the present.",
     "Mood": "A better mood allows more focus and creativity, while a cynical mindset limits problem-solving."
   } },
-{ id:"growth-2", n:2, cat:"growth", title:"Apply James Hollis’s Guide to Creating Your Best Life",
-  goal:"Align inner and outer life", summary:"Practise two things every day. Shut Up: keep a daily gratitude practice instead of whining. Suit Up and Show Up: move between tasks tied to your outward roles and fulfil them. Allow your internal maps to update by stepping out of stimulus-response mode.",
+{ id:"growth-2", n:2, cat:"growth", title:"Apply James Hollis’s Guide to Creating Your Best Life", summary:"Practise two things every day. Shut Up: keep a daily gratitude practice instead of whining. Suit Up and Show Up: move between tasks tied to your outward roles and fulfil them. Allow your internal maps to update by stepping out of stimulus-response mode.",
   why:"When your outward and inner lives are aligned, life is good; when they conflict, things take more energy, and you second-guess yourself and ruminate. The Shut Up, Suit Up, Show Up motto is intended to bring them into alignment.",
   steps:[["Shut Up","Do not whine. Incorporate a daily gratitude practice into your routine.",""],["Suit Up","Use a task-switching protocol to move between tasks associated with your outward roles.",""],["Show Up","Fulfil your outward roles, which moves your life forward and gives you real confidence.",""],["Allow your internal maps to update","Engage in an activity unrelated to any ambitions or outward roles, such as drawing, reading, thinking, staring at the sky or biking. Or close your eyes and let your thoughts emerge, without acting on them in that moment.",""]],
-  dur:"About 15–20 min", mins:17, freq:"Daily", timing:"Any", diff:"Intermediate", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Stimulus-response mode", "Shut Up", "Suit Up", "Internal maps"],
   sciInfo:{
@@ -628,11 +583,10 @@ const PROTOCOLS = [
     "Suit Up": "Use a task-switching protocol to move between tasks associated with your outward roles.",
     "Internal maps": "Do an activity unrelated to ambitions or outward roles, and let your thoughts emerge without acting on them."
   } },
-{ id:"growth-3", n:3, cat:"growth", title:"Resolve Inner Pain Points Through Expressive Writing",
-  goal:"Write through what hurts", summary:"Write for fifteen to twenty minutes a day, for four consecutive days, about a challenging experience that affected your life. Do not write for longer than twenty minutes, and do not worry about the quality of your writing.",
+{ id:"growth-3", n:3, cat:"growth", title:"Resolve Inner Pain Points Through Expressive Writing", summary:"Write for fifteen to twenty minutes a day, for four consecutive days, about a challenging experience that affected your life. Do not write for longer than twenty minutes, and do not worry about the quality of your writing.",
   why:"Writing about a challenging experience, including what you felt at the time, what you feel now and any lasting repercussions, is a way to work through it. No one will read it but you.",
   steps:[["Choose the experience","Choose a challenging experience that affected your life.",""],["Write for fifteen to twenty minutes","Set a timer and write for fifteen to twenty minutes. Stop even if you feel you could keep going. Do not worry about the quality of your writing.","15"],["Cover what happened and how it feels","Write about what happened, what you felt at the time, what you feel now, and any lasting repercussions, however large or small. Be honest about everything you felt and still feel.",""],["Repeat for four days","Do this exercise once per day for four consecutive days.",""]],
-  dur:"15–20 min × 4 days", mins:19, freq:"4-day block", timing:"Any", diff:"Intermediate", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Expressive writing", "Trauma", "Lasting repercussions", "Private writing"],
   sciInfo:{
@@ -641,11 +595,10 @@ const PROTOCOLS = [
     "Lasting repercussions": "Write about what happened, what you felt, what you feel now, and any lasting repercussions.",
     "Private writing": "No one will read it but you, so the quality of the writing does not matter."
   } },
-{ id:"growth-4", n:4, cat:"growth", title:"Reframe Loss to Effectively Move Through Grief",
-  goal:"Move through grief", summary:"Spend ten to thirty minutes a day deeply feeling your attachment to what you are grieving, without trying to reduce the intensity, and avoid what-if thoughts about how else a situation might have gone.",
+{ id:"growth-4", n:4, cat:"growth", title:"Reframe Loss to Effectively Move Through Grief", summary:"Spend ten to thirty minutes a day deeply feeling your attachment to what you are grieving, without trying to reduce the intensity, and avoid what-if thoughts about how else a situation might have gone.",
   why:"Grief is a fracture in the brain's reward-prediction circuitry, and the brain must remap. The protocol aims to avoid maladaptive grief, also called prolonged grief disorder. It should not replace tools like cognitive behavioral therapy for prolonged grief.",
   steps:[["Understand grief as a lack of reward","Your brain has learned to predict certain events, such as a loved one's voice or smell. Grief draws on the expectation of a reward that is no longer there.",""],["Feel your attachment","Spend ten to thirty minutes a day deeply feeling your attachment to the person, animal or thing you are grieving. Do not try to reduce the intensity of your reaction. Experience it fully.","10"],["Avoid what-if thoughts","Try not to dwell on how else a situation might have gone.",""]],
-  dur:"10–30 min", mins:15, freq:"Daily while grieving", timing:"Any", diff:"Intermediate", ev:0, evl:"Not reviewed",
+  ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Reward", "Prolonged grief", "Remap", "Attachment"],
   sciInfo:{

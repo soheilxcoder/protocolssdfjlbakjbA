@@ -19,7 +19,6 @@ for(const id of [...Array.from({length:15},(_,i)=>`sleep-${i+1}`),"ex-1","ex-2",
   assert.equal(new Set(p.sci).size, p.sci.length);
 }
 const p6=items.find(x=>x.id==='sleep-6');
-assert.equal(p6.timing,'Morning');
 assert.match(p6.steps[1][1],/socks/);
 assert.match(items.find(x=>x.id==='sleep-11').steps[2][1],/thirty to ninety minutes/);
 assert.match(items.find(x=>x.id==='sleep-10').safety,/withdrawal/);
@@ -58,7 +57,6 @@ assert.match(light('light-3').steps[2][1],/lenses/);
 assert.match(light('light-4').steps[2][1],/sunburn/);
 assert.match(light('light-4').safety,/sunburn/);
 assert.match(light('light-5').steps[3][1],/eyelids/);
-assert.equal(light('light-5').diff,'Advanced');
 assert.match(items.find(x=>x.id==='sleep-1').steps[0][1],/Get morning sunlight/);
 const lightPlan=w.eval("buildPlanIds('light', 60, {}, 'Beginner').picked");
 assert.ok(lightPlan.includes('light-1'));assert.ok(!lightPlan.includes('sleep-1'));assert.ok(!lightPlan.includes('sleep-3'));

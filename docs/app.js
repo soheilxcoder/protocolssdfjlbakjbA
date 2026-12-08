@@ -193,7 +193,7 @@ function renderHome(){
   $('#heroVisual').className = `hero-visual grad-${hp.cat}${['sleep-1','light-1'].includes(hp.id)?' art-morning':''}`;
   $('#heroVisual').style.background = PROTOCOL_ART[hp.id] ? `url('${PROTOCOL_ART[hp.id]}') center / cover no-repeat` : '';
   $('#heroVisual').innerHTML = PROTOCOL_ART[hp.id] ? '' : `<span class="hv-icon">${icon(['sleep-1','light-1'].includes(hp.id)?'sun':catOf(hp).icon)}</span>`;
-  $('#heroEyebrow').textContent = hp.timing==='Morning' ? 'MORNING PROTOCOL' : 'DAILY PROTOCOL';
+  $('#heroEyebrow').textContent = 'DAILY PROTOCOL';
   $('#heroTitle').textContent = hp.title;
   $('#heroDesc').textContent = catOf(hp).name;
   $('#heroTime').innerHTML = '';
@@ -229,7 +229,7 @@ function renderHome(){
   const sorted = [...S.plan].sort((a,b)=>minsOf(a.time)-minsOf(b.time));
   $('#bioTimeline').innerHTML = sorted.length ? sorted.map(item=>{
     const p = byId(item.id); const isDone = done.includes(item.id);
-    return `<button class="tl-item ${isDone?'done':''}" data-open="${p.id}" aria-label="Open ${esc(p.title)} at ${item.time}"><span class="tl-time">${item.time}</span><span class="tl-dot"></span><span class="tl-body"><span class="tl-icon" style="${thumbStyle(p)}">${thumbIcon(p)}</span><span class="tl-copy"><strong>${esc(p.title)}</strong><small>${esc(p.timing)} · ${esc(p.dur)}${isDone?' · Done':''}</small></span><span class="tl-chevron" aria-hidden="true">›</span></span></button>`;
+    return `<button class="tl-item ${isDone?'done':''}" data-open="${p.id}" aria-label="Open ${esc(p.title)} at ${item.time}"><span class="tl-time">${item.time}</span><span class="tl-dot"></span><span class="tl-body"><span class="tl-icon" style="${thumbStyle(p)}">${thumbIcon(p)}</span><span class="tl-copy"><strong>${esc(p.title)}</strong><small>${isDone?'Done':''}</small></span><span class="tl-chevron" aria-hidden="true">›</span></span></button>`;
   }).join('') : `<p class="muted">Add protocols to see your biological day.</p>`;
   // scores
   const catsInPlan = [...new Set(S.plan.map(x=>byId(x.id)?.cat).filter(Boolean))];
@@ -429,7 +429,7 @@ function openCategory(cid){
       if(mapped) list = mapped.map(byId).filter(Boolean);
       else {
         const key = catFilterSub.toLowerCase().split(' ')[0].replace(',','');
-        const f = list.filter(p=>`${p.title} ${p.summary} ${p.why} ${p.goal}`.toLowerCase().includes(key));
+        const f = list.filter(p=>`${p.title} ${p.summary} ${p.why}`.toLowerCase().includes(key));
         if(f.length) list = f;
       }
     }
@@ -969,7 +969,7 @@ function consistency7(){
   }
   return Math.min(100, Math.round(doneN/total*100));
 }
-function totalMinutes(){
+function completedCount(){
   let m=0; Object.values(S.done).forEach(arr=>arr.forEach(id=>{ if(byId(id)) m += 1; }));
   return m;
 }
@@ -998,7 +998,7 @@ function renderProgress(){
   const C = 2*Math.PI*52;
   $('#progRing').innerHTML = `<svg viewBox="0 0 120 120"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#168BFF"/><stop offset="1" stop-color="#7DD3FC"/></linearGradient></defs><circle class="ring-bg" cx="60" cy="60" r="52" fill="none" stroke-width="9"/><circle class="ring-fg" cx="60" cy="60" r="52" style="stroke-dasharray:${C};stroke-dashoffset:${C*(1-pct/100)}"/></svg><div class="ring-center"><b>${pct}%</b><small>CONSISTENCY</small></div>`;
   $('#progTodayCount').textContent = `${todayDone().length} / ${S.plan.length}`;
-  $('#progMinutes').textContent = `${totalMinutes()} completed`;
+  $('#progMinutes').textContent = `${completedCount()} completed`;
   $('#progStreak').textContent = `${streakDays()} day streak`;
   const lg = $('#progLongest'); if(lg) lg.textContent = `${longestStreak()} days`;
   // week chart
@@ -1025,7 +1025,7 @@ function renderProgress(){
   const planCats = catVals.filter(x=>S.plan.some(it=>byId(it.id)?.cat===x.c.id));
   const need = (planCats.length?planCats:catVals).sort((a,b)=>a.v-b.v)[0];
   const avg = k => { const vs=[]; for(let i=0;i<7;i++){ const v=S.checkins[todayISO(addDays(new Date(),-i))]?.[k]; if(v) vs.push(v);} return vs.length?(vs.reduce((a,b)=>a+b,0)/vs.length).toFixed(1):'—'; };
-  $('#weeklyReview').innerHTML = totalMinutes()===0 ? `<p class="muted" style="line-height:1.6">No data yet — and that is fine. Complete your first protocol from Home and this review fills itself in. Streak, weekly chart, and heatmap run on your real completions only.</p>` : `
+  $('#weeklyReview').innerHTML = completedCount()===0 ? `<p class="muted" style="line-height:1.6">No data yet — and that is fine. Complete your first protocol from Home and this review fills itself in. Streak, weekly chart, and heatmap run on your real completions only.</p>` : `
     <div class="review-grid">
       <div class="rg"><small>Protocols this week</small><b>${weekCount}</b></div>
       <div class="rg"><small>Consistency</small><b>${pct}%</b></div>
@@ -1544,7 +1544,7 @@ function renderCmsList(q=''){
   $('#cmsList').innerHTML = list.length ? list.map(p=>`
     <button class="proto-row" data-cms-open="${p.id}">
       <span class="proto-thumb" style="${thumbStyle(p)}">${thumbIcon(p)}</span>
-      <span class="proto-meta"><strong>${esc(p.title)}</strong><small>${esc(catOf(p).name)} · ${p.dur} · ${S.cmsOverrides[p.id]?'edited on this device':'shipped content'}</small></span>
+      <span class="proto-meta"><strong>${esc(p.title)}</strong><small>${esc(catOf(p).name)} · ${S.cmsOverrides[p.id]?'edited on this device':'shipped content'}</small></span>
       <span class="proto-chev">›</span></button>`).join('')
     : '<div class="empty-state">No protocols match.</div>';
   $$('#cmsList [data-cms-open]').forEach(b=>b.onclick=()=>openCmsEditor(b.dataset.cmsOpen));
@@ -1558,15 +1558,6 @@ function openCmsEditor(pid){
     <div class="field-card"><label class="field-label">Summary</label><textarea id="cmsSummary">${esc(p.summary)}</textarea></div>
     <div class="field-card"><label class="field-label">Why (science)</label><textarea id="cmsWhy">${esc(p.why)}</textarea></div>
     <div class="cms-row">
-      <div class="field-card"><label class="field-label">Duration label</label><input id="cmsDur" value="${esc(p.dur)}"></div>
-      <div class="field-card"><label class="field-label">Timer minutes</label><input id="cmsMins" type="number" value="${p.mins}"></div>
-    </div>
-    <div class="cms-row">
-      <div class="field-card"><label class="field-label">Frequency</label><input id="cmsFreq" value="${esc(p.freq)}"></div>
-      <div class="field-card"><label class="field-label">Timing</label><input id="cmsTiming" value="${esc(p.timing)}"></div>
-    </div>
-    <div class="cms-row">
-      <div class="field-card"><label class="field-label">Difficulty</label><select id="cmsDiff">${['Beginner','Intermediate','Advanced'].map(d=>`<option ${p.diff===d?'selected':''}>${d}</option>`).join('')}</select></div>
       <div class="field-card"><label class="field-label">Evidence (1–5): <span id="cmsEvVal">${p.ev}</span></label><input id="cmsEv" type="range" min="1" max="5" step="1" value="${p.ev}" style="width:100%"></div>
     </div>
     <div class="field-card"><label class="field-label">Safety / considerations</label><textarea id="cmsSafety">${esc(p.safety)}</textarea></div>
@@ -1582,9 +1573,7 @@ function openCmsEditor(pid){
     const ov = {
       title: $('#cmsTitle').value.trim()||p.title,
       summary: $('#cmsSummary').value.trim(), why: $('#cmsWhy').value.trim(),
-      dur: $('#cmsDur').value.trim(), mins: Math.max(1, parseInt($('#cmsMins').value,10)||p.mins),
-      freq: $('#cmsFreq').value.trim(), timing: $('#cmsTiming').value.trim(),
-      diff: $('#cmsDiff').value, ev, evl: ev>=4?'Strong':ev===3?'Moderate':ev===2?'Emerging':'Limited',
+      ev, evl: ev>=4?'Strong':ev===3?'Moderate':ev===2?'Emerging':'Limited',
       safety: $('#cmsSafety').value.trim(),
       ...(steps.length?{steps}:{}),
     };
