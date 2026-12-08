@@ -155,7 +155,7 @@ const PROTOCOLS = [
   why:"Alcohol severely disrupts the sequence of sleep. It reduces both deep sleep and REM sleep, so even if it helps you fall asleep, sleep quality suffers. Zero is better than any.",
   steps:[["Do not use alcohol as a sleep aid","Alcohol should not be used as a sleep aid. Even if you sleep seven to eight hours after drinking, it reduces deep sleep and REM sleep.","","Alcohol reduces deep sleep and REM sleep even when it helps you fall asleep."],["Avoid alcohol within eight hours","If you drink, avoid alcohol within eight hours of the time you plan to be asleep. This reduces the amount of alcohol in your body by bedtime.","","Avoiding alcohol for eight hours before bed reduces how much of it is in your body at bedtime."],["If you drink close to bedtime","Drink sufficient water before going to sleep and after waking, and take electrolytes if you can.","","Drinking water before sleep and after waking, and taking electrolytes, helps if you drink close to bedtime."]],
   ev:0, evl:"Not reviewed",
-  safety:"Do not drink if you are driving, experiencing any kind of dependency, or too young to drink. Adolescents are at particular risk of turning to alcohol as a sleep aid.",
+  safety:"The important considerations: do not drink too often, do not drink while driving, watch for any kind of dependency, and do not drink if you are too young to drink. Adolescents are at particular risk of turning to alcohol as a sleep aid.",
   sci:["Alcohol as a sedative", "REM sleep", "Deep sleep", "Zero is better"],
   sciInfo:{
     "Alcohol as a sedative": "Alcohol is a sedative that decreases the time it takes to fall asleep.",
