@@ -462,13 +462,13 @@ const PROTOCOLS = [
   why:"Long-wavelength (red and near-infrared) light has been studied for skin appearance, exercise recovery and vision. Evidence for slowing vision loss is gaining support.",
   steps:[["Use a long-wavelength light device","Use a long-wavelength-light (LWL) device for ten to thirty minutes, three to seven days per week.","10","A long-wavelength light device used for ten to thirty minutes, three to seven days a week supports general health."],["Cover as much skin as you can","For general health effects, illuminate the largest area of your skin, face and head that you can.","","For general health, illuminate the largest area of skin, face and head you can."],["Optional vision protocol","For vision health, expose your face to long-wavelength light from a concentrated red light source for five to ten minutes once or twice per week, within three hours of waking.","","A concentrated red light source, not a laser, used for five to ten minutes within three hours of waking is an option for vision health."],["Eyes","You may close your eyes; long-wavelength light reaches the eyes through the eyelids unless you wear sunglasses. Never force yourself to stare at the sun; blink as needed.","","Long-wavelength light passes through the eyelids to reach the photoreceptors, so you may close your eyes."]],
   ev:0, evl:"Not reviewed",
-  safety:"Use a concentrated red light source, not a laser. Do not stare at the sun; blink as needed.",
+  safety:"Use a concentrated red light source, not a laser. Never, ever, force yourself to stare at the sun. Blink as needed.",
   sci:["Infrared", "Mitochondria", "Near-infrared", "Vision"],
   sciInfo:{
-    "Infrared": "Infrared light is invisible to us, and it is one of the longer wavelengths used in this protocol.",
+    "Infrared": "Most long-wavelength devices also emit near-infrared (NIR) and/or infrared (IR) light.",
     "Mitochondria": "Studies suggest red, near-infrared and infrared light can enhance the functioning of mitochondria, the energy-producing parts of cells.",
-    "Near-infrared": "Getting enough infrared and near-infrared light from the sun without excessive UV exposure is a challenge.",
-    "Vision": "Long-wavelength light could improve vision, and the evidence for slowing vision loss is gaining support."
+    "Near-infrared": "The sun is rich in long-wavelength light, but it is less available on overcast days, and UV is less of an issue when the sun is low around sunrise and sunset.",
+    "Vision": "Long-wavelength light can boost vision in some studies, and the ability to slow, halt, or reverse vision loss is gaining more and more support."
   } },
 
 /* ---------------- 06 FOCUS / LEARNING (6) ---------------- */
