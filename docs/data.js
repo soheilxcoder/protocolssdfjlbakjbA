@@ -271,8 +271,8 @@ const PROTOCOLS = [
   sci:["Stress threshold", "Norepinephrine", "Dopamine", "Metabolism claims"],
   sciInfo:{
     "Stress threshold": "Deliberate cold exposure increases your stress threshold rather than only reducing the stress response.",
-    "Norepinephrine": "One study found that full-body immersion in water at about 57 degrees Fahrenheit for one hour raised norepinephrine more than fivefold.",
-    "Dopamine": "Dopamine is released in the brain and body and changes the activity of neural circuits along with norepinephrine.",
+    "Norepinephrine": "One study found that full-body (up to the neck) immersion in water at about 57 degrees Fahrenheit for one hour triggered a more than fivefold increase in norepinephrine levels compared to baseline.",
+    "Dopamine": "Cold exposure increases adrenaline, norepinephrine and dopamine; dopamine in particular remains elevated long after you dry off and warm up.",
     "Metabolism claims": "The data are not strong enough to support claims that cold exposure increases metabolism."
   } },
 { id:"stress-3", n:3, cat:"stress", title:"Do Non-Sleep Deep Rest (NSDR) to Buffer Against Stress", summary:"Do a non-sleep deep rest (NSDR) session of ten to thirty minutes. Sit or, ideally, lie down in a quiet place and listen to a scripted session. Ideally do it once per day.",
