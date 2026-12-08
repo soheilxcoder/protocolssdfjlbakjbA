@@ -510,15 +510,15 @@ const PROTOCOLS = [
   } },
 { id:"focus-4", n:4, cat:"focus", title:"Prioritize Sleep the Night After a Learning Bout", summary:"Get adequate sleep the night after a learning bout. You can also practise 10 to 30 minutes of NSDR at any point after a learning bout.",
   why:"During sleep the brain replays the firing patterns of what you tried to learn, including errors to avoid. REM sleep on the first night after a learning bout appears most crucial, which is known as the night after learning effect.",
-  steps:[["Sleep the night after learning","Get adequate sleep the night after a learning bout, since that is when plasticity occurs.","","Adequate sleep the night after a learning bout is when plasticity actually occurs."],["NSDR after learning","Practise ten to thirty minutes of NSDR at any point after the learning bout.","10","Ten to thirty minutes of NSDR after a learning bout enhances plasticity."]],
+  steps:[["Sleep the night after learning","Get adequate sleep the night after a learning bout, since that is when plasticity occurs.","","Adequate sleep the night after a learning bout is when plasticity actually occurs."],["NSDR after learning","Practise ten to thirty minutes of NSDR at any point after the learning bout. Done before a learning bout, as in the first protocol, it also increases mental and physical vigor.","10","Ten to thirty minutes of NSDR after a learning bout enhances plasticity."]],
   ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Errors", "Plasticity", "Neuromodulators", "Night after learning"],
   sciInfo:{
     "Errors": "Errors from genuine attempts to learn are the signal for plasticity.",
-    "Plasticity": "Plasticity is the rewiring of neural circuits that underlies all forms of learning.",
+    "Plasticity": "Plasticity is the rewiring of our brains as part of learning, and all sustained behavioral and cognitive change is the result of plasticity.",
     "Neuromodulators": "Neuromodulators can act as a highlighter pen for certain experiences, but most information is still forgotten.",
-    "Night after learning": "REM sleep on the first night after a learning bout appears most crucial."
+    "Night after learning": "REM sleep on the first night after a learning bout appears most crucial, but depending on the skill, deep slow-wave sleep may matter more."
   } },
 { id:"focus-5", n:5, cat:"focus", title:"Incorporate Micro Rests into Your Learning Bouts", summary:"Pause between repetitions while practising. Rest for 5 to 30 seconds for motor skills, or 5 to 10 minutes for cognitive learning, doing nothing at all: no checking your phone.",
   why:"Waking micro rests increase repetition density at the level of neural circuit activation, and they induce ten to twenty times accelerated replay of the firing pattern related to what you are learning.",
