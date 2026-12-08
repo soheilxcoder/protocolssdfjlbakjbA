@@ -75,8 +75,8 @@
 
 ### ۱-۶ امتیاز خواب «Sleep System» (کاملاً ساخته‌ی اپ)
 
-- [ ] شش پرسش (غرق شدن در خواب، بیداری شبانه، بیداری زودهنگام، خستگی) و محاسبه‌ی چهار محور (`Circadian Timing`، `Sleep Environment`، `Sleep Consistency`، `Recovery`) با ضرایب ثابت.
-  - بررسی: این امتیازها در کتاب نیستند. تصمیم لازم: حذف، یا بازنویسی به‌صورت توصیه‌ی کتاب بدون امتیاز. متن «برآورد برنامه‌ریزی» ضد تشخیص است، ولی ادعای علمی نیست.
+- [x] **اصلاح شد:** چهار پرسش و پیشنهاد پروتکل‌های مرتبط؛ امتیازها و ضرایب ساختگی حذف شدند. (نمایش: «Show Protocols for My Answers»)
+  - **اصلاح شد:** فهرست فصل‌های مرتبط با هر پاسخ جایگزین امتیازها شد.
 
 ### ۱-۷ پرسش‌های «Ask Protocol AI» و پروفایل ایمنی
 
@@ -347,7 +347,7 @@
 - [ ] **قدم 3: Dim the screen** · بدون تایمر: If you read or watch content on a screen in the hour before sleep, dim the screen: lower the brightness and/or activate the red screen function.
 - [ ] **قدم 4: Blocking glasses** · بدون تایمر: You can also wear blue and green (short-wavelength) blocking glasses.
 - [ ] **واژه‌های بخش علم** (4 مورد):
-  - [ ] `Screen use before bed`: A 2011 National Sleep Foundation poll found that 90 percent of respondents used a screen in the hour before bed.
+  - [x] `Screen use before bed`: A 2011 National Sleep Foundation poll found that 90 percent of respondents used a screen in the hour before bed. **منطبق:** کتاب (صفحهٔ ۱۱۸) نظرسنجی ۲۰۱۱ و ۹۰ درصد را ذکر می‌کند.
   - [ ] `Blue light`: Blue light in particular poses a risk to sleep, and LED screens can interrupt melatonin production.
   - [ ] `Dim and red modes`: Lower the screen brightness or activate the red screen function in the hour before sleep.
   - [ ] `Blocking glasses`: Blue and green (short-wavelength) blocking glasses are an option when screens cannot be avoided.

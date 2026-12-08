@@ -1361,7 +1361,7 @@ $('#menuAskAI')?.addEventListener('click', openAskAI);
 function openSleepSystem(){
   const cur = S.sleepCheck || {fall:'sometimes', night:'sometimes', early:'rarely', tired:'sometimes'};
   const q = (key,label,opts) => `<div class="sleep-q"><div class="cr-head"><span>${label}</span></div><div class="seg-row" data-sq="${key}">${opts.map(o=>`<button data-v="${o[0]}" class="${cur[key]===o[0]?'sel':''}">${o[1]}</button>`).join('')}</div></div>`;
-  openSheet(`${sheetHead('Your Sleep System','Six quick signals. The scores are planning estimates from your answers — not a diagnosis.')}
+  openSheet(`${sheetHead('Your Sleep System','Four quick questions. Choose your answers to see the protocols that match them. This is not a diagnosis.')}
     ${q('fall','Trouble falling asleep?',[['often','Often'],['sometimes','Sometimes'],['rarely','Rarely']])}
     ${q('night','Wake during the night?',[['often','Often'],['sometimes','Sometimes'],['rarely','Rarely']])}
     ${q('early','Wake too early?',[['often','Often'],['sometimes','Sometimes'],['rarely','Rarely']])}
@@ -1369,7 +1369,7 @@ function openSleepSystem(){
     <div class="field-card"><label class="field-label">Usual wake time</label><input type="time" id="ssWake" value="${S.wake}"></div>
     <div class="field-card"><label class="field-label">Usual bedtime</label><input type="time" id="ssBed" value="${S.bed}"></div>
     <div id="ssResult"></div>
-    <button class="btn-primary" id="ssCompute">Analyze My Sleep System</button>`);
+    <button class="btn-primary" id="ssCompute">Show Protocols for My Answers</button>`);
   const vals = {...cur};
   $$('#sheetRoot [data-sq]').forEach(row=>{
     row.querySelectorAll('button').forEach(b=>b.onclick=()=>{
@@ -1378,25 +1378,22 @@ function openSleepSystem(){
     });
   });
   $('#ssCompute').onclick = ()=>{
-    const pen = v => v==='often'?28 : v==='sometimes'?14 : 4;
-    const circadian = Math.max(8, 100 - pen(vals.tired) - pen(vals.early) - (vals.fall==='often'?12:4));
-    const environment = Math.max(8, 100 - pen(vals.fall) - 10);
-    const consistencyBase = catConsistency('sleep',7);
-    const consistency = Math.max(8, Math.round(consistencyBase*0.6 + (S.baseline?.sleep||3)*8));
-    const recovery = Math.max(8, 100 - pen(vals.tired)*1.4 - pen(vals.night)*0.5);
+    /* Answers link to the book's sleep protocols. No scores are computed: the book does not provide them. */
+    const TOPICS = {
+      fall:  {label:'Trouble falling asleep', ids:['sleep-1','sleep-3','sleep-14','sleep-11']},
+      night: {label:'Waking during the night', ids:['sleep-5','sleep-8','sleep-12']},
+      early: {label:'Waking too early', ids:['sleep-4','sleep-1','sleep-2']},
+      tired: {label:'Tired after waking', ids:['sleep-7','sleep-8','sleep-4']},
+    };
     S.sleepCheck = {...vals}; S.wake = $('#ssWake').value||S.wake; S.bed = $('#ssBed').value||S.bed; save();
-    const axes = [
-      ['Circadian Timing', circadian, '#FFC24B', ['sleep-1','sleep-4','light-1']],
-      ['Sleep Environment', environment, '#5B8CFF', ['sleep-5','sleep-3','sleep-14']],
-      ['Sleep Consistency', consistency, '#22D3EE', ['sleep-4','sleep-11']],
-      ['Recovery', recovery, '#3ECF8E', ['sleep-8','sleep-7','stress-3']],
-    ];
-    const weakest = [...axes].sort((a,b)=>a[1]-b[1])[0];
-    $('#ssResult').innerHTML = `<div class="card" style="margin:16px 0">${axes.map(([name,v,col])=>`<div class="score-row" style="padding:6px 0"><span class="s-name" style="width:118px">${name}</span><div class="bar"><span style="width:${Math.round(v)}%;background:${col}"></span></div><span class="s-val">${Math.round(v)}%</span></div>`).join('')}
-      <p class="muted" style="font-size:13.5px;line-height:1.6;margin-top:10px">Weakest signal: <b style="color:var(--text)">${weakest[0]}</b>. Start there — one change, tracked for two weeks.</p>
-      <div class="pd-actions">${weakest[3].map(id=>{const p=byId(id);return `<button class="btn-ghost" data-ss-open="${id}">${esc(p.title)}</button>`}).join('')}</div></div>`;
+    const rows = Object.keys(TOPICS).filter(k=>vals[k]!=='rarely').map(k=>{
+      const T = TOPICS[k];
+      return `<div class="card" style="margin:12px 0"><p class="muted" style="font-size:13.5px;line-height:1.6"><b style="color:var(--text)">${T.label}</b></p>
+        <div class="pd-actions">${T.ids.map(id=>{const p=byId(id);return `<button class="btn-ghost" data-ss-open="${id}">${esc(p.title)}</button>`}).join('')}</div></div>`;
+    });
+    $('#ssResult').innerHTML = rows.length ? rows.join('') : `<p class="muted" style="line-height:1.6;margin:16px 0">None of your answers point to a topic right now.</p>`;
     $$('#ssResult [data-ss-open]').forEach(b=>b.onclick=()=>{ closeSheet(); openProtocol(b.dataset.ssOpen); });
-    toast('Sleep system analyzed');
+    toast('Protocols for your answers are listed below');
   };
 }
 $('#menuSleep')?.addEventListener('click', openSleepSystem);
@@ -1478,7 +1475,7 @@ const FA_DICT = {
   "Medical Disclaimer":"سلب مسئولیت پزشکی","Clear Progress Data":"پاک کردن داده‌های پیشرفت","Delete All My Data":"حذف همه داده‌های من",
   "Start timer":"شروع تایمر","Save entry":"ذخیره نوشته","Discard text":"دور انداختن متن","Save Check-in":"ذخیره چک‌این",
   "Save Goals":"ذخیره هدف‌ها","Rebuild My Plan →":"بازسازی پلن ←","Apply Plan":"اعمال پلن","Ask":"بپرس",
-  "Analyze My Sleep System":"تحلیل سیستم خواب من","Save Safety Profile":"ذخیره پروفایل ایمنی","Start Experiment":"شروع آزمایش",
+  "Show Protocols for My Answers":"نمایش پروتکل‌های پاسخ من","Save Safety Profile":"ذخیره پروفایل ایمنی","Start Experiment":"شروع آزمایش",
   "Add all to My Plan":"افزودن همه به برنامه","Start as 7-day test":"شروع به‌عنوان تست ۷روزه",
   "Got it":"فهمیدم","Close":"بستن","I understand":"متوجه شدم","End session":"پایان جلسه","Keep going":"ادامه می‌دهم",
   "Cancel":"لغو","Clear progress data":"پاک کردن داده پیشرفت","Delete all my data":"حذف همه داده‌های من",
