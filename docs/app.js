@@ -1183,7 +1183,7 @@ $('#dlQuality')?.parentElement?.addEventListener('click', ()=>{
   $$('#sheetRoot [data-dlq]').forEach(b=>b.onclick=()=>{ S.settings.dlq=b.dataset.dlq; save(); renderMe(); $$('#sheetRoot [data-dlq]').forEach(x=>x.classList.toggle('sel',x===b)); toast(`Download quality saved: ${b.dataset.dlq}`); });
 });
 $('#meEditGoals')?.addEventListener('click', ()=>{
-  openSheet(`${sheetHead('Your goals','Choose up to three. Your plan engine will use your primary goal.')}
+  openSheet(`${sheetHead('Your goals','Choose up to three. Your plan builds around them.')}
     <div class="goal-grid" id="meGoalGrid">${GOALS.map(g=>`<button class="goal-card ${S.goals.includes(g.id)?'sel':''}" data-goal="${g.id}"><span class="g-ic" style="background:${g.color}">${icon(g.icon)}</span>${g.label}</button>`).join('')}</div>
     <button class="btn-primary" id="meGoalSave">Save Goals</button>
     <button class="btn-ghost" id="meGoalBuild" style="width:100%;margin-top:10px">Rebuild My Plan →</button>`);
