@@ -113,7 +113,7 @@ const PROTOCOLS = [
     "NSDR": "NSDR is not meditation, breathwork or a nap: you stay awake while the body becomes extremely relaxed.",
     "Self-directed relaxation": "NSDR belongs to a category of techniques called self-directed relaxation and puts you in a unique brain state.",
     "Sleep deficit": "NSDR can help offset sleep deficits and improve falling and staying asleep at night.",
-    "Vigor": "NSDR restores mental and physical vigor without sleep inertia."
+    "Vigor": "NSDR can help you feel refreshed without grogginess or impairment to your nighttime sleep."
   } },
 { id:"sleep-9", n:9, cat:"sleep", title:"Consider Supplements to Support Sleep", summary:"Consider a small supplement stack about thirty minutes before sleep, after behavioral tools: magnesium L-threonate or bisglycinate 145–250 mg, apigenin 50 mg, theanine 100–200 mg, and melatonin only 0.5–1.5 mg. Consult your physician first.",
   why:"There is no pill to replace poor sleep habits, so behavioral tools come first. Supplements can interact with medicines, and product quality varies.",
