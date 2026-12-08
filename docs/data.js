@@ -177,7 +177,7 @@ const PROTOCOLS = [
   } },
 { id:"sleep-14", n:14, cat:"sleep", title:"Avoid Screens Within an Hour or More Before Bedtime", summary:"Keep screens out of the bedroom at night, and avoid electronic information for at least an hour before bed. If you use a screen before sleep, dim it or use its red mode.",
   why:"Light from phones and other screens can disrupt your circadian clock. Blue light in particular poses a risk to sleep, and LED screens can interrupt melatonin production.",
-  steps:[["Keep screens out of the bedroom","Avoid screens in the bedroom at night. This includes phones, laptops, tablets and TV screens.","","Light from phones and other screens can disrupt your circadian clock."],["Avoid information in the last hour","Avoid consuming information on an electronic device within an hour, at least, of bedtime.","","Avoid consuming information on an electronic device for at least an hour before bed."],["Dim the screen","If you read or watch content on a screen in the hour before sleep, dim the screen: lower the brightness and/or activate the red screen function.","","Dimming the screen or turning on the red screen function helps if you must use a screen before sleep."],["Blocking glasses","You can also wear blue and green (short-wavelength) blocking glasses.","","Blue and green blocking glasses are an option if you use screens before bed."]],
+  steps:[["Keep screens out of the bedroom","Avoid screens in the bedroom at night. This includes phones, laptops, tablets and TV screens.","","Light from phones and other screens can disrupt your circadian clock."],["Avoid information in the last hour","Avoid consuming information on an electronic device within an hour, at least, of bedtime.","","Avoid consuming information on an electronic device for at least an hour before bed."],["Dim the screen","If you read or watch content on a screen in the hour before sleep, dim the screen: lower the brightness and/or activate the red screen function.","","Dimming the screen or turning on the red screen function helps if you opt to use a screen before sleep."],["Blocking glasses","You can also wear blue and green (short-wavelength) blocking glasses.","","You can also wear blue and green blocking glasses if you use screens before bed."]],
   ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Screen use before bed", "Blue light", "Dim and red modes", "Blocking glasses"],
@@ -185,7 +185,7 @@ const PROTOCOLS = [
     "Screen use before bed": "A 2011 National Sleep Foundation poll found that 90 percent of respondents used a screen in the hour before bed.",
     "Blue light": "Blue light in particular poses a risk to sleep, and LED screens can interrupt melatonin production.",
     "Dim and red modes": "Lower the screen brightness or activate the red screen function in the hour before sleep.",
-    "Blocking glasses": "Blue and green (short-wavelength) blocking glasses are an option when screens cannot be avoided."
+    "Blocking glasses": "You can also wear blue and green (short-wavelength) blocking glasses."
   } },
 { id:"sleep-15", n:15, cat:"sleep", title:"A Tip Sheet for Avoiding Jet Lag", summary:"Use light, caffeine and exercise to shift your body clock before, during and after travel. Eastward travel means shifting earlier, and westward travel means shifting later.",
   why:"Five factors shift the circadian clock: light, temperature, meal times, exercise and social factors, in descending order of influence. Light timing relative to your temperature minimum is the key tool.",
