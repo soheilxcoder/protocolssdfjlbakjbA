@@ -7,20 +7,13 @@
    ============================================================ */
 
 const CATEGORIES = [
-  { id:"sleep", num:"01", name:"Sleep", icon:"moon", color:"#5B8CFF", color2:"#24407A",
-    subs:["Sleep Foundation","Circadian Rhythm","Sleep Timing","Morning Light","Evening Light","Temperature","Caffeine","Naps","NSDR","Sleep Environment","Travel","Sleep Recovery","Supplements"] },
-  { id:"exercise", num:"02", name:"Exercise", icon:"activity", color:"#FF8A3D", color2:"#7A3B12",
-    subs:["Walking","Resistance Training","Cardio","Mobility","Recovery","Training Frequency","Training Intensity"] },
-  { id:"stress", num:"03", name:"Stress Control", icon:"wind", color:"#A78BFA", color2:"#3D2A6B",
-    subs:["Acute Stress","Breathing","Physiological Sigh","NSDR","Cold Exposure","Stress Recovery","Meditation"] },
-  { id:"nutrition", num:"04", name:"Nutrition", icon:"apple", color:"#3ECF8E", color2:"#14532D",
-    subs:["Meal Structure","Protein","Hydration","Carbohydrates","Fats","Fermented Foods","Omega-3","Supplements","Metabolic Health"] },
-  { id:"light", num:"05", name:"Light", icon:"sun", color:"#FFC24B", color2:"#7A5510",
-    subs:["Morning Light","Daylight","Late Afternoon","Evening","Artificial Light","Long-Wavelength Light"] },
-  { id:"focus", num:"06", name:"Focus, Motivation & Learning", icon:"target", color:"#22D3EE", color2:"#0E5566",
-    subs:["Focus","Attention","Learning","Memory","Motivation","Deep Work","Mental Fatigue","Self-Testing"] },
-  { id:"growth", num:"07", name:"Personal Growth", icon:"trend", color:"#F472B6", color2:"#6B1740",
-    subs:["Habits","Identity","Goal Setting","Relationships","Emotional Regulation","Self-Awareness","Long-Term Growth","Expressive Writing","Grief"] },
+  { id:"sleep", num:"01", name:"Sleep", icon:"moon", color:"#5B8CFF", color2:"#24407A", },
+  { id:"exercise", num:"02", name:"Exercise", icon:"activity", color:"#FF8A3D", color2:"#7A3B12", },
+  { id:"stress", num:"03", name:"Stress Control", icon:"wind", color:"#A78BFA", color2:"#3D2A6B", },
+  { id:"nutrition", num:"04", name:"Nutrition", icon:"apple", color:"#3ECF8E", color2:"#14532D", },
+  { id:"light", num:"05", name:"Light", icon:"sun", color:"#FFC24B", color2:"#7A5510", },
+  { id:"focus", num:"06", name:"Focus, Motivation & Learning", icon:"target", color:"#22D3EE", color2:"#0E5566", },
+  { id:"growth", num:"07", name:"Personal Growth", icon:"trend", color:"#F472B6", color2:"#6B1740", },
 ];
 
 /* steps: [title, description, minutes, keyInsight] */

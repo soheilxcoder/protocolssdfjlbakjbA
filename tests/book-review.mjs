@@ -71,7 +71,7 @@ const plan=w.eval("buildPlanIds('sleep', 30, {travel:true}, 'Beginner')");
 assert.ok(plan.picked.includes('sleep-15'));assert.ok(!plan.picked.includes('sleep-1'));assert.match(plan.notes.join(' '),/placeholders/);
 assert.ok(!items.find(x=>x.id==='travel') );
 assert.ok(!w.eval("COLLECTIONS.find(x=>x.id==='travel').ids.includes('sleep-1')"));
-w.eval("openCategory('exercise')");assert.match(d.querySelector('#catStepsCard').textContent,/7,000/);assert.match(d.querySelector('#catStepsCard').textContent,/not a required or personal target/);
+w.eval("openCategory('exercise')");assert.match(d.querySelector('#catStepsCard').textContent,/7,000/);assert.match(d.querySelector('#catStepsCard').textContent,/Seven thousand steps per day is a good goal/);
 d.querySelector('[data-tab=library]').click();filter.value='Not reviewed';filter.dispatchEvent(new w.Event('change'));
 d.querySelector('#libList [data-open="ex-2"]').click();d.querySelector('#pdStart').click();
 assert.equal(d.querySelector('#wkWeight').value,'');assert.equal(d.querySelector('#wkReps').value,'');

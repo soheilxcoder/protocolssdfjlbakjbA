@@ -331,7 +331,7 @@ const INTENT = [
   {k:['stress right now','stressed','anxiety','overwhelm','panic'], ids:['stress-1','stress-3','stress-4'], cat:'stress'},
   {k:['can\'t sleep','cant sleep','insomnia','خوابم نمیبره','خواب'], cat:'sleep'},
   {k:['focus before studying','study','studying','exam'], ids:['focus-1','focus-6','focus-5'], cat:'focus'},
-  {k:['tired','energy','انرژی'], cat:'light'},
+  {k:['tired','energy','انرژی'], ids:['sleep-1','light-1','ex-1','nut-2']},
   {k:['jet lag','travel','flight'], ids:['sleep-15'], cat:'sleep'},
   {k:['caffeine','coffee'], ids:['sleep-11']},
   {k:['nap','nsdr','rest'], ids:['sleep-8','sleep-7']},
@@ -341,7 +341,7 @@ function searchProtocols(q){
   const intent = INTENT.find(x=>x.k.some(k=>q.includes(k)));
   let scored = PROTOCOLS.map(p=>{
     const c = catOf(p);
-    const hay = `${p.title} ${p.summary} ${p.why} ${c.name} ${c.subs.join(' ')} ${p.steps.map(s=>s[0]).join(' ')}`.toLowerCase();
+    const hay = `${p.title} ${p.summary} ${p.why} ${c.name} ${p.steps.map(s=>s[0]).join(' ')}`.toLowerCase();
     let s = 0;
     q.split(/\s+/).forEach(w=>{ if(w.length>2 && hay.includes(w)) s+=2; });
     if(p.title.toLowerCase().includes(q)) s+=6;
@@ -401,48 +401,20 @@ function openCollection(cid){
 
 /* ---------------- CATEGORY ---------------- */
 
-const SUBMAP = {
-  sleep:{"Sleep Foundation":["sleep-4","sleep-5","sleep-1"],"Morning Light":["sleep-1","light-1"],"Evening Light":["sleep-3","sleep-14","light-3"],"Temperature":["sleep-5","sleep-6"],"Caffeine":["sleep-11"],"NSDR":["sleep-8","stress-3"],"Sleep Environment":["sleep-5","sleep-3","sleep-14"],"Travel":["sleep-15"],"Sleep Recovery":["sleep-7","sleep-8"],"Supplements":["sleep-9","sleep-10"]},
-  exercise:{"Walking":["ex-1"],"Resistance Training":["ex-2"],"Cardio":["ex-3"],"Mobility":["ex-4"],"Recovery":["ex-1","ex-4"],"Training Frequency":["ex-2","ex-3"],"Training Intensity":["ex-3"]},
-  stress:{"Acute Stress":["stress-1"],"Breathing":["stress-1"],"Physiological Sigh":["stress-1"],"NSDR":["stress-3","sleep-8"],"Cold Exposure":["stress-2"],"Stress Recovery":["stress-3","stress-4"],"Meditation":["stress-4"]},
-  nutrition:{"Meal Structure":["nut-1","nut-3"],"Protein":["nut-3"],"Hydration":["nut-2"],"Carbohydrates":["nut-4"],"Fats":["nut-5"],"Fermented Foods":["nut-6"],"Omega-3":["nut-7"],"Supplements":["nut-7"]},
-  light:{"Morning Light":["light-1","sleep-1"],"Daylight":["light-4","light-1"],"Late Afternoon":["light-2","sleep-2"],"Evening":["light-3","sleep-3"],"Artificial Light":["light-3","light-2"],"Long-Wavelength Light":["light-5"]},
-  focus:{"Focus":["focus-1"],"Attention":["focus-1"],"Learning":["focus-3","focus-6"],"Memory":["focus-6","focus-4"],"Motivation":["focus-2"],"Deep Work":["focus-1","focus-5"],"Mental Fatigue":["focus-5","sleep-8"],"Self-Testing":["focus-6"]},
-  growth:{"Habits":["growth-1","growth-2"],"Identity":["growth-2"],"Goal Setting":["growth-2","focus-2"],"Emotional Regulation":["growth-3","growth-1"],"Self-Awareness":["growth-1"],"Expressive Writing":["growth-3"],"Grief":["growth-4"]},
-};
-let catFilterSub = '';
 function openCategory(cid){
   const c = CATEGORIES.find(x=>x.id===cid); if(!c) return;
-  catFilterSub = '';
   $('#catTitle').textContent = c.name;
   $('#catHero').className = `cat-hero cat-grad-${cid}`;
   $('#catHero').innerHTML = `<span class="ch-num">${c.num} — PROTOCOLS</span><h2>${esc(c.name)}</h2><span class="ch-icon">${icon(c.icon)}</span>`;
-  const renderSubs = ()=>{
-    $('#catSubs').innerHTML = `<button class="chip ${!catFilterSub?'sel':''}" data-sub="" style="${!catFilterSub?'background:#168BFF':''}">All</button>` +
-      c.subs.map(s=>`<button class="chip ${catFilterSub===s?'sel':''}" data-sub="${esc(s)}" style="${catFilterSub===s?`background:linear-gradient(135deg,${c.color},${c.color2})`:''}">${esc(s)}</button>`).join('');
-    $$('#catSubs [data-sub]').forEach(b=>b.onclick=()=>{ catFilterSub=b.dataset.sub; renderSubs(); renderCatList(); });
-  };
-  const renderCatList = ()=>{
-    let list = PROTOCOLS.filter(p=>p.cat===cid);
-    if(catFilterSub){
-      const mapped = (SUBMAP[cid]||{})[catFilterSub];
-      if(mapped) list = mapped.map(byId).filter(Boolean);
-      else {
-        const key = catFilterSub.toLowerCase().split(' ')[0].replace(',','');
-        const f = list.filter(p=>`${p.title} ${p.summary} ${p.why}`.toLowerCase().includes(key));
-        if(f.length) list = f;
-      }
-    }
-    $('#catList').innerHTML = list.map(protoRow).join('') || `<div class="empty-state">No protocols under this topic yet.</div>`;
-  };
-  renderSubs(); renderCatList();
+  $('#catSubs').innerHTML = '';
+  $('#catList').innerHTML = PROTOCOLS.filter(p=>p.cat===cid).map(protoRow).join('') || `<div class="empty-state">No protocols in this section yet.</div>`;
   const sc = $('#catStepsCard');
   if(sc){
     if(cid==='exercise'){
       const cur = S.steps[todayISO()]||0; const goalSteps = 7000;
       sc.innerHTML = `<div class="card steps-card"><div class="hydrate-head"><h4>Today's Steps</h4><span>${cur.toLocaleString()} / ${goalSteps.toLocaleString()}</span></div>
         <div class="bar"><span style="width:${Math.min(100,cur/goalSteps*100)}%"></span></div>
-        <p class="muted small-text" style="margin-top:8px">Manual entry. 7,000 is a general suggestion, not a required or personal target; choose movement appropriate for you.</p>
+        <p class="muted small-text" style="margin-top:8px">Seven thousand steps per day is a good goal, and ten thousand is even better.</p>
         <div class="steps-row"><input id="stepsInput" type="number" inputmode="numeric" placeholder="e.g. 7842" value="${cur||''}"><button id="stepsSave">Log steps</button></div></div>`;
       $('#stepsSave').onclick = ()=>{
         const v = Math.max(0, parseInt($('#stepsInput').value,10)||0);
