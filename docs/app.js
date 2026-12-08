@@ -318,7 +318,7 @@ $('#libSearchBtn')?.addEventListener('click', ()=>$('#libSearch')?.focus());
 $('#homeBellBtn').addEventListener('click', ()=>{
   const done = todayDone();
   const remaining = S.plan.filter(x=>!done.includes(x.id));
-  openSheet(`${sheetHead('Reminders','Calm, minimal, and only about what you planned.')}
+  openSheet(`${sheetHead('Reminders','Protocols planned for today that are not done yet.')}
     ${S.settings.notif ? (remaining.length? remaining.map(x=>{const p=byId(x.id);return `<div class="hist-item"><span class="h-date">${x.time}</span><span class="h-name">${esc(p.title)}<small style="display:block;opacity:.7">${esc(p.steps[0]?.[0]||'')}</small></span><button class="mini-start" data-start="${p.id}">Start</button></div>`}).join('') : '<p class="muted">All planned protocols done today. Nothing pending.</p>')
     : '<div class="warn-box">Notifications are off. Turn them on in Me → Settings.</div>'}
     <button class="btn-primary" data-close>Got it</button>`);
@@ -1163,7 +1163,8 @@ $('#meName')?.addEventListener('change', e=>{ S.name = e.target.value.trim(); sa
 function reminderText(item){
   const p = byId(item.id); if(!p) return null;
   const first = p.steps[0] || [p.title, p.summary];
-  return { title: `${item.time} · ${p.title}`, body: `${first[0]}: ${first[1]}`, id: p.id };
+  /* Title: the protocol. Body: the time and the first action the person has to take. */
+  return { title: p.title, body: `${item.time} · ${first[0]}`, id: p.id };
 }
 function checkReminders(){
   if(!S || !S.settings?.notif || !S.plan?.length) return;
@@ -1193,7 +1194,7 @@ $('#setNotif')?.addEventListener('click', async ()=>{
     if(perm==='granted'){
       const next = S.plan.map(x=>({x, m:minsOf(x.time)})).sort((a,b)=>a.m-b.m).map(o=>o.x)[0];
       const r = next ? reminderText(next) : null;
-      new Notification('Protocols', { body: r ? `Reminders on. Next: ${r.title}` : 'Reminders on. Add protocols to My Plan to get reminders.' });
+      new Notification('Protocols', { body: r ? `Reminders on. Next at ${next.time}: ${r.title}` : 'Reminders on. Add protocols to My Plan to get reminders.' });
       toast('Reminders on ✓');
       checkReminders();
     } else toast('Browser notifications are blocked. Reminders still show in the bell panel while the app is open.');
