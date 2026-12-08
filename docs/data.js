@@ -296,7 +296,7 @@ const PROTOCOLS = [
   sciInfo:{
     "Meditation": "Mindfulness-based meditation practices buffer against stress and anxiety.",
     "Sympathetic tone": "Stress and anxiety share an elevated sympathetic tone that exceeds the demands of the stressor.",
-    "Autonomic nervous system": "The autonomic nervous system has two arms: the parasympathetic and the sympathetic nervous systems.",
+    "Autonomic nervous system": "In the seesaw model, the parasympathetic is at one end and the sympathetic at the other.",
     "Anxiety": "Even brief daily sessions reduce anxiety; the aim is to build the capacity to sit with stress that meditation can trigger."
   } },
 { id:"stress-5", n:5, cat:"stress", title:"Boost Your Morning Cortisol and Catecholamine Peak", summary:"Stack three to four of the morning triggers that raise cortisol and catecholamines: bright light, hydration and caffeine, morning exercise, and a cold exposure or cyclic hyperventilation. Limit these triggers at night.",
