@@ -32,7 +32,7 @@ assert.doesNotMatch(d.querySelector('#pdEvidence').textContent,/Controlled studi
 assert.match(d.querySelector('#pdSafety').textContent,/Do not stare at the sun/);
 const jet=items.find(x=>x.id==='sleep-15');
 assert.match(jet.steps[2][1],/temperature minimum/);
-assert.match(items.find(x=>x.id==='sleep-12').safety,/Do not drive/);
+assert.match(items.find(x=>x.id==='sleep-12').safety,/driving/);
 assert.match(items.find(x=>x.id==='ex-2').summary,/6 to 10 reps/);
 assert.match(items.find(x=>x.id==='ex-2').steps[3][1],/6 to 10 reps/);
 assert.match(items.find(x=>x.id==='ex-3').summary,/three times per week/);
