@@ -146,7 +146,7 @@ function protoRow(p){
   const doneEver = Object.values(S.done).some(a=>a.includes(p.id));
   return `<button class="proto-row" data-open="${p.id}">
     <span class="proto-thumb" style="${thumbStyle(p)}">${thumbIcon(p)}</span>
-    <span class="proto-meta"><strong>${esc(p.title)}</strong><small>${p.dur} · ${p.steps.length} steps · ${catOf(p).name}</small></span>
+    <span class="proto-meta"><strong>${esc(p.title)}</strong><small>${p.steps.length} steps · ${catOf(p).name}</small></span>
     ${doneEver?`<span class="proto-check">${icon('check')}</span>`:''}
     <span class="proto-badge">${esc(p.evl)}</span><span class="proto-chev">›</span></button>`;
 }
@@ -190,8 +190,8 @@ function renderHome(){
   $('#heroVisual').innerHTML = PROTOCOL_ART[hp.id] ? '' : `<span class="hv-icon">${icon(['sleep-1','light-1'].includes(hp.id)?'sun':catOf(hp).icon)}</span>`;
   $('#heroEyebrow').textContent = hp.timing==='Morning' ? 'MORNING PROTOCOL' : 'DAILY PROTOCOL';
   $('#heroTitle').textContent = hp.title;
-  $('#heroDesc').textContent = `${catOf(hp).name} · ${hp.goal}`;
-  $('#heroTime').innerHTML = `${icon('clock')} ${hp.dur}`;
+  $('#heroDesc').textContent = catOf(hp).name;
+  $('#heroTime').innerHTML = '';
   $('#heroStart').onclick = ()=>startSession(hp.id);
   // categories
   $('#homeCatGrid').innerHTML = CATEGORIES.map(c=>{
@@ -214,7 +214,7 @@ function renderHome(){
     return `<div class="today-item ${isDone?'done':''}">
       <button class="today-check" data-toggle="${p.id}" aria-label="Mark ${esc(p.title)} ${isDone?'not done':'done'}">✓</button>
       <span class="today-ic" style="${thumbStyle(p)}">${thumbIcon(p)}</span>
-      <span class="today-meta"><strong>${esc(p.title)}</strong><small>${item.time} · ${p.dur}</small></span>
+      <span class="today-meta"><strong>${esc(p.title)}</strong><small>${item.time}</small></span>
       ${isDone?`<span class="proto-check">${icon('check')}</span>`:`<button class="mini-start" data-start="${p.id}">Start</button>`}
     </div>`;
   }).join('') : `<div class="empty-state">Your plan is empty.<br><button class="link-btn" data-goto="plan">Build My Plan →</button></div>`;
@@ -362,15 +362,9 @@ function renderLibrary(){
   }
   if(libTab==='fav') list = list.filter(p=>S.favs.includes(p.id));
   if(libTab==='done') list = list.filter(p=>Object.values(S.done).some(a=>a.includes(p.id)));
-  const libTiming = $('#libTiming')?.value, libEv = $('#libEv')?.value;
-  if(libTiming) list = list.filter(p=>p.timing===libTiming);
+  const libEv = $('#libEv')?.value;
   if(libEv) list = list.filter(p=>p.evl===libEv);
   if(libNoEquip) list = list.filter(p=>!['ex-2','ex-3','light-5','stress-2'].includes(p.id));
-  const dur = $('#libDur').value, diff = $('#libDiff').value;
-  if(dur==='5') list = list.filter(p=>p.mins<=10);
-  if(dur==='15') list = list.filter(p=>p.mins<=20);
-  if(dur==='30') list = list.filter(p=>p.mins>=30);
-  if(diff) list = list.filter(p=>p.diff===diff);
   $('#libCount').textContent = S.settings.lang==='fa' ? `${list.length} پروتکل` : `${list.length} protocol${list.length!==1?'s':''}`;
   $('#libList').innerHTML = list.length ? list.map(protoRow).join('') :
     `<div class="empty-state">Nothing matches — yet.<br>Try “sleep”, “stress right now”, or clear a filter.</div>`;
@@ -380,11 +374,8 @@ function renderLibrary(){
   $$('#collectionRow [data-collection]').forEach(b=>b.onclick=()=>openCollection(b.dataset.collection));
 }
 $('#libSearch').addEventListener('input', e=>{ libQuery=e.target.value; renderLibrary(); });
-$('#libTiming')?.addEventListener('change', renderLibrary);
 $('#libEv')?.addEventListener('change', renderLibrary);
 $('#libNoEquip')?.addEventListener('click', e=>{ libNoEquip=!libNoEquip; e.currentTarget.classList.toggle('on', libNoEquip); e.currentTarget.setAttribute('aria-pressed', String(libNoEquip)); renderLibrary(); });
-$('#libDur').addEventListener('change', renderLibrary);
-$('#libDiff').addEventListener('change', renderLibrary);
 $$('#libTabs button').forEach(b=>b.addEventListener('click', ()=>{ libTab=b.dataset.tab; $$('#libTabs button').forEach(x=>x.classList.toggle('sel',x===b)); renderLibrary(); }));
 function openCollection(cid){
   const c = COLLECTIONS.find(x=>x.id===cid); if(!c) return;
@@ -485,10 +476,6 @@ function openProtocol(pid){
       <h2 class="pd-title">${esc(p.title)}</h2>
       <p class="pd-summary" style="margin-top:10px">${esc(p.summary)}</p>
       <div class="pd-meta">
-        <span class="meta-chip">${icon('clock')} ${p.dur}</span>
-        <span class="meta-chip">${icon('calendar')} ${esc(p.freq)}</span>
-        <span class="meta-chip">${icon('sun')} ${esc(p.timing)}</span>
-        <span class="meta-chip">${icon('layers')} ${esc(p.diff)}</span>
         <span class="meta-chip">${icon('shield')} ${safetyLevel}</span>
         <span class="meta-chip">${icon('check')} ${doneCount}× done</span>
       </div>
@@ -519,7 +506,7 @@ function openProtocol(pid){
       <p style="margin-top:12px;font-size:13px">Educational information only — not medical advice. Consult a qualified healthcare professional when appropriate.</p></section>
       <section class="pd-sec"><h4>ALTERNATIVES &amp; RELATED</h4><div class="proto-list">${alternatives.map(protoRow).join('')}</div></section>
       <section class="pd-sec" id="pdTrack"><h4>MY TRACKING</h4>
-        <p style="margin-bottom:10px">Completed ${doneCount} time${doneCount!==1?'s':''} · Frequency: ${esc(p.freq)} · Timing: ${esc(p.timing)}</p>
+        <p style="margin-bottom:10px">Completed ${doneCount} time${doneCount!==1?'s':''}</p>
         <textarea class="journal" id="pdNote" placeholder="Notes for next time… what worked, what got in the way.">${esc(S.notes[pid]||'')}</textarea>
       </section>
     </div>`;
@@ -579,12 +566,9 @@ function openProtocol(pid){
   };
   $('#pdWhyBtn').onclick = ()=>{
     openSheet(`${sheetHead('Why am I doing this?')}
-      <p class="sheet-sub">This protocol targets <b style="color:var(--text)">${esc(p.goal)}</b> within ${esc(c.name)}.</p>
+      <p class="sheet-sub">Part of ${esc(c.name)}.</p>
       <div class="plan-summary">
-        <div class="ps-row"><span>Primary goal</span><b>${esc(p.goal)}</b></div>
-        <div class="ps-row"><span>When</span><b>${esc(p.timing)} · ${esc(p.freq)}</b></div>
         <div class="ps-row"><span>Evidence</span><b>${esc(p.evl)} (${p.ev}/5)</b></div>
-        <div class="ps-row"><span>Foundation first?</span><b>${SUPPLEMENT_IDS.includes(pid)?'Tool — after foundations':'Foundation behavior'}</b></div>
       </div>
       <p class="muted" style="line-height:1.65">${esc(p.why)}</p>
       <button class="btn-primary" data-close>Back to protocol</button>`);
@@ -741,7 +725,6 @@ function completeProtocol(p){
   $('#completeSub').textContent = `Today's Protocol completed. Small daily protocols, massive long-term changes.`;
   $('#completeStats').innerHTML = `
     <div class="cs"><b>${p.steps.length}</b><small>steps</small></div>
-    <div class="cs"><b>${p.mins} min</b><small>planned min</small></div>
     <div class="cs"><b>${todayDone().length}</b><small>today</small></div>`;
   $('#completeStreak').textContent = streak>0 ? `🔥 ${streak}-day consistency streak` : '';
   const focusBox = $('#completeFocus');
@@ -787,7 +770,7 @@ function renderPlan(){
       <span class="plan-drag" title="Drag to reorder">${icon('move')}</span>
       <button class="plan-time" data-reschedule="${p.id}" title="Tap to reschedule">${item.time}</button>
       <span class="today-ic" style="${thumbStyle(p)}">${thumbIcon(p)}</span>
-      <span class="today-meta"><strong>${esc(p.title)}</strong><small>${esc(p.timing)} · ${p.dur}${done.includes(p.id)?' · done ✓':''}</small></span>
+      <span class="today-meta"><strong>${esc(p.title)}</strong><small>${done.includes(p.id)?'done ✓':''}</small></span>
       <button class="mini-start" data-start="${p.id}">Start</button>
       <button class="plan-move" data-move="-1" data-pid="${p.id}" aria-label="Move earlier">↑</button><button class="plan-move" data-move="1" data-pid="${p.id}" aria-label="Move later">↓</button><button class="plan-remove" data-remove="${p.id}" aria-label="Remove">×</button></div>`;
   }).join('');
@@ -838,7 +821,7 @@ function openAddProtocolSheet(){
     const list = searchProtocols(q).filter(p=>!S.plan.some(x=>x.id===p.id));
     $('#pickList').innerHTML = list.length ? list.map(p=>`
       <button class="pick-item" data-pick="${p.id}"><span class="today-ic" style="${thumbStyle(p)};width:38px;height:38px">${thumbIcon(p)}</span>
-      <span><b>${esc(p.title)}</b><br><small class="muted">${p.dur} · ${catOf(p).name}</small></span><span class="pk-check">✓</span></button>`).join('')
+      <span><b>${esc(p.title)}</b><br><small class="muted">${catOf(p).name}</small></span><span class="pk-check">✓</span></button>`).join('')
       : '<p class="muted" style="padding:14px">Everything matching is already in your plan.</p>';
     $$('#pickList [data-pick]').forEach(b=>b.onclick=()=>{
       const p = byId(b.dataset.pick);
@@ -981,7 +964,7 @@ function consistency7(){
   return Math.min(100, Math.round(doneN/total*100));
 }
 function totalMinutes(){
-  let m=0; Object.values(S.done).forEach(arr=>arr.forEach(id=>{ m += byId(id)?.mins||0; }));
+  let m=0; Object.values(S.done).forEach(arr=>arr.forEach(id=>{ if(byId(id)) m += 1; }));
   return m;
 }
 function avgCheckinBetween(key, fromISO, toISO){
@@ -1009,7 +992,7 @@ function renderProgress(){
   const C = 2*Math.PI*52;
   $('#progRing').innerHTML = `<svg viewBox="0 0 120 120"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#168BFF"/><stop offset="1" stop-color="#7DD3FC"/></linearGradient></defs><circle class="ring-bg" cx="60" cy="60" r="52" fill="none" stroke-width="9"/><circle class="ring-fg" cx="60" cy="60" r="52" style="stroke-dasharray:${C};stroke-dashoffset:${C*(1-pct/100)}"/></svg><div class="ring-center"><b>${pct}%</b><small>CONSISTENCY</small></div>`;
   $('#progTodayCount').textContent = `${todayDone().length} / ${S.plan.length}`;
-  $('#progMinutes').textContent = `${totalMinutes()} min total`;
+  $('#progMinutes').textContent = `${totalMinutes()} completed`;
   $('#progStreak').textContent = `${streakDays()} day streak`;
   const lg = $('#progLongest'); if(lg) lg.textContent = `${longestStreak()} days`;
   // week chart
@@ -1474,7 +1457,7 @@ const FA_DICT = {
   "Start Timer":"شروع تایمر","Resume":"ادامه","Pause":"توقف","Skip step":"رد کردن قدم","Next Step →":"قدم بعدی ←","Finish Protocol ✓":"پروتکل تمام شد ✓","KEY INSIGHT":"نکته کلیدی",
   "PROTOCOL COMPLETE":"پروتکل کامل شد","Nice work.":"آفرین.","Done":"تمام","View Progress":"مشاهده پیشرفت",
   "steps":"قدم","invested":"دقیقه","today":"امروز",
-  "Your Progress":"پیشرفت تو","protocols today":"پروتکل امروز","min total":"دقیقه کل","day streak":"روز پشت سر هم",
+  "Your Progress":"پیشرفت تو","protocols today":"پروتکل امروز","min total":"دقیقه کل","completed":"تکمیل‌شده","day streak":"روز پشت سر هم",
   "This Week":"این هفته","Consistency by Area":"ثبات بر اساس حوزه","Last 12 Weeks":"۱۲ هفته اخیر",
   "Like a contribution graph for your biology. Empty days are information, not failure.":"مثل نمودار مشارکت گیت‌هاب برای زیست‌شناسی‌ات. روزهای خالی شکست نیستند، اطلاعات‌اند.",
   "Calendar":"تقویم","Tap a day to see what was completed.":"یک روز را لمس کن تا ببینی چه چیزی کامل شده است.",
@@ -1503,7 +1486,7 @@ const FA_DICT = {
   "Your day, sequenced.":"روزت چیده شده است.",
   "Community":"انجمن","Discussion":"گفتگو","Share & Invite":"اشتراک‌گذاری","Public community":"انجمن عمومی","Refresh":"تازه‌سازی","Start a discussion ↗":"شروع گفتگو ↗","Copy plan link":"کپی لینک برنامه","Copy plan message":"کپی پیام برنامه","Import a friend's plan":"دریافت برنامه دوست","Preview plan":"پیش‌نمایش برنامه","No discussions yet":"هنوز گفتگویی وجود ندارد","Could not load discussions":"بارگذاری گفتگوها ممکن نشد",
   "DAILY WATER LOG":"ثبت آب روزانه","Hydration":"آب‌رسانی","DAILY RHYTHM":"ریتم روزانه","Based on your planned schedule, not a biological measurement.":"بر اساس برنامهٔ تو، نه اندازه‌گیری زیستی.",
-  "Filters":"فیلترها","Duration · level · time · evidence":"مدت · سطح · زمان · شواهد","Leave this session?":"از این جلسه خارج می‌شوی؟","Leave session":"خروج از جلسه","Progress in this session will not be saved unless you finish the protocol.":"پیشرفت این جلسه تا پایان پروتکل ذخیره نمی‌شود.",
+  "Filters":"فیلترها","Evidence":"شواهد","Leave this session?":"از این جلسه خارج می‌شوی؟","Leave session":"خروج از جلسه","Progress in this session will not be saved unless you finish the protocol.":"پیشرفت این جلسه تا پایان پروتکل ذخیره نمی‌شود.",
   "Recommended":"پیشنهادشده","Popular":"محبوب","No equipment":"بدون وسیله","Any time":"هر زمانی","Any evidence":"هر سطح شواهدی",
   "Units":"واحدها","Metric":"متریک","Imperial":"امپریال","Terms of Service":"شرایط استفاده","Privacy & Data":"حریم خصوصی و داده‌ها",
   "Content Editor":"ویرایشگر محتوا","Simple":"ساده","Detailed":"مفصل","Research":"پژوهش",
@@ -1651,7 +1634,7 @@ function renderOnboarding(){
       <div class="ps-row"><span>Primary goal</span><b>${gLabel}</b></div>
       <div class="ps-row"><span>Daily commitment</span><b>${S.minutesDay} min/day</b></div>
       <div class="ps-row"><span>Recommended protocols</span><b>${picked.length}</b></div>
-      ${picked.map(id=>{const p=byId(id);return `<div class="ps-row"><span>${esc(p.title)}</span><b>${p.dur}</b></div>`}).join('')}`;
+      ${picked.map(id=>{const p=byId(id);return `<div class="ps-row"><span>${esc(p.title)}</span></div>`}).join('')}`;
     S._pendingPlan = picked;
   }
 }
