@@ -493,9 +493,9 @@ const PROTOCOLS = [
   sci:["Mental contrasting", "Urgency", "Obstacles", "Positive thinking"],
   sciInfo:{
     "Mental contrasting": "Mental contrasting imagines your goals and the obstacles to achieving them in a structured way.",
-    "Urgency": "A state of urgency drives action, and you can access it whether you love something or not.",
+    "Urgency": "Urgency is an experience we all know in our mind and body, while motivation can be vague and ephemeral.",
     "Obstacles": "Too much positive thinking can undermine motivation just as easily as it increases it.",
-    "Positive thinking": "Positive thinking and visualization are great, but they are not enough on their own."
+    "Positive thinking": "Positive thinking and visualization are great, but too much positive thinking about goal outcomes undermines performance."
   } },
 { id:"focus-3", n:3, cat:"focus", title:"Embrace Errors to Improve Your Performance", summary:"Work at a difficulty just beyond your current ability, so that about 15 percent of attempts are errors for cognitive skills and about 30 percent for motor skills. Do not make errors on purpose.",
   why:"Errors that come from genuine attempts are the signal for plasticity. If you can do something with proficiency, your nervous system will not change; the gap between your ability and your goal drives learning.",
