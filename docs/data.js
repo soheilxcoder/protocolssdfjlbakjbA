@@ -173,7 +173,7 @@ const PROTOCOLS = [
     "THC": "THC (delta-9-tetrahydrocannabinol) is the main psychoactive chemical in cannabis.",
     "CBD": "CBD's benefit for sleep is mainly due to reduced anxiety; at 160 mg or more it is more of a sedative.",
     "REM sleep": "Cannabis potently reduces REM sleep.",
-    "Dose": "The CBD dose that is an effective sleep aid varies, so it is not a simple fixed amount."
+    "Dose": "The CBD dose that makes it an effective sleep aid varies depending on weight and other factors."
   } },
 { id:"sleep-14", n:14, cat:"sleep", title:"Avoid Screens Within an Hour or More Before Bedtime", summary:"Keep screens out of the bedroom at night, and avoid electronic information for at least an hour before bed. If you use a screen before sleep, dim it or use its red mode.",
   why:"Light from phones and other screens can disrupt your circadian clock. Blue light in particular poses a risk to sleep, and LED screens can interrupt melatonin production.",
