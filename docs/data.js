@@ -475,15 +475,15 @@ const PROTOCOLS = [
 /* Evidence is not independently reviewed (ev:0). */
 { id:"focus-1", n:1, cat:"focus", title:"Shift into a State of Alertness and Focus", summary:"Get alert and focused but not stressed, using foundational, behavioral or pharmacological tools. Put your phone away, even out of sight in a bag.",
   why:"Getting alert and focused is the first step of SDAP. Having the phone in the room, even in a bag behind or under your chair, reduces the ability to focus on cognitive tasks and increases the energy that focus takes.",
-  steps:[["Get alert, not stressed","Reach a state of elevated autonomic (sympathetic) arousal, but not stress. Use tools from three categories: foundational, behavioral, and pharmacological.","","Reach a state of alertness that is not stress: elevated sympathetic arousal is what focus requires."],["Put your phone away","Get your phone far out of reach. Even having it in the same room, in a bag behind or under your chair, reduces your ability to focus on cognitive tasks.","","Even a phone sitting in a bag near you reduces your ability to focus on cognitive tasks."]],
+  steps:[["Get alert, not stressed","Reach a state of elevated autonomic (sympathetic) arousal, but not stress. Use tools from three categories: foundational, behavioral, and pharmacological.","","Reach a state of alertness that is not stress: elevated sympathetic arousal is what focus requires."],["Put your phone away","Put your phone away. You may think you have a focus problem, but you are likely distracted by something in your surroundings, most often the smartphone. Studies show that even having it in the same room, in a bag behind or under your chair, reduces your ability to focus on cognitive tasks and/or increases the energy it takes.","","Even a phone sitting in a bag near you reduces your ability to focus on cognitive tasks."]],
   ev:0, evl:"Not reviewed",
   safety:"Some pharmacological tools are prescription drugs, and amphetamines were made illegal for non-prescription use in the early 1970s. Children under eighteen should avoid energy drinks and pre-workout formulas.",
   sci:["Arousal", "Alertness", "Phone in the room", "Focus on the material"],
   sciInfo:{
-    "Arousal": "Focus is a state of elevated autonomic arousal in which you funnel your attention, and it takes constant effort.",
-    "Alertness": "Alertness sets the stage for focus; it is a precursor.",
+    "Arousal": "Focus requires elevated autonomic arousal, and focusing is hard for most people.",
+    "Alertness": "Alertness is the first step of SDAP, and it works with focus in a positive feedback loop.",
     "Phone in the room": "Having a phone in the room, even in a bag behind or under your chair, reduces your ability to focus.",
-    "Focus on the material": "SDAP requires you to focus on the material at hand."
+    "Focus on the material": "SDAP requires you to focus intensely on what you are trying to learn."
   } },
 { id:"focus-2", n:2, cat:"focus", title:"Use Mental Contrasting to Achieve a “State of Urgency” and Reach Your Goals", summary:"Use WOOP: write your Wish, Outcome, Obstacles and Plan. It works best if you record your answers, and it works for both short- and long-term goals.",
   why:"Mental contrasting creates a state of urgency by contrasting the goal visualization with the obstacles to reaching it. Too much positive thinking about the goal can undermine motivation.",
