@@ -131,7 +131,7 @@ const PROTOCOLS = [
   why:"Prescription sleep aids can cause side effects such as confusion and daytime drowsiness, and some may harm sleep architecture and glymphatic function. Trazodone and DORAs appear safer, but dependence and withdrawal can still occur.",
   steps:[["Talk to your doctor","If you are still struggling after the prior sleep protocols and the stress-management protocols, talk to your doctor. There may be an underlying health condition, or your sleep issues may warrant more intensive treatment.","","Persistent sleep problems may have an underlying health condition that a doctor should assess."],["Consider cognitive behavioral therapy","Cognitive behavioral therapy has shown efficacy for sustained sleep disturbance.","","Cognitive behavioral therapy has shown efficacy for sustained sleep disturbance."],["Stay away from prescription sleep aids","Stay away from prescription sleep aids if you can. They are best avoided unless your physician prescribes them as a last resort.","","Prescription sleep aids can cause confusion and daytime drowsiness, and dependence is easy to develop."]],
   ev:0, evl:"Not reviewed",
-  safety:"Talk to your doctor before starting or stopping any prescription sleep aid. Dependence can develop, and withdrawal carries its own side effects.",
+  safety:"Talk to your doctor before using any sleep aid. Dependence can develop, and withdrawal carries its own side effects.",
   sci:["Prescription sleep aids", "Trazodone and DORAs", "Talk to a doctor", "Cognitive behavioral therapy"],
   sciInfo:{
     "Prescription sleep aids": "Older sedatives such as benzodiazepines can be addictive, cause serious side effects, and have a hard withdrawal.",
