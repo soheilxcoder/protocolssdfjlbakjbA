@@ -490,11 +490,10 @@ function openProtocol(pid){
   showView('protocol');
   // Red-flag engine: profile flags raise review banners on sensitive protocols
   const fl = S.safetyFlags || {};
+  /* Only flags the book itself supports: supplements and prescription sleep aids (talk to a physician / doctor about medication), and injuries during training. */
   const needsReview =
-    (pid==='stress-2' && (fl.heart||fl.bp||fl.pregnancy)) ||
-    (pid==='light-5' && (fl.medication||fl.pregnancy)) ||
-    (SUPPLEMENT_IDS.includes(pid) && (fl.medication||fl.pregnancy||fl.heart)) ||
-    ((pid==='ex-2'||pid==='ex-3') && (fl.injury||fl.heart));
+    ((SUPPLEMENT_IDS.includes(pid)||pid==='sleep-10') && fl.medication) ||
+    ((pid==='ex-2'||pid==='ex-3') && fl.injury);
   if(needsReview){
     const sb = $('#pdSafety'); if(sb) sb.insertAdjacentHTML('afterbegin', '<div class="req-review">⚠ <b>Requires review.</b> Your Safety Profile flags a relevant consideration for this protocol. Read the safety guidance below and talk to a qualified professional before starting.</div>');
   }
@@ -1299,7 +1298,7 @@ function askKnowledgeBase(q){
   return { top, others: hits.slice(1,3) };
 }
 function openAskAI(){
-  openSheet(`${sheetHead('Ask Protocol AI','Answers are composed only from the approved protocol knowledge base in this app. Educational guidance only, never a diagnosis.')}
+  openSheet(`${sheetHead('Ask Protocol AI','Answers come only from the protocols in this app. Educational guidance only, never a diagnosis.')}
     <div class="search-wrap"><span class="search-ic">${icon('search')}</span><input id="askInput" placeholder="Ask a question… e.g. Why morning light?"></div>
     <div class="ask-suggest">
       ${['Why does morning light work?','What should I do when stressed right now?','When should I stop caffeine for sleep?','Is cold exposure safe for me?','What if I miss a day?'].map(x=>`<button class="chip" data-ask-suggest="${esc(x)}">${esc(x)}</button>`).join('')}
@@ -1310,7 +1309,7 @@ function openAskAI(){
     const hit = askKnowledgeBase(q);
     const box = $('#askAnswer'); if(!box) return;
     if(!hit){
-      box.innerHTML = `<div class="ask-answer">I don't have enough source material in the knowledge base to answer that reliably. Try asking about a specific protocol — sleep, light, caffeine, breathing, focus, exercise, or nutrition.<br><br><b>Based on:</b> no matching approved source.</div>`;
+      box.innerHTML = `<div class="ask-answer">No protocol in this app answers that question. Try a topic such as sleep, light, caffeine, breathing, focus, exercise, or nutrition.<br><br><b>Based on:</b> no matching protocol.</div>`;
       return;
     }
     const p = hit.top;
@@ -1319,7 +1318,7 @@ function openAskAI(){
       <b>${esc(p.title)}</b> (${esc(catOf(p).name)}) — ${esc(p.summary)}<br><br>
       <b>Why:</b> ${esc(p.why)}<br><br>
       <b>How:</b> ${p.steps.slice(0,2).map((st,i)=>`${i+1}. ${esc(st[0])}`).join(' · ')}${p.steps.length>2?' …':''}<br>
-      ${sensitive?`<br><b>Safety:</b> ${esc(p.safety)}<br>`:''}
+      ${sensitive && p.safety ? `<br><b>Safety:</b> ${esc(p.safety)}<br>` : ''}
       <br><b>Based on:</b> Protocol “${esc(p.title)}” ${hit.others.length?`<br>Also relevant: ${hit.others.map(x=>esc(x.title)).join(', ')}`:''}
       <br><br><small>Educational guidance only — not medical advice, not a diagnosis. For personal decisions, consult a qualified professional.</small>
     </div>`;
@@ -1373,8 +1372,8 @@ $('#menuSleep')?.addEventListener('click', openSleepSystem);
 
 /* ---------------- Safety Profile (red-flag flags) ---------------- */
 function openSafetyProfile(){
-  const FLAGS = [['heart','Cardiovascular condition'],['bp','High blood pressure'],['pregnancy','Pregnancy'],['medication','Prescribed medication'],['injury','Recent injury / surgery']];
-  openSheet(`${sheetHead('Safety Profile','Optional flags that add “requires review” warnings on sensitive protocols (cold exposure, supplements, hard training). The app never diagnoses — flags only make warnings more visible.')}
+  const FLAGS = [['medication','Prescribed medication'],['injury','Recent injury']];
+  openSheet(`${sheetHead('Safety Profile','Optional flags. They add a “requires review” note to the supplement, prescription sleep, and resistance or cardio training protocols. This app does not diagnose.')}
     <div class="constraint-row">${FLAGS.map(([k,label])=>`<button class="chip ${S.safetyFlags[k]?'sel':''}" data-flag="${k}">${label}</button>`).join('')}</div>
     <button class="btn-primary" id="safetySave">Save Safety Profile</button>`);
   const sel = new Set(Object.keys(S.safetyFlags).filter(k=>S.safetyFlags[k]));
