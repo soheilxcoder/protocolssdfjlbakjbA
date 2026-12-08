@@ -202,9 +202,9 @@ function renderHome(){
   $('#homeCatGrid').innerHTML = CATEGORIES.map(c=>{
     const n = PROTOCOLS.filter(p=>p.cat===c.id).length;
     return `<button class="cat-tile" data-cat="${c.id}" style="--tile-art:url('assets/art/${CAT_ART[c.id]}')"><span class="ct-ic" style="background:linear-gradient(145deg,${c.color},${c.color2})">${icon(c.icon)}</span><small>${esc(c.name.split(',')[0].replace('Focus, Motivation & Learning','Focus & Learning'))}</small><span class="ct-count">${c.num} · ${n} protocols</span></button>`;
-  }).join('') + `<button class="cat-tile utility-tile" data-goto="library" style="--tile-art:url('assets/art/a16-all-protocols.webp')"><span class="ct-ic" style="background:linear-gradient(145deg,#168BFF,#0C2A52)">${icon('layers')}</span><small>All Protocols</small><span class="ct-count">47 · complete</span></button>
-  <button class="cat-tile utility-tile" id="homeCollectionsTile" style="--tile-art:url('assets/art/a17-collections.webp')"><span class="ct-ic" style="background:linear-gradient(145deg,#F472B6,#5C1740)">${icon('bookmark')}</span><small>Collections</small><span class="ct-count">6 curated</span></button>
-  <button class="cat-tile utility-tile" id="homeExperimentTile" style="--tile-art:url('assets/art/a18-experiments.webp')"><span class="ct-ic" style="background:linear-gradient(145deg,#3ECF8E,#14532D)">${icon('flask')}</span><small>Experiments</small><span class="ct-count">14-day tests</span></button>`;
+  }).join('') + `<button class="cat-tile utility-tile" data-goto="library" style="--tile-art:url('assets/art/a16-all-protocols.webp')"><span class="ct-ic" style="background:linear-gradient(145deg,#168BFF,#0C2A52)">${icon('layers')}</span><small>All Protocols</small><span class="ct-count">${PROTOCOLS.length} protocols</span></button>
+  <button class="cat-tile utility-tile" id="homeCollectionsTile" style="--tile-art:url('assets/art/a17-collections.webp')"><span class="ct-ic" style="background:linear-gradient(145deg,#F472B6,#5C1740)">${icon('bookmark')}</span><small>Collections</small><span class="ct-count">${COLLECTIONS.length} sets</span></button>
+  <button class="cat-tile utility-tile" id="homeExperimentTile" style="--tile-art:url('assets/art/a18-experiments.webp')"><span class="ct-ic" style="background:linear-gradient(145deg,#3ECF8E,#14532D)">${icon('flask')}</span><small>Experiments</small><span class="ct-count">Personal tests</span></button>`;
   $$('#homeCatGrid [data-cat]').forEach(b=>b.onclick=()=>openCategory(b.dataset.cat));
   const ct = $('#homeCollectionsTile'); if(ct) ct.onclick = ()=>{ showView('library'); setTimeout(()=>$('#collectionRow')?.scrollIntoView({behavior:'smooth'}),80); };
   const et = $('#homeExperimentTile'); if(et) et.onclick = ()=>{ showView('progress'); setTimeout(()=>$('#newExpBtn')?.scrollIntoView({behavior:'smooth'}),80); };
@@ -268,11 +268,11 @@ function renderDayRing(){
 function renderFoodCard(){
   const el = $('#foodCard'); if(!el) return;
   const t = todayISO(); const cur = S.food[t] || {};
-  const rows = [['protein','Protein foods','choose foods that suit you'],['whole','Varied foods','choose practical, satisfying meals'],['fiber','Fiber foods','produce, beans, grains and more'],['fats','Dietary fats','choose sources that suit you'],['water','Hydration','log water above if useful']];
+  const rows = [['whole','90 percent or more of your food','Unprocessed or minimally processed'],['protein','Protein at each full meal','Protein sources'],['fiber','Fibrous vegetables','And some fruit as your main carbohydrate'],['fats','Healthy fats','With most meals and snacks'],['water','Stay hydrated','Water through the day']];
   const pct7 = k => { let a=0; for(let i=0;i<7;i++){ if(S.food[todayISO(addDays(new Date(),-i))]?.[k]) a++; } return Math.round(a/7*100); };
-  el.innerHTML = `<div class="hydrate-head"><h4>Today's Foundation</h4><span>Protocol adherence</span></div>` +
+  el.innerHTML = `<div class="hydrate-head"><h4>Today's Nutrition</h4><span>Protocols</span></div>` +
     rows.map(([k,label,sub])=>`<button class="food-row ${cur[k]?'on':''}" data-food="${k}"><span>${label}<br><small class="muted">${sub} · ${pct7(k)}% this week</small></span><span class="fd-check">✓</span></button>`).join('') +
-    `<p class="muted small-text" style="margin-top:8px">Not calorie counting — just the foundation habits from the Nutrition chapter.</p>`;
+    `<p class="muted small-text" style="margin-top:8px">Tick each nutrition protocol you followed today.</p>`;
   $$('#foodCard [data-food]').forEach(b=>b.onclick=()=>{
     const k=b.dataset.food; S.food[t] = S.food[t]||{}; S.food[t][k]=!S.food[t][k]; save(); renderFoodCard();
   });
@@ -301,11 +301,10 @@ $$('.hyd-btns button').forEach(b=>b.addEventListener('click', ()=>{
 }));
 $('#stressBanner').addEventListener('click', ()=>{
   const routes = [
-    ['Acute stress','stress-1','Do One to Three Physiological Sighs to Reduce Stress Fast · under a minute'],
-    ['Anxiety','stress-1','Do One to Three Physiological Sighs to Reduce Stress Fast · seek support for persistent anxiety'],
-    ['Overwhelm','stress-3','Do Non-Sleep Deep Rest (NSDR) to Buffer Against Stress · 10–30 min'],
-    ['Anger','stress-1','Do One to Three Physiological Sighs to Reduce Stress Fast · long exhales first'],
-    ['Performance pressure','focus-1','Shift into a State of Alertness and Focus · 5 min'],
+    ['Acute stress','stress-1','Do One to Three Physiological Sighs to Reduce Stress Fast'],
+    ['Anxiety','stress-1','Do One to Three Physiological Sighs to Reduce Stress Fast'],
+    ['Overwhelm','stress-3','Do Non-Sleep Deep Rest (NSDR) to Buffer Against Stress'],
+    ['Performance pressure','focus-1','Shift into a State of Alertness and Focus'],
   ];
   openSheet(`${sheetHead("What's happening?",'Choose an optional practice; timings vary. For persistent symptoms, seek professional support.')}
     <div class="proto-list">${routes.map(([label,pid,desc])=>{ const p=byId(pid); return `<button class="proto-row" data-route="${pid}"><span class="proto-thumb" style="${thumbStyle(p)}">${thumbIcon(p)}</span><span class="proto-meta"><strong>${label}</strong><small>${desc}</small></span><span class="proto-chev">›</span></button>`; }).join('')}</div>
@@ -1393,6 +1392,19 @@ $('#menuSafety')?.addEventListener('click', openSafetyProfile);
    exactly like reading the original. Dynamic counters/greetings are handled
    in their renderers. */
 const FA_DICT = {
+  "Today's Nutrition":"تغذیهٔ امروز",
+  "Tick each nutrition protocol you followed today.":"پروتکل‌های تغذیه‌ای را که امروز رعایت کردی علامت بزن.",
+  "90 percent or more of your food":"۹۰ درصد یا بیشتر از غذایت",
+  "Unprocessed or minimally processed":"فرآوری‌نشده یا کم‌فرآوری‌شده",
+  "Protein at each full meal":"پروتئین در هر وعدهٔ کامل",
+  "Protein sources":"منابع پروتئین",
+  "Fibrous vegetables":"سبزی‌های فیبری",
+  "And some fruit as your main carbohydrate":"و کمی میوه به‌عنوان منبع اصلی کربوهیدرات",
+  "Healthy fats":"چربی‌های سالم",
+  "With most meals and snacks":"در بیشتر وعده‌ها و میان‌وعده‌ها",
+  "Stay hydrated":"آب کافی بنوش",
+  "Water through the day":"آب در طول روز",
+  "Personal tests":"آزمایش‌های شخصی",
   "INHALE":"دم",
   "SECOND SHARP INHALE":"دم دوم تند",
   "SLOW EXHALE":"بازدم آرام",
@@ -1444,7 +1456,7 @@ const FA_DICT = {
   "Welcome back!":"خوش برگشتی!","Optimize your potential.":"پتانسیلت را بهینه کن.",
   "DAILY PROTOCOL":"پروتکل روزانه","MORNING PROTOCOL":"پروتکل صبحگاهی","Start Today":"امروز شروع کن",
   "Protocol Categories":"دسته‌بندی پروتکل‌ها","See All ›":"مشاهده همه ›","Today's Protocols":"پروتکل‌های امروز","My Plan ›":"برنامه من ›",
-  "Stressed right now?":"الان استرس داری؟","1–3 physiological sighs · under a minute":"۱ تا ۳ تنفس آرام‌ساز · کمتر از یک دقیقه",
+  "Stressed right now?":"الان استرس داری؟","1–3 physiological sighs":"۱ تا ۳ آه فیزیولوژیک",
   "Your Biological Day":"روز بیولوژیک تو","Consistency":"ثبات","Progress ›":"پیشرفت ›",
   "Hydration":"آب‌رسانی","Water logged only, not total fluid intake. Needs vary; follow any medical fluid limit.":"فقط آب ثبت‌شده نمایش داده می‌شود، نه کل مایعات. نیاز افراد متفاوت است؛ محدودیت مایعات تجویزشده را رعایت کن.","Today's Foundation":"پایه امروز",
   "All":"همه","Favorites":"علاقه‌مندی‌ها","Completed":"کامل‌شده‌ها","Any duration":"هر مدتی",
