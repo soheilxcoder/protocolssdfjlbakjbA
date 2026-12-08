@@ -334,7 +334,7 @@ const PROTOCOLS = [
   sciInfo:{
     "Ultra-processed foods": "There is plenty of evidence linking ultra-processed foods with heart disease, type 2 diabetes, obesity, depression and impaired sleep.",
     "Processed foods and health": "Processed foods are linked to obesity, high blood pressure, heart disease, gastrointestinal disorders and cancer.",
-    "Gut health": "Whole foods support a healthy gut, and the gut microbiome is a focal point of current health research."
+    "Gut health": "The microbiome has become a focal point of health research, and diet plays a huge role in a diverse, healthy gut."
   } },
 { id:"nut-2", n:2, cat:"nutrition", title:"Stay Hydrated", summary:"Drink 18 to 24 ounces of water on waking, and about 80 ounces across the first ten hours of the day. Add water during exercise using the Galpin Equation.",
   why:"Water is essential for every biological process. Hydrating properly can immediately improve energy, focus and general well-being; hydration is rarely discussed compared with dehydration.",
