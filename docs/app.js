@@ -957,7 +957,7 @@ function adaptiveInsight(){
   if(S.plan.length>=4){
     let missed=0;
     for(let i=1;i<=14;i++){ const d=todayISO(addDays(new Date(),-i)); if(!(S.done[d]||[]).length) missed++; else break; }
-    if(missed>=5) return { text:`No completions in the last ${missed} days. Your plan may be too demanding right now — want to reduce it to the 3 foundation protocols?`, actionLabel:'Reduce plan to 3', action:()=>{ S.plan=S.plan.slice(0,3); save(); renderAll(); toast('Plan reduced to 3 protocols'); } };
+    if(missed>=5) return { text:`No completions in the last ${missed} days. Your plan may be too demanding right now — want to reduce it to 3 protocols?`, actionLabel:'Reduce plan to 3', action:()=>{ S.plan=S.plan.slice(0,3); save(); renderAll(); toast('Plan reduced to 3 protocols'); } };
   }
   const sleepAvg = avgCheckin('sleep',7);
   if(pct>=60 && sleepAvg!==null && sleepAvg<3) return { text:`Your consistency is building (${pct}%), but recent sleep ratings average ${sleepAvg}/5. Consider reviewing your Sleep System settings.`, actionLabel:'Open Sleep System', action:()=>openSleepSystem() };
@@ -1462,7 +1462,7 @@ const FA_DICT = {
   "steps":"قدم","invested":"دقیقه","today":"امروز",
   "Your Progress":"پیشرفت تو","protocols today":"پروتکل امروز","min total":"دقیقه کل","completed":"تکمیل‌شده","day streak":"روز پشت سر هم",
   "This Week":"این هفته","Consistency by Area":"ثبات بر اساس حوزه","Last 12 Weeks":"۱۲ هفته اخیر",
-  "Like a contribution graph for your biology. Empty days are information, not failure.":"مثل نمودار مشارکت گیت‌هاب برای زیست‌شناسی‌ات. روزهای خالی شکست نیستند، اطلاعات‌اند.",
+  "Each square is one day. Empty days are normal and do not count as failures.":"هر مربع یک روز است. روزهای خالی طبیعی‌اند و شکست حساب نمی‌شوند.",
   "Calendar":"تقویم","Tap a day to see what was completed.":"یک روز را لمس کن تا ببینی چه چیزی کامل شده است.",
   "Weekly Review":"مرور هفتگی","New test":"تست جدید","History":"تاریخچه",
   "Goals":"هدف‌ها","Unlock Premium":"باز کردن پریمیوم","Premium Active ✓":"پریمیوم فعال است ✓","Manage Premium":"مدیریت پریمیوم","Go Premium":"برو پریمیوم",
