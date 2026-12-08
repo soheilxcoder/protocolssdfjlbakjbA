@@ -106,7 +106,7 @@
 | صفحهٔ دسته (openCategory) | app.js | مطابق | فهرست پروتکل‌ها بدون زیرمجموعه (5028844). |
 | صفحهٔ جزئیات پروتکل (openProtocol) | app.js | نیاز به بررسی | شمارهٔ دسته (۰۱–۰۷) هنوز تصمیم‌گیری نشده است. |
 | جلسهٔ پروتکل: مراحل و تایمرها (renderSessionStep, advanceStep) | app.js | مطابق (تایمرها) | تایمرهای غیرضروری حذف شدند (82e1dbd). |
-| کارت «KEY INSIGHT» جلسه | app.js (`steps[i][3]`) | sleep-1 تا sleep-15 پر شد (۵۴ مرحله، از متن کتاب) | بقیهٔ ۱۰۹ مرحله (exercise، stress، nutrition، light، focus، growth) هنوز خالی‌اند. |
+| کارت «KEY INSIGHT» جلسه | app.js (`steps[i][3]`) | sleep-1 تا sleep-15 و ex-1 تا ex-4 پر شد (۷۰ مرحله، از متن کتاب) | بقیهٔ ۹۳ مرحله (stress، nutrition، light، focus، growth) هنوز خالی‌اند. |
 | ثبت تمرین (ex-2) | advanceStep / #wkNote / RPE | مطابق (متن جدید) | برچسب RPE «How hard did it feel? · 1–10»؛ خطای ذخیره رفع شد. این کد هنوز تست نشده است. |
 | Sleep System (openSleepSystem) | app.js | نیاز به تصمیم | امتیازدهی حذف شد و چهار پاسخ به پروتکل‌ها نگاشت می‌شوند. طراحی بدون امتیاز هنوز تأیید نشده است. |
 | برنامه (My Plan) و تولید برنامه (buildPlanIds) | renderPlan | مطابق (تست planner) | تعداد پروتکل روزانه (۲ تا ۵) و زمان‌بندی؛ مدت‌های تخمینی حذف شد. |
