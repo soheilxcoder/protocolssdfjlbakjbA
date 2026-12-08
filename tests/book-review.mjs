@@ -64,7 +64,7 @@ assert.ok(!w.eval("COLLECTIONS.find(x=>x.id==='morning-routine').ids.includes('l
 assert.ok(w.eval("!COLLECTIONS.some(x=>x.id==='foundation')"));
 d.querySelector('[data-tab=library]').click();filter.value='Not reviewed';filter.dispatchEvent(new w.Event('change'));
 d.querySelector('#libList [data-open="light-5"]').click();
-assert.match(d.querySelector('#pdSafety').textContent,/Do not stare at the sun/);
+assert.match(d.querySelector('#pdSafety').textContent,/force yourself to stare at the sun/);
 assert.match(d.querySelector('.pd-meta').textContent,/PROFESSIONAL GUIDANCE/);
 assert.match(d.querySelector('#pdEvidence').textContent,/The claims in this protocol have not yet been independently evaluated/);
 const plan=w.eval("buildPlanIds('sleep', 30, {travel:true}, 'Beginner')");
