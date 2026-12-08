@@ -147,7 +147,7 @@ const PROTOCOLS = [
   sci:["Caffeine", "Adenosine", "Sleep pressure", "Sleep quality"],
   sciInfo:{
     "Caffeine": "Caffeine is a stimulant with a long half-life; people who fall asleep after coffee may not be getting their best sleep.",
-    "Adenosine": "Caffeine is an adenosine antagonist: it parks in adenosine receptors and masks sleep pressure without removing it.",
+    "Adenosine": "Caffeine is an adenosine antagonist: it parks in adenosine receptors, which prevents adenosine from exerting its normal fatigue-inducing activity.",
     "Sleep pressure": "Adenosine builds up through the day, creating the homeostatic sleep drive.",
     "Sleep quality": "Caffeine taken late in the day can reduce sleep quality even when you do fall asleep."
   } },
