@@ -74,10 +74,6 @@ cd docs && python3 -m http.server 8000
 # http://localhost:8000
 ```
 
-## گالری طراحی
-
-[گزارش پیشرفت و محدودیت‌های تطبیق](design/ASSET_PROGRESS_FA.md). موکاپ‌ها تصویر تولیدی و فقط مرجع طراحی هستند، نه داده واقعی یا توصیه پزشکی.
-
 ## تست رابط و مرورگر
 
 `npm ci && npm test` تست‌های داخلی را اجرا می‌کند. برای تست مرورگر واقعی، ابتدا `python3 -m http.server 8010 --directory docs` را اجرا کن، سپس با Chromium نصب‌شده `CHROMIUM_PATH=/path/to/chromium npm run test:browser` را اجرا کن. جزئیات پوشش و محدودیت تست و وضعیت موکاپ‌ها در [`design/ASSET_PROGRESS_FA.md`](design/ASSET_PROGRESS_FA.md) است.
