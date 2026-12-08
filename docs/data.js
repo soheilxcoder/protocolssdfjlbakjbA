@@ -432,7 +432,7 @@ const PROTOCOLS = [
     "Vitamin D": "Sunlight on the skin triggers vitamin D production.",
     "Afternoon sunlight": "Late-day sunlight is not replaced by artificial light, which is too bright and can disrupt the sleep-wake cycle.",
     "Melatonin": "Melatonin begins to rise in the late afternoon and early evening, and bright light suppresses it.",
-    "Full-spectrum sunlight": "Indoor lighting, even full-spectrum bulbs, does not replace sunlight."
+    "Full-spectrum sunlight": "Low-angle sunlight is lower in UV and short wavelengths, so its longer wavelengths tell the brain that night is coming."
   } },
 { id:"light-3", n:3, cat:"light", title:"Avoid Viewing Bright Light One Hour Before Your Bedtime", summary:"In the hour before bedtime, use only as much artificial light as you need, and avoid bright short-wavelength light from screens, white LEDs and fluorescent lights.",
   why:"Short-wavelength light stimulates cortisol release and inhibits melatonin. Melatonin, the hormone that promotes sleepiness, is potently inhibited by viewing bright light at any time of day or night.",
