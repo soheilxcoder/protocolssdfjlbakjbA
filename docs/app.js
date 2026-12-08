@@ -1253,24 +1253,23 @@ $('#menuPrivacy')?.addEventListener('click', ()=>{
 $('#menuTerms')?.addEventListener('click', ()=>{
   openSheet(`${sheetHead('Terms of Service','')}
     <p class="sheet-sub">Protocols is a self-tracking tool. Protocol summaries are original paraphrases written for this app.</p>
-    <p class="sheet-sub">The app is provided “as is” without warranties. It does not provide medical advice, diagnosis, or treatment. By using supplement, cold-exposure, exercise, or sleep-drug related content you accept responsibility for consulting qualified professionals first. Features and content may change; your on-device data is yours to delete at any time.</p>
+    <p class="sheet-sub">The app is provided “as is” without warranties. It does not provide medical advice, diagnosis, or treatment. For supplements and prescription sleep aids, consult a physician before you start. Protocol summaries are not a substitute for professional care. Features and content may change; your on-device data is yours to delete at any time.</p>
     <button class="btn-primary" data-close>I understand</button>`);
 });
 $('#menuAbout')?.addEventListener('click', ()=>{
   openSheet(`${sheetHead('About Protocols','Plan, track, and review your protocols')}
-    <p class="sheet-sub">A personal operating system for daily execution of evidence-informed habits, organised into 7 sections and 47 protocols.</p>
+    <p class="sheet-sub">A tool for planning, tracking, and reviewing 47 protocols in 7 sections.</p>
     <div class="plan-summary">
-      <div class="ps-row"><span>Version</span><b>1.0 · MVP</b></div>
-      <div class="ps-row"><span>Protocols</span><b>47 entities · 7 categories</b></div>
-      <div class="ps-row"><span>Audio</span><b>Architecture-ready (V3)</b></div>
-      <div class="ps-row"><span>Data</span><b>On-device only</b></div>
+      <div class="ps-row"><span>Version</span><b>1.0</b></div>
+      <div class="ps-row"><span>Protocols</span><b>47 in 7 sections</b></div>
+      <div class="ps-row"><span>Data</span><b>On this device only</b></div>
     </div>
     <button class="btn-primary" data-close>Close</button>`);
 });
 $('#menuDisclaimer')?.addEventListener('click', ()=>{
   openSheet(`${sheetHead('Medical disclaimer','')}
     <p class="sheet-sub">This app provides educational information about science-informed daily practices. It is <b style="color:var(--text)">not medical advice</b>, does not diagnose or treat any condition, and does not replace care from a qualified healthcare professional.</p>
-    <p class="sheet-sub">Supplements, cold exposure, intense exercise, and prescription-drug topics require particular caution. Talk to your clinician or pharmacist before starting, stopping, or changing any of them — especially with existing conditions, medication, pregnancy, or cardiovascular risk.</p>
+    <p class="sheet-sub">Supplements and prescription sleep aids: consult a physician before you start, stop, or change them. Check that a supplement does not interfere with any medication you take. Cold exposure: do not stay in cold water longer than the protocol describes, and wait at least six hours after resistance training before cold exposure.</p>
     <button class="btn-primary" data-close>I understand</button>`);
 });
 $('#menuResetDemo')?.addEventListener('click', ()=>{
