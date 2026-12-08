@@ -1,4 +1,4 @@
-/* Protocols OS — offline cache (app shell) */
+/* Protocols — offline cache (app shell) */
 const CACHE = 'protocols-os-v25';
 const ASSETS = ['./', './index.html', './styles.css', './data.js', './app.js', './icon.svg', './manifest.webmanifest',
   './assets/art/a01-neural-ambient.webp', './assets/art/a02-neural-brain.webp', './assets/art/a03-focus-introduction.webp',

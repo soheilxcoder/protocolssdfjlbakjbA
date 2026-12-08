@@ -1,7 +1,7 @@
 {
-  "name": "Protocols OS",
+  "name": "Protocols",
   "short_name": "Protocols",
-  "description": "Your personal protocol operating system — understand, plan, execute, track, adapt.",
+  "description": "Plan, track, and review your daily protocols.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

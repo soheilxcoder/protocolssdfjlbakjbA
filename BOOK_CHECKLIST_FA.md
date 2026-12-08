@@ -10,8 +10,8 @@
 
 ### ۱-۱ صفحهٔ شروع و خوشامد
 
-- [ ] `index.html` splash: عنوان «Protocols»، خط «Science. Performance. Longevity.» و زنجیرهٔ «Science → Protocol → Practice». بررسی: هر دو خط با کتاب هم‌خوان باشند و ادعای «Performance/Longevity» فقط اگر کتاب دارد.
-- [ ] `<title>` صفحه: «Protocols — Your Personal Operating System». بررسی: با متن کتاب هم‌خوان باشد.
+- [~] `index.html` splash: عنوان «Protocols»، خط «Science. Performance. Longevity.» و زنجیرهٔ «Science → Protocol → Practice». بررسی: هر دو خط با کتاب هم‌خوان باشند و ادعای «Performance/Longevity» فقط اگر کتاب دارد. **اصلاح شد:** عبارت‌های برندینگ که در کتاب نیستند حذف شدند؛ splash فقط «Protocols» را نشان می‌دهد؛ «Protocols OS» در همهٔ جاها به «Protocols» تغییر کرد.
+- [~] `<title>` صفحه: «Protocols — Your Personal Operating System». بررسی: با متن کتاب هم‌خوان باشد. **اصلاح شد:** عبارت‌های برندینگ که در کتاب نیستند حذف شدند؛ splash فقط «Protocols» را نشان می‌دهد؛ «Protocols OS» در همهٔ جاها به «Protocols» تغییر کرد.
 - [ ] `index.html` onboarding مرحلهٔ 0: متن خوش‌آمد.
 - [ ] onboarding مرحلهٔ 1: پرسش نام (نام را کاربر وارد می‌کند؛ پیش‌فرض ندارد). بررسی: نام روی سلام و آواتار اثر دارد.
 - [ ] onboarding مرحلهٔ 2: هدف‌ها (`GOALS` در `app.js`). برچسب‌ها و توضیح هر هدف.
@@ -22,7 +22,7 @@
 
 ### ۱-۲ ناوبری و عناوین کلی
 
-- [ ] نام برنامه: «Protocols» تأیید شده است. اما «Protocols OS» در `manifest.webmanifest`، `sw.js`، متن اشتراک‌گذاری (`app.js` ~568)، اعلان مرورگر (~1196)، و صفحهٔ «درباره» (~1283–1288) هنوز وجود دارد؛ همه باید «Protocols» شوند.
+- [~] نام برنامه: «Protocols» تأیید شده است. اما «Protocols OS» در `manifest.webmanifest`، `sw.js`، متن اشتراک‌گذاری (`app.js` ~568)، اعلان مرورگر (~1196)، و صفحهٔ «درباره» (~1283–1288) هنوز وجود دارد؛ همه باید «Protocols» شوند. **اصلاح شد:** عبارت‌های برندینگ که در کتاب نیستند حذف شدند؛ splash فقط «Protocols» را نشان می‌دهد؛ «Protocols OS» در همهٔ جاها به «Protocols» تغییر کرد.
 - [ ] تب‌ها: Home، Library، My Plan، Progress، Community، Me (متن هر تب).
 - [ ] متن‌های `FA_DICT` (ترجمهٔ فارسی رابط؛ حدود ۸۰ کلید). هر کلید باید با معادل انگلیسی هم‌خوان باشد.
 

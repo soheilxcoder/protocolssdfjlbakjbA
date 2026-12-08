@@ -565,7 +565,7 @@ function openProtocol(pid){
     save(); openProtocol(pid); toast(S.favs.includes(pid)?'Saved to Favorites':'Removed from Favorites');
   };
   $('#pdShare').onclick = async ()=>{
-    const data = { title:`${p.title} — Protocols OS`, text:`${p.title}: ${p.summary}`, url:location.href };
+    const data = { title:`${p.title} — Protocols`, text:`${p.title}: ${p.summary}`, url:location.href };
     if(navigator.share){ try{ await navigator.share(data); }catch(e){} }
     else { try{ await navigator.clipboard.writeText(`${data.text} ${data.url}`); toast('Copied to clipboard'); }catch(e){ toast('Sharing unavailable here'); } }
   };
@@ -1193,7 +1193,7 @@ $('#setNotif')?.addEventListener('click', async ()=>{
     if(perm==='granted'){
       const next = S.plan.map(x=>({x, m:minsOf(x.time)})).sort((a,b)=>a.m-b.m).map(o=>o.x)[0];
       const r = next ? reminderText(next) : null;
-      new Notification('Protocols OS', { body: r ? `Reminders on. Next: ${r.title}` : 'Reminders on. Add protocols to My Plan to get reminders.' });
+      new Notification('Protocols', { body: r ? `Reminders on. Next: ${r.title}` : 'Reminders on. Add protocols to My Plan to get reminders.' });
       toast('Reminders on ✓');
       checkReminders();
     } else toast('Browser notifications are blocked. Reminders still show in the bell panel while the app is open.');
@@ -1280,12 +1280,12 @@ $('#menuPrivacy')?.addEventListener('click', ()=>{
 });
 $('#menuTerms')?.addEventListener('click', ()=>{
   openSheet(`${sheetHead('Terms of Service','')}
-    <p class="sheet-sub">Protocols OS is an educational self-tracking tool. Protocol summaries are original paraphrases written for this app.</p>
+    <p class="sheet-sub">Protocols is a self-tracking tool. Protocol summaries are original paraphrases written for this app.</p>
     <p class="sheet-sub">The app is provided “as is” without warranties. It does not provide medical advice, diagnosis, or treatment. By using supplement, cold-exposure, exercise, or sleep-drug related content you accept responsibility for consulting qualified professionals first. Features and content may change; your on-device data is yours to delete at any time.</p>
     <button class="btn-primary" data-close>I understand</button>`);
 });
 $('#menuAbout')?.addEventListener('click', ()=>{
-  openSheet(`${sheetHead('About Protocols OS','Science → Protocol → Practice')}
+  openSheet(`${sheetHead('About Protocols','Plan, track, and review your protocols')}
     <p class="sheet-sub">A personal operating system for daily execution of evidence-informed habits, organised into 7 sections and 47 protocols.</p>
     <div class="plan-summary">
       <div class="ps-row"><span>Version</span><b>1.0 · MVP</b></div>
