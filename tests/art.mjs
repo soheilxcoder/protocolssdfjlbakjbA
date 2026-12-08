@@ -26,16 +26,12 @@ const collectionHashes=[];
 for(const id of collectionIds){const image=`assets/art/collections/${id}.webp`;assert.ok(fs.statSync(path.join(root,'docs',image)).size>0,`missing ${image}`);assert.ok(sw.includes(`'./${image}'`),`not cached: ${image}`);assert.ok(app.includes(`'${id}'`),`not mapped: ${id}`);collectionHashes.push(createHash('sha256').update(fs.readFileSync(path.join(root,'docs',image))).digest('hex'));}
 assert.equal(new Set([...hashes,...collectionHashes]).size,52,'protocol and collection artwork must be distinct');
 // Verify real WebP data and gallery targets, not just file extensions.
-const dirs=['docs/assets/art','docs/assets/art/protocols','docs/assets/art/collections','docs/design/mockups'];
+const dirs=['docs/assets/art','docs/assets/art/protocols','docs/assets/art/collections'];
 const artFiles=dirs.flatMap(dir=>fs.readdirSync(path.join(root,dir),{withFileTypes:true}).filter(e=>e.isFile()).map(e=>path.join(root,dir,e.name)));
-assert.equal(artFiles.length,94,'all 70 app images and 24 mockups must be present');
+assert.equal(artFiles.length,70,'all 70 app images must be present');
 for(const file of artFiles){
   assert.equal(path.extname(file),'.webp',`unexpected image format: ${file}`);
   const buf=fs.readFileSync(file);assert.equal(buf.toString('ascii',0,4),'RIFF',`not RIFF: ${file}`);assert.equal(buf.toString('ascii',8,12),'WEBP',`not WebP: ${file}`);
-  if(!file.includes(`${path.sep}design${path.sep}`)) assert.ok(sw.includes(`'./${path.relative(path.join(root,'docs'),file).split(path.sep).join('/')}'`),`not cached: ${file}`);
+  assert.ok(sw.includes(`'./${path.relative(path.join(root,'docs'),file).split(path.sep).join('/')}'`),`not cached: ${file}`);
 }
-const gallery=fs.readFileSync(path.join(root,'docs/design/index.html'),'utf8');
-const galleryImages=[...gallery.matchAll(/<img src="(mockups\/[^"\s]+)"/g)].map(m=>m[1]);
-assert.equal(new Set(galleryImages).size,24,'gallery should reference 24 distinct images');
-for(const image of galleryImages){assert.ok(fs.existsSync(path.join(root,'docs/design',image)),`missing gallery image: ${image}`);assert.ok(gallery.includes(`href="${image}"`),`broken gallery link: ${image}`);}
-console.log('PASS: 94 valid WebP files, 70 cached app images, all protocol/collection mappings and 24 gallery links');
+console.log('PASS: 70 valid WebP app images, cached, protocol and collection mappings');

@@ -404,7 +404,7 @@ function openCategory(cid){
   const c = CATEGORIES.find(x=>x.id===cid); if(!c) return;
   $('#catTitle').textContent = c.name;
   $('#catHero').className = `cat-hero cat-grad-${cid}`;
-  $('#catHero').innerHTML = `<span class="ch-num">${c.num} — PROTOCOLS</span><h2>${esc(c.name)}</h2><span class="ch-icon">${icon(c.icon)}</span>`;
+  $('#catHero').innerHTML = `<span class="ch-num">PROTOCOLS</span><h2>${esc(c.name)}</h2><span class="ch-icon">${icon(c.icon)}</span>`;
   $('#catSubs').innerHTML = '';
   $('#catList').innerHTML = PROTOCOLS.filter(p=>p.cat===cid).map(protoRow).join('') || `<div class="empty-state">No protocols in this section yet.</div>`;
   const sc = $('#catStepsCard');
@@ -448,7 +448,7 @@ function openProtocol(pid){
   $('#pdContent').innerHTML = `
     <div class="pd-hero grad-${p.cat}${['sleep-1','light-1'].includes(p.id)?' art-morning':''}"${PROTOCOL_ART[p.id]?` style="background:linear-gradient(180deg,rgba(5,7,10,.04),rgba(5,7,10,.4)),url('${PROTOCOL_ART[p.id]}') center / cover no-repeat"`:""}>${PROTOCOL_ART[p.id]?'':`<span class="pdh-icon">${icon(['sleep-1','light-1'].includes(p.id)?'sun':c.icon)}</span>`}</div>
     <div class="pd-body">
-      <p class="pd-cat" style="color:${c.color}">${c.num} · ${esc(c.name.toUpperCase())} </p>
+      <p class="pd-cat" style="color:${c.color}">${esc(c.name.toUpperCase())}</p>
       <h2 class="pd-title">${esc(p.title)}</h2>
       <p class="pd-summary" style="margin-top:10px">${esc(p.summary)}</p>
       <div class="pd-meta">
@@ -1745,9 +1745,10 @@ function communityTab(tab){
   $('#ctab-share').style.display = tab==='share' ? '' : 'none';
   if(tab==='share') renderShareCard();
 }
+const COMMUNITY_FEED_ENABLED = false; // Community tab disabled for now; plan share/import stays.
 function openCommunity(){
   renderShareCard();
-  if(!communityLoaded && !communityLoading) loadCommunity();
+  if(COMMUNITY_FEED_ENABLED && !communityLoaded && !communityLoading) loadCommunity();
 }
 async function loadCommunity(){
   if(communityLoading) return;
