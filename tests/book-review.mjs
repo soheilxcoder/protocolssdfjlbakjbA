@@ -39,7 +39,7 @@ assert.match(items.find(x=>x.id==='ex-4').steps[3][1],/hamstrings/i);
 assert.match(items.find(x=>x.id==='stress-2').safety,/Never do cyclic hyperventilation/);
 assert.match(items.find(x=>x.id==='stress-5').safety,/Licorice root and grapefruit/);
 assert.match(items.find(x=>x.id==='stress-6').steps[0][1],/200 to 300 mg/);
-for(const [ms,label] of [[0,'INHALE'],[3000,'SMALL TOP-UP'],[4000,'EXHALE SLOWLY'],[10000,'INHALE'],[24000,'EXHALE SLOWLY'],[30000,'BREATHE NORMALLY']]) assert.equal(w.eval(`sighPhaseAt(${ms}).label`),label);
+for(const [ms,label] of [[0,'INHALE'],[3000,'SECOND SHARP INHALE'],[4000,'SLOW EXHALE'],[10000,'INHALE'],[24000,'SLOW EXHALE'],[30000,'DONE']]) assert.equal(w.eval(`sighPhaseAt(${ms}).label`),label);
 assert.equal(w.eval('sighPhaseAt(30000).done'),true);
 assert.match(items.find(x=>x.id==='nut-1').steps[0][1],/single-ingredient/);
 assert.match(items.find(x=>x.id==='nut-2').steps[2][1],/before bedtime/);

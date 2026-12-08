@@ -610,11 +610,11 @@ function renderSessionStep(){
 }
 // Three optional guided sighs: the visual pace is illustrative, never mandatory.
 function sighPhaseAt(ms){
-  if(ms >= 30000) return {label:'BREATHE NORMALLY', cls:'rest', done:true};
+  if(ms >= 30000) return {label:'DONE', cls:'rest', done:true};
   const phase = Math.max(0, ms)%10000;
   if(phase < 3000) return {label:'INHALE', cls:'in', done:false};
-  if(phase < 4000) return {label:'SMALL TOP-UP', cls:'sip', done:false};
-  return {label:'EXHALE SLOWLY', cls:'out', done:false};
+  if(phase < 4000) return {label:'SECOND SHARP INHALE', cls:'sip', done:false};
+  return {label:'SLOW EXHALE', cls:'out', done:false};
 }
 function startBreathing(){
   stopBreathing();
@@ -698,7 +698,7 @@ function completeProtocol(p){
   const streak = streakDays();
   $('#completeRing').textContent = '✓';
   $('#completeTitle').textContent = p.title;
-  $('#completeSub').textContent = `Today's Protocol completed. Small daily protocols, massive long-term changes.`;
+  $('#completeSub').textContent = `Logged for today.`;
   $('#completeStats').innerHTML = `
     <div class="cs"><b>${p.steps.length}</b><small>steps</small></div>
     <div class="cs"><b>${todayDone().length}</b><small>today</small></div>`;
@@ -1393,6 +1393,11 @@ $('#menuSafety')?.addEventListener('click', openSafetyProfile);
    exactly like reading the original. Dynamic counters/greetings are handled
    in their renderers. */
 const FA_DICT = {
+  "INHALE":"دم",
+  "SECOND SHARP INHALE":"دم دوم تند",
+  "SLOW EXHALE":"بازدم آرام",
+  "DONE":"تمام",
+  "Logged for today.":"برای امروز ثبت شد.",
   "Protocols planned for today that are not done yet.":"پروتکل‌های امروز که هنوز انجام نشده‌اند.",
   "Answers come only from the protocols in this app. Educational guidance only, never a diagnosis.":"پاسخ‌ها فقط از پروتکل‌های همین اپ‌اند. فقط راهنمای آموزشی است، هرگز تشخیص نیست.",
   "Seven thousand steps per day is a good goal, and ten thousand is even better.":"هفت هزار قدم در روز هدف خوبی است و ده هزار قدم حتی بهتر.",
