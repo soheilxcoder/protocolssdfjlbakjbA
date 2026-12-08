@@ -45,7 +45,7 @@
 | شناسه | عنوان | محل | صفحهٔ کتاب | وضعیت عنوان | تایمرها | متن (why/summary/steps) | آخرین کامیت |
 |---|---|---|---|---|---|---|---|
 | sleep-1 | View Sunlight as Soon as Possible After Waking | docs/data.js `sleep-1` | 31 | مطابق (عنوان) | 1 تایمر (۱۰ دقیقه، مرحلهٔ ۱ «Go outside in the morning») | مطابق: خط‌به‌خط با صفحات ۳۱–۴۴ بررسی شد (why، summary، steps، safety، sci، sciInfo) | بدون تغییر (بررسی) |
-| sleep-2 | View Sunlight in the Late Afternoon | docs/data.js `sleep-2` | 49 | مطابق (عنوان) | 1 تایمر (بررسی‌شده در 82e1dbd) | نیاز به بررسی خط‌به‌خط | a683cde / 5c1d8e0 |
+| sleep-2 | View Sunlight in the Late Afternoon | docs/data.js `sleep-2` | 49 | مطابق (عنوان) | ۱ تایمر (مرحلهٔ ۰: ۱۰ دقیقه؛ کتاب ۱۰ تا ۱۵ دقیقه) | مطابق: why، summary، steps، sci و sciInfo با صفحات ۴۹–۵۳ بررسی شد؛ safety خالی است (کتاب هشدار جداگانه‌ای برای این پروتکل ندارد) | بدون تغییر (بررسی) |
 | sleep-3 | Avoid Viewing Bright Lights in the Final Hour Before Bedtime | docs/data.js `sleep-3` | 53 | مطابق (عنوان) | بدون تایمر | نیاز به بررسی خط‌به‌خط | a683cde / 5c1d8e0 |
 | sleep-4 | Find Your Ideal To-Sleep and Wake-Up Times and Strive to Adhere to Them | docs/data.js `sleep-4` | 60 | مطابق (عنوان) | بدون تایمر | نیاز به بررسی خط‌به‌خط | a683cde / 5c1d8e0 |
 | sleep-5 | Lower Your Core Body Temperature at Night | docs/data.js `sleep-5` | 76 | مطابق (عنوان) | بدون تایمر | نیاز به بررسی خط‌به‌خط | a683cde / 5c1d8e0 |
