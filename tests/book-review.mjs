@@ -61,7 +61,7 @@ assert.match(items.find(x=>x.id==='sleep-1').steps[0][1],/Get morning sunlight/)
 const lightPlan=w.eval("buildPlanIds('light', 60, {}, 'Beginner').picked");
 assert.ok(lightPlan.includes('light-1'));assert.ok(!lightPlan.includes('sleep-1'));assert.ok(!lightPlan.includes('sleep-3'));
 assert.ok(!w.eval("COLLECTIONS.find(x=>x.id==='morning-routine').ids.includes('light-1')"));
-assert.ok(w.eval("COLLECTIONS.find(x=>x.id==='foundation').ids.includes('light-3')"));
+assert.ok(w.eval("!COLLECTIONS.some(x=>x.id==='foundation')"));
 d.querySelector('[data-tab=library]').click();filter.value='Not reviewed';filter.dispatchEvent(new w.Event('change'));
 d.querySelector('#libList [data-open="light-5"]').click();
 assert.match(d.querySelector('#pdSafety').textContent,/Do not stare at the sun/);

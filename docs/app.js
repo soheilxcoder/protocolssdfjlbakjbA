@@ -135,7 +135,7 @@ const catColor = id => CATEGORIES.find(c=>c.id===id)?.color || '#168BFF';
 const CAT_ART = {sleep:'a07-sleep.webp', exercise:'a08-exercise.webp', stress:'a09-stress.webp', nutrition:'a10-nutrition.webp', light:'a11-light.webp', focus:'a12-focus.webp', growth:'a13-growth.webp'};
 // Dedicated artwork is added incrementally; a category thumbnail remains the fallback.
 const PROTOCOL_ART = Object.fromEntries(['sleep-1','sleep-2','sleep-3','sleep-4','sleep-5','sleep-6','sleep-7','sleep-8','sleep-9','sleep-10','sleep-11','sleep-12','sleep-13','sleep-14','sleep-15','ex-1','ex-2','ex-3','ex-4','stress-1','stress-2','stress-3','stress-4','stress-5','stress-6','nut-1','nut-2','nut-3','nut-4','nut-5','nut-6','nut-7','light-1','light-2','light-3','light-4','light-5','focus-1','focus-2','focus-3','focus-4','focus-5','focus-6','growth-1','growth-2','growth-3','growth-4'].map(id=>[id,`assets/art/protocols/${id}.webp`]));
-const COLLECTION_ART = Object.fromEntries(['better-sleep','morning-routine','deep-focus','stress-reset','travel','foundation'].map(id=>[id,`assets/art/collections/${id}.webp`]));
+const COLLECTION_ART = Object.fromEntries(['better-sleep','morning-routine','deep-focus','stress-reset','travel'].map(id=>[id,`assets/art/collections/${id}.webp`]));
 const thumbStyle = p => PROTOCOL_ART[p.id]
   ? `background:url('${PROTOCOL_ART[p.id]}') center / cover no-repeat,${catColor(p.cat)}`
   : CAT_ART[p.cat]
@@ -416,7 +416,7 @@ function openCategory(cid){
   catFilterSub = '';
   $('#catTitle').textContent = c.name;
   $('#catHero').className = `cat-hero cat-grad-${cid}`;
-  $('#catHero').innerHTML = `<span class="ch-num">${c.num} — PROTOCOLS</span><h2>${esc(c.name)}</h2><p>${esc(c.tagline)}</p><span class="ch-icon">${icon(c.icon)}</span>`;
+  $('#catHero').innerHTML = `<span class="ch-num">${c.num} — PROTOCOLS</span><h2>${esc(c.name)}</h2><span class="ch-icon">${icon(c.icon)}</span>`;
   const renderSubs = ()=>{
     $('#catSubs').innerHTML = `<button class="chip ${!catFilterSub?'sel':''}" data-sub="" style="${!catFilterSub?'background:#168BFF':''}">All</button>` +
       c.subs.map(s=>`<button class="chip ${catFilterSub===s?'sel':''}" data-sub="${esc(s)}" style="${catFilterSub===s?`background:linear-gradient(135deg,${c.color},${c.color2})`:''}">${esc(s)}</button>`).join('');

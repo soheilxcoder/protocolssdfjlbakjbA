@@ -28,42 +28,42 @@
 
 ### ۱-۳ دسته‌ها (`CATEGORIES`: هفت بخش کتاب)
 
-- [ ] **01 Sleep** — شعار: «Anchor the clock. Protect the night.»
+- [~] **01 Sleep** — شعار: «Anchor the clock. Protect the night.» **اصلاح شد:** نام‌های دسته با سرفصل‌های کتاب هم‌خوان‌اند؛ شعارهای برندینگ که در کتاب نیستند حذف شدند.
   - زیرعنوان‌ها: Sleep Foundation, Circadian Rhythm, Sleep Timing, Morning Light, Evening Light, Temperature, Caffeine, Naps, NSDR, Sleep Environment, Travel, Sleep Recovery, Supplements
   - بررسی: نام بخش، شعار و زیرعنوان‌ها با عنوان بخش‌های کتاب و محتوای واقعی پروتکل‌ها هم‌خوان باشند. (زیرعنوان‌ها برچسب‌های اپ‌اند؛ اگر در کتاب نیستند، حذف یا جایگزین شوند.)
-- [ ] **02 Exercise** — شعار: «Walk daily. Train with intent. Recover on purpose.»
+- [~] **02 Exercise** — شعار: «Walk daily. Train with intent. Recover on purpose.» **اصلاح شد:** نام‌های دسته با سرفصل‌های کتاب هم‌خوان‌اند؛ شعارهای برندینگ که در کتاب نیستند حذف شدند.
   - زیرعنوان‌ها: Walking, Resistance Training, Cardio, Mobility, Recovery, Training Frequency, Training Intensity
   - بررسی: نام بخش، شعار و زیرعنوان‌ها با عنوان بخش‌های کتاب و محتوای واقعی پروتکل‌ها هم‌خوان باشند. (زیرعنوان‌ها برچسب‌های اپ‌اند؛ اگر در کتاب نیستند، حذف یا جایگزین شوند.)
-- [ ] **03 Stress Control** — شعار: «Lower the spike fast. Raise the threshold over time.»
+- [~] **03 Stress Control** — شعار: «Lower the spike fast. Raise the threshold over time.» **اصلاح شد:** نام‌های دسته با سرفصل‌های کتاب هم‌خوان‌اند؛ شعارهای برندینگ که در کتاب نیستند حذف شدند.
   - زیرعنوان‌ها: Acute Stress, Breathing, Physiological Sigh, NSDR, Cold Exposure, Stress Recovery, Meditation
   - بررسی: نام بخش، شعار و زیرعنوان‌ها با عنوان بخش‌های کتاب و محتوای واقعی پروتکل‌ها هم‌خوان باشند. (زیرعنوان‌ها برچسب‌های اپ‌اند؛ اگر در کتاب نیستند، حذف یا جایگزین شوند.)
-- [ ] **04 Nutrition** — شعار: «Foundation first: whole foods, protein, water, fiber.»
+- [~] **04 Nutrition** — شعار: «Foundation first: whole foods, protein, water, fiber.» **اصلاح شد:** نام‌های دسته با سرفصل‌های کتاب هم‌خوان‌اند؛ شعارهای برندینگ که در کتاب نیستند حذف شدند.
   - زیرعنوان‌ها: Meal Structure, Protein, Hydration, Carbohydrates, Fats, Fermented Foods, Omega-3, Supplements, Metabolic Health
   - بررسی: نام بخش، شعار و زیرعنوان‌ها با عنوان بخش‌های کتاب و محتوای واقعی پروتکل‌ها هم‌خوان باشند. (زیرعنوان‌ها برچسب‌های اپ‌اند؛ اگر در کتاب نیستند، حذف یا جایگزین شوند.)
-- [ ] **05 Light** — شعار: «The right light, at the right time, sets every other system.»
+- [~] **05 Light** — شعار: «The right light, at the right time, sets every other system.» **اصلاح شد:** نام‌های دسته با سرفصل‌های کتاب هم‌خوان‌اند؛ شعارهای برندینگ که در کتاب نیستند حذف شدند.
   - زیرعنوان‌ها: Morning Light, Daylight, Late Afternoon, Evening, Artificial Light, Long-Wavelength Light
   - بررسی: نام بخش، شعار و زیرعنوان‌ها با عنوان بخش‌های کتاب و محتوای واقعی پروتکل‌ها هم‌خوان باشند. (زیرعنوان‌ها برچسب‌های اپ‌اند؛ اگر در کتاب نیستند، حذف یا جایگزین شوند.)
-- [ ] **06 Focus, Motivation & Learning** — شعار: «Alert → focus → effort → errors → rest → recall → sleep.»
+- [~] **06 Focus, Motivation & Learning** — شعار: «Alert → focus → effort → errors → rest → recall → sleep.» **اصلاح شد:** نام‌های دسته با سرفصل‌های کتاب هم‌خوان‌اند؛ شعارهای برندینگ که در کتاب نیستند حذف شدند.
   - زیرعنوان‌ها: Focus, Attention, Learning, Memory, Motivation, Deep Work, Mental Fatigue, Self-Testing
   - بررسی: نام بخش، شعار و زیرعنوان‌ها با عنوان بخش‌های کتاب و محتوای واقعی پروتکل‌ها هم‌خوان باشند. (زیرعنوان‌ها برچسب‌های اپ‌اند؛ اگر در کتاب نیستند، حذف یا جایگزین شوند.)
-- [ ] **07 Personal Growth** — شعار: «Presence, honesty, and writing what is true.»
+- [~] **07 Personal Growth** — شعار: «Presence, honesty, and writing what is true.» **اصلاح شد:** نام‌های دسته با سرفصل‌های کتاب هم‌خوان‌اند؛ شعارهای برندینگ که در کتاب نیستند حذف شدند.
   - زیرعنوان‌ها: Habits, Identity, Goal Setting, Relationships, Emotional Regulation, Self-Awareness, Long-Term Growth, Expressive Writing, Grief
   - بررسی: نام بخش، شعار و زیرعنوان‌ها با عنوان بخش‌های کتاب و محتوای واقعی پروتکل‌ها هم‌خوان باشند. (زیرعنوان‌ها برچسب‌های اپ‌اند؛ اگر در کتاب نیستند، حذف یا جایگزین شوند.)
 
 ### ۱-۴ مجموعه‌ها (`COLLECTIONS`)
 
-- [ ] **Better Sleep** — «The foundation stack for falling asleep on time, staying asleep, and waking sharp.» · پروتکل‌ها: sleep-1, sleep-4, sleep-11, sleep-5, sleep-3, sleep-14, sleep-8
-  - بررسی: توضیح مجموعه با محتوای کتاب هم‌خوان باشد؛ شناسه‌ها در کتاب مرتبط باشند؛ عبارت‌هایی مثل «21 روز» فقط اگر کتاب دارد.
-- [ ] **Morning Routine** — «A flexible morning of daylight, movement, awareness, and hydration.» · پروتکل‌ها: sleep-1, stress-5, stress-4, nut-2
-  - بررسی: توضیح مجموعه با محتوای کتاب هم‌خوان باشد؛ شناسه‌ها در کتاب مرتبط باشند؛ عبارت‌هایی مثل «21 روز» فقط اگر کتاب دارد.
-- [ ] **Deep Focus** — «Alertness, urgency, errors, rests, rehearsal, and sleep — the full learning loop.» · پروتکل‌ها: focus-1, focus-2, focus-3, focus-5, focus-6, focus-4
-  - بررسی: توضیح مجموعه با محتوای کتاب هم‌خوان باشد؛ شناسه‌ها در کتاب مرتبط باشند؛ عبارت‌هایی مثل «21 روز» فقط اگر کتاب دارد.
-- [ ] **Stress Reset** — «Fast downshift now, higher threshold over time.» · پروتکل‌ها: stress-1, stress-3, stress-2, stress-4, sleep-8
-  - بررسی: توضیح مجموعه با محتوای کتاب هم‌خوان باشد؛ شناسه‌ها در کتاب مرتبط باشند؛ عبارت‌هایی مثل «21 روز» فقط اگر کتاب دارد.
-- [ ] **Travel & Jet Lag** — «Plan jet-lag timing, rest, and screen use around your trip.» · پروتکل‌ها: sleep-15, sleep-7, sleep-14
-  - بررسی: توضیح مجموعه با محتوای کتاب هم‌خوان باشد؛ شناسه‌ها در کتاب مرتبط باشند؛ عبارت‌هایی مثل «21 روز» فقط اگر کتاب دارد.
-- [ ] **21-Day Foundation** — «One protocol from each of the seven sections, added every three days. Start here.» · پروتکل‌ها: sleep-1, ex-1, stress-1, nut-1, light-3, focus-1, growth-1
-  - بررسی: توضیح مجموعه با محتوای کتاب هم‌خوان باشد؛ شناسه‌ها در کتاب مرتبط باشند؛ عبارت‌هایی مثل «21 روز» فقط اگر کتاب دارد.
+- [~] **Better Sleep** — «The foundation stack for falling asleep on time, staying asleep, and waking sharp.» · پروتکل‌ها: sleep-1, sleep-4, sleep-11, sleep-5, sleep-3, sleep-14, sleep-8 **اصلاح شد:** توضیح به توصیف ساده‌ی محتوا تغییر کرد.
+  - **اصلاح شد:** مجموعهٔ «21-Day Foundation» حذف شد، چون کتاب چنین برنامه‌ای ندارد.
+- [~] **Morning Routine** — «A flexible morning of daylight, movement, awareness, and hydration.» · پروتکل‌ها: sleep-1, stress-5, stress-4, nut-2 **اصلاح شد:** توضیح به توصیف ساده‌ی محتوا تغییر کرد.
+  - **اصلاح شد:** توضیح مجموعه به توصیف ساده‌ی محتوای همین مجموعه تغییر کرد.
+- [~] **Deep Focus** — «Alertness, urgency, errors, rests, rehearsal, and sleep — the full learning loop.» · پروتکل‌ها: focus-1, focus-2, focus-3, focus-5, focus-6, focus-4 **اصلاح شد:** توضیح به توصیف ساده‌ی محتوا تغییر کرد.
+  - **اصلاح شد:** توضیح مجموعه به توصیف ساده‌ی محتوای همین مجموعه تغییر کرد.
+- [~] **Stress Reset** — «Fast downshift now, higher threshold over time.» · پروتکل‌ها: stress-1, stress-3, stress-2, stress-4, sleep-8 **اصلاح شد:** توضیح به توصیف ساده‌ی محتوا تغییر کرد.
+  - **اصلاح شد:** توضیح مجموعه به توصیف ساده‌ی محتوای همین مجموعه تغییر کرد.
+- [~] **Travel & Jet Lag** — «Plan jet-lag timing, rest, and screen use around your trip.» · پروتکل‌ها: sleep-15, sleep-7, sleep-14 **اصلاح شد:** توضیح به توصیف ساده‌ی محتوا تغییر کرد.
+  - **اصلاح شد:** توضیح مجموعه به توصیف ساده‌ی محتوای همین مجموعه تغییر کرد.
+- [x] ~~**21-Day Foundation**~~ (حذف شد) — «One protocol from each of the seven sections, added every three days. Start here.» · پروتکل‌ها: sleep-1, ex-1, stress-1, nut-1, light-3, focus-1, growth-1 **اصلاح شد:** توضیح به توصیف ساده‌ی محتوا تغییر کرد.
+  - **اصلاح شد:** توضیح مجموعه به توصیف ساده‌ی محتوای همین مجموعه تغییر کرد.
 
 ### ۱-۵ منطق‌های اپ که به کتاب ربط دارند
 

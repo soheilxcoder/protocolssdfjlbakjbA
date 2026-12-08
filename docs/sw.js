@@ -12,7 +12,7 @@ const ASSETS = ['./', './index.html', './styles.css', './data.js', './app.js', '
   './assets/art/protocols/stress-2.webp', './assets/art/protocols/stress-3.webp', './assets/art/protocols/stress-4.webp', './assets/art/protocols/stress-5.webp', './assets/art/protocols/stress-6.webp', './assets/art/protocols/nut-1.webp', './assets/art/protocols/nut-2.webp', './assets/art/protocols/nut-3.webp', './assets/art/protocols/nut-4.webp', './assets/art/protocols/nut-5.webp',
   './assets/art/protocols/nut-6.webp', './assets/art/protocols/nut-7.webp', './assets/art/protocols/light-1.webp', './assets/art/protocols/light-2.webp', './assets/art/protocols/light-3.webp', './assets/art/protocols/light-4.webp', './assets/art/protocols/light-5.webp', './assets/art/protocols/focus-1.webp', './assets/art/protocols/focus-2.webp', './assets/art/protocols/focus-3.webp',
   './assets/art/protocols/focus-4.webp', './assets/art/protocols/focus-5.webp', './assets/art/protocols/focus-6.webp', './assets/art/protocols/growth-1.webp', './assets/art/protocols/growth-2.webp', './assets/art/protocols/growth-3.webp', './assets/art/protocols/growth-4.webp',
-  './assets/art/collections/better-sleep.webp', './assets/art/collections/morning-routine.webp', './assets/art/collections/deep-focus.webp', './assets/art/collections/stress-reset.webp', './assets/art/collections/travel.webp', './assets/art/collections/foundation.webp'];
+  './assets/art/collections/better-sleep.webp', './assets/art/collections/morning-routine.webp', './assets/art/collections/deep-focus.webp', './assets/art/collections/stress-reset.webp', './assets/art/collections/travel.webp'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

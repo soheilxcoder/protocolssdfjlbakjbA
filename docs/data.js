@@ -8,25 +8,18 @@
 
 const CATEGORIES = [
   { id:"sleep", num:"01", name:"Sleep", icon:"moon", color:"#5B8CFF", color2:"#24407A",
-    tagline:"Anchor the clock. Protect the night.",
     subs:["Sleep Foundation","Circadian Rhythm","Sleep Timing","Morning Light","Evening Light","Temperature","Caffeine","Naps","NSDR","Sleep Environment","Travel","Sleep Recovery","Supplements"] },
   { id:"exercise", num:"02", name:"Exercise", icon:"activity", color:"#FF8A3D", color2:"#7A3B12",
-    tagline:"Walk daily. Train with intent. Recover on purpose.",
     subs:["Walking","Resistance Training","Cardio","Mobility","Recovery","Training Frequency","Training Intensity"] },
   { id:"stress", num:"03", name:"Stress Control", icon:"wind", color:"#A78BFA", color2:"#3D2A6B",
-    tagline:"Lower the spike fast. Raise the threshold over time.",
     subs:["Acute Stress","Breathing","Physiological Sigh","NSDR","Cold Exposure","Stress Recovery","Meditation"] },
   { id:"nutrition", num:"04", name:"Nutrition", icon:"apple", color:"#3ECF8E", color2:"#14532D",
-    tagline:"Foundation first: whole foods, protein, water, fiber.",
     subs:["Meal Structure","Protein","Hydration","Carbohydrates","Fats","Fermented Foods","Omega-3","Supplements","Metabolic Health"] },
   { id:"light", num:"05", name:"Light", icon:"sun", color:"#FFC24B", color2:"#7A5510",
-    tagline:"The right light, at the right time, sets every other system.",
     subs:["Morning Light","Daylight","Late Afternoon","Evening","Artificial Light","Long-Wavelength Light"] },
   { id:"focus", num:"06", name:"Focus, Motivation & Learning", icon:"target", color:"#22D3EE", color2:"#0E5566",
-    tagline:"Alert → focus → effort → errors → rest → recall → sleep.",
     subs:["Focus","Attention","Learning","Memory","Motivation","Deep Work","Mental Fatigue","Self-Testing"] },
   { id:"growth", num:"07", name:"Personal Growth", icon:"trend", color:"#F472B6", color2:"#6B1740",
-    tagline:"Presence, honesty, and writing what is true.",
     subs:["Habits","Identity","Goal Setting","Relationships","Emotional Regulation","Self-Awareness","Long-Term Growth","Expressive Writing","Grief"] },
 ];
 
@@ -610,12 +603,11 @@ const PROTOCOLS = [
 ];
 
 const COLLECTIONS = [
-  { id:"better-sleep", title:"Better Sleep", icon:"moon", color:"#5B8CFF", desc:"The foundation stack for falling asleep on time, staying asleep, and waking sharp.", ids:["sleep-1","sleep-4","sleep-11","sleep-5","sleep-3","sleep-14","sleep-8"] },
-  { id:"morning-routine", title:"Morning Routine", icon:"sun", color:"#FFC24B", desc:"A flexible morning of daylight, movement, awareness, and hydration.", ids:["sleep-1","stress-5","stress-4","nut-2"] },
-  { id:"deep-focus", title:"Deep Focus", icon:"target", color:"#22D3EE", desc:"Alertness, urgency, errors, rests, rehearsal, and sleep — the full learning loop.", ids:["focus-1","focus-2","focus-3","focus-5","focus-6","focus-4"] },
-  { id:"stress-reset", title:"Stress Reset", icon:"wind", color:"#A78BFA", desc:"Fast downshift now, higher threshold over time.", ids:["stress-1","stress-3","stress-2","stress-4","sleep-8"] },
-  { id:"travel", title:"Travel & Jet Lag", icon:"trend", color:"#F472B6", desc:"Plan jet-lag timing, rest, and screen use around your trip.", ids:["sleep-15","sleep-7","sleep-14"] },
-  { id:"foundation", title:"21-Day Foundation", icon:"brain", color:"#168BFF", desc:"One protocol from each of the seven sections, added every three days. Start here.", ids:["sleep-1","ex-1","stress-1","nut-1","light-3","focus-1","growth-1"] },
+  { id:"better-sleep", title:"Better Sleep", icon:"moon", color:"#5B8CFF", desc:"Sleep protocols on morning sunlight, sleep and wake times, caffeine timing, body temperature, light and screens before bed, and non-sleep deep rest.", ids:["sleep-1","sleep-4","sleep-11","sleep-5","sleep-3","sleep-14","sleep-8"] },
+  { id:"morning-routine", title:"Morning Routine", icon:"sun", color:"#FFC24B", desc:"Protocols for morning sunlight, the morning cortisol and catecholamine peak, a micro meditation after waking, and hydration.", ids:["sleep-1","stress-5","stress-4","nut-2"] },
+  { id:"deep-focus", title:"Deep Focus", icon:"target", color:"#22D3EE", desc:"Focus protocols on alertness, mental contrasting, errors, micro rests, mental rehearsal, and sleep after learning.", ids:["focus-1","focus-2","focus-3","focus-5","focus-6","focus-4"] },
+  { id:"stress-reset", title:"Stress Reset", icon:"wind", color:"#A78BFA", desc:"Protocols for quick stress relief (physiological sighs, non-sleep deep rest, micro meditation) and deliberate cold exposure.", ids:["stress-1","stress-3","stress-2","stress-4","sleep-8"] },
+  { id:"travel", title:"Travel & Jet Lag", icon:"trend", color:"#F472B6", desc:"Protocols for jet lag, naps, and screen use while traveling.", ids:["sleep-15","sleep-7","sleep-14"] },
 ];
 
 const GOAL_MAP = {
