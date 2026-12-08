@@ -49,6 +49,17 @@
     </div>
 
     <div class="ob-step" data-step="1">
+      <p class="eyebrow">YOUR NAME</p>
+      <h2 class="ob-h small">What should we call you?</h2>
+      <p class="ob-p">Your name is used only on this device to greet you.</p>
+      <div class="field-card">
+        <label class="field-label" for="obName">Your name</label>
+        <input type="text" id="obName" maxlength="40" autocomplete="given-name" placeholder="Enter your name">
+      </div>
+      <button class="btn-primary ob-next">Continue</button>
+    </div>
+
+    <div class="ob-step" data-step="2">
       <div class="quote-scene">
         <div class="quote-marks">“</div>
         <p class="quote-text">Small, consistent daily steps add up over time.</p>
@@ -57,7 +68,7 @@
       <button class="btn-primary ob-next">Continue →</button>
     </div>
 
-    <div class="ob-step" data-step="2">
+    <div class="ob-step" data-step="3">
       <p class="eyebrow">STEP 1 · YOUR GOAL</p>
       <h2 class="ob-h small">What would you like<br>to improve?</h2>
       <p class="ob-p">Choose up to three. Your plan builds around them.</p>
@@ -65,7 +76,7 @@
       <button class="btn-primary ob-next">Continue</button>
     </div>
 
-    <div class="ob-step" data-step="3">
+    <div class="ob-step" data-step="4">
       <p class="eyebrow">STEP 2 · BASELINE</p>
       <h2 class="ob-h small">Let's build your baseline</h2>
       <p class="ob-p">Honest answers now make the plan yours.</p>
@@ -73,7 +84,7 @@
       <button class="btn-primary ob-next">Continue</button>
     </div>
 
-    <div class="ob-step" data-step="4">
+    <div class="ob-step" data-step="5">
       <p class="eyebrow">STEP 3 · YOUR SCHEDULE</p>
       <h2 class="ob-h small">When does your day<br>actually happen?</h2>
       <div class="field-card">
@@ -95,7 +106,7 @@
       <button class="btn-primary ob-next">Build My Plan</button>
     </div>
 
-    <div class="ob-step" data-step="5">
+    <div class="ob-step" data-step="6">
       <p class="eyebrow">YOUR PROTOCOL SYSTEM IS READY</p>
       <h2 class="ob-h small">Your plan is ready.</h2>
       <div class="plan-summary" id="planSummary"></div>
@@ -111,7 +122,7 @@
       <div class="view active" id="view-home">
         <header class="appbar">
           <div class="appbar-user">
-            <div class="avatar" id="homeAvatar">S</div>
+            <div class="avatar" id="homeAvatar">•</div>
             <div><h1 class="appbar-title" id="homeGreeting">Welcome back!</h1><p class="appbar-sub" id="homeSub">Optimize your potential.</p></div>
           </div>
           <div class="appbar-actions">
@@ -358,9 +369,9 @@
       <div class="view" id="view-me">
         <header class="appbar simple"><h1>Me</h1><span class="appbar-spacer"></span></header>
         <div class="card profile-card">
-          <div class="avatar big" id="meAvatar">S</div>
+          <div class="avatar big" id="meAvatar">•</div>
           <div class="profile-info">
-            <input id="meName" class="name-input" value="Soheil" aria-label="Your name">
+            <input id="meName" class="name-input" value="" placeholder="Your name" aria-label="Your name">
             <p class="muted" id="meMeta">Goals: Sleep · Focus<br>Wake 06:45 · 15 min/day</p>
           </div>
           <button class="btn-ghost small-btn" id="meEditGoals">Goals</button>
@@ -409,7 +420,7 @@
           <button class="menu-row danger" id="menuResetDemo"><span data-icon="refresh"></span>Clear Progress Data<i>›</i></button>
           <button class="menu-row danger" id="menuResetAll"><span data-icon="trash"></span>Delete All My Data<i>›</i></button>
         </div>
-        <p class="foot-note">PROTOCOLS OS · v1.0<br>Educational guidance only — not medical advice.<br><span lang="fa">نسخه فارسی رابط کاربری در حال تکمیل است؛ محتوای پروتکل‌ها فعلاً انگلیسی است.</span></p>
+        <p class="foot-note">PROTOCOLS OS<br>Educational guidance only — not medical advice.<br><span lang="fa">نسخه فارسی رابط کاربری در حال تکمیل است؛ محتوای پروتکل‌ها فعلاً انگلیسی است.</span></p>
         <div class="view-spacer"></div>
       </div>
 
