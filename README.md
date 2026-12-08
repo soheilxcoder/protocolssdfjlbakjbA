@@ -76,7 +76,7 @@ cd docs && python3 -m http.server 8000
 
 ## گالری طراحی
 
-[گالری ۲۴ موکاپ روی GitHub Pages](https://soheilxcoder.github.io/protocolssdfjlbakjbA/design/) · [گزارش پیشرفت و محدودیت‌های تطبیق](design/ASSET_PROGRESS_FA.md). موکاپ‌ها تصویر تولیدی و فقط مرجع طراحی هستند، نه داده واقعی یا توصیه پزشکی.
+[گزارش پیشرفت و محدودیت‌های تطبیق](design/ASSET_PROGRESS_FA.md). موکاپ‌ها تصویر تولیدی و فقط مرجع طراحی هستند، نه داده واقعی یا توصیه پزشکی.
 
 ## تست رابط و مرورگر
 
