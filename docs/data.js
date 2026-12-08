@@ -43,8 +43,8 @@ const PROTOCOLS = [
   sciInfo:{
     "Retina": "The neural retina at the back of each eye detects sunlight and communicates its presence to the circadian clock.",
     "Suprachiasmatic nucleus": "The suprachiasmatic nucleus (SCN), a small cluster of neurons, is the master circadian clock that coordinates the body into a twenty-four-hour rhythm.",
-    "Cortisol": "Cortisol is essential to health and energy; the aim is for it to be high in the morning, not elevated at the wrong times.",
-    "Melatonin": "Morning light helps set the timing of melatonin release, which rises about fifteen to sixteen hours later."
+    "Cortisol": "Cortisol is essential to health and energy; it becomes a problem only when it is elevated at the wrong time of day.",
+    "Melatonin": "Morning light shuts off melatonin production, the hormone that promotes sleepiness."
   } },
 { id:"sleep-2", n:2, cat:"sleep", title:"View Sunlight in the Late Afternoon",
   goal:"Buffer evening artificial light", summary:"Get sunlight in your eyes in the late afternoon or early evening: ideally ten to fifteen minutes outdoors before sunset, facing west, without sunglasses, a brimmed hat or a window.",
@@ -55,7 +55,7 @@ const PROTOCOLS = [
   sci:["Afternoon sunlight", "Melatonin", "Retina", "Artificial light at night"],
   sciInfo:{
     "Afternoon sunlight": "Afternoon sunlight uses the same cells and circuits as morning light, with added benefits.",
-    "Melatonin": "Melatonin begins to rise in the late afternoon and rises sharply in the hour before your natural bedtime.",
+    "Melatonin": "After sundown, extremely little bright light is enough to suppress melatonin and shift your circadian clock.",
     "Retina": "The same light-sensitive retinal cells carry afternoon light signals to the clock.",
     "Artificial light at night": "Late-day sunlight partly protects against some negative effects of artificial light at night."
   } },
@@ -370,11 +370,10 @@ const PROTOCOLS = [
   steps:[["Eat single-ingredient foods","Eat and cook with single-ingredient, non-processed foods such as meat, fish, eggs, poultry, fruit, vegetables, rice, lentils, beans, oatmeal, pasta, olive oil, avocado oil and, in small portions, butter. Spices, seasonings and salt are fine.",""],["Avoid packaged foods","Avoid ready-to-eat packaged foods and most pre-packaged sauces and condiments, which typically contain a fair amount of added sugar. Read nutrition labels.",""],["Keep nut butters moderate","Consume nut butters in moderation. Some contain processed oils and added sugar. If you are trying to lose body fat, abstain from nut butters entirely.",""],["Choose plain dairy","Eat full-fat yogurt, cottage cheese and other dairy in plain flavors. For taste, add fruit, a drizzle of honey, or a pinch of cinnamon rather than added sugar.",""]],
   dur:"Per meal", mins:5, freq:"Daily", timing:"Meals", diff:"Beginner", ev:0, evl:"Not reviewed",
   safety:"",
-  sci:["Ultra-processed foods", "Processed foods and health", "Trans fat", "Gut health"],
+  sci:["Ultra-processed foods", "Processed foods and health", "Gut health"],
   sciInfo:{
     "Ultra-processed foods": "There is plenty of evidence linking ultra-processed foods with heart disease, type 2 diabetes, obesity, depression and impaired sleep.",
     "Processed foods and health": "Processed foods are linked to obesity, high blood pressure, heart disease, gastrointestinal disorders and cancer.",
-    "Trans fat": "Trans fat, which can be found in many packaged foods, has been linked to heart disease.",
     "Gut health": "Whole foods support a healthy gut, and the gut microbiome is a focal point of current health research."
   } },
 { id:"nut-2", n:2, cat:"nutrition", title:"Stay Hydrated",
@@ -396,11 +395,11 @@ const PROTOCOLS = [
   steps:[["30 to 50 grams per eating occasion","Include 30 to 50 grams of high complete-protein-to-calorie-ratio foods at each meal or snack.",""],["Daily goal","Aim for a daily total of about 1 gram of protein per pound of body weight. This is the cornerstone of your diet.",""],["Choose high CP:C sources","Poultry, lean red meat, fish and shellfish are the best sources for animal-based diets. Eggs, whey protein, plain full-fat Greek yogurt and cottage cheese also work. Plant options include beans with rice, lentils, soy, seitan and quinoa, which have a less favorable ratio.",""],["Limit nut butters","Nuts, nut butters and most cheeses are calorie dense and are not high-quality protein sources. If you eat nut butter, limit it to a few tablespoons per week, with only nuts and salt as ingredients.",""]],
   dur:"Per meal", mins:4, freq:"Daily", timing:"Meals", diff:"Beginner", ev:0, evl:"Not reviewed",
   safety:"",
-  sci:["Amino acids", "Complete proteins", "Muscle and metabolism", "Immune system"],
+  sci:["Amino acids", "Complete proteins", "Muscle", "Immune system"],
   sciInfo:{
     "Amino acids": "The human body needs twenty amino acids, and nine of them cannot be made by the body.",
     "Complete proteins": "Foods that contain all nine essential amino acids are called complete proteins.",
-    "Muscle and metabolism": "If weight lost is largely muscle, metabolism drops and weight is easy to regain.",
+    "Muscle": "These proteins help the body maintain and increase muscle mass.",
     "Immune system": "Complete proteins help maintain a healthy immune system, produce certain hormones, and maintain muscle mass."
   } },
 { id:"nut-4", n:4, cat:"nutrition", title:"Choose Fibrous Vegetables and (Some) Fruit as Your Major Sources of Carbohydrates",
@@ -413,7 +412,7 @@ const PROTOCOLS = [
   sciInfo:{
     "Fiber types": "Fiber comes in insoluble, soluble and prebiotic forms, and we need all three.",
     "Soluble fiber": "Soluble fiber dissolves in water.",
-    "Insoluble fiber": "Insoluble fiber does not dissolve in water and is present in root vegetables and fruits with edible skin.",
+    "Insoluble fiber": "Insoluble fiber does not dissolve in water and is present in root vegetables and fruits with edible seeds; it helps with stool formation.",
     "Prebiotic fiber": "Prebiotic fiber feeds the bacteria in the gut."
   } },
 { id:"nut-5", n:5, cat:"nutrition", title:"Consume Healthy Fats as Part of Most Meals and Snacks",
@@ -478,10 +477,10 @@ const PROTOCOLS = [
   safety:"",
   sci:["Vitamin D", "Afternoon sunlight", "Melatonin", "Full-spectrum sunlight"],
   sciInfo:{
-    "Vitamin D": "Sunlight on the skin triggers vitamin D production, which supports calcium absorption, bone and immune health.",
+    "Vitamin D": "Sunlight on the skin triggers vitamin D production.",
     "Afternoon sunlight": "Late-day sunlight is not replaced by artificial light, which is too bright and can disrupt the sleep-wake cycle.",
     "Melatonin": "Melatonin begins to rise in the late afternoon and early evening, and bright light suppresses it.",
-    "Full-spectrum sunlight": "The lack of full-spectrum sunlight, combined with LED light, has damaged health and is not replaced by indoor lighting."
+    "Full-spectrum sunlight": "Indoor lighting, even full-spectrum bulbs, does not replace sunlight."
   } },
 { id:"light-3", n:3, cat:"light", title:"Avoid Viewing Bright Light One Hour Before Your Bedtime",
   goal:"Keep evenings comfortably dim", summary:"In the hour before bedtime, use only as much artificial light as you need, and avoid bright short-wavelength light from screens, white LEDs and fluorescent lights.",
@@ -491,7 +490,7 @@ const PROTOCOLS = [
   safety:"",
   sci:["Short-wavelength light", "Evening wakefulness", "Lenses", "Cortisol and melatonin"],
   sciInfo:{
-    "Short-wavelength light": "It takes less than thirty seconds of bright LED exposure to the eyes to significantly reduce melatonin.",
+    "Short-wavelength light": "Short wavelengths stimulate cortisol release and inhibit melatonin, and bright LEDs, fluorescent lights and screens emit many of them.",
     "Evening wakefulness": "In the final hour of the day, very little bright light is needed to wake you up.",
     "Lenses": "Short-wavelength-blocking glasses are an option when bright short-wavelength light cannot be avoided.",
     "Cortisol and melatonin": "Bright LEDs, fluorescent lights and screens emit many short wavelengths that stimulate cortisol and inhibit melatonin."
@@ -502,11 +501,11 @@ const PROTOCOLS = [
   steps:[["Outdoor sunlight on your skin","Get twenty to thirty minutes of outdoor sunlight exposure to your skin at least three times per week, and ideally every day.","20"],["Wear minimal clothing","Wear the minimum clothing that keeps you comfortable and is appropriate for your environment, without covering your entire body. Do not wear a hat during this time.",""],["Avoid sunburn","Avoid sunburn. Any amount of sunburn is bad for you. If you will be outside when UV is strong, use protection, such as a mineral sunscreen with zinc oxide as the active ingredient.",""]],
   dur:"Before outdoor activity", mins:3, freq:"Regularly", timing:"Daytime", diff:"Beginner", ev:0, evl:"Not reviewed",
   safety:"Excessive UV light causes sunburn and increases the risk of certain forms of skin cancer. Do not stare at the sun.",
-  sci:["Melatonin", "Short-wavelength light", "Cortisol and blood sugar", "LED lighting"],
+  sci:["Melatonin", "Short-wavelength light", "Blood pressure", "LED lighting"],
   sciInfo:{
     "Melatonin": "Viewing bright lights too close to bedtime, especially LEDs, quashes melatonin.",
     "Short-wavelength light": "Short-wavelength light stimulates cortisol release and inhibits melatonin.",
-    "Cortisol and blood sugar": "Bright lights close to bedtime spike cortisol and disrupt blood sugar regulation.",
+    "Blood pressure": "Nighttime bright light increases blood pressure and heart rate.",
     "LED lighting": "LED lighting is short-wavelength enriched and disrupts the circadian rhythm."
   } },
 { id:"light-5", n:5, cat:"light", title:"Expose Your Skin and Eyes to Long Wavelength Light (Red, Near-IR, and Infrared)",
@@ -557,12 +556,11 @@ const PROTOCOLS = [
   steps:[["Choose a level just beyond your ability","Strive for a difficulty slightly beyond what you can currently do.",""],["Aim for the right error rate","Target an error rate of 15 to 30 percent: about 15 percent for cognitive skills and about 30 percent for motor skills.",""],["Make genuine attempts","Push past what you think you can do and use your mistakes as learning tools. Do not make errors deliberately.",""]],
   dur:"Per session", mins:10, freq:"Per session", timing:"Work", diff:"Intermediate", ev:0, evl:"Not reviewed",
   safety:"",
-  sci:["WOOP", "Wish", "Plan", "Ability gap"],
+  sci:["Ability gap", "Error rate", "Genuine attempts"],
   sciInfo:{
-    "WOOP": "WOOP stands for Wish, Outcome, Obstacles and Plan; it works best when you record your answers.",
-    "Wish": "Name the big, overall goal by naming skills, credentials and proficiencies rather than feelings.",
-    "Plan": "WOOP works for both short- and long-term goals, and the Plan step completes it.",
-    "Ability gap": "The gap between your current ability and the level you strive for is what triggers learning and plasticity."
+    "Ability gap": "The gap between your current ability, even if it is zero, and the level you strive for is what triggers learning and plasticity. No gap, no change.",
+    "Error rate": "Studies show the right difficulty produces an error rate of 15 to 30 percent: about 30 percent for motor skills and about 15 percent for cognitive skills.",
+    "Genuine attempts": "Errors from genuine attempts to learn are the signal for plasticity."
   } },
 { id:"focus-4", n:4, cat:"focus", title:"Prioritize Sleep the Night After a Learning Bout",
   goal:"Consolidate with sleep", summary:"Get adequate sleep the night after a learning bout. You can also practise 10 to 30 minutes of NSDR at any point after a learning bout.",
@@ -574,7 +572,7 @@ const PROTOCOLS = [
   sciInfo:{
     "Errors": "Errors from genuine attempts to learn are the signal for plasticity.",
     "Plasticity": "Plasticity is the rewiring of neural circuits that underlies all forms of learning.",
-    "Neuromodulators": "The neuromodulators dopamine, serotonin, adrenaline, norepinephrine and acetylcholine each serve different roles.",
+    "Neuromodulators": "Neuromodulators can act as a highlighter pen for certain experiences, but most information is still forgotten.",
     "Night after learning": "REM sleep on the first night after a learning bout appears most crucial."
   } },
 { id:"focus-5", n:5, cat:"focus", title:"Incorporate Micro Rests into Your Learning Bouts",
@@ -611,11 +609,10 @@ const PROTOCOLS = [
   steps:[["Check where your thoughts are","Throughout the day, ask yourself whether your thoughts are focused on what you are doing and where you are, or on the past or future. Be honest in your response.",""],["Re-tether to the present","If your thoughts are elsewhere, ask questions anchored in your surroundings, such as: How cold or warm is it in this room? What does it smell like? How many people in line in front of me are on their phone?",""]],
   dur:"5 min", mins:7, freq:"Daily", timing:"Any", diff:"Beginner", ev:0, evl:"Not reviewed",
   safety:"",
-  sci:["Mind wandering", "Present-tethered questions", "Motivation circuitry", "Mood"],
+  sci:["Mind wandering", "Present-tethered questions", "Mood"],
   sciInfo:{
     "Mind wandering": "Mind wandering pulls thoughts to the past or future; re-tether them to the present.",
     "Present-tethered questions": "Questions about your surroundings can only be answered in the present.",
-    "Motivation circuitry": "Circuitry linked to feeling good, with chemicals such as dopamine, serotonin and oxytocin, keeps us motivated.",
     "Mood": "A better mood allows more focus and creativity, while a cynical mindset limits problem-solving."
   } },
 { id:"growth-2", n:2, cat:"growth", title:"Apply James Hollis’s Guide to Creating Your Best Life",
