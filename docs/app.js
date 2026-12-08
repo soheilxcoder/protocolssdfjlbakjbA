@@ -604,7 +604,7 @@ function renderSessionStep(){
       const wl2 = $('#workoutLog label'); if(wl2 && wl2.firstChild) wl2.firstChild.textContent = imp ? 'Weight (lb)' : 'Weight (kg)';
       // Do not copy an unrelated exercise's load into the next step or log it again.
       $('#wkWeight').value = ''; $('#wkReps').value = '';
-      $('#wkNote').textContent = 'Optional single set per step; exercise names and full workouts are not recorded.';
+      $('#wkNote').textContent = 'Optional: log one set per step (weight and reps). This app does not record exercise names or full workouts.';
     }
   }
 }
@@ -720,8 +720,8 @@ function completeProtocol(p){
     if(p.cat==='exercise'){
       $('#rpeRow').innerHTML = [1,2,3,4,5,6,7,8,9,10].map(v=>`<button data-rpe="${v}">${v}</button>`).join('');
       $$('#rpeRow [data-rpe]').forEach(b=>b.onclick=()=>{
-        S.workout[sess?.pid || p.id] = S.workout[p.id]||[]; S.workout[p.id].push({date:todayISO(), rpe:Number(b.dataset.rpe)}); save();
-        $$('#rpeRow button').forEach(x=>x.classList.toggle('sel', x===b)); toast(`RPE ${b.dataset.rpe} logged`);
+        S.workout[p.id] = S.workout[p.id]||[]; S.workout[p.id].push({date:todayISO(), rpe:Number(b.dataset.rpe)}); save();
+        $$('#rpeRow button').forEach(x=>x.classList.toggle('sel', x===b)); toast(`Effort ${b.dataset.rpe} logged`);
       });
     }
   }
@@ -1499,7 +1499,8 @@ const FA_DICT = {
   "What worked this week?":"این هفته چه چیزی جواب داد؟","Morning protocols":"پروتکل‌های صبح","Evening protocols":"پروتکل‌های عصر","Other":"سایر",
   "Longest:":"طولانی‌ترین:","Clear Progress Data":"پاک کردن داده‌های پیشرفت",
   "Publish changes (this device)":"انتشار تغییرات (روی این دستگاه)","Reset this protocol to shipped content":"بازگرداندن این پروتکل به محتوای اصلی",
-  "Focus quality · 1–5":"کیفیت تمرکز · ۱ تا ۵","How did it feel? · RPE 1–10":"چه حسی داشتی؟ · شدت ۱ تا ۱۰",
+  "Focus quality · 1–5":"کیفیت تمرکز · ۱ تا ۵","How hard did it feel? · 1–10":"چقدر سخت بود؟ · ۱ تا ۱۰",
+  "Optional: log one set per step (weight and reps). This app does not record exercise names or full workouts.":"اختیاری: برای هر قدم یک ست (وزن و تکرار) ثبت کن. این اپ نام حرکت یا کل تمرین را ثبت نمی‌کند.",
   "Manual entry. 7,000 is a general suggestion, not a required or personal target; choose movement appropriate for you.":"ورود دستی. ۷۰۰۰ قدم پیشنهاد عمومی است، نه هدف الزامی یا شخصی؛ متناسب با شرایط خودت حرکت کن.",
   "Optional single set per step; exercise names and full workouts are not recorded.":"ثبت اختیاری یک ست در هر مرحله؛ نام حرکت و تمرین کامل ثبت نمی‌شود.",
 };
