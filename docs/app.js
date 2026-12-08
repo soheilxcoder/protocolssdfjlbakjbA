@@ -498,7 +498,7 @@ function openProtocol(pid){
         <div class="sci-detail" id="sciDetail">${esc(sciText(p, p.sci[0], 'detailed'))}</div>
       </section>
       <section class="pd-sec" id="pdEvidence"><h4>EVIDENCE</h4>
-        ${p.ev === 0 ? `<p><b>Not independently reviewed.</b> The cited studies and broader clinical claims have not yet been independently evaluated.</p>` : `<p><b>${esc(p.evl)}</b> · Editorial estimate ${p.ev}/5; not an independent evidence assessment.</p>
+        ${p.ev === 0 ? `<p><b>Not independently reviewed.</b> The claims in this protocol have not yet been independently evaluated.</p>` : `<p><b>${esc(p.evl)}</b> · Editorial estimate ${p.ev}/5; not an independent evidence assessment.</p>
         <div class="ev-dots">${[1,2,3,4,5].map(i=>`<span class="${i<=p.ev?'on':''}"></span>`).join('')}</div>
         <p class="muted small-text">Study types and strength of evidence have not been independently verified.</p>`}
       </section>
@@ -1320,7 +1320,7 @@ function askKnowledgeBase(q){
   return { top, others: hits.slice(1,3) };
 }
 function openAskAI(){
-  openSheet(`${sheetHead('Ask Protocol AI','Answers are composed only from the approved protocol knowledge base in this app — with sources. Educational guidance only, never a diagnosis.')}
+  openSheet(`${sheetHead('Ask Protocol AI','Answers are composed only from the approved protocol knowledge base in this app. Educational guidance only, never a diagnosis.')}
     <div class="search-wrap"><span class="search-ic">${icon('search')}</span><input id="askInput" placeholder="Ask a question… e.g. Why morning light?"></div>
     <div class="ask-suggest">
       ${['Why does morning light work?','What should I do when stressed right now?','When should I stop caffeine for sleep?','Is cold exposure safe for me?','What if I miss a day?'].map(x=>`<button class="chip" data-ask-suggest="${esc(x)}">${esc(x)}</button>`).join('')}
