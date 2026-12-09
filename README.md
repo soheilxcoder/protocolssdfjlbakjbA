@@ -1,4 +1,4 @@
-# Protocols OS — اپ پروتکل‌ها
+# Protocols — اپ پروتکل‌ها
 
 اپی بر اساس کتاب **«Protocols: An Operating Manual for the Human Body»** نوشته‌ی Andrew Huberman؛
 تبدیل کتاب به یک سیستم اجرایی شخصی:
@@ -27,7 +27,7 @@
 - **اجرای پروتکل (Session)**: قدم‌به‌قدم، تایمر حلقه‌ای با Pause و ±۱۰ ثانیه، Key Insight هر قدم، ویژوالایزر تنفس برای Physiological Sigh، صفحه‌ی پایان با استریک
 - **My Plan**: تایم‌لاین روزانه، حذف/اضافه، درگ‌کردن برای جابه‌جایی (دسکتاپ)، **Build My Plan** (هدف + زمان + سطح + محدودیت‌هایی مثل No gym / No supplements / Night shift) با قانون «شروع با ۳ پروتکل، نه ۱۷ تا»
 - **Progress**: حلقه‌ی Consistency، چارت هفته، نوار هر دسته، هیت‌مپ ۱۲ هفته‌ای (شبیه GitHub)، تقویم ماه، Weekly Review، تاریخچه، **Daily Check-in** (خواب/انرژی/تمرکز/استرس)، **Experiments** آزمایش ۷/۱۴/۲۱ روزه با برچسب «مشاهده‌ی شخصی — اثبات علیت نیست»
-- **Me**: پروفایل و اسم، Goals، Journal نوشتن اکسپرسیو با تایمر (خصوصی، فقط روی دستگاه)، صفحه‌ی Premium (دقیقاً مثل عکس مرجع؛ فعال‌سازی/لغو/بازیابی واقعی روی دستگاه، رایگان در بتا)، Settings: نوتیفیکیشن، Dark/Light/System، زبان EN/فارسی (رابط کاربری)، کیفیت دانلود
+- **Me**: پروفایل و اسم، Goals، Journal نوشتن اکسپرسیو با تایمر (خصوصی، فقط روی دستگاه)، Settings: نوتیفیکیشن، Dark/Light/System، زبان EN/فارسی (رابط کاربری)، کیفیت دانلود
 - **Community**: نمایش موضوع‌های عمومی GitHub Issues داخل اپ، ساخت موضوع و پاسخ از طریق GitHub، و اشتراک کپی برنامه با لینک و پیش‌نمایش پیش از جایگزینی. جزئیات و محدودیت‌ها در بخش زیر.
 - **Foundation First**: رفتارها همیشه قبل از مکمل‌ها و ابزارها (قانون اصلی کتاب)
 - **Offline**: اپ روی دستگاه کش می‌شود (Service Worker)؛ داده‌های شخصی (پلن، تیک‌ها، چک‌این، یادداشت) در `localStorage` مرورگر ذخیره می‌شوند و خودکار آپلود نمی‌شوند. انجمن برای دریافت موضوع‌ها به GitHub متصل می‌شود و بدون اینترنت در دسترس نیست.
@@ -94,8 +94,8 @@ Library با جستجوی intent و فیلترها، هر ۷ دسته و هر ۴
 Evidence/Safety/References/نسخه‌بندی v1.0/یادداشت)، اجرای قدم‌به‌قدم با تایمر و Breathing Visualizer،
 Workout Log (وزن×تکرار + RPE)، My Plan (درگ دسکتاپ + جابه‌جایی موبایل + Build My Plan با محدودیت‌ها)،
 Progress (Consistency، چارت هفته، Heatmap، Calendar، Weekly Review، History)، Daily Check-in،
-Experiments (تست ۷/۱۴/۲۱ روزه)، Favorites، Collections + چالش ۷روزه، Hydration و Food Foundation Log،
-Sleep System Engine (پرسشنامه + ۴ محور + توصیه)، Ask Protocol AI منبع‌محور آفلاین، Safety Profile
+Experiments (تست ۷/۱۴/۲۱ روزه)، Favorites، چالش ۷روزه، Hydration و Food Foundation Log،
+Ask Protocol AI منبع‌محور آفلاین، Safety Profile
 با بنر Requires Review، تنظیمات (Appearance سه‌حالته، زبان EN/فارسی رابط، اعلان با Notification API)،
 Journal اکسپرسیو، حالت آفلاین.
 
@@ -105,5 +105,5 @@ Journal اکسپرسیو، حالت آفلاین.
 Audio و Guided Voice (معماری آماده است: هر قدم `audioAsset?` می‌پذیرد)، اتصال Apple Health /
 Health Connect و Wearables و Biometrics، AI Coach مبتنی بر LLM (نسخه فعلی منبع‌محور و آفلاین است)،
 درگاه پرداخت واقعی
-(Premium فعلاً با فعال‌سازی واقعی روی دستگاه و رایگان در دوران بتا کار می‌کند؛ Restore وضعیت واقعی را چک می‌کند و سطح Research در Science Mode قفل Premium است)،
+
 ترجمه متن ۴۷ پروتکل به فارسی (رابط کاربری کامل EN/فارسی است؛ متن پروتکل‌ها به زبان کتاب انگلیسی می‌ماند).

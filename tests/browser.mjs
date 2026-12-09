@@ -88,7 +88,6 @@ assert.equal(await page.locator('[data-tab=community]').count(),0,'community tab
 await page.locator('#menuCheckin').click();
 await page.locator('[data-ci=sleep] [data-v="4"]').click();await page.locator('#ciNote').fill('Browser test');await page.locator('#ciSave').click();
 const checkin=await page.evaluate(()=>Object.values(JSON.parse(localStorage.getItem('protocolsOs.v1')).checkins).at(-1));assert.equal(checkin.sleep,4);assert.equal(checkin.note,'Browser test');
-await page.locator('#menuSleep').click();assert.equal(await page.locator('#sheetRoot .sheet').count(),1);await page.keyboard.press('Escape');assert.equal(await page.locator('#sheetRoot .sheet').count(),0);
 await page.locator('#menuCms').click();await check('admin');const cmsId=await page.locator('#cmsList [data-cms-open]').first().getAttribute('data-cms-open');await page.locator('#cmsList [data-cms-open]').first().click();await page.locator('#cmsTitle').fill('Browser test title');await page.locator('#cmsSave').click();
 assert.equal(await page.evaluate(id=>JSON.parse(localStorage.getItem('protocolsOs.v1')).cmsOverrides[id].title,cmsId),'Browser test title');
 await page.locator('[data-tab=me]').click();await check('me');

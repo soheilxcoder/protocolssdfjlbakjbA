@@ -935,7 +935,7 @@ function adaptiveInsight(){
     if(missed>=5) return { text:`No completions in the last ${missed} days. Your plan may be too demanding right now — want to reduce it to 3 protocols?`, actionLabel:'Reduce plan to 3', action:()=>{ S.plan=S.plan.slice(0,3); save(); renderAll(); toast('Plan reduced to 3 protocols'); } };
   }
   const sleepAvg = avgCheckin('sleep',7);
-  if(pct>=60 && sleepAvg!==null && sleepAvg<3) return { text:`Your consistency is building (${pct}%), but recent sleep ratings average ${sleepAvg}/5. Consider reviewing your Sleep System settings.`, actionLabel:'Open Sleep System', action:()=>openSleepSystem() };
+  if(pct>=60 && sleepAvg!==null && sleepAvg<3) return { text:`Your consistency is building (${pct}%), but recent sleep ratings average ${sleepAvg}/5. Consider reviewing your sleep protocols.`, actionLabel:'Open Sleep System', action:()=>openSleepSystem() };
   if(pct>=80) return { text:`Consistency is high (${pct}%). A good next step: test one change for 14 days and watch the difference.`, actionLabel:'Start an experiment', action:()=>openExperimentSheet() };
   return null;
 }
@@ -1275,46 +1275,6 @@ function openAskAI(){
 }
 $('#menuAskAI')?.addEventListener('click', openAskAI);
 
-/* ---------------- Sleep System Engine ---------------- */
-function openSleepSystem(){
-  const cur = S.sleepCheck || {fall:'sometimes', night:'sometimes', early:'rarely', tired:'sometimes'};
-  const q = (key,label,opts) => `<div class="sleep-q"><div class="cr-head"><span>${label}</span></div><div class="seg-row" data-sq="${key}">${opts.map(o=>`<button data-v="${o[0]}" class="${cur[key]===o[0]?'sel':''}">${o[1]}</button>`).join('')}</div></div>`;
-  openSheet(`${sheetHead('Your Sleep System','Four quick questions. Choose your answers to see the protocols that match them. This is not a diagnosis.')}
-    ${q('fall','Trouble falling asleep?',[['often','Often'],['sometimes','Sometimes'],['rarely','Rarely']])}
-    ${q('night','Wake during the night?',[['often','Often'],['sometimes','Sometimes'],['rarely','Rarely']])}
-    ${q('early','Wake too early?',[['often','Often'],['sometimes','Sometimes'],['rarely','Rarely']])}
-    ${q('tired','Tired after waking?',[['often','Often'],['sometimes','Sometimes'],['rarely','Rarely']])}
-    <div class="field-card"><label class="field-label">Usual wake time</label><input type="time" id="ssWake" value="${S.wake}"></div>
-    <div class="field-card"><label class="field-label">Usual bedtime</label><input type="time" id="ssBed" value="${S.bed}"></div>
-    <div id="ssResult"></div>
-    <button class="btn-primary" id="ssCompute">Show Protocols for My Answers</button>`);
-  const vals = {...cur};
-  $$('#sheetRoot [data-sq]').forEach(row=>{
-    row.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-      vals[row.dataset.sq]=b.dataset.v;
-      row.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));
-    });
-  });
-  $('#ssCompute').onclick = ()=>{
-    /* Answers link to the book's sleep protocols. No scores are computed: the book does not provide them. */
-    const TOPICS = {
-      fall:  {label:'Trouble falling asleep', ids:['sleep-1','sleep-3','sleep-14','sleep-11']},
-      night: {label:'Waking during the night', ids:['sleep-5','sleep-8','sleep-12']},
-      early: {label:'Waking too early', ids:['sleep-4','sleep-1','sleep-2']},
-      tired: {label:'Tired after waking', ids:['sleep-7','sleep-8','sleep-4']},
-    };
-    S.sleepCheck = {...vals}; S.wake = $('#ssWake').value||S.wake; S.bed = $('#ssBed').value||S.bed; save();
-    const rows = Object.keys(TOPICS).filter(k=>vals[k]!=='rarely').map(k=>{
-      const T = TOPICS[k];
-      return `<div class="card" style="margin:12px 0"><p class="muted" style="font-size:13.5px;line-height:1.6"><b style="color:var(--text)">${T.label}</b></p>
-        <div class="pd-actions">${T.ids.map(id=>{const p=byId(id);return `<button class="btn-ghost" data-ss-open="${id}">${esc(p.title)}</button>`}).join('')}</div></div>`;
-    });
-    $('#ssResult').innerHTML = rows.length ? rows.join('') : `<p class="muted" style="line-height:1.6;margin:16px 0">None of your answers point to a topic right now.</p>`;
-    $$('#ssResult [data-ss-open]').forEach(b=>b.onclick=()=>{ closeSheet(); openProtocol(b.dataset.ssOpen); });
-    toast('Protocols for your answers are listed below');
-  };
-}
-$('#menuSleep')?.addEventListener('click', openSleepSystem);
 
 /* ---------------- Safety Profile (red-flag flags) ---------------- */
 function openSafetyProfile(){
@@ -1366,7 +1326,6 @@ const FA_DICT = {
   "YOUR PLAN":"برنامهٔ تو",
   "Better living through chemistry still requires better living.":"زندگی بهتر با شیمی، همچنان به زندگی بهتر نیاز دارد.",
   "Reminders":"یادآورها",
-  "Your Sleep System":"سیستم خواب تو",
   "Your goals":"اهداف تو",
   "About Protocols":"درباره‌ی Protocols",
   "Trouble falling asleep?":"در به خواب رفتن مشکل داری؟",
