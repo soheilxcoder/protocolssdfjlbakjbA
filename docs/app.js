@@ -215,7 +215,7 @@ function renderHome(){
   // categories
   $('#homeCatGrid').innerHTML = CATEGORIES.map(c=>{
     const n = PROTOCOLS.filter(p=>p.cat===c.id).length;
-    return `<button class="cat-tile" data-cat="${c.id}" style="--tile-art:url('assets/art/${CAT_ART[c.id]}')"><span class="ct-ic" style="background:linear-gradient(145deg,${c.color},${c.color2})">${icon(c.icon)}</span><small>${esc(c.name.split(',')[0].replace('Focus, Motivation & Learning','Focus & Learning'))}</small><span class="ct-count">${c.num} · ${n} protocols</span></button>`;
+    return `<button class="cat-tile" data-cat="${c.id}" style="--tile-art:url('assets/art/${CAT_ART[c.id]}')"><span class="ct-ic" style="background:linear-gradient(145deg,${c.color},${c.color2})">${icon(c.icon)}</span><small>${esc(c.name.split(',')[0].replace('Focus, Motivation & Learning','Focus & Learning'))}</small><span class="ct-count">${n} protocols</span></button>`;
   }).join('') + `<button class="cat-tile utility-tile" data-goto="library" style="--tile-art:url('assets/art/a16-all-protocols.webp')"><span class="ct-ic" style="background:linear-gradient(145deg,#168BFF,#0C2A52)">${icon('layers')}</span><small>All Protocols</small><span class="ct-count">${PROTOCOLS.length} protocols</span></button>
   <button class="cat-tile utility-tile" id="homeExperimentTile" style="--tile-art:url('assets/art/a18-experiments.webp')"><span class="ct-ic" style="background:linear-gradient(145deg,#3ECF8E,#14532D)">${icon('flask')}</span><small>Experiments</small><span class="ct-count">Personal tests</span></button>`;
   $$('#homeCatGrid [data-cat]').forEach(b=>b.onclick=()=>openCategory(b.dataset.cat));
@@ -1316,6 +1316,16 @@ $('#menuSafety')?.addEventListener('click', openSafetyProfile);
    exactly like reading the original. Dynamic counters/greetings are handled
    in their renderers. */
 const FA_DICT = {
+  "Start":"شروع",
+  "CONSISTENCY":"ثبات",
+  "English":"انگلیسی",
+  "→ stable":"→ پایدار",
+  "WIND DOWN":"آرام‌سازی شب",
+  "AWAKE WINDOW":"پنجرهٔ بیداری",
+  "Protocols":"پروتکل‌ها",
+  "No data yet — and that is fine. Complete your first protocol from Home and this review fills itself in. Streak, weekly chart, and heatmap run on your real completions only.":"هنوز داده‌ای نیست و این طبیعی است. اولین پروتکلت را از خانه کامل کن تا این بخش خودش پر شود. رشتهٔ روزها، نمودار هفتگی و نقشهٔ حرارتی فقط بر اساس انجام‌های واقعی تو محاسبه می‌شوند.",
+  "No active experiments. Pick one protocol, change one thing, watch what happens for 14 days.":"آزمایش فعالی نیست. یک پروتکل انتخاب کن، یک چیز را تغییر بده و ۱۴ روز نتیجه را ببین.",
+  "No completions logged yet. Finish your first protocol from Home.":"هنوز انجامی ثبت نشده. اولین پروتکلت را از خانه تمام کن.",
   "Unchecked":"علامت برداشته شد",
   "Done — logged for today ✓":"انجام شد — برای امروز ثبت شد ✓",
   "Steps logged ✓":"مراحل ثبت شد ✓",
@@ -1532,6 +1542,21 @@ const FA_DICT = {
   "High ›":"بالا ›",
 };
 const EN_DICT = Object.fromEntries(Object.entries(FA_DICT).map(([k,v])=>[v,k]));
+/* Persian for labels with values or categories (exact matches still come from FA_DICT). Returns null when not matched. */
+const FA_CAT = {'Sleep':'خواب','Exercise':'ورزش','Stress Control':'کنترل استرس','Nutrition':'تغذیه','Light':'نور','Focus, Motivation & Learning':'تمرکز و یادگیری','Personal Growth':'رشد شخصی'};
+function faDynamic(k){
+  let m;
+  if(FA_CAT[k]) return FA_CAT[k];
+  if((m=k.match(/^(\d+) steps · (.+)$/))) return `${m[1]} مرحله · ${FA_CAT[m[2]]||m[2]}`;
+  if((m=k.match(/^(.+) · (\d+)% this week$/))) return `${FA_DICT[m[1]]||m[1]} · ${m[2]}٪ این هفته`;
+  if((m=k.match(/^(\d+) protocols$/))) return `${m[1]} پروتکل`;
+  if((m=k.match(/^Experiment: (.+)$/))) return `آزمایش: ${m[1]}`;
+  if((m=k.match(/^(WIND DOWN|AWAKE WINDOW) · (.+)$/))) return `${FA_DICT[m[1]]} · ${m[2]}`;
+  if(/^☀\s+Wake$/.test(k)) return '☀ بیداری';
+  if(/^☾\s+Bed$/.test(k)) return '☾ خواب';
+  if((m=k.match(/^Wake (\S+) · (\d+) protocols\/day · (.+)$/))) return `بیداری ${m[1]} · ${m[2]} پروتکل در روز · ${FA_DICT[m[3]]||m[3]}`;
+  return null;
+}
 function translateTextNodes(lang){
   const root = $('#phone'); if(!root) return;
   const map = lang==='fa' ? FA_DICT : EN_DICT;
@@ -1540,13 +1565,13 @@ function translateTextNodes(lang){
       if(!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
       const p = n.parentElement;
       if(!p || p.tagName==='OPTION' || p.tagName==='SELECT' || p.tagName==='SCRIPT' || p.tagName==='STYLE') return NodeFilter.FILTER_REJECT;
-      if(lang==='fa' && n.nodeValue.trim().startsWith('Experiment: ')) return NodeFilter.FILTER_ACCEPT;
+      if(lang==='fa' && faDynamic(n.nodeValue.trim())!==null) return NodeFilter.FILTER_ACCEPT;
       return Object.prototype.hasOwnProperty.call(map, n.nodeValue.trim()) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
     }
   });
   let node; const nodes=[]; while((node=walker.nextNode())) nodes.push(node);
   nodes.forEach(n=>{ const t=n.nodeValue, k=t.trim();
-    if(lang==='fa' && !Object.prototype.hasOwnProperty.call(map,k) && k.startsWith('Experiment: ')) { n.nodeValue = t.replace(k, 'آزمایش: '+k.slice('Experiment: '.length)); return; }
+    if(lang==='fa' && !Object.prototype.hasOwnProperty.call(map,k)) { const d=faDynamic(k); if(d!==null){ n.nodeValue = t.replace(k, d); return; } }
     n.nodeValue = t.replace(k, map[k]); });
   $$('#phone [placeholder]').forEach(el=>{
     const ph = el.getAttribute('placeholder');
