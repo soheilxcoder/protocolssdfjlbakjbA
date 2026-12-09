@@ -595,14 +595,6 @@ const PROTOCOLS = [
   } },
 ];
 
-const COLLECTIONS = [
-  { id:"better-sleep", title:"Better Sleep", icon:"moon", color:"#5B8CFF", desc:"Sleep protocols on morning sunlight, sleep and wake times, caffeine timing, body temperature, light and screens before bed, and non-sleep deep rest.", ids:["sleep-1","sleep-4","sleep-11","sleep-5","sleep-3","sleep-14","sleep-8"] },
-  { id:"morning-routine", title:"Morning Routine", icon:"sun", color:"#FFC24B", desc:"Protocols for morning sunlight, the morning cortisol and catecholamine peak, a micro meditation after waking, and hydration.", ids:["sleep-1","stress-5","stress-4","nut-2"] },
-  { id:"deep-focus", title:"Deep Focus", icon:"target", color:"#22D3EE", desc:"Focus protocols on alertness, mental contrasting, errors, micro rests, mental rehearsal, and sleep after learning.", ids:["focus-1","focus-2","focus-3","focus-5","focus-6","focus-4"] },
-  { id:"stress-reset", title:"Stress Reset", icon:"wind", color:"#A78BFA", desc:"Protocols for quick stress relief (physiological sighs, non-sleep deep rest, micro meditation) and deliberate cold exposure.", ids:["stress-1","stress-3","stress-2","stress-4","sleep-8"] },
-  { id:"travel", title:"Travel & Jet Lag", icon:"trend", color:"#F472B6", desc:"Protocols for jet lag, naps, and screen use while traveling.", ids:["sleep-15","sleep-7","sleep-14"] },
-];
-
 const GOAL_MAP = {
   sleep:    ["sleep-1","sleep-4","sleep-3","sleep-11","sleep-5"],
   energy:   ["sleep-1","stress-5","ex-1","nut-2"],

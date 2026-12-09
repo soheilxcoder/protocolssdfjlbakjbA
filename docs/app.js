@@ -1,4 +1,4 @@
-/* PROTOCOLS OS — App Engine (vanilla JS, GitHub Pages / offline-ready) */
+/* PROTOCOLS — App Engine (vanilla JS, GitHub Pages / offline-ready) */
 'use strict';
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -81,7 +81,6 @@ if(!S.settings.units) S.settings.units = 'metric';
 Object.entries(S.cmsOverrides).forEach(([pid,ov])=>{ const p=byId(pid); if(p) Object.assign(p, ov); });
 const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
 if(S.demo){ S.done={}; S.checkins={}; S.water={}; S.food={}; S.demo=false; try{localStorage.setItem(KEY, JSON.stringify(S));}catch(e){} }
-S.premium = !!S.premium;
 
 /* ---------------- Toast & sheets ---------------- */
 let toastT;
@@ -135,7 +134,6 @@ const catColor = id => CATEGORIES.find(c=>c.id===id)?.color || '#168BFF';
 const CAT_ART = {sleep:'a07-sleep.webp', exercise:'a08-exercise.webp', stress:'a09-stress.webp', nutrition:'a10-nutrition.webp', light:'a11-light.webp', focus:'a12-focus.webp', growth:'a13-growth.webp'};
 // Dedicated artwork is added incrementally; a category thumbnail remains the fallback.
 const PROTOCOL_ART = Object.fromEntries(['sleep-1','sleep-2','sleep-3','sleep-4','sleep-5','sleep-6','sleep-7','sleep-8','sleep-9','sleep-10','sleep-11','sleep-12','sleep-13','sleep-14','sleep-15','ex-1','ex-2','ex-3','ex-4','stress-1','stress-2','stress-3','stress-4','stress-5','stress-6','nut-1','nut-2','nut-3','nut-4','nut-5','nut-6','nut-7','light-1','light-2','light-3','light-4','light-5','focus-1','focus-2','focus-3','focus-4','focus-5','focus-6','growth-1','growth-2','growth-3','growth-4'].map(id=>[id,`assets/art/protocols/${id}.webp`]));
-const COLLECTION_ART = Object.fromEntries(['better-sleep','morning-routine','deep-focus','stress-reset','travel'].map(id=>[id,`assets/art/collections/${id}.webp`]));
 const thumbStyle = p => PROTOCOL_ART[p.id]
   ? `background:url('${PROTOCOL_ART[p.id]}') center / cover no-repeat,${catColor(p.cat)}`
   : CAT_ART[p.cat]
@@ -203,10 +201,8 @@ function renderHome(){
     const n = PROTOCOLS.filter(p=>p.cat===c.id).length;
     return `<button class="cat-tile" data-cat="${c.id}" style="--tile-art:url('assets/art/${CAT_ART[c.id]}')"><span class="ct-ic" style="background:linear-gradient(145deg,${c.color},${c.color2})">${icon(c.icon)}</span><small>${esc(c.name.split(',')[0].replace('Focus, Motivation & Learning','Focus & Learning'))}</small><span class="ct-count">${c.num} · ${n} protocols</span></button>`;
   }).join('') + `<button class="cat-tile utility-tile" data-goto="library" style="--tile-art:url('assets/art/a16-all-protocols.webp')"><span class="ct-ic" style="background:linear-gradient(145deg,#168BFF,#0C2A52)">${icon('layers')}</span><small>All Protocols</small><span class="ct-count">${PROTOCOLS.length} protocols</span></button>
-  <button class="cat-tile utility-tile" id="homeCollectionsTile" style="--tile-art:url('assets/art/a17-collections.webp')"><span class="ct-ic" style="background:linear-gradient(145deg,#F472B6,#5C1740)">${icon('bookmark')}</span><small>Collections</small><span class="ct-count">${COLLECTIONS.length} sets</span></button>
   <button class="cat-tile utility-tile" id="homeExperimentTile" style="--tile-art:url('assets/art/a18-experiments.webp')"><span class="ct-ic" style="background:linear-gradient(145deg,#3ECF8E,#14532D)">${icon('flask')}</span><small>Experiments</small><span class="ct-count">Personal tests</span></button>`;
   $$('#homeCatGrid [data-cat]').forEach(b=>b.onclick=()=>openCategory(b.dataset.cat));
-  const ct = $('#homeCollectionsTile'); if(ct) ct.onclick = ()=>{ showView('library'); setTimeout(()=>$('#collectionRow')?.scrollIntoView({behavior:'smooth'}),80); };
   const et = $('#homeExperimentTile'); if(et) et.onclick = ()=>{ showView('progress'); setTimeout(()=>$('#newExpBtn')?.scrollIntoView({behavior:'smooth'}),80); };
   // today list
   const total = S.plan.length, dn = S.plan.filter(x=>done.includes(x.id)).length;
@@ -372,31 +368,11 @@ function renderLibrary(){
   $('#libCount').textContent = S.settings.lang==='fa' ? `${list.length} پروتکل` : `${list.length} protocol${list.length!==1?'s':''}`;
   $('#libList').innerHTML = list.length ? list.map(protoRow).join('') :
     `<div class="empty-state">Nothing matches — yet.<br>Try “sleep”, “stress right now”, or clear a filter.</div>`;
-  $('#collectionRow').innerHTML = COLLECTIONS.map(c=>`
-    <button class="collection-card cat-grad-${c.id==='better-sleep'?'sleep':c.id==='morning-routine'?'light':c.id==='deep-focus'?'focus':c.id==='stress-reset'?'stress':c.id==='travel'?'growth':'exercise'}" data-collection="${c.id}"${COLLECTION_ART[c.id]?` style="background:url('${COLLECTION_ART[c.id]}') center / cover no-repeat,#0b1726"`:""}>
-      <span class="cc-ic">${icon(c.icon)}</span><h4>${esc(c.title)}</h4><p>${esc(c.desc)}</p><small>${c.ids.length} PROTOCOLS →</small></button>`).join('');
-  $$('#collectionRow [data-collection]').forEach(b=>b.onclick=()=>openCollection(b.dataset.collection));
 }
 $('#libSearch').addEventListener('input', e=>{ libQuery=e.target.value; renderLibrary(); });
 $('#libEv')?.addEventListener('change', renderLibrary);
 $('#libNoEquip')?.addEventListener('click', e=>{ libNoEquip=!libNoEquip; e.currentTarget.classList.toggle('on', libNoEquip); e.currentTarget.setAttribute('aria-pressed', String(libNoEquip)); renderLibrary(); });
 $$('#libTabs button').forEach(b=>b.addEventListener('click', ()=>{ libTab=b.dataset.tab; $$('#libTabs button').forEach(x=>x.classList.toggle('sel',x===b)); renderLibrary(); }));
-function openCollection(cid){
-  const c = COLLECTIONS.find(x=>x.id===cid); if(!c) return;
-  openSheet(`${sheetHead(esc(c.title), esc(c.desc))}
-    <div class="proto-list">${c.ids.map(id=>protoRow(byId(id))).join('')}</div>
-    <button class="btn-primary" id="colAddAll">Add all to My Plan</button><button class="btn-ghost" id="colChallenge" style="width:100%;margin-top:10px">Start as 7-day test</button>`);
-  $$('#sheetRoot [data-open]').forEach(b=>b.onclick=()=>{ closeSheet(); openProtocol(b.dataset.open); });
-  $('#colAddAll').onclick = ()=>{
-    c.ids.forEach(id=>{ if(!S.plan.some(x=>x.id===id)){ const p=byId(id); S.plan.push({id, time:slotTime(p,S.wake,S.bed)}); } });
-    S.plan = spreadTimes(S.plan); save(); closeSheet(); toast(`${c.title} added to your plan`); showView('plan');
-  };
-  const chalBtn = $('#colChallenge');
-  if(chalBtn) chalBtn.onclick = ()=>{
-    S.experiments.push({ pid:c.ids[0], start:todayISO(), days:7 }); save(); closeSheet();
-    toast(`7-day test started: ${byId(c.ids[0]).title}`); showView('progress');
-  };
-}
 
 /* ---------------- CATEGORY ---------------- */
 
@@ -496,7 +472,7 @@ function openProtocol(pid){
   if(needsReview){
     const sb = $('#pdSafety'); if(sb) sb.insertAdjacentHTML('afterbegin', '<div class="req-review">⚠ <b>Requires review.</b> Your Safety Profile flags a relevant consideration for this protocol. Read the safety guidance below and talk to a qualified professional before starting.</div>');
   }
-  // science nodes + 3 depth levels (Simple / Detailed / Research[Premium])
+  // science nodes + 3 depth levels (Simple / Detailed / Research)
 
   let sciLevel = 'detailed', sciNode = p.sci[0];
   const refreshSci = ()=>{
@@ -1122,9 +1098,6 @@ function renderMe(){
   $$('#setLang button').forEach(b=>b.classList.toggle('sel', b.dataset.v===S.settings.lang));
   $$('#setUnits button').forEach(b=>b.classList.toggle('sel', b.dataset.v===(S.settings.units||'metric')));
   $$('#setAppearance button').forEach(b=>b.classList.toggle('sel', b.dataset.v===S.settings.appearance));
-  const pt = $('#premiumTitle'), pb = $('#premiumBtn');
-  if(pt) pt.textContent = S.premium ? 'Premium Active ✓' : 'Unlock Premium';
-  if(pb) pb.textContent = S.premium ? 'Manage Premium' : '♛ Go Premium';
   $('#dlQuality').textContent = `${S.settings.dlq} ›`;
 }
 $('#meName')?.addEventListener('change', e=>{ S.name = e.target.value.trim(); save(); renderMe(); renderHome(); toast('Name saved'); });
@@ -1194,31 +1167,6 @@ $('#meEditGoals')?.addEventListener('click', ()=>{
   $('#meGoalSave').onclick = ()=>{ if(sel.size){ S.goals=[...sel]; save(); } closeSheet(); renderMe(); toast('Goals saved'); };
   $('#meGoalBuild').onclick = ()=>{ closeSheet(); openBuildPlanSheet(); };
 });
-$('#premiumBtn')?.addEventListener('click', ()=>{
-  if(S.premium){
-    openSheet(`${sheetHead('Premium Active ✓','Your premium entitlement is active on this device.')}
-      <div class="plan-summary">
-        <div class="ps-row"><span>All 47 protocols</span><b>Unlocked</b></div>
-        <div class="ps-row"><span>Offline access</span><b>Active</b></div>
-        <div class="ps-row"><span>Price charged</span><b>None — free during beta</b></div>
-      </div>
-      <button class="btn-ghost" id="premiumCancel" style="width:100%">Cancel Premium</button>
-      <button class="btn-primary" data-close>Done</button>`);
-    $('#premiumCancel').onclick = ()=>{ S.premium=false; save(); closeSheet(); renderMe(); toast('Premium cancelled'); };
-    return;
-  }
-  openSheet(`${sheetHead('PROTOCOLS Premium','Advanced plans, deep science mode, adaptive recommendations, and future guided audio.')}
-    <div class="plan-summary">
-      <div class="ps-row"><span>All 47 protocols</span><b>Included</b></div>
-      <div class="ps-row"><span>Adaptive plan engine</span><b>Premium</b></div>
-      <div class="ps-row"><span>Deep Science + Experiments</span><b>Premium</b></div>
-      <div class="ps-row"><span>Beta pricing</span><b>Free</b></div>
-    </div>
-    <p class="muted" style="line-height:1.65;font-size:14px">Premium is free during beta and activates instantly on this device. If paid plans are introduced later, they will be announced here first — nothing is ever charged automatically.</p>
-    <button class="btn-gold" id="premiumActivate">♛ Activate Premium — Free</button>`);
-  $('#premiumActivate').onclick = ()=>{ S.premium=true; save(); closeSheet(); renderMe(); toast('Premium activated on this device ✓'); };
-});
-$('#restoreBtn')?.addEventListener('click', ()=>toast(S.premium ? 'Premium is already active on this device ✓' : 'No active Premium found on this device — activate it from the card above.'));
 $('#menuSaved')?.addEventListener('click', ()=>{ libTab='fav'; $$('#libTabs button').forEach(x=>x.classList.toggle('sel',x.dataset.tab==='fav')); showView('library'); });
 $('#menuJournal')?.addEventListener('click', openJournalSheet);
 function openJournalSheet(){

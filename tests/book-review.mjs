@@ -60,8 +60,6 @@ assert.match(light('light-5').steps[3][1],/eyelids/);
 assert.match(items.find(x=>x.id==='sleep-1').steps[0][1],/Get morning sunlight/);
 const lightPlan=w.eval("buildPlanIds('light', 60, {}, 'Beginner').picked");
 assert.ok(lightPlan.includes('light-1'));assert.ok(!lightPlan.includes('sleep-1'));assert.ok(!lightPlan.includes('sleep-3'));
-assert.ok(!w.eval("COLLECTIONS.find(x=>x.id==='morning-routine').ids.includes('light-1')"));
-assert.ok(w.eval("!COLLECTIONS.some(x=>x.id==='foundation')"));
 d.querySelector('[data-tab=library]').click();filter.value='Not reviewed';filter.dispatchEvent(new w.Event('change'));
 d.querySelector('#libList [data-open="light-5"]').click();
 assert.match(d.querySelector('#pdSafety').textContent,/force yourself to stare at the sun/);
@@ -70,7 +68,6 @@ assert.match(d.querySelector('#pdEvidence').textContent,/The claims in this prot
 const plan=w.eval("buildPlanIds('sleep', 30, {travel:true}, 'Beginner')");
 assert.ok(plan.picked.includes('sleep-15'));assert.ok(!plan.picked.includes('sleep-1'));assert.match(plan.notes.join(' '),/placeholders/);
 assert.ok(!items.find(x=>x.id==='travel') );
-assert.ok(!w.eval("COLLECTIONS.find(x=>x.id==='travel').ids.includes('sleep-1')"));
 w.eval("openCategory('exercise')");assert.match(d.querySelector('#catStepsCard').textContent,/7,000/);assert.match(d.querySelector('#catStepsCard').textContent,/Seven thousand steps per day is a good goal/);
 d.querySelector('[data-tab=library]').click();filter.value='Not reviewed';filter.dispatchEvent(new w.Event('change'));
 d.querySelector('#libList [data-open="ex-2"]').click();d.querySelector('#pdStart').click();
