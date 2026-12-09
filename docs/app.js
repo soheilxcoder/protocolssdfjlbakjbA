@@ -1368,7 +1368,7 @@ const FA_DICT = {
   "Hydration":"آب‌رسانی","Water logged only, not total fluid intake. Needs vary; follow any medical fluid limit.":"فقط آب ثبت‌شده نمایش داده می‌شود، نه کل مایعات. نیاز افراد متفاوت است؛ محدودیت مایعات تجویزشده را رعایت کن.","Today's Foundation":"پایه امروز",
   "All":"همه","Favorites":"علاقه‌مندی‌ها","Completed":"کامل‌شده‌ها","Any duration":"هر مدتی",
   "Under 10 min":"کمتر از ۱۰ دقیقه","Under 20 min":"کمتر از ۲۰ دقیقه","30+ min":"۳۰+ دقیقه","Any level":"هر سطحی",
-  "Behavior first · tools later":"اول رفتار، بعد ابزار","Collections":"مجموعه‌ها","All Protocols":"همه پروتکل‌ها","Experiments":"آزمایش‌ها",
+  "Organized by the book’s seven chapters":"بر اساس هفت فصل کتاب","Collections":"مجموعه‌ها","All Protocols":"همه پروتکل‌ها","Experiments":"آزمایش‌ها",
   "Exercise":"ورزش","Stress Control":"کنترل استرس","Nutrition":"تغذیه","Light":"نور",
   "Focus, Motivation & Learning":"تمرکز، انگیزه و یادگیری","Focus & Learning":"تمرکز و یادگیری",
   "Your day, sequenced. Drag to reorder — fewer, kept promises beat long, broken ones.":"روزت به ترتیب چیده شده. برای جابه‌جایی بکش — قول‌های کم و نگه‌داشته‌شده بهتر از فهرست بلند و شکسته‌اند.",
