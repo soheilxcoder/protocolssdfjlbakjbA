@@ -541,8 +541,8 @@ const PROTOCOLS = [
   sciInfo:{
     "Retention": "All of learning is anti-forgetting: most information is forgotten.",
     "Mental rehearsal": "Take one to five minutes to reflect on what you learned and mentally rehearse it.",
-    "Self-testing": "Mental self-testing is especially effective for reinforcing newly formed brain connections.",
-    "Forgetting": "Neuroplasticity underlies learning and forgetting alike."
+    "Self-testing": "Rehearsal in the form of self-testing is the best way to protect newly acquired skills and information against forgetting.",
+    "Forgetting": "Both memories and new skills extinguish quickly, in days to weeks, unless they are locked in by rehearsal."
   } },
 
 /* ---------------- 07 PERSONAL GROWTH (4) ---------------- */
