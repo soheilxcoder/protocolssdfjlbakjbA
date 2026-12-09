@@ -315,7 +315,7 @@ const PROTOCOLS = [
   why:"These supplements can increase parasympathetic activation and reduce sympathetic activation, directly or indirectly. They may help during periods such as two or three nights of poor sleep due to emotional strain, or when behavioral changes are not enough.",
   steps:[["Ashwagandha","200 to 300 mg, one to two times per 24 hours, taken only in the afternoon and/or evening.","","Ashwagandha is taken only in the afternoon or evening."],["L-theanine","100 mg or 200 mg, one to three times per day. If you drink caffeine regularly or are under unusually high stress, take it with your caffeine.","","Take L-theanine with your caffeine if you drink caffeine regularly or are under unusually high stress."],["Phosphatidylserine","400 to 800 mg once per day, anytime after 4:00 p.m.","","Phosphatidylserine is taken once a day, anytime after 4:00 p.m."],["Rhodiola rosea","200 mg, once or twice per day.","","Consult a physician before taking any of these supplements, and proceed with caution."]],
   ev:0, evl:"Not reviewed",
-  safety:"Consult a physician before using these supplements, and make sure there is no dangerous interaction and that the product is reliable. Avoid taking ashwagandha above 600 mg per day for more than a few weeks without at least a few weeks off. Choose products with third-party testing.",
+  safety:"Proceed with caution. As always when discussing supplements or medication, it is important to consult with a physician. Make sure there is no dangerous interaction and that the product is reliable. Avoid taking ashwagandha at dosages higher than 600 mg per day for more than a few weeks without taking at least a few weeks off. Stick to major brands with third-party testing.",
   sci:["Ashwagandha", "L-theanine", "Phosphatidylserine", "Rhodiola rosea"],
   sciInfo:{
     "Ashwagandha": "Ashwagandha: 200 to 300 mg, one to two times per 24 hours, taken only in the afternoon and/or evening.",
@@ -453,7 +453,7 @@ const PROTOCOLS = [
   safety:"Excessive UV light causes sunburn and increases the risk of certain forms of skin cancer.",
   sci:["Melatonin", "Short-wavelength light", "Blood pressure", "LED lighting"],
   sciInfo:{
-    "Melatonin": "Viewing bright lights too close to bedtime, especially LEDs, quashes melatonin.",
+    "Melatonin": "Bright light in the hours before sleep, especially short-wavelength light from LEDs, suppresses melatonin.",
     "Short-wavelength light": "Short-wavelength light stimulates cortisol release and inhibits melatonin.",
     "Blood pressure": "Nighttime bright light increases blood pressure and heart rate.",
     "LED lighting": "LEDs emit short wavelengths that disrupt sleep."

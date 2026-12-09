@@ -1,11 +1,11 @@
 /* Protocols — offline cache (app shell) */
-const CACHE = 'protocols-os-v26';
+const CACHE = 'protocols-os-v27';
 const ASSETS = ['./', './index.html', './styles.css', './data.js', './app.js', './icon.svg', './manifest.webmanifest',
   './assets/art/a01-neural-ambient.webp', './assets/art/a02-neural-brain.webp', './assets/art/a03-focus-introduction.webp',
   './assets/art/a04-sunrise-quote.webp', './assets/art/a05-daily-hero.webp', './assets/art/a06-session-sunrise.webp',
   './assets/art/a07-sleep.webp', './assets/art/a08-exercise.webp', './assets/art/a09-stress.webp',
   './assets/art/a10-nutrition.webp', './assets/art/a11-light.webp',
-  './assets/art/a12-focus.webp', './assets/art/a13-growth.webp', './assets/art/a14-community.webp', './assets/art/a15-premium.webp',
+  './assets/art/a12-focus.webp', './assets/art/a13-growth.webp', './assets/art/a14-community.webp',
   './assets/art/a16-all-protocols.webp', './assets/art/a18-experiments.webp',
   './assets/art/protocols/sleep-1.webp', './assets/art/protocols/sleep-2.webp', './assets/art/protocols/sleep-3.webp', './assets/art/protocols/sleep-4.webp', './assets/art/protocols/sleep-5.webp', './assets/art/protocols/sleep-6.webp', './assets/art/protocols/sleep-7.webp', './assets/art/protocols/sleep-8.webp', './assets/art/protocols/sleep-9.webp', './assets/art/protocols/sleep-11.webp',
   './assets/art/protocols/sleep-10.webp', './assets/art/protocols/sleep-12.webp', './assets/art/protocols/sleep-13.webp', './assets/art/protocols/sleep-14.webp', './assets/art/protocols/sleep-15.webp', './assets/art/protocols/ex-1.webp', './assets/art/protocols/ex-2.webp', './assets/art/protocols/ex-3.webp', './assets/art/protocols/ex-4.webp', './assets/art/protocols/stress-1.webp',

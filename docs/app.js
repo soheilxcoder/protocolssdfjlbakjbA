@@ -1384,7 +1384,7 @@ const FA_DICT = {
   "Each square is one day. Empty days are normal and do not count as failures.":"هر مربع یک روز است. روزهای خالی طبیعی‌اند و شکست حساب نمی‌شوند.",
   "Calendar":"تقویم","Tap a day to see what was completed.":"یک روز را لمس کن تا ببینی چه چیزی کامل شده است.",
   "Weekly Review":"مرور هفتگی","New test":"تست جدید","History":"تاریخچه",
-  "Goals":"هدف‌ها","Unlock Premium":"باز کردن پریمیوم","Premium Active ✓":"پریمیوم فعال است ✓","Manage Premium":"مدیریت پریمیوم","Go Premium":"برو پریمیوم",
+  "Goals":"هدف‌ها",
   "Get unlimited access to all protocols, exclusive content and more.":"دسترسی نامحدود به همه پروتکل‌ها و محتوای ویژه.",
   "All Protocols Unlocked":"همه پروتکل‌ها باز است","Offline Access":"دسترسی آفلاین","Exclusive Insights":"نکته‌های ویژه","No Ads":"بدون تبلیغ",
   "Restore Purchase":"بازیابی خرید","Today":"امروز","Expressive Writing":"نوشتن اکسپرسیو",

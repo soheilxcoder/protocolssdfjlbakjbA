@@ -1,5 +1,5 @@
 /* PROTOCOLS OS — Design System
-   Dark · Neural · Scientific · Premium
+   Dark · Neural · Scientific
    Background #05070A · Surface #0C1118 · Card #101822 · Primary #168BFF */
 :root{
   --bg:#05070A; --bg2:#0B1017; --surface:#0C1118; --card:#101822; --card2:#141E2C;
@@ -442,13 +442,6 @@ svg.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;str
 .profile-info{flex:1;min-width:0}
 .name-input{background:transparent;border:none;outline:none;font-size:19px;font-weight:800;width:100%;color:var(--text)}
 .profile-info p{font-size:12.5px;line-height:1.55;margin-top:3px}
-.premium-card{margin-top:20px;border-radius:24px;padding:24px 20px;text-align:center;color:#fff;border:1px solid rgba(255,180,60,.4);
-  background:radial-gradient(90% 70% at 50% 0%,rgba(255,150,30,.30),transparent 65%),linear-gradient(170deg,#2A1B05,#0C1118 70%)}
-.premium-visual{width:86px;height:86px;margin:0 auto 8px;color:#FFC24B;filter:drop-shadow(0 0 20px rgba(255,170,40,.65))}
-.premium-visual svg{width:100%;height:100%}
-.premium-card h3{font-size:21px;font-weight:900}
-.premium-card>p{color:#CBB99A;font-size:13.5px;margin:8px 0 14px;line-height:1.55}
-.premium-card ul{list-style:none;text-align:left;display:inline-block;margin-bottom:18px;font-size:14px;line-height:2;color:#FFE9BC}
 .menu-card{padding:6px 16px}
 .menu-row{display:flex;align-items:center;gap:13px;width:100%;padding:15px 0;border-bottom:1px solid var(--border);font-size:15px;font-weight:600;text-align:left}
 .menu-row:last-child{border-bottom:none}
@@ -631,9 +624,6 @@ html[data-lang="fa"] body{font-family:var(--font-fa)}
 .session-stage{box-shadow:0 14px 30px rgba(0,0,0,.22)}.timer-ring-box{filter:drop-shadow(0 0 14px rgba(22,139,255,.24))}
 .community-notice{background:linear-gradient(90deg,rgba(5,11,20,.98) 25%,rgba(5,11,20,.77)),url("assets/art/a14-community.webp") center right/cover no-repeat,#0c1118;color:#f2f6fc}
 .community-notice p{color:#bbcbdb}.community-topic{border-color:rgba(116,176,229,.14)}
-.premium-card{background:linear-gradient(180deg,rgba(20,13,5,.72),rgba(11,15,21,.97) 67%),url("assets/art/a15-premium.webp") center 20%/cover no-repeat,#0c1118}
-.premium-visual{width:150px;height:125px;border-radius:20px;background:url("assets/art/a15-premium.webp") center/cover no-repeat;filter:none}
-.premium-visual svg{opacity:0}
 #tabbar{padding-top:9px;background:color-mix(in srgb,var(--surface) 94%,transparent)}
 .tab{min-height:44px;justify-content:center}.tab.active{color:var(--primary2)}
 .sheet{box-shadow:0 -18px 55px rgba(0,0,0,.35)}
@@ -726,10 +716,6 @@ html[data-lang="fa"] body{font-family:var(--font-fa)}
 .community-empty::before{content:"";display:block;width:75px;height:75px;margin:0 auto 16px;border-radius:24px;border:1px solid rgba(101,183,255,.3);background:url("assets/art/a14-community.webp") center/cover no-repeat;box-shadow:0 0 26px rgba(22,139,255,.18)}
 .community-empty strong{color:#f2f6fc;font-size:17px}.community-empty p{color:#c3d1df;max-width:300px;margin:8px auto 0}
 .profile-card{border-color:rgba(128,179,226,.17)}.profile-card .avatar{box-shadow:0 0 0 3px rgba(34,143,244,.13),0 0 20px rgba(22,139,255,.16)}
-.premium-card{position:relative;overflow:hidden;text-align:left;border-color:rgba(255,196,94,.45);box-shadow:inset 0 1px 0 rgba(255,224,158,.15),0 14px 34px rgba(0,0,0,.24)}
-.premium-visual{position:absolute;top:10px;right:4px;width:118px;height:112px;opacity:.82;margin:0}
-.premium-card h3,.premium-card>p{position:relative;max-width:65%}.premium-card h3{color:#ffdf9e;line-height:1.2}.premium-card ul{display:block;position:relative;margin-top:18px;margin-bottom:18px}
-.premium-card .btn-gold{position:relative}.premium-card .link-btn{color:#f4c975}
 .menu-card{overflow:hidden}.menu-row{min-height:54px}.menu-row>span:first-child{width:25px;justify-content:center}.menu-row i{width:22px;text-align:center}
 .cms-form{border-color:rgba(115,175,230,.22)}.cms-form .field-card{background:rgba(8,20,34,.55);border-color:rgba(130,179,224,.17)}
 .cms-form .field-card input,.cms-form .field-card textarea,.cms-form .field-card select{font-size:16px}

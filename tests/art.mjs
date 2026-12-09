@@ -8,7 +8,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const css=fs.readFileSync(path.join(root,'docs/styles.css'),'utf8');
 const sw=fs.readFileSync(path.join(root,'docs/sw.js'),'utf8');
 const images=[...css.matchAll(/url\(["']?(assets\/art\/[^"')]+)["']?\)/g)].map(x=>x[1]);
-assert.equal(new Set(images).size,15,'expected all fifteen decorative images');
+assert.equal(new Set(images).size,14,'expected all fourteen decorative images');
 for(const image of images){assert.ok(fs.statSync(path.join(root,'docs',image)).size>0,`missing ${image}`);assert.ok(sw.includes(`'./${image}'`),`not cached: ${image}`);}
 const homeCards=['assets/art/a16-all-protocols.webp','assets/art/a18-experiments.webp'];
 const app=fs.readFileSync(path.join(root,'docs/app.js'),'utf8');
@@ -24,10 +24,10 @@ assert.equal(new Set(hashes).size,47,'protocol artwork must be distinct');
 // Verify real WebP data and gallery targets, not just file extensions.
 const dirs=['docs/assets/art','docs/assets/art/protocols'];
 const artFiles=dirs.flatMap(dir=>fs.readdirSync(path.join(root,dir),{withFileTypes:true}).filter(e=>e.isFile()).map(e=>path.join(root,dir,e.name)));
-assert.equal(artFiles.length,64,'all 64 app images must be present');
+assert.equal(artFiles.length,63,'all 63 app images must be present');
 for(const file of artFiles){
   assert.equal(path.extname(file),'.webp',`unexpected image format: ${file}`);
   const buf=fs.readFileSync(file);assert.equal(buf.toString('ascii',0,4),'RIFF',`not RIFF: ${file}`);assert.equal(buf.toString('ascii',8,12),'WEBP',`not WebP: ${file}`);
   assert.ok(sw.includes(`'./${path.relative(path.join(root,'docs'),file).split(path.sep).join('/')}'`),`not cached: ${file}`);
 }
-console.log('PASS: 64 valid WebP app images, cached, protocol mappings');
+console.log('PASS: 63 valid WebP app images, cached, protocol mappings');
