@@ -585,7 +585,7 @@ const PROTOCOLS = [
   why:"Grief is a fracture in the brain's reward-prediction circuitry, and the brain must remap. The protocol aims to avoid maladaptive grief, also called prolonged grief disorder. It should not replace tools like cognitive behavioral therapy for prolonged grief.",
   steps:[["Understand grief as a lack of reward","Your brain has learned to predict certain events, such as a loved one's voice or smell. Grief draws on the expectation of a reward that is no longer there.","","Grief is a lack of reward: the brain expects a reward that is no longer there."],["Feel your attachment","Spend ten to thirty minutes a day deeply feeling your attachment to the person, animal or thing you are grieving. Do not try to reduce the intensity of your reaction. Experience it fully.","10","Feel your attachment fully, without trying to reduce the intensity of your reaction."],["Avoid what-if thoughts","Try not to dwell on how else a situation might have gone.","","Avoid what-if thoughts about how a situation might have gone differently."]],
   ev:0, evl:"Not reviewed",
-  safety:"",
+  safety:"This protocol should not replace tools like cognitive behavioral therapy for prolonged grief, which call for being wary about heavy drinking in the year or two immediately following a death, and for keeping up activities like dinner plans and exercise.",
   sci:["Reward", "Prolonged grief", "Remap", "Attachment"],
   sciInfo:{
     "Reward": "Grief draws on the expectation of a reward that is no longer there.",
