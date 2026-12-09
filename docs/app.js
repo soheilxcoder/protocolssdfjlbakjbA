@@ -1233,7 +1233,7 @@ $('#menuResetAll')?.addEventListener('click', ()=>{
 });
 
 
-/* ---------------- Ask Protocol AI (source-aware, offline) ---------------- */
+/* ---------------- Ask the Protocols (source-aware, offline) ---------------- */
 function askKnowledgeBase(q){
   const query = q.trim().toLowerCase();
   if(!query) return null;
@@ -1244,7 +1244,7 @@ function askKnowledgeBase(q){
   return { top, others: hits.slice(1,3) };
 }
 function openAskAI(){
-  openSheet(`${sheetHead('Ask Protocol AI','Answers come only from the protocols in this app. Educational guidance only, never a diagnosis.')}
+  openSheet(`${sheetHead('Ask the Protocols','Answers come only from the protocols in this app. Educational guidance only, never a diagnosis.')}
     <div class="search-wrap"><span class="search-ic">${icon('search')}</span><input id="askInput" placeholder="Ask a question… e.g. Why morning light?"></div>
     <div class="ask-suggest">
       ${['Why does morning light work?','What should I do when stressed right now?','When should I stop caffeine for sleep?','Is cold exposure safe for me?','What if I miss a day?'].map(x=>`<button class="chip" data-ask-suggest="${esc(x)}">${esc(x)}</button>`).join('')}
@@ -1388,7 +1388,7 @@ const FA_DICT = {
   "Get unlimited access to all protocols, exclusive content and more.":"دسترسی نامحدود به همه پروتکل‌ها و محتوای ویژه.",
   "All Protocols Unlocked":"همه پروتکل‌ها باز است","Offline Access":"دسترسی آفلاین","Exclusive Insights":"نکته‌های ویژه","No Ads":"بدون تبلیغ",
   "Today":"امروز","Expressive Writing":"نوشتن اکسپرسیو",
-  "Ask Protocol AI":"از هوش مصنوعی پروتکل بپرس","Safety Profile":"پروفایل ایمنی","Saved Protocols":"پروتکل‌های ذخیره‌شده",
+  "Ask the Protocols":"از پروتکل‌ها بپرس","Safety Profile":"پروفایل ایمنی","Saved Protocols":"پروتکل‌های ذخیره‌شده",
   "Settings":"تنظیمات","Notifications":"اعلان‌ها","Dark Mode":"حالت تاریک","Appearance":"ظاهر","Dark":"تاریک","Light":"روشن","System":"سیستم",
   "Language":"زبان","Download Quality":"کیفیت دانلود","About":"درباره","About the App":"درباره اپ",
   "Medical Disclaimer":"سلب مسئولیت پزشکی","Clear Progress Data":"پاک کردن داده‌های پیشرفت","Delete All My Data":"حذف همه داده‌های من",

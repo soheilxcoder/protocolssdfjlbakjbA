@@ -95,7 +95,7 @@ Evidence/Safety/References/نسخه‌بندی v1.0/یادداشت)، اجرای
 Workout Log (وزن×تکرار + RPE)، My Plan (درگ دسکتاپ + جابه‌جایی موبایل + Build My Plan با محدودیت‌ها)،
 Progress (Consistency، چارت هفته، Heatmap، Calendar، Weekly Review، History)، Daily Check-in،
 Experiments (تست ۷/۱۴/۲۱ روزه)، Favorites، چالش ۷روزه، Hydration و Food Foundation Log،
-Ask Protocol AI منبع‌محور آفلاین، Safety Profile
+Ask the Protocols منبع‌محور آفلاین، Safety Profile
 با بنر Requires Review، تنظیمات (Appearance سه‌حالته، زبان EN/فارسی رابط، اعلان با Notification API)،
 Journal اکسپرسیو، حالت آفلاین.
 
