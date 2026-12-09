@@ -84,7 +84,23 @@ if(S.demo){ S.done={}; S.checkins={}; S.water={}; S.food={}; S.demo=false; try{l
 
 /* ---------------- Toast & sheets ---------------- */
 let toastT;
-function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('show'), 2600); }
+/* Dynamic toast texts in Persian. Exact matches come from FA_DICT; these patterns cover messages with values. */
+const FA_TOAST_PATTERNS = [
+  [/^\+(.+) ml logged$/, m=>`+${m[1]} میلی‌لیتر ثبت شد`],
+  [/^Focus quality (\d)\/5 logged$/, m=>`کیفیت تمرکز ${m[1]} از ۵ ثبت شد`],
+  [/^Effort (\d+) logged$/, m=>`میزان تلاش ${m[1]} ثبت شد`],
+  [/^(.+) added$/, m=>`${m[1]} اضافه شد`],
+  [/^14-day test started: (.+)$/, m=>`آزمایش ۱۴ روزه شروع شد: ${m[1]}`],
+  [/^Download quality saved: (.+)$/, m=>`کیفیت دانلود ذخیره شد: ${m[1]}`],
+  [/^Units: Imperial \(lb \/ fl oz\)$/, ()=>'واحدها: امپریال (lb / fl oz)'],
+  [/^Units: Metric \(kg \/ L\)$/, ()=>'واحدها: متریک (kg / L)'],
+];
+function faToast(msg){
+  if(FA_DICT[msg]) return FA_DICT[msg];
+  for(const [re,fn] of FA_TOAST_PATTERNS){ const m = msg.match(re); if(m) return fn(m); }
+  return msg;
+}
+function toast(msg){ if(S.settings && S.settings.lang==='fa') msg = faToast(msg); const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('show'), 2600); }
 function openSheet(html){
   closeSheet();
   const root = $('#sheetRoot');
