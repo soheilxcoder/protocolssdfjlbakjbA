@@ -1540,11 +1540,14 @@ function translateTextNodes(lang){
       if(!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
       const p = n.parentElement;
       if(!p || p.tagName==='OPTION' || p.tagName==='SELECT' || p.tagName==='SCRIPT' || p.tagName==='STYLE') return NodeFilter.FILTER_REJECT;
+      if(lang==='fa' && n.nodeValue.trim().startsWith('Experiment: ')) return NodeFilter.FILTER_ACCEPT;
       return Object.prototype.hasOwnProperty.call(map, n.nodeValue.trim()) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
     }
   });
   let node; const nodes=[]; while((node=walker.nextNode())) nodes.push(node);
-  nodes.forEach(n=>{ const t=n.nodeValue, k=t.trim(); n.nodeValue = t.replace(k, map[k]); });
+  nodes.forEach(n=>{ const t=n.nodeValue, k=t.trim();
+    if(lang==='fa' && !Object.prototype.hasOwnProperty.call(map,k) && k.startsWith('Experiment: ')) { n.nodeValue = t.replace(k, 'آزمایش: '+k.slice('Experiment: '.length)); return; }
+    n.nodeValue = t.replace(k, map[k]); });
   $$('#phone [placeholder]').forEach(el=>{
     const ph = el.getAttribute('placeholder');
     if(ph && Object.prototype.hasOwnProperty.call(map, ph.trim())) el.setAttribute('placeholder', map[ph.trim()]);
