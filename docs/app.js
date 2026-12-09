@@ -1316,6 +1316,10 @@ $('#menuSafety')?.addEventListener('click', openSafetyProfile);
    exactly like reading the original. Dynamic counters/greetings are handled
    in their renderers. */
 const FA_DICT = {
+  "An Operating Manual":"دفترچهٔ راهنمای",
+  "for the":"برای",
+  "Human Body":"بدن انسان",
+  "Protocols per day":"پروتکل در روز",
   "Start":"شروع",
   "CONSISTENCY":"ثبات",
   "English":"انگلیسی",
@@ -1553,6 +1557,7 @@ function faDynamic(k){
   if((m=k.match(/^Experiment: (.+)$/))) return `آزمایش: ${m[1]}`;
   if((m=k.match(/^(WIND DOWN|AWAKE WINDOW) · (.+)$/))) return `${FA_DICT[m[1]]} · ${m[2]}`;
   if(/^☀\s+Wake$/.test(k)) return '☀ بیداری';
+  if((m=k.match(/^(.+) · (.+)$/)) && FA_DICT[m[1]] && FA_DICT[m[2]]) return `${FA_DICT[m[1]]} · ${FA_DICT[m[2]]}`;
   if(/^☾\s+Bed$/.test(k)) return '☾ خواب';
   if((m=k.match(/^Wake (\S+) · (\d+) protocols\/day · (.+)$/))) return `بیداری ${m[1]} · ${m[2]} پروتکل در روز · ${FA_DICT[m[3]]||m[3]}`;
   return null;
@@ -1847,6 +1852,7 @@ function boot(){
   $('#splashMark').innerHTML = icon('brain');
   const stopBg = makeNetwork($('#bgCanvas'), 55, 130, 0.22);
   const stopSplash = makeNetwork($('#splashCanvas'), 70, 150, 0.4);
+  document.documentElement.dataset.lang = S.settings.lang || 'en';
   const done = ()=>{ stopSplash(); if(S.onboarded){ enterApp(); } else { showScreen('onboarding'); renderOnboarding(); } startTranslator(); translateTextNodes(S.settings.lang); };
   let finished = false;
   const fin = ()=>{ if(!finished){ finished=true; done(); } };
