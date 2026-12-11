@@ -1431,7 +1431,7 @@ const FA_DICT = {
   "Personal Growth":"رشد شخصی","General Health":"سلامت عمومی",
   "How would you rate your sleep?":"خوابت را چطور ارزیابی می‌کنی؟","How is your daytime energy?":"انرژی روزانه‌ات چطور است؟",
   "How is your ability to focus?":"توانایی تمرکزت چطور است؟","How stressed do you usually feel? (5 = very)":"معمولاً چقدر استرس داری؟ (۵ یعنی خیلی)",
-  "How often do you exercise?":"هر چند وقت ورزش می‌کنی؟","Rarely":"به‌ندرت",
+  "How often do you exercise?":"هر چند وقت ورزش می‌کنی؟","Rarely":"به‌ندرت","1–2x/week":"۱–۲ بار در هفته","3–4x/week":"۳–۴ بار در هفته","5+x/week":"۵+ بار در هفته","Back":"بازگشت",
   "5 min":"۵ دقیقه","15 min":"۱۵ دقیقه","30 min":"۳۰ دقیقه","60+ min":"۶۰+ دقیقه",
   "Beginner":"مبتدی","Intermediate":"متوسط","Advanced":"پیشرفته",
   "Welcome back!":"خوش برگشتی!","Optimize your potential.":"پتانسیلت را بهینه کن.",
@@ -1581,6 +1581,11 @@ function translateTextNodes(lang){
   $$('#phone [placeholder]').forEach(el=>{
     const ph = el.getAttribute('placeholder');
     if(ph && Object.prototype.hasOwnProperty.call(map, ph.trim())) el.setAttribute('placeholder', map[ph.trim()]);
+  });
+  $$('#phone [aria-label]').forEach(el=>{
+    if(!el.dataset.enAria) el.dataset.enAria = el.getAttribute('aria-label');
+    const en = el.dataset.enAria.trim();
+    el.setAttribute('aria-label', lang==='fa' && Object.prototype.hasOwnProperty.call(map, en) ? map[en] : el.dataset.enAria);
   });
 }
 let translatorObs = null;
@@ -1737,51 +1742,16 @@ function makeNetwork(canvas, count, maxDist, speed=0.35){
 }
 
 /* ---------------- Community: public GitHub issues and opt-in plan sharing ---------------- */
-const COMMUNITY_REPO = 'soheilxcoder/protocolssdfjlbakjbA';
-let communityLoaded = false, communityLoading = false;
 function communityTab(tab){
   $$('#commTabs [data-ctab]').forEach(b=>b.classList.toggle('sel', b.dataset.ctab===tab));
-  $('#ctab-discussion').style.display = tab==='discussion' ? '' : 'none';
   $('#ctab-share').style.display = tab==='share' ? '' : 'none';
   if(tab==='share') renderShareCard();
 }
-const COMMUNITY_FEED_ENABLED = false; // Community tab disabled for now; plan share/import stays.
+// Community discussion feed is disabled for now; plan share/import stays.
 function openCommunity(){
   renderShareCard();
-  if(COMMUNITY_FEED_ENABLED && !communityLoaded && !communityLoading) loadCommunity();
-}
-async function loadCommunity(){
-  if(communityLoading) return;
-  communityLoading = true;
-  const feed = $('#communityFeed');
-  feed.innerHTML = '<p class="muted">Loading public discussions from GitHub…</p>';
-  try {
-    const response = await fetch(`https://api.github.com/repos/${COMMUNITY_REPO}/issues?state=open&sort=updated&per_page=100`, {headers:{Accept:'application/vnd.github+json'}});
-    if(!response.ok) throw new Error(`GitHub HTTP ${response.status}`);
-    const issues = await response.json();
-    if(!Array.isArray(issues)) throw new Error('Invalid response');
-    const topics = issues.filter(i=>!i.pull_request && typeof i.title==='string' && /^\[community\]/i.test(i.title) && Number.isSafeInteger(i.number) && i.number>0);
-    if(!topics.length){
-      feed.innerHTML = '<div class="card community-empty"><strong>No discussions yet</strong><p>Be the first to start a public discussion on GitHub. Return here and refresh after posting.</p></div>';
-    } else {
-      feed.innerHTML = topics.map(i=>{
-        const title = i.title.replace(/^\[community\]\s*/i,'').trim() || 'Community discussion';
-        const excerpt = String(i.body||'').trim().slice(0,200);
-        const author = String(i.user?.login||'GitHub user');
-        const date = new Date(i.updated_at);
-        const dateLabel = Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString();
-        return `<a class="card community-topic" href="https://github.com/${COMMUNITY_REPO}/issues/${i.number}" target="_blank" rel="noopener noreferrer"><strong>${esc(title)}</strong>${excerpt?`<p>${esc(excerpt)}</p>`:''}<small>@${esc(author)} · ${Number(i.comments)||0} replies · ${esc(dateLabel)} ↗</small></a>`;
-      }).join('');
-      feed.insertAdjacentHTML('beforeend','<p class="muted small-text">Showing matching topics among the 100 most recently updated open issues.</p>');
-    }
-    communityLoaded = true;
-  } catch(error){
-    communityLoaded = false;
-    feed.innerHTML = '<div class="card community-empty"><strong>Could not load discussions</strong><p>Check your connection or try again later. GitHub may limit public API requests. You can also open the community on GitHub using the link below.</p></div>';
-  } finally { communityLoading = false; }
 }
 $$('#commTabs [data-ctab]').forEach(b=>b.addEventListener('click',()=>communityTab(b.dataset.ctab)));
-$('#communityRefresh').addEventListener('click',loadCommunity);
 function renderShareCard(){
   const items = S.plan.filter(x=>byId(x.id));
   $('#shareCard').innerHTML = `<h4>Share your plan</h4><p class="muted small-text">Only protocol IDs and scheduled times are included. Your name, check-ins, health information and progress are not shared.</p><p class="community-plan-count">${items.length} protocols · shared as a copy, not a live sync</p>`;
