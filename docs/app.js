@@ -1055,7 +1055,7 @@ function renderProgress(){
 let calCursor = new Date();
 function renderCalendar(){
   const y = calCursor.getFullYear(), m = calCursor.getMonth();
-  $('#calLabel').textContent = calCursor.toLocaleString('en', {month:'long', year:'numeric'});
+  $('#calLabel').textContent = calCursor.toLocaleString(S.settings.lang==='fa'?'fa-IR':'en', {month:'long', year:'numeric'});
   const first = new Date(y,m,1); const startDow = (first.getDay()+6)%7;
   const dim = new Date(y,m+1,0).getDate();
   let html = ['M','T','W','T','F','S','S'].map(d=>`<span class="cal-dow">${d}</span>`).join('');
@@ -1334,6 +1334,70 @@ $('#menuSafety')?.addEventListener('click', openSafetyProfile);
    exactly like reading the original. Dynamic counters/greetings are handled
    in their renderers. */
 const FA_DICT = {
+  "✓ In My Plan":"✓ در برنامه‌ام",
+  "SLEEP":"خواب",
+  "EXERCISE":"ورزش",
+  "STRESS CONTROL":"کنترل استرس",
+  "NUTRITION":"تغذیه",
+  "LIGHT":"نور",
+  "FOCUS, MOTIVATION & LEARNING":"تمرکز، انگیزه و یادگیری",
+  "PERSONAL GROWTH":"رشد فردی",
+  "Why":"چرا",
+  "Steps":"مراحل",
+  "Science":"علم",
+  "Safety":"ایمنی",
+  "Track":"ثبت",
+  "In My Plan":"در برنامه‌ام",
+  "MIN":"دقیقه",
+  "View Sunlight as Soon as Possible After Waking":"هرچه زودتر پس از بیدار شدن نور خورشید را ببین",
+  "View Sunlight in the Late Afternoon":"نور خورشید را در اواخر بعدازظهر ببین",
+  "Avoid Viewing Bright Lights in the Final Hour Before Bedtime":"در ساعت پایانی قبل از خواب از دیدن نورهای شدید پرهیز کن",
+  "Find Your Ideal To-Sleep and Wake-Up Times and Strive to Adhere to Them":"زمان ایدهٔ خوابیدن و بیدار شدنت را پیدا کن و به آن پایبند باش",
+  "Lower Your Core Body Temperature at Night":"دمای مرکزی بدنت را شبانه پایین بیاور",
+  "Increase Your Core Body Temperature in the Final One to Two Hours of Sleep Before You Wake Up":"دمای مرکزی بدنت را در یک تا دو ساعت پایانی خواب، پیش از بیدار شدن، بالا ببر",
+  "Nap (Correctly) to Offset Minor Sleep Deficits":"به شکل درست چرت بزن تا کمبودهای جزئی خواب جبران شوند",
+  "Use Non-Sleep Deep Rest (NSDR) to Offset Sleep Deficits (and to Get Better at Falling and Staying Asleep at Night)":"از استراحت عمیق غیرخوابی (NSDR) برای جبران کمبود خواب استفاده کن (و برای بهتر به خواب رفتن و خواب ماندن در شب)",
+  "Consider Supplements to Support Sleep":"مکمل‌هایی برای حمایت از خواب را در نظر بگیر",
+  "Approach Prescription Sleep Drugs with Caution":"با داروهای خواب تجویزی با احتیاط برخورد کن",
+  "Adjust Your Caffeine Schedule to Improve Your Sleep":"برنامهٔ مصرف کافئین را تنظیم کن تا خوابت بهتر شود",
+  "Avoid Cannabis as a Sleep Aid":"از شاهدانه به‌عنوان کمک خواب پرهیز کن",
+  "Avoid Screens Within an Hour or More Before Bedtime":"از یک ساعت یا بیشتر قبل از خواب از صفحه‌نمایش‌ها دوری کن",
+  "A Tip Sheet for Avoiding Jet Lag":"فهرست نکات برای پرهیز از جت‌لگ",
+  "Walk as Much as Possible Each Day":"هر روز تا جایی که می‌توانی راه برو",
+  "Resistance Train Three Times per Week":"هفته‌ای سه بار تمرین مقاومتی انجام بده",
+  "Do Cardiovascular Training Three Times per Week":"هفته‌ای سه بار تمرین قلبی‌عروقی انجام بده",
+  "Incorporate Brief Mobility and Flexibility Work Two to Four Times per Week":"هفته‌ای دو تا چهار بار تمرین کوتاه تحرک و انعطاف را وارد برنامه کن",
+  "Do One to Three Physiological Sighs to Reduce Stress Fast":"یک تا سه «آه فیزیولوژیک» بکش تا استرس سریع کم شود",
+  "Use Deliberate Cold Exposure to Raise Your Stress Threshold":"از قرار گرفتن عمدی در معرض سرما برای بالا بردن آستانهٔ تحمل استرس استفاده کن",
+  "Do Non-Sleep Deep Rest (NSDR) to Buffer Against Stress":"استراحت عمیق غیرخوابی (NSDR) انجام بده تا در برابر استرس محافظت شوی",
+  "Do a Micro Meditation Immediately After Waking Up":"بلافاصله پس از بیدار شدن یک مدیتیشن کوتاه انجام بده",
+  "Boost Your Morning Cortisol and Catecholamine Peak":"اوج کورتیزول و کاتکولامین صبحگاهی‌ات را تقویت کن",
+  "Consider Specific Supplements to Help Offset Excessive Stress":"مکمل‌های مشخصی برای کاهش استرس بیش‌ازحد را در نظر بگیر",
+  "90 Percent or More of the Food You Eat Should Be Unprocessed or Minimally Processed":"نود درصد یا بیشتر از غذایی که می‌خوری باید فرآوری‌نشده یا کم‌فرآوری‌شده باشد",
+  "Stay Hydrated":"آب کافی بنوش",
+  "Eat High CP:C Ratio Protein at Each Full Meal":"در هر وعدهٔ اصلی پروتئین با نسبت بالای CP:C بخور",
+  "Choose Fibrous Vegetables and (Some) Fruit as Your Major Sources of Carbohydrates":"سبزیجات پرفیبر و (برخی) میوه‌ها را منبع اصلی کربوهیدرات‌هایت انتخاب کن",
+  "Consume Healthy Fats as Part of Most Meals and Snacks":"چربی‌های سالم را در بیشتر وعده‌ها و میان‌وعده‌ها مصرف کن",
+  "Consume Low-Sugar Fermented Foods":"غذاهای تخمیری کم‌قند مصرف کن",
+  "Consume Fatty Ocean Fish and/or Consider Omega-3 Supplements":"ماهی‌های چرب دریایی مصرف کن و/یا مکمل امگا-۳ را در نظر بگیر",
+  "View Bright Light in the First Hour After Waking to (Further) Increase Your Morning Cortisol Levels":"در اولین ساعت بعد از بیدار شدن به نور شدید نگاه کن تا سطح کورتیزول صبحگاهی‌ات (بیشتر) بالا برود",
+  "View Sunlight in the Late Afternoon and/or Early Evening to Help Buffer Against Negative Effects of Artificial Light at Night":"در اواخر بعدازظهر و/یا اوایل عصر نور خورشید ببین تا از اثرهای منفی نور مصنوعی شبانه محافظت شوی",
+  "Avoid Viewing Bright Light One Hour Before Your Bedtime":"یک ساعت پیش از خواب از دیدن نور شدید پرهیز کن",
+  "Expose Your Upper and Lower Body Skin to Sunlight During the Day":"در طول روز پوست بالاتنه و پایین‌تنه‌ات را در معرض نور خورشید قرار بده",
+  "Expose Your Skin and Eyes to Long Wavelength Light (Red, Near-IR, and Infrared)":"پوست و چشم‌هایت را در معرض نور با طول موج بلند (قرمز، مادون‌قرمز نزدیک و مادون‌قرمز) قرار بده",
+  "Shift into a State of Alertness and Focus":"به حالت هوشیاری و تمرکز برس",
+  "Use Mental Contrasting to Achieve a “State of Urgency” and Reach Your Goals":"از مقایسهٔ ذهنی برای رسیدن به «حالت فوریت» و دستیابی به اهدافت استفاده کن",
+  "Embrace Errors to Improve Your Performance":"خطاها را بپذیر تا عملکردت بهتر شود",
+  "Prioritize Sleep the Night After a Learning Bout":"شب بعد از یک دورهٔ یادگیری، خواب را در اولویت قرار بده",
+  "Incorporate Micro Rests into Your Learning Bouts":"استراحت‌های کوتاه را در دوره‌های یادگیری‌ات بگنجان",
+  "Increase Retention of New Skills and Information with Mental Rehearsal":"با تمرین ذهنی، ماندگاری مهارت‌ها و اطلاعات تازه را افزایش بده",
+  "Replace Mind Wandering with Present-Tethered Awareness":"به‌جای سرگردانی ذهن، آگاهی متمرکز بر زمان حال را جایگزین کن",
+  "Apply James Hollis’s Guide to Creating Your Best Life":"راهنمای جیمز هالیس برای ساختن بهترین زندگی‌ات را به کار ببر",
+  "Resolve Inner Pain Points Through Expressive Writing":"نقاط دردناک درونی را از طریق نوشتن بیانگر حل کن",
+  "Reframe Loss to Effectively Move Through Grief":"از دست دادن را بازتعریف کن تا به شکل مؤثری از غم عبور کنی",
+  "Based on":"بر اساس",
+  "by Andrew Huberman.":"نوشتهٔ اندرو هوبرمن.",
+  "Protocols: An Operating Manual for the Human Body":"پروتکل‌ها: دفترچهٔ راهنمای بدن انسان",
   "An Operating Manual":"دفترچهٔ راهنمای",
   "for the":"برای",
   "Human Body":"بدن انسان",
@@ -1575,6 +1639,9 @@ function faDynamic(k){
   if((m=k.match(/^Experiment: (.+)$/))) return `آزمایش: ${m[1]}`;
   if((m=k.match(/^(WIND DOWN|AWAKE WINDOW) · (.+)$/))) return `${FA_DICT[m[1]]} · ${m[2]}`;
   if(/^☀\s+Wake$/.test(k)) return '☀ بیداری';
+  if((m=k.match(/^(\d+)× done$/))) return `${m[1]}× انجام شده`;
+  if((m=k.match(/^Completed (\d+) times?$/))) return `${m[1]} بار انجام شده`;
+  if((m=k.match(/^([\d–\-]+) MIN$/))) return `${m[1]} دقیقه`;
   if((m=k.match(/^(.+) · (.+)$/)) && FA_DICT[m[1]] && FA_DICT[m[2]]) return `${FA_DICT[m[1]]} · ${FA_DICT[m[2]]}`;
   if(/^☾\s+Bed$/.test(k)) return '☾ خواب';
   if((m=k.match(/^Wake (\S+) · (\d+) protocols\/day · (.+)$/))) return `بیداری ${m[1]} · ${m[2]} پروتکل در روز · ${FA_DICT[m[3]]||m[3]}`;
@@ -1836,6 +1903,7 @@ function boot(){
   const stopBg = makeNetwork($('#bgCanvas'), 55, 130, 0.22);
   const stopSplash = makeNetwork($('#splashCanvas'), 70, 150, 0.4);
   document.documentElement.dataset.lang = S.settings.lang || 'en';
+  translateTextNodes(S.settings.lang || 'en');
   const done = ()=>{ stopSplash(); if(S.onboarded){ enterApp(); } else { showScreen('onboarding'); renderOnboarding(); } startTranslator(); translateTextNodes(S.settings.lang); };
   let finished = false;
   const fin = ()=>{ if(!finished){ finished=true; done(); } };
