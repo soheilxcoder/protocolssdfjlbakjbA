@@ -22,7 +22,8 @@ const waterThumb=page.locator('#todayList [data-start="nut-2"]').locator('..').l
 const focusThumb=page.locator('#todayList [data-start="focus-1"]').locator('..').locator('.today-ic');assert.match(await focusThumb.evaluate(el=>getComputedStyle(el).backgroundImage),/protocols\/focus-1.webp/);assert.equal(await focusThumb.locator('svg').count(),0);
 for(const [id,art] of Object.entries({sleep:'a07-sleep.webp',exercise:'a08-exercise.webp',stress:'a09-stress.webp',nutrition:'a10-nutrition.webp',light:'a11-light.webp',focus:'a12-focus.webp',growth:'a13-growth.webp'})){
   const tile=page.locator(`#homeCatGrid [data-cat="${id}"]`);
-  assert.ok((await tile.evaluate(el=>getComputedStyle(el).backgroundImage)).includes(art),`${id} uses its original category artwork`);
+  const artEl=id==='growth'?'::before':'';
+  assert.ok((await tile.evaluate((el,pe)=>getComputedStyle(el,pe||null).backgroundImage,artEl)).includes(art),`${id} uses its original category artwork`);
   assert.equal(await tile.locator('.ct-ic svg').isVisible(),true,`${id} icon is visible`);
   assert.equal(await tile.locator('.ct-ic').evaluate(el=>getComputedStyle(el).backgroundImage),'none',`${id} does not layer an old image tile`);
   await tile.click();await check('category');assert.ok((await page.locator('#catTitle').textContent()).length>0);await page.locator('[data-tab=home]').click();await check('home');
