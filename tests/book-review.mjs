@@ -11,7 +11,7 @@ await new Promise(r=>setTimeout(r,2200));
 const w=dom.window, d=w.document;
 d.querySelector('#obSkip').click();
 const items=w.eval('PROTOCOLS');
-for(const id of [...Array.from({length:15},(_,i)=>`sleep-${i+1}`),"ex-1","ex-2","ex-3","ex-4",...Array.from({length:6},(_,i)=>`stress-${i+1}`),...Array.from({length:7},(_,i)=>`nut-${i+1}`),...Array.from({length:5},(_,i)=>`light-${i+1}`),...Array.from({length:6},(_,i)=>`focus-${i+1}`),...Array.from({length:4},(_,i)=>`growth-${i+1}`)]){
+for(const id of [...Array.from({length:15},(_,i)=>`sleep-${i+1}`).filter(id=>id!=='sleep-12'),"ex-1","ex-2","ex-3","ex-4",...Array.from({length:6},(_,i)=>`stress-${i+1}`),...Array.from({length:7},(_,i)=>`nut-${i+1}`),...Array.from({length:5},(_,i)=>`light-${i+1}`),...Array.from({length:6},(_,i)=>`focus-${i+1}`),...Array.from({length:4},(_,i)=>`growth-${i+1}`)]){
   const p=items.find(x=>x.id===id);
   assert.equal(p.ev,0);assert.equal(p.evl,'Not reviewed');
   assert.ok(p.steps.length>0 && p.steps.every(s=>s[0] && s[1]));
@@ -24,14 +24,13 @@ assert.match(items.find(x=>x.id==='sleep-11').steps[2][1],/thirty to ninety minu
 assert.match(items.find(x=>x.id==='sleep-10').safety,/withdrawal/);
 d.querySelector('[data-tab=library]').click();
 const filter=d.querySelector('#libEv');filter.value='Not reviewed';filter.dispatchEvent(new w.Event('change'));
-assert.equal(d.querySelectorAll("#libList [data-open]").length,47);
+assert.equal(d.querySelectorAll("#libList [data-open]").length,46);
 d.querySelector('#libList [data-open="sleep-1"]').click();
 assert.match(d.querySelector('#pdEvidence').textContent,/Not independently reviewed/);
 assert.doesNotMatch(d.querySelector('#pdEvidence').textContent,/Controlled studies|Science level/);
 assert.match(d.querySelector('#pdSafety').textContent,/Do not stare at the sun/);
 const jet=items.find(x=>x.id==='sleep-15');
 assert.match(jet.steps[2][1],/temperature minimum/);
-assert.match(items.find(x=>x.id==='sleep-12').safety,/driving/);
 assert.match(items.find(x=>x.id==='ex-2').summary,/6 to 10 reps/);
 assert.match(items.find(x=>x.id==='ex-2').steps[3][1],/6 to 10 reps/);
 assert.match(items.find(x=>x.id==='ex-3').summary,/three times per week/);
@@ -78,4 +77,4 @@ const logs=JSON.parse(w.localStorage.getItem('protocolsOs.v1')).workout['ex-2'];
 assert.match(d.querySelector('#wkNote').textContent,/does not record exercise names or full workouts/);
 assert.deepEqual(errors,[]);
 dom.window.close();
-console.log('PASS: 15 sleep, 4 exercise, 6 stress, 7 nutrition and 5 light book checks, safety, travel planning, evidence, and non-duplicated workout logs');
+console.log('PASS: 14 sleep, 4 exercise, 6 stress, 7 nutrition and 5 light book checks, safety, travel planning, evidence, and non-duplicated workout logs');

@@ -31,7 +31,6 @@
 | sleep-9 | Sleep Supplements, Carefully | [ساخته‌شده](../docs/assets/art/protocols/sleep-9.webp) |
 | sleep-10 | Prescription Sleep Aids: Caution | [ساخته‌شده](../docs/assets/art/protocols/sleep-10.webp) |
 | sleep-11 | Caffeine Timing | [ساخته‌شده](../docs/assets/art/protocols/sleep-11.webp) |
-| sleep-12 | Alcohol & Sleep | [ساخته‌شده](../docs/assets/art/protocols/sleep-12.webp) |
 | sleep-13 | Cannabis Is Not a Sleep Aid | [ساخته‌شده](../docs/assets/art/protocols/sleep-13.webp) |
 | sleep-14 | Screens Off Before Bed | [ساخته‌شده](../docs/assets/art/protocols/sleep-14.webp) |
 | sleep-15 | Jet Lag Tip Sheet | [ساخته‌شده](../docs/assets/art/protocols/sleep-15.webp) |

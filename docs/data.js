@@ -151,18 +151,6 @@ const PROTOCOLS = [
     "Sleep pressure": "Adenosine builds up through the day, creating the homeostatic sleep drive.",
     "Sleep quality": "Caffeine taken late in the day can reduce sleep quality even when you do fall asleep."
   } },
-{ id:"sleep-12", n:12, cat:"sleep", title:"Avoid Alcohol Within Eight Hours Before Sleep", summary:"Do not use alcohol as a sleep aid. If you drink, avoid alcohol within eight hours of the time you plan to sleep.",
-  why:"Alcohol severely disrupts the sequence of sleep. It reduces both deep sleep and REM sleep, so even if it helps you fall asleep, sleep quality suffers. Zero is better than any.",
-  steps:[["Do not use alcohol as a sleep aid","Alcohol should not be used as a sleep aid. Even if you sleep seven to eight hours after drinking, it reduces deep sleep and REM sleep.","","Alcohol reduces deep sleep and REM sleep even when it helps you fall asleep."],["Avoid alcohol within eight hours","If you drink, avoid alcohol within eight hours of the time you plan to be asleep. This reduces the amount of alcohol in your body by bedtime.","","Avoiding alcohol for eight hours before bed reduces how much of it is in your body at bedtime."],["If you drink close to bedtime","Drink sufficient water before going to sleep and after waking, and take electrolytes if you can.","","Drinking water before sleep and after waking, and taking electrolytes, helps if you drink close to bedtime."]],
-  ev:0, evl:"Not reviewed",
-  safety:"The important considerations: do not drink too often, do not drink while driving, watch for any kind of dependency, and do not drink if you are too young to drink. Adolescents are at particular risk of turning to alcohol as a sleep aid.",
-  sci:["Alcohol as a sedative", "REM sleep", "Deep sleep", "Zero is better"],
-  sciInfo:{
-    "Alcohol as a sedative": "Alcohol is a sedative that decreases the time it takes to fall asleep.",
-    "REM sleep": "During the first half of the night, alcohol suppresses REM sleep and delays reaching the REM sleep you do get.",
-    "Deep sleep": "Alcohol reduces deep sleep as well as REM sleep, so sleep quality suffers even when it helps you fall asleep.",
-    "Zero is better": "Zero to two drinks a week is considered fine for nonalcoholic adults without confounding medical issues, but zero is better than any."
-  } },
 { id:"sleep-13", n:13, cat:"sleep", title:"Avoid Cannabis as a Sleep Aid", summary:"Do not use cannabis to fall asleep or to return to sleep after night wakings. Cannabis potently reduces REM sleep. Any CBD benefit for sleep is mainly due to reduced anxiety, and higher doses act as a sedative.",
   why:"Cannabis potently reduces REM sleep. Some evidence exists for CBD and sleep, but its effects are mainly due to reduced anxiety it causes.",
   steps:[["Do not use cannabis for sleep","Do not use cannabis specifically for sleep. It should not be used to facilitate falling asleep or returning to sleep after night wakings.","","Cannabis potently reduces REM sleep."],["Understand CBD","CBD at higher dosages, such as 160 mg or more, is more of a sedative. The dose that works as a sleep aid varies with body weight and other factors.","","At 160 mg or more, CBD is more of a sedative than a sleep aid."]],
@@ -585,7 +573,7 @@ const PROTOCOLS = [
   why:"Grief is a fracture in the brain's reward-prediction circuitry, and the brain must remap. The protocol aims to avoid maladaptive grief, also called prolonged grief disorder. It should not replace tools like cognitive behavioral therapy for prolonged grief.",
   steps:[["Understand grief as a lack of reward","Your brain has learned to predict certain events, such as a loved one's voice or smell. Grief draws on the expectation of a reward that is no longer there.","","Grief is a lack of reward: the brain expects a reward that is no longer there."],["Feel your attachment","Spend ten to thirty minutes a day deeply feeling your attachment to the person, animal or thing you are grieving. Do not try to reduce the intensity of your reaction. Experience it fully.","10","Feel your attachment fully, without trying to reduce the intensity of your reaction."],["Avoid what-if thoughts","Try not to dwell on how else a situation might have gone.","","Avoid what-if thoughts about how a situation might have gone differently."]],
   ev:0, evl:"Not reviewed",
-  safety:"This protocol should not replace tools like cognitive behavioral therapy for prolonged grief, which call for being wary about heavy drinking in the year or two immediately following a death, and for keeping up activities like dinner plans and exercise.",
+  safety:"This protocol should not replace tools like cognitive behavioral therapy for prolonged grief, which call for keeping up activities like dinner plans and exercise.",
   sci:["Reward", "Prolonged grief", "Remap", "Attachment"],
   sciInfo:{
     "Reward": "Grief draws on the expectation of a reward that is no longer there.",

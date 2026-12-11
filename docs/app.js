@@ -149,7 +149,7 @@ document.addEventListener('click', e=>{
 const catColor = id => CATEGORIES.find(c=>c.id===id)?.color || '#168BFF';
 const CAT_ART = {sleep:'a07-sleep.webp', exercise:'a08-exercise.webp', stress:'a09-stress.webp', nutrition:'a10-nutrition.webp', light:'a11-light.webp', focus:'a12-focus.webp', growth:'a13-growth.webp'};
 // Dedicated artwork is added incrementally; a category thumbnail remains the fallback.
-const PROTOCOL_ART = Object.fromEntries(['sleep-1','sleep-2','sleep-3','sleep-4','sleep-5','sleep-6','sleep-7','sleep-8','sleep-9','sleep-10','sleep-11','sleep-12','sleep-13','sleep-14','sleep-15','ex-1','ex-2','ex-3','ex-4','stress-1','stress-2','stress-3','stress-4','stress-5','stress-6','nut-1','nut-2','nut-3','nut-4','nut-5','nut-6','nut-7','light-1','light-2','light-3','light-4','light-5','focus-1','focus-2','focus-3','focus-4','focus-5','focus-6','growth-1','growth-2','growth-3','growth-4'].map(id=>[id,`assets/art/protocols/${id}.webp`]));
+const PROTOCOL_ART = Object.fromEntries(['sleep-1','sleep-2','sleep-3','sleep-4','sleep-5','sleep-6','sleep-7','sleep-8','sleep-9','sleep-10','sleep-11','sleep-13','sleep-14','sleep-15','ex-1','ex-2','ex-3','ex-4','stress-1','stress-2','stress-3','stress-4','stress-5','stress-6','nut-1','nut-2','nut-3','nut-4','nut-5','nut-6','nut-7','light-1','light-2','light-3','light-4','light-5','focus-1','focus-2','focus-3','focus-4','focus-5','focus-6','growth-1','growth-2','growth-3','growth-4'].map(id=>[id,`assets/art/protocols/${id}.webp`]));
 const thumbStyle = p => PROTOCOL_ART[p.id]
   ? `background:url('${PROTOCOL_ART[p.id]}') center / cover no-repeat,${catColor(p.cat)}`
   : CAT_ART[p.cat]
@@ -435,7 +435,7 @@ function openProtocol(pid){
   $('#pdCrumb').textContent = c.name;
   $('#pdSave').innerHTML = `<span style="color:${isFav?'#FFC24B':'inherit'};display:flex">${icon('bookmark')}</span>`;
   $('#pdShare').innerHTML = icon('share');
-  const safetyLevel = (pid==='stress-2'||pid==='light-5'||SUPPLEMENT_IDS.includes(pid)||pid==='sleep-10') ? 'PROFESSIONAL GUIDANCE' : (['ex-2','ex-3','sleep-1','sleep-2','sleep-3','sleep-5','sleep-6','sleep-7','sleep-8','sleep-11','sleep-12','sleep-13','sleep-14','sleep-15','ex-1','ex-4','stress-1','stress-3','stress-4','stress-5','nut-1','nut-2','nut-3','nut-4','nut-5','nut-6','nut-7','light-1','light-2','light-3','light-4'].includes(pid) ? 'CAUTION' : 'LOW');
+  const safetyLevel = (pid==='stress-2'||pid==='light-5'||SUPPLEMENT_IDS.includes(pid)||pid==='sleep-10') ? 'PROFESSIONAL GUIDANCE' : (['ex-2','ex-3','sleep-1','sleep-2','sleep-3','sleep-5','sleep-6','sleep-7','sleep-8','sleep-11','sleep-13','sleep-14','sleep-15','ex-1','ex-4','stress-1','stress-3','stress-4','stress-5','nut-1','nut-2','nut-3','nut-4','nut-5','nut-6','nut-7','light-1','light-2','light-3','light-4'].includes(pid) ? 'CAUTION' : 'LOW');
   const alternatives = PROTOCOLS.filter(x=>x.cat===p.cat && x.id!==pid).sort((a,b)=>b.ev-a.ev).slice(0,3);
   $('#pdContent').innerHTML = `
     <div class="pd-hero grad-${p.cat}${['sleep-1','light-1'].includes(p.id)?' art-morning':''}"${PROTOCOL_ART[p.id]?` style="background:linear-gradient(180deg,rgba(5,7,10,.04),rgba(5,7,10,.4)),url('${PROTOCOL_ART[p.id]}') center / cover no-repeat"`:""}>${PROTOCOL_ART[p.id]?'':`<span class="pdh-icon">${icon(['sleep-1','light-1'].includes(p.id)?'sun':c.icon)}</span>`}</div>
@@ -1221,10 +1221,10 @@ $('#menuTerms')?.addEventListener('click', ()=>{
 });
 $('#menuAbout')?.addEventListener('click', ()=>{
   openSheet(`${sheetHead('About Protocols','Plan, track, and review your protocols')}
-    <p class="sheet-sub">A tool for planning, tracking, and reviewing 47 protocols in 7 sections.</p>
+    <p class="sheet-sub">A tool for planning, tracking, and reviewing 46 protocols in 7 sections.</p>
     <div class="plan-summary">
       <div class="ps-row"><span>Version</span><b>1.0</b></div>
-      <div class="ps-row"><span>Protocols</span><b>47 in 7 sections</b></div>
+      <div class="ps-row"><span>Protocols</span><b>46 in 7 sections</b></div>
       <div class="ps-row"><span>Data</span><b>On this device only</b></div>
     </div>
     <button class="btn-primary" data-close>Close</button>`);
@@ -1517,7 +1517,7 @@ const FA_DICT = {
   "Emerging":"در حال شکل‌گیری",
   "Limited":"محدود",
   "Not reviewed":"بازبینی نشده",
-  "47 protocols":"۴۷ پروتکل",
+  "46 protocols":"۴۶ پروتکل",
   "Protocol":"پروتکل",
   "+ My Plan":"+ برنامهٔ من",
   "▶ Start Protocol":"▶ شروع پروتکل",
@@ -1812,7 +1812,7 @@ function parseSharedPlan(input){
   if(!/^[A-Za-z0-9_-]{1,12000}$/.test(code)) throw new Error('Invalid plan link or code.');
   let decoded;
   try { decoded=JSON.parse(atob(code.replace(/-/g,'+').replace(/_/g,'/'))); } catch(e){ throw new Error('Invalid plan link or code.'); }
-  if(!decoded || decoded.v!==1 || !Array.isArray(decoded.plan) || !decoded.plan.length || decoded.plan.length>47) throw new Error('This plan is empty or unsupported.');
+  if(!decoded || decoded.v!==1 || !Array.isArray(decoded.plan) || !decoded.plan.length || decoded.plan.length>PROTOCOLS.length) throw new Error('This plan is empty or unsupported.');
   const seen=new Set();
   return decoded.plan.map(item=>{
     if(!item || typeof item.id!=='string' || !byId(item.id) || seen.has(item.id) || typeof item.time!=='string' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(item.time)) throw new Error('This plan contains unknown, duplicate or invalid items.');

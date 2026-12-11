@@ -322,22 +322,6 @@
   - [ ] `Sleep pressure`: Adenosine builds up through the day, creating the homeostatic sleep drive.
   - [ ] `Sleep quality`: Caffeine taken late in the day can reduce sleep quality even when you do fall asleep.
 
-#### sleep-12 — Avoid Alcohol Within Eight Hours Before Sleep
-*صفحهٔ شروع در PDF کتاب: 110*
-
-- [ ] **عنوان** (باید عنوان دقیق فصل باشد): `Avoid Alcohol Within Eight Hours Before Sleep`
-- [ ] **خلاصه**: Do not use alcohol as a sleep aid. If you drink, avoid alcohol within eight hours of the time you plan to sleep.
-- [ ] **چرا (why)**: Alcohol severely disrupts the sequence of sleep. It reduces both deep sleep and REM sleep, so even if it helps you fall asleep, sleep quality suffers. Zero is better than any.
-- [ ] **هشدار ایمنی**: Do not drink if you are driving, experiencing any kind of dependency, or too young to drink. Adolescents are at particular risk of turning to alcohol as a sleep aid.
-- [ ] **قدم 1: Do not use alcohol as a sleep aid** · بدون تایمر: Alcohol should not be used as a sleep aid. Even if you sleep seven to eight hours after drinking, it reduces deep sleep and REM sleep.
-- [ ] **قدم 2: Avoid alcohol within eight hours** · بدون تایمر: If you drink, avoid alcohol within eight hours of the time you plan to be asleep. This reduces the amount of alcohol in your body by bedtime.
-- [ ] **قدم 3: If you drink close to bedtime** · بدون تایمر: Drink sufficient water before going to sleep and after waking, and take electrolytes if you can.
-- [ ] **واژه‌های بخش علم** (4 مورد):
-  - [ ] `Alcohol as a sedative`: Alcohol is a sedative that decreases the time it takes to fall asleep.
-  - [ ] `REM sleep`: During the first half of the night, alcohol suppresses REM sleep and delays reaching the REM sleep you do get.
-  - [ ] `Deep sleep`: Alcohol reduces deep sleep as well as REM sleep, so sleep quality suffers even when it helps you fall asleep.
-  - [ ] `Zero is better`: Zero to two drinks a week is considered fine for nonalcoholic adults without confounding medical issues, but zero is better than any.
-
 #### sleep-13 — Avoid Cannabis as a Sleep Aid
 *صفحهٔ شروع در PDF کتاب: 114*
 
