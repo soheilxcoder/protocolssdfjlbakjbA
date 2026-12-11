@@ -227,10 +227,11 @@ function renderHome(){
   $('#heroTime').innerHTML = '';
   $('#heroStart').onclick = ()=>startSession(hp.id);
   // categories
-  $('#homeCatGrid').innerHTML = CATEGORIES.map(c=>{
+  $('#homeCatTiles').innerHTML = CATEGORIES.map(c=>{
     const n = PROTOCOLS.filter(p=>p.cat===c.id).length;
     return `<button class="cat-tile" data-cat="${c.id}" style="--tile-art:url('assets/art/${CAT_ART[c.id]}')"><span class="ct-ic" style="background:linear-gradient(145deg,${c.color},${c.color2})">${icon(c.icon)}</span><small>${esc(c.name.split(',')[0].replace('Focus, Motivation & Learning','Focus & Learning'))}</small><span class="ct-count">${n} protocols</span></button>`;
-  }).join('') + `<button class="cat-tile utility-tile" data-goto="library" style="--tile-art:url('assets/art/a16-all-protocols.webp')"><span class="ct-ic" style="background:linear-gradient(145deg,#168BFF,#0C2A52)">${icon('layers')}</span><small>All Protocols</small><span class="ct-count">${PROTOCOLS.length} protocols</span></button>
+  }).join('');
+  $('#homeUtilTiles').innerHTML = `<button class="cat-tile utility-tile" data-goto="library" style="--tile-art:url('assets/art/a16-all-protocols.webp')"><span class="ct-ic" style="background:linear-gradient(145deg,#168BFF,#0C2A52)">${icon('layers')}</span><small>All Protocols</small><span class="ct-count">${PROTOCOLS.length} protocols</span></button>
   <button class="cat-tile utility-tile" id="homeExperimentTile" style="--tile-art:url('assets/art/a18-experiments.webp')"><span class="ct-ic" style="background:linear-gradient(145deg,#3ECF8E,#14532D)">${icon('flask')}</span><small>Experiments</small><span class="ct-count">Personal tests</span></button>`;
   $$('#homeCatGrid [data-cat]').forEach(b=>b.onclick=()=>openCategory(b.dataset.cat));
   const et = $('#homeExperimentTile'); if(et) et.onclick = ()=>{ showView('progress'); setTimeout(()=>$('#newExpBtn')?.scrollIntoView({behavior:'smooth'}),80); };

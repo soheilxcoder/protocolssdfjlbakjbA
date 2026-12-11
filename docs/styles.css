@@ -865,3 +865,8 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
 
 /* Persian mode: the first onboarding screen shows its Persian line instead of the English paragraph. */
 html[data-lang="fa"] .ob-step[data-step="0"] .ob-p{display:none}
+
+/* Home: category tiles in one box; utility tiles in a lower box */
+.home-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:12px;margin-bottom:12px}
+.home-box-low{margin-top:4px}
+.cat-grid-2{grid-template-columns:repeat(2,1fr)}
