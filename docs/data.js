@@ -263,16 +263,16 @@ const PROTOCOLS = [
     "Dopamine": "Cold exposure increases adrenaline, norepinephrine and dopamine; dopamine in particular remains elevated long after you dry off and warm up.",
     "Metabolism claims": "The data are not strong enough to support claims that cold exposure increases metabolism."
   } },
-{ id:"stress-3", n:3, cat:"stress", title:"Do Non-Sleep Deep Rest (NSDR) to Buffer Against Stress", summary:"Do a non-sleep deep rest (NSDR) session of ten to thirty minutes. Sit or, ideally, lie down in a quiet place and listen to a scripted session. Ideally do it once per day.",
-  why:"NSDR is particularly potent for limiting unhealthy stress. It restores mental and physical energy without sleep inertia, and it can be especially useful during high-stress periods that last weeks or longer.",
-  steps:[["Find a quiet place","Sit or, ideally, lie down in a quiet place.","","Lying down in a quiet place is ideal for NSDR."],["Listen to a scripted session","Play a scripted NSDR session for ten to thirty minutes.","10","Guided NSDR sessions are available online at no cost and can be downloaded for offline use."],["Repeat daily","Ideally do NSDR once per day. It is beneficial to reduce stress at any point, and it is especially useful in high-stress periods.","","NSDR is especially useful during high-stress periods that last weeks or longer."]],
+{ id:"stress-3", n:3, cat:"stress", title:"Do Non-Sleep Deep Rest (NSDR) to Buffer Against Stress", summary:"Do a non-sleep deep rest (NSDR) session for ten to thirty minutes. Sit or, ideally, lie down in a quiet place and listen to a scripted NSDR session. Ideally do it once per day, but it is beneficial to reduce stress at any point.",
+  why:"NSDR is particularly potent for limiting unhealthy stress. It restores mental and physical energy without creating sleep inertia grogginess, and it can be especially useful during high-stress periods that last weeks or longer.",
+  steps:[["Find a quiet place","Sit or, ideally, lie down in a quiet place.","","Lying down in a quiet place is ideal for NSDR."],["Listen to a scripted session","Play a scripted NSDR session for ten to thirty minutes.","10","Guided NSDR sessions in different voices are available online at no cost and can be downloaded for offline use."],["Repeat daily","Ideally do NSDR once per day. It is beneficial to reduce stress at any point, and it is especially useful in high-stress periods.","","NSDR is especially useful during high-stress periods that last weeks or longer."]],
   ev:0, evl:"Not reviewed",
   safety:"",
   sci:["NSDR session", "Sleep inertia", "High-stress periods", "Unhealthy stress"],
   sciInfo:{
-    "NSDR session": "An NSDR session lasts ten to thirty minutes, sitting or lying in a quiet place with a scripted audio.",
+    "NSDR session": "An NSDR session lasts ten to thirty minutes, sitting or lying in a quiet place while listening to a scripted NSDR session.",
     "Sleep inertia": "NSDR restores mental and physical energy without creating sleep inertia grogginess.",
-    "High-stress periods": "NSDR is especially useful in high-stress periods lasting weeks or longer, such as intense work or school, or deadlines.",
+    "High-stress periods": "NSDR is especially useful in high-stress periods lasting weeks or longer, such as intense work or school periods, deadlines, and life transitions.",
     "Unhealthy stress": "NSDR is particularly potent for limiting unhealthy stress."
   } },
 { id:"stress-4", n:4, cat:"stress", title:"Do a Micro Meditation Immediately After Waking Up", summary:"Do a five-minute daily meditation, ideally before getting out of bed in the morning. If you feel an urge to get up before five minutes have passed, stay put.",
@@ -361,7 +361,7 @@ const PROTOCOLS = [
     "Prebiotic fiber": "Prebiotic fiber feeds the bacteria in the gut."
   } },
 { id:"nut-5", n:5, cat:"nutrition", title:"Consume Healthy Fats as Part of Most Meals and Snacks", summary:"Make most of your fat unsaturated, using olive oil and avocado oil, and include omega-3 fats from fatty ocean fish or supplements.",
-  why:"Fat was feared for decades on the basis of history more than science. Low-fat products often replaced nutritious fats with ultra-processed foods that were worse than the fat they replaced.",
+  why:"The fear of fat is based less on science than on history. Low-fat products often replaced fat with ultra-processed foods, which were much worse for us than the fat we were avoiding.",
   steps:[["Mostly unsaturated fats","Most of your fat intake should come from unsaturated fats, such as olives, avocados, olive oil and avocado oil.","","Most of your fat intake should come from unsaturated fats."],["Cook and dress with olive oil","Cook with olive oil and use it for salad dressing. For recipes that need a higher smoke point, use avocado oil.","","Olive oil is for cooking and salad dressing; avocado oil is for recipes that need a higher smoke point."],["Include omega-3 fats","Eat omega-3 polyunsaturated fats from fatty ocean fish such as salmon with the skin, or from fish oil and krill supplements. See Nutrition Protocol 7.","","Omega-3 polyunsaturated fats come from fatty ocean fish such as salmon with the skin."]],
   ev:0, evl:"Not reviewed",
   safety:"",
@@ -465,7 +465,7 @@ const PROTOCOLS = [
   why:"Getting alert and focused is the first step of SDAP. Having the phone in the room, even in a bag behind or under your chair, reduces the ability to focus on cognitive tasks and increases the energy that focus takes.",
   steps:[["Get alert, not stressed","Reach a state of elevated autonomic (sympathetic) arousal, but not stress. Use tools from three categories: foundational, behavioral, and pharmacological.","","Reach a state of alertness that is not stress: elevated sympathetic arousal is what focus requires."],["Put your phone away","Put your phone away. You may think you have a focus problem, but you are likely distracted by something in your surroundings, most often the smartphone. Studies show that even having it in the same room, in a bag behind or under your chair, reduces your ability to focus on cognitive tasks and/or increases the energy it takes.","","Even a phone sitting in a bag near you reduces your ability to focus on cognitive tasks."]],
   ev:0, evl:"Not reviewed",
-  safety:"Some pharmacological tools are prescription drugs, and amphetamines were made illegal for non-prescription use in the early 1970s. Children under eighteen should avoid energy drinks and pre-workout formulas.",
+  safety:"Amphetamines were made illegal for non-prescription use in the early 1970s. It is suggested that kids under the age of eighteen avoid energy drinks or pre-workout formulas.",
   sci:["Arousal", "Alertness", "Phone in the room", "Focus on the material"],
   sciInfo:{
     "Arousal": "Focus requires elevated autonomic arousal, and focusing is hard for most people.",
@@ -559,13 +559,13 @@ const PROTOCOLS = [
   } },
 { id:"growth-3", n:3, cat:"growth", title:"Resolve Inner Pain Points Through Expressive Writing", summary:"Write for fifteen to twenty minutes a day, for four consecutive days, about a challenging experience that affected your life. Do not write for longer than twenty minutes, and do not worry about the quality of your writing.",
   why:"Writing about a challenging experience, including what you felt at the time, what you feel now and any lasting repercussions, is a way to work through it. No one will read it but you.",
-  steps:[["Choose the experience","Choose a challenging experience that affected your life.","","Writing about a challenging experience that affected your life is the core of this exercise."],["Write for fifteen to twenty minutes","Set a timer and write for fifteen to twenty minutes. Stop even if you feel you could keep going. Do not worry about the quality of your writing.","15","Stop writing after twenty minutes, even if you feel you could keep going."],["Cover what happened and how it feels","Write about what happened, what you felt at the time, what you feel now, and any lasting repercussions, however large or small. Be honest about everything you felt and still feel.","","Write about what happened, what you felt then, what you feel now, and any lasting repercussions."],["Repeat for four days","Do this exercise once per day for four consecutive days.","","Repeat the writing once a day for four consecutive days."]],
+  steps:[["Choose the experience","Choose a challenging experience that affected your life.","","Writing about a challenging experience that affected your life is the core of this exercise."],["Write for fifteen to twenty minutes","Set a timer and write for fifteen to twenty minutes. Stop even if you feel you could keep going. Do not worry about the quality of your writing.","15","Stop writing after twenty minutes, even if you feel you could keep going."],["Cover what happened and how it feels","Write about what happened, what you felt at the time, what you feel now, and any lasting repercussions, however large or small. Be honest about everything you felt and everything you still feel.","","Write about what happened, what you felt then, what you feel now, and any lasting repercussions."],["Repeat for four days","Do this exercise once per day for four consecutive days.","","Repeat the writing once a day for four consecutive days."]],
   ev:0, evl:"Not reviewed",
   safety:"",
   sci:["Expressive writing", "Trauma", "Lasting repercussions", "Private writing"],
   sciInfo:{
     "Expressive writing": "Write for fifteen to twenty minutes about a challenging experience, once a day for four days.",
-    "Trauma": "Trauma can be destructive to your relationship with yourself and others; seek resources if you have experienced it.",
+    "Trauma": "Trauma and the shadow it leaves can be utterly destructive to our relationship to ourselves, and ultimately to those around us. If you have experienced trauma, seek out the resources to address it.",
     "Lasting repercussions": "Write about what happened, what you felt, what you feel now, and any lasting repercussions.",
     "Private writing": "No one will read it but you, so the quality of the writing does not matter."
   } },
