@@ -871,4 +871,4 @@ html[data-lang="fa"] .ob-step[data-step="0"] .ob-p{display:none}
 .home-box-low{margin-top:4px}
 .cat-grid-2{grid-template-columns:repeat(2,1fr)}
 /* Home category box: Personal Growth spans the full row so the grid does not end on one orphan tile */
-#homeCatTiles .cat-tile[data-cat="growth"]{grid-column:1 / -1;min-height:96px}
+#homeCatTiles .cat-tile[data-cat="growth"]{grid-column:1 / -1;min-height:190px;background-position:center 60%!important}

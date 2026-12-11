@@ -1150,6 +1150,18 @@ function checkReminders(){
 }
 setInterval(checkReminders, 60000);
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) checkReminders(); });
+// Home clock: greeting, time-of-day tint and day rhythm follow the device clock while the app stays open.
+let lastClockKey = '';
+function refreshClockUI(force){
+  const now = new Date();
+  const key = `${now.getHours()}:${now.getMinutes()}`;
+  if(!force && key===lastClockKey) return;
+  lastClockKey = key;
+  if(!S || !S.onboarded) return;
+  renderHome(); renderDayRing();
+}
+setInterval(()=>refreshClockUI(false), 15000);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) refreshClockUI(true); });
 $('#setNotif')?.addEventListener('click', async ()=>{
   S.settings.notif = !S.settings.notif; save(); renderMe();
   if(!S.settings.notif){ toast('Reminders off'); return; }
