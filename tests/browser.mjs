@@ -46,7 +46,7 @@ for(const id of ['sleep-1','sleep-2','sleep-3','sleep-4','sleep-5','sleep-6','sl
   assert.equal(await thumb.locator('svg').count(),0,`${id} should not have a moon icon over its photograph`);
 }
 await page.locator('#libSearch').fill('morning sunlight');assert.equal(await page.locator('#libList [data-open]').first().getAttribute('data-open'),'sleep-1');
-await page.locator('#libSearch').fill('');await page.locator('.library-filters summary').click();await page.locator('#libEv').selectOption('Not reviewed');assert.ok(await page.locator('#libList [data-open]').count()<=47);await page.locator('#libEv').selectOption('');
+await page.locator('#libSearch').fill('');await page.locator('.library-filters summary').click();assert.equal(await page.locator('#libEv').count(),0,'evidence filter removed');assert.ok(await page.locator('#libList [data-open]').count()<=47);
 await page.locator('#libNoEquip').click();assert.equal(await page.locator('#libNoEquip').getAttribute('aria-pressed'),'true');await page.locator('#libNoEquip').click();await page.locator('.library-filters summary').click();
 await page.locator('#libList [data-open]').first().click();await check('protocol');assert.match(await page.locator('#pdContent .pd-hero').evaluate(el=>getComputedStyle(el).backgroundImage),/protocols\/sleep-1.webp/);
 const favBefore=await page.evaluate(()=>JSON.parse(localStorage.getItem('protocolsOs.v1')).favs.includes('sleep-1'));await page.locator('#pdSave').click();assert.notEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('protocolsOs.v1')).favs.includes('sleep-1')),favBefore);

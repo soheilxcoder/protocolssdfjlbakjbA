@@ -176,7 +176,7 @@ function protoRow(p){
     <span class="proto-thumb" style="${thumbStyle(p)}">${thumbIcon(p)}</span>
     <span class="proto-meta"><strong>${esc(p.title)}</strong><small>${p.steps.length} steps · ${catOf(p).name}</small></span>
     ${doneEver?`<span class="proto-check">${icon('check')}</span>`:''}
-    <span class="proto-badge">${esc(p.evl)}</span><span class="proto-chev">›</span></button>`;
+    <span class="proto-chev">›</span></button>`;
 }
 document.addEventListener('click', e=>{
   const o = e.target.closest('[data-open]'); if(o) openProtocol(o.dataset.open);
@@ -393,15 +393,12 @@ function renderLibrary(){
   }
   if(libTab==='fav') list = list.filter(p=>S.favs.includes(p.id));
   if(libTab==='done') list = list.filter(p=>Object.values(S.done).some(a=>a.includes(p.id)));
-  const libEv = $('#libEv')?.value;
-  if(libEv) list = list.filter(p=>p.evl===libEv);
   if(libNoEquip) list = list.filter(p=>!['ex-2','ex-3','light-5','stress-2'].includes(p.id));
   $('#libCount').textContent = S.settings.lang==='fa' ? `${list.length} پروتکل` : `${list.length} protocol${list.length!==1?'s':''}`;
   $('#libList').innerHTML = list.length ? list.map(protoRow).join('') :
     `<div class="empty-state">Nothing matches — yet.<br>Try “sleep”, “stress right now”, or clear a filter.</div>`;
 }
 $('#libSearch').addEventListener('input', e=>{ libQuery=e.target.value; renderLibrary(); });
-$('#libEv')?.addEventListener('change', renderLibrary);
 $('#libNoEquip')?.addEventListener('click', e=>{ libNoEquip=!libNoEquip; e.currentTarget.classList.toggle('on', libNoEquip); e.currentTarget.setAttribute('aria-pressed', String(libNoEquip)); renderLibrary(); });
 $$('#libTabs button').forEach(b=>b.addEventListener('click', ()=>{ libTab=b.dataset.tab; $$('#libTabs button').forEach(x=>x.classList.toggle('sel',x===b)); renderLibrary(); }));
 
@@ -467,7 +464,7 @@ function openProtocol(pid){
         <button class="btn-ghost" id="pdWhyBtn">${icon('lightbulb')} Why am I doing this?</button>
       </div>
       <nav class="pd-tabs" id="pdTabs">
-        <button data-sec="pdWhy" class="sel">Why</button><button data-sec="pdHow">Steps</button><button data-sec="pdScience">Science</button><button data-sec="pdEvidence">Evidence</button><button data-sec="pdSafety">Safety</button><button data-sec="pdTrack">Track</button>
+        <button data-sec="pdWhy" class="sel">Why</button><button data-sec="pdHow">Steps</button><button data-sec="pdScience">Science</button><button data-sec="pdSafety">Safety</button><button data-sec="pdTrack">Track</button>
       </nav>
       <section class="pd-sec" id="pdWhy"><h4>WHY IT MATTERS</h4><p>${esc(p.why)}</p></section>
       <section class="pd-sec" id="pdHow"><h4>THE PROTOCOL</h4>
@@ -479,11 +476,6 @@ function openProtocol(pid){
         </div>
         <div class="sci-chain">${p.sci.map((n,i)=>`${i?'<div class="sci-arrow">↓</div>':''}<button class="sci-node ${i===0?'sel':''}" data-node="${esc(n)}">${esc(n)}</button>`).join('')}</div>
         <div class="sci-detail" id="sciDetail">${esc(sciText(p, p.sci[0], 'detailed'))}</div>
-      </section>
-      <section class="pd-sec" id="pdEvidence"><h4>EVIDENCE</h4>
-        ${p.ev === 0 ? `<p><b>Not independently reviewed.</b> The claims in this protocol have not yet been independently evaluated.</p>` : `<p><b>${esc(p.evl)}</b> · Editorial estimate ${p.ev}/5; not an independent evidence assessment.</p>
-        <div class="ev-dots">${[1,2,3,4,5].map(i=>`<span class="${i<=p.ev?'on':''}"></span>`).join('')}</div>
-        <p class="muted small-text">Study types and strength of evidence have not been independently verified.</p>`}
       </section>
       <section class="pd-sec" id="pdSafety">${p.safety?`<div class="safety-box"><h4>SAFETY / CONSIDERATIONS</h4><p>${esc(p.safety)}</p></div>`:''}
       <p style="margin-top:12px;font-size:13px">Educational information only — not medical advice. Consult a qualified healthcare professional when appropriate.</p></section>
@@ -550,7 +542,6 @@ function openProtocol(pid){
     openSheet(`${sheetHead('Why am I doing this?')}
       <p class="sheet-sub">Part of ${esc(c.name)}.</p>
       <div class="plan-summary">
-        <div class="ps-row"><span>Evidence</span><b>${esc(p.evl)} (${p.ev}/5)</b></div>
       </div>
       <p class="muted" style="line-height:1.65">${esc(p.why)}</p>
       <button class="btn-primary" data-close>Back to protocol</button>`);
@@ -1631,27 +1622,21 @@ function openCmsEditor(pid){
   const p = byId(pid); if(!p) return; cmsCurrent = pid;
   const stepsText = p.steps.map(st=>`${st[0]} | ${st[2]} | ${st[1]} | ${st[3]}`).join('\n');
   $('#cmsEditor').innerHTML = `<div class="card cms-form" style="margin-top:18px">
-    <div class="sheet-close-row"><h3 style="font-size:18px">Edit: ${esc(p.title)}</h3><span class="proto-badge">${esc(p.evl)}</span></div>
+    <div class="sheet-close-row"><h3 style="font-size:18px">Edit: ${esc(p.title)}</h3></div>
     <div class="field-card"><label class="field-label">Title</label><input id="cmsTitle" value="${esc(p.title)}"></div>
     <div class="field-card"><label class="field-label">Summary</label><textarea id="cmsSummary">${esc(p.summary)}</textarea></div>
     <div class="field-card"><label class="field-label">Why (science)</label><textarea id="cmsWhy">${esc(p.why)}</textarea></div>
-    <div class="cms-row">
-      <div class="field-card"><label class="field-label">Evidence (1–5): <span id="cmsEvVal">${p.ev}</span></label><input id="cmsEv" type="range" min="1" max="5" step="1" value="${p.ev}" style="width:100%"></div>
-    </div>
     <div class="field-card"><label class="field-label">Safety / considerations</label><textarea id="cmsSafety">${esc(p.safety)}</textarea></div>
     <div class="field-card"><label class="field-label">Steps — one per line: Title | Minutes | Description | Insight</label><textarea id="cmsSteps" style="min-height:130px">${esc(stepsText)}</textarea></div>
     <button class="btn-primary" id="cmsSave">Publish changes (this device)</button>
     <button class="btn-ghost" id="cmsResetOne" style="width:100%;margin-top:10px">Reset this protocol to shipped content</button>
   </div>`;
   $('#cmsEditor').scrollIntoView({behavior:'smooth', block:'start'});
-  $('#cmsEv').addEventListener('input', e=>{ $('#cmsEvVal').textContent = e.target.value; });
   $('#cmsSave').onclick = ()=>{
     const steps = $('#cmsSteps').value.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>a[0]).map(a=>[a[0], a[2]||'', Math.max(1, parseInt(a[1],10)||1), a[3]||'']);
-    const ev = Number($('#cmsEv').value);
     const ov = {
       title: $('#cmsTitle').value.trim()||p.title,
       summary: $('#cmsSummary').value.trim(), why: $('#cmsWhy').value.trim(),
-      ev, evl: ev>=4?'Strong':ev===3?'Moderate':ev===2?'Emerging':'Limited',
       safety: $('#cmsSafety').value.trim(),
       ...(steps.length?{steps}:{}),
     };
