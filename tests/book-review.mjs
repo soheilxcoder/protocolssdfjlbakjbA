@@ -11,7 +11,7 @@ await new Promise(r=>setTimeout(r,2200));
 const w=dom.window, d=w.document;
 d.querySelector('#obSkip').click();
 const items=w.eval('PROTOCOLS');
-for(const id of [...Array.from({length:15},(_,i)=>`sleep-${i+1}`).filter(id=>id!=='sleep-12'),"ex-1","ex-2","ex-3","ex-4",...Array.from({length:6},(_,i)=>`stress-${i+1}`),...Array.from({length:7},(_,i)=>`nut-${i+1}`),...Array.from({length:5},(_,i)=>`light-${i+1}`),...Array.from({length:6},(_,i)=>`focus-${i+1}`),...Array.from({length:4},(_,i)=>`growth-${i+1}`)]){
+for(const id of [...Array.from({length:14},(_,i)=>`sleep-${i+1}`),"ex-1","ex-2","ex-3","ex-4",...Array.from({length:6},(_,i)=>`stress-${i+1}`),...Array.from({length:7},(_,i)=>`nut-${i+1}`),...Array.from({length:5},(_,i)=>`light-${i+1}`),...Array.from({length:6},(_,i)=>`focus-${i+1}`),...Array.from({length:4},(_,i)=>`growth-${i+1}`)]){
   const p=items.find(x=>x.id===id);
   assert.equal(p.ev,0);assert.equal(p.evl,'Not reviewed');
   assert.ok(p.steps.length>0 && p.steps.every(s=>s[0] && s[1]));
@@ -29,7 +29,7 @@ d.querySelector('#libList [data-open="sleep-1"]').click();
 assert.match(d.querySelector('#pdEvidence').textContent,/Not independently reviewed/);
 assert.doesNotMatch(d.querySelector('#pdEvidence').textContent,/Controlled studies|Science level/);
 assert.match(d.querySelector('#pdSafety').textContent,/Do not stare at the sun/);
-const jet=items.find(x=>x.id==='sleep-15');
+const jet=items.find(x=>x.id==='sleep-14');
 assert.match(jet.steps[2][1],/temperature minimum/);
 assert.match(items.find(x=>x.id==='ex-2').summary,/6 to 10 reps/);
 assert.match(items.find(x=>x.id==='ex-2').steps[3][1],/6 to 10 reps/);
@@ -65,7 +65,7 @@ assert.match(d.querySelector('#pdSafety').textContent,/force yourself to stare a
 assert.match(d.querySelector('.pd-meta').textContent,/PROFESSIONAL GUIDANCE/);
 assert.match(d.querySelector('#pdEvidence').textContent,/The claims in this protocol have not yet been independently evaluated/);
 const plan=w.eval("buildPlanIds('sleep', 30, {travel:true}, 'Beginner')");
-assert.ok(plan.picked.includes('sleep-15'));assert.ok(!plan.picked.includes('sleep-1'));assert.match(plan.notes.join(' '),/placeholders/);
+assert.ok(plan.picked.includes('sleep-14'));assert.ok(!plan.picked.includes('sleep-1'));assert.match(plan.notes.join(' '),/placeholders/);
 assert.ok(!items.find(x=>x.id==='travel') );
 w.eval("openCategory('exercise')");assert.match(d.querySelector('#catStepsCard').textContent,/7,000/);assert.match(d.querySelector('#catStepsCard').textContent,/Seven thousand steps per day is a good goal/);
 d.querySelector('[data-tab=library]').click();filter.value='Not reviewed';filter.dispatchEvent(new w.Event('change'));

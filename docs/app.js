@@ -51,6 +51,20 @@ function paintIcons(root=document){ root.querySelectorAll('[data-icon]').forEach
 
 /* ---------------- State ---------------- */
 const KEY = 'protocolsOs.v1';
+// Sleep protocols were renumbered after removing sleep-12 (alcohol). Old IDs map to the new ones.
+const PROTOCOL_ID_ALIASES = {'sleep-13':'sleep-12','sleep-14':'sleep-13','sleep-15':'sleep-14'};
+const ID_VERSION = 2;
+// Old sleep-12 (alcohol) is dropped; old sleep-13..15 move down one number.
+function migrateProtocolIds(obj){
+  if(!obj || obj.idVersion>=ID_VERSION) return obj;
+  const fix = v => {
+    if(Array.isArray(v)) return v.filter(x=>x!=='sleep-12' && !(x && x.id==='sleep-12')).map(fix);
+    if(v && typeof v==='object'){ const o={}; for(const [k,val] of Object.entries(v)){ if(k!=='sleep-12') o[PROTOCOL_ID_ALIASES[k]||k]=fix(val); } return o; }
+    if(typeof v==='string') return PROTOCOL_ID_ALIASES[v]||v;
+    return v;
+  };
+  return {...fix(obj), idVersion:ID_VERSION};
+}
 const todayISO = (d=new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const parseISO = s => { const [y,m,dd] = s.split('-').map(Number); return new Date(y, m-1, dd); };
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
@@ -66,14 +80,14 @@ function defaultPlan(wake='06:45', bed='22:30'){
   ];
 }
 function freshState(){
-  const S = { onboarded:false, name:'', goals:['sleep','focus'], baseline:{sleep:3,energy:3,focus:3,stress:3,exercise:'1–2x/week'},
+  const S = { idVersion:ID_VERSION, onboarded:false, name:'', goals:['sleep','focus'], baseline:{sleep:3,energy:3,focus:3,stress:3,exercise:'1–2x/week'},
     wake:'06:45', bed:'22:30', dailyCount:3, exp:'Beginner', plan:defaultPlan(), favs:['sleep-1','stress-1'],
     done:{}, checkins:{}, water:{}, notes:{}, journal:[], experiments:[],
     settings:{ notif:true, appearance:'dark', lang:'en', dlq:'High' }, demo:false };
   return S;
 }
 let S;
-try { S = JSON.parse(localStorage.getItem(KEY)) || freshState(); } catch(e){ S = freshState(); }
+try { S = migrateProtocolIds(JSON.parse(localStorage.getItem(KEY))) || freshState(); } catch(e){ S = freshState(); }
 if(!S.plan) S = freshState();
 S.food = S.food || {}; S.safetyFlags = S.safetyFlags || {}; S.workout = S.workout || {}; S.sleepCheck = S.sleepCheck || null;
 S.steps = S.steps || {}; S.focusLog = S.focusLog || []; S.weeklyFeel = S.weeklyFeel || {}; S.cmsOverrides = S.cmsOverrides || {};
@@ -149,7 +163,7 @@ document.addEventListener('click', e=>{
 const catColor = id => CATEGORIES.find(c=>c.id===id)?.color || '#168BFF';
 const CAT_ART = {sleep:'a07-sleep.webp', exercise:'a08-exercise.webp', stress:'a09-stress.webp', nutrition:'a10-nutrition.webp', light:'a11-light.webp', focus:'a12-focus.webp', growth:'a13-growth.webp'};
 // Dedicated artwork is added incrementally; a category thumbnail remains the fallback.
-const PROTOCOL_ART = Object.fromEntries(['sleep-1','sleep-2','sleep-3','sleep-4','sleep-5','sleep-6','sleep-7','sleep-8','sleep-9','sleep-10','sleep-11','sleep-13','sleep-14','sleep-15','ex-1','ex-2','ex-3','ex-4','stress-1','stress-2','stress-3','stress-4','stress-5','stress-6','nut-1','nut-2','nut-3','nut-4','nut-5','nut-6','nut-7','light-1','light-2','light-3','light-4','light-5','focus-1','focus-2','focus-3','focus-4','focus-5','focus-6','growth-1','growth-2','growth-3','growth-4'].map(id=>[id,`assets/art/protocols/${id}.webp`]));
+const PROTOCOL_ART = Object.fromEntries(['sleep-1','sleep-2','sleep-3','sleep-4','sleep-5','sleep-6','sleep-7','sleep-8','sleep-9','sleep-10','sleep-11','sleep-12','sleep-13','sleep-14','ex-1','ex-2','ex-3','ex-4','stress-1','stress-2','stress-3','stress-4','stress-5','stress-6','nut-1','nut-2','nut-3','nut-4','nut-5','nut-6','nut-7','light-1','light-2','light-3','light-4','light-5','focus-1','focus-2','focus-3','focus-4','focus-5','focus-6','growth-1','growth-2','growth-3','growth-4'].map(id=>[id,`assets/art/protocols/${id}.webp`]));
 const thumbStyle = p => PROTOCOL_ART[p.id]
   ? `background:url('${PROTOCOL_ART[p.id]}') center / cover no-repeat,${catColor(p.cat)}`
   : CAT_ART[p.cat]
@@ -343,7 +357,7 @@ const INTENT = [
   {k:['can\'t sleep','cant sleep','insomnia','خوابم نمیبره','خواب'], cat:'sleep'},
   {k:['focus before studying','study','studying','exam'], ids:['focus-1','focus-6','focus-5'], cat:'focus'},
   {k:['tired','energy','انرژی'], ids:['sleep-1','light-1','ex-1','nut-2']},
-  {k:['jet lag','travel','flight'], ids:['sleep-15'], cat:'sleep'},
+  {k:['jet lag','travel','flight'], ids:['sleep-14'], cat:'sleep'},
   {k:['caffeine','coffee'], ids:['sleep-11']},
   {k:['nap','nsdr','rest'], ids:['sleep-8','sleep-7']},
 ];
@@ -435,7 +449,7 @@ function openProtocol(pid){
   $('#pdCrumb').textContent = c.name;
   $('#pdSave').innerHTML = `<span style="color:${isFav?'#FFC24B':'inherit'};display:flex">${icon('bookmark')}</span>`;
   $('#pdShare').innerHTML = icon('share');
-  const safetyLevel = (pid==='stress-2'||pid==='light-5'||SUPPLEMENT_IDS.includes(pid)||pid==='sleep-10') ? 'PROFESSIONAL GUIDANCE' : (['ex-2','ex-3','sleep-1','sleep-2','sleep-3','sleep-5','sleep-6','sleep-7','sleep-8','sleep-11','sleep-13','sleep-14','sleep-15','ex-1','ex-4','stress-1','stress-3','stress-4','stress-5','nut-1','nut-2','nut-3','nut-4','nut-5','nut-6','nut-7','light-1','light-2','light-3','light-4'].includes(pid) ? 'CAUTION' : 'LOW');
+  const safetyLevel = (pid==='stress-2'||pid==='light-5'||SUPPLEMENT_IDS.includes(pid)||pid==='sleep-10') ? 'PROFESSIONAL GUIDANCE' : (['ex-2','ex-3','sleep-1','sleep-2','sleep-3','sleep-5','sleep-6','sleep-7','sleep-8','sleep-11','sleep-12','sleep-13','sleep-14','ex-1','ex-4','stress-1','stress-3','stress-4','stress-5','nut-1','nut-2','nut-3','nut-4','nut-5','nut-6','nut-7','light-1','light-2','light-3','light-4'].includes(pid) ? 'CAUTION' : 'LOW');
   const alternatives = PROTOCOLS.filter(x=>x.cat===p.cat && x.id!==pid).sort((a,b)=>b.ev-a.ev).slice(0,3);
   $('#pdContent').innerHTML = `
     <div class="pd-hero grad-${p.cat}${['sleep-1','light-1'].includes(p.id)?' art-morning':''}"${PROTOCOL_ART[p.id]?` style="background:linear-gradient(180deg,rgba(5,7,10,.04),rgba(5,7,10,.4)),url('${PROTOCOL_ART[p.id]}') center / cover no-repeat"`:""}>${PROTOCOL_ART[p.id]?'':`<span class="pdh-icon">${icon(['sleep-1','light-1'].includes(p.id)?'sun':c.icon)}</span>`}</div>
@@ -835,7 +849,7 @@ function buildPlanIds(goals, count, constraints={}, exp='Beginner', baseline=nul
   if(constraints.travel){
     // Generic light slots can conflict with direction-dependent jet-lag timing.
     ids = ids.filter(id=>!['sleep-1','sleep-2','light-1','light-2'].includes(id));
-    if(!ids.includes('sleep-15')) ids.unshift('sleep-15');
+    if(!ids.includes('sleep-14')) ids.unshift('sleep-14');
     ids = ids.map(id=> id==='ex-3' ? 'ex-1' : id);
     notes.push('Travel mode: review the jet-lag guide before scheduling light. Plan times are placeholders, not a personalized light schedule; existing routines may need adjustment.');
   }
@@ -1275,7 +1289,7 @@ function openAskAI(){
       return;
     }
     const p = hit.top;
-    const sensitive = p.id==='sleep-15' || /(safe|dose|supplement|cold|pregnancy|medication|heart|blood pressure)/i.test(q);
+    const sensitive = p.id==='sleep-14' || /(safe|dose|supplement|cold|pregnancy|medication|heart|blood pressure)/i.test(q);
     box.innerHTML = `<div class="ask-answer">
       <b>${esc(p.title)}</b> (${esc(catOf(p).name)}) — ${esc(p.summary)}<br><br>
       <b>Why:</b> ${esc(p.why)}<br><br>
@@ -1759,7 +1773,7 @@ function renderShareCard(){
 function planCode(){
   const plan = S.plan.map(x=>({id:x.id,time:x.time}));
   if(!plan.length) throw new Error('Your plan is empty. Add a protocol first.');
-  return btoa(JSON.stringify({v:1,plan})).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return btoa(JSON.stringify({v:2,plan})).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
 function planLink(){
   const url = new URL(location.href); url.search = ''; url.hash = 'plan=' + planCode(); return url.href;
@@ -1782,9 +1796,10 @@ function parseSharedPlan(input){
   if(!/^[A-Za-z0-9_-]{1,12000}$/.test(code)) throw new Error('Invalid plan link or code.');
   let decoded;
   try { decoded=JSON.parse(atob(code.replace(/-/g,'+').replace(/_/g,'/'))); } catch(e){ throw new Error('Invalid plan link or code.'); }
-  if(!decoded || decoded.v!==1 || !Array.isArray(decoded.plan) || !decoded.plan.length || decoded.plan.length>PROTOCOLS.length) throw new Error('This plan is empty or unsupported.');
+  if(!decoded || ![1,2].includes(decoded.v) || !Array.isArray(decoded.plan) || !decoded.plan.length || decoded.plan.length>PROTOCOLS.length) throw new Error('This plan is empty or unsupported.');
   const seen=new Set();
   return decoded.plan.map(item=>{
+    if(item && typeof item.id==='string' && decoded.v===1 && PROTOCOL_ID_ALIASES[item.id]) item = {...item, id:PROTOCOL_ID_ALIASES[item.id]};
     if(!item || typeof item.id!=='string' || !byId(item.id) || seen.has(item.id) || typeof item.time!=='string' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(item.time)) throw new Error('This plan contains unknown, duplicate or invalid items.');
     seen.add(item.id); return {id:item.id,time:item.time};
   });

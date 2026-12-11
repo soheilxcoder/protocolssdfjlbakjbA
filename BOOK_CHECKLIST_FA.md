@@ -52,7 +52,7 @@
 
 ### ۱-۴ مجموعه‌ها (`COLLECTIONS`)
 
-- [~] **Better Sleep** — «The foundation stack for falling asleep on time, staying asleep, and waking sharp.» · پروتکل‌ها: sleep-1, sleep-4, sleep-11, sleep-5, sleep-3, sleep-14, sleep-8 **اصلاح شد:** توضیح به توصیف ساده‌ی محتوا تغییر کرد.
+- [~] **Better Sleep** — «The foundation stack for falling asleep on time, staying asleep, and waking sharp.» · پروتکل‌ها: sleep-1, sleep-4, sleep-11, sleep-5, sleep-3, sleep-13, sleep-8 **اصلاح شد:** توضیح به توصیف ساده‌ی محتوا تغییر کرد.
   - **اصلاح شد:** مجموعهٔ «21-Day Foundation» حذف شد، چون کتاب چنین برنامه‌ای ندارد.
 - [~] **Morning Routine** — «A flexible morning of daylight, movement, awareness, and hydration.» · پروتکل‌ها: sleep-1, stress-5, stress-4, nut-2 **اصلاح شد:** توضیح به توصیف ساده‌ی محتوا تغییر کرد.
   - **اصلاح شد:** توضیح مجموعه به توصیف ساده‌ی محتوای همین مجموعه تغییر کرد.
@@ -60,7 +60,7 @@
   - **اصلاح شد:** توضیح مجموعه به توصیف ساده‌ی محتوای همین مجموعه تغییر کرد.
 - [~] **Stress Reset** — «Fast downshift now, higher threshold over time.» · پروتکل‌ها: stress-1, stress-3, stress-2, stress-4, sleep-8 **اصلاح شد:** توضیح به توصیف ساده‌ی محتوا تغییر کرد.
   - **اصلاح شد:** توضیح مجموعه به توصیف ساده‌ی محتوای همین مجموعه تغییر کرد.
-- [~] **Travel & Jet Lag** — «Plan jet-lag timing, rest, and screen use around your trip.» · پروتکل‌ها: sleep-15, sleep-7, sleep-14 **اصلاح شد:** توضیح به توصیف ساده‌ی محتوا تغییر کرد.
+- [~] **Travel & Jet Lag** — «Plan jet-lag timing, rest, and screen use around your trip.» · پروتکل‌ها: sleep-14, sleep-7, sleep-13 **اصلاح شد:** توضیح به توصیف ساده‌ی محتوا تغییر کرد.
   - **اصلاح شد:** توضیح مجموعه به توصیف ساده‌ی محتوای همین مجموعه تغییر کرد.
 - [x] ~~**21-Day Foundation**~~ (حذف شد) — «One protocol from each of the seven sections, added every three days. Start here.» · پروتکل‌ها: sleep-1, ex-1, stress-1, nut-1, light-3, focus-1, growth-1 **اصلاح شد:** توضیح به توصیف ساده‌ی محتوا تغییر کرد.
   - **اصلاح شد:** توضیح مجموعه به توصیف ساده‌ی محتوای همین مجموعه تغییر کرد.
@@ -322,7 +322,7 @@
   - [ ] `Sleep pressure`: Adenosine builds up through the day, creating the homeostatic sleep drive.
   - [ ] `Sleep quality`: Caffeine taken late in the day can reduce sleep quality even when you do fall asleep.
 
-#### sleep-13 — Avoid Cannabis as a Sleep Aid
+#### sleep-12 — Avoid Cannabis as a Sleep Aid
 *صفحهٔ شروع در PDF کتاب: 114*
 
 - [ ] **عنوان** (باید عنوان دقیق فصل باشد): `Avoid Cannabis as a Sleep Aid`
@@ -337,7 +337,7 @@
   - [ ] `REM sleep`: Cannabis potently reduces REM sleep.
   - [ ] `Dose`: The CBD dose that is an effective sleep aid varies, so it is not a simple fixed amount.
 
-#### sleep-14 — Avoid Screens Within an Hour or More Before Bedtime
+#### sleep-13 — Avoid Screens Within an Hour or More Before Bedtime
 *صفحهٔ شروع در PDF کتاب: 118*
 
 - [ ] **عنوان** (باید عنوان دقیق فصل باشد): `Avoid Screens Within an Hour or More Before Bedtime`
@@ -354,7 +354,7 @@
   - [ ] `Dim and red modes`: Lower the screen brightness or activate the red screen function in the hour before sleep.
   - [ ] `Blocking glasses`: Blue and green (short-wavelength) blocking glasses are an option when screens cannot be avoided.
 
-#### sleep-15 — A Tip Sheet for Avoiding Jet Lag
+#### sleep-14 — A Tip Sheet for Avoiding Jet Lag
 *صفحهٔ شروع در PDF کتاب: 121*
 
 - [ ] **عنوان** (باید عنوان دقیق فصل باشد): `A Tip Sheet for Avoiding Jet Lag`

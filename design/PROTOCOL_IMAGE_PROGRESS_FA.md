@@ -4,7 +4,7 @@
 
 **نوبت ۱:** ۱۰ تصویر پروتکل؛ `sleep-11` به دلیل درخواست صریح کاربر در اولویت قرار گرفت.
 
-**نوبت ۲:** ۱۰ تصویر دیگر؛ sleep-10، sleep-12 تا sleep-15، ex-1 تا ex-4 و stress-1.
+**نوبت ۲:** ۱۰ تصویر دیگر؛ sleep-10، sleep-12 تا sleep-14، ex-1 تا ex-4 و stress-1.
 
 **نوبت ۳:** ۱۰ تصویر دیگر؛ stress-2 تا stress-6 و nut-1 تا nut-5.
 
@@ -31,9 +31,9 @@
 | sleep-9 | Sleep Supplements, Carefully | [ساخته‌شده](../docs/assets/art/protocols/sleep-9.webp) |
 | sleep-10 | Prescription Sleep Aids: Caution | [ساخته‌شده](../docs/assets/art/protocols/sleep-10.webp) |
 | sleep-11 | Caffeine Timing | [ساخته‌شده](../docs/assets/art/protocols/sleep-11.webp) |
-| sleep-13 | Cannabis Is Not a Sleep Aid | [ساخته‌شده](../docs/assets/art/protocols/sleep-13.webp) |
-| sleep-14 | Screens Off Before Bed | [ساخته‌شده](../docs/assets/art/protocols/sleep-14.webp) |
-| sleep-15 | Jet Lag Tip Sheet | [ساخته‌شده](../docs/assets/art/protocols/sleep-15.webp) |
+| sleep-12 | Cannabis Is Not a Sleep Aid | [ساخته‌شده](../docs/assets/art/protocols/sleep-12.webp) |
+| sleep-13 | Screens Off Before Bed | [ساخته‌شده](../docs/assets/art/protocols/sleep-13.webp) |
+| sleep-14 | Jet Lag Tip Sheet | [ساخته‌شده](../docs/assets/art/protocols/sleep-14.webp) |
 | ex-1 | Walk Every Day | [ساخته‌شده](../docs/assets/art/protocols/ex-1.webp) |
 | ex-2 | Resistance Train 3× / Week | [ساخته‌شده](../docs/assets/art/protocols/ex-2.webp) |
 | ex-3 | Cardio 3× / Week | [ساخته‌شده](../docs/assets/art/protocols/ex-3.webp) |
