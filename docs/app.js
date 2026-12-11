@@ -1160,7 +1160,7 @@ function refreshClockUI(force){
   if(!S || !S.onboarded) return;
   renderHome(); renderDayRing();
 }
-setInterval(()=>refreshClockUI(false), 15000);
+setInterval(()=>refreshClockUI(false), 60000);
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) refreshClockUI(true); });
 $('#setNotif')?.addEventListener('click', async ()=>{
   S.settings.notif = !S.settings.notif; save(); renderMe();
