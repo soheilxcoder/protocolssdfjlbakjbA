@@ -570,15 +570,15 @@ const PROTOCOLS = [
     "Private writing": "No one will read it but you, so the quality of the writing does not matter."
   } },
 { id:"growth-4", n:4, cat:"growth", title:"Reframe Loss to Effectively Move Through Grief", summary:"Spend ten to thirty minutes a day deeply feeling your attachment to what you are grieving, without trying to reduce the intensity, and avoid what-if thoughts about how else a situation might have gone.",
-  why:"Grief is a fracture in the brain's reward-prediction circuitry, and the brain must remap. The protocol aims to avoid maladaptive grief, also called prolonged grief disorder. It should not replace tools like cognitive behavioral therapy for prolonged grief.",
-  steps:[["Understand grief as a lack of reward","Your brain has learned to predict certain events, such as a loved one's voice or smell. Grief draws on the expectation of a reward that is no longer there.","","Grief is a lack of reward: the brain expects a reward that is no longer there."],["Feel your attachment","Spend ten to thirty minutes a day deeply feeling your attachment to the person, animal or thing you are grieving. Do not try to reduce the intensity of your reaction. Experience it fully.","10","Feel your attachment fully, without trying to reduce the intensity of your reaction."],["Avoid what-if thoughts","Try not to dwell on how else a situation might have gone.","","Avoid what-if thoughts about how a situation might have gone differently."]],
+  why:"The protocol aims to ensure you do not get stuck in maladaptive grief, also called complicated or prolonged grief disorder. Grief is a fracture in our reward-prediction brain circuitry, and it requires our brain to remap. This protocol should not replace tools and insights derived from extensive studies of bereavement, like cognitive behavioral therapy for prolonged grief.",
+  steps:[["Understand grief as a lack of reward","Over time, your brain has learned to predict certain events, like our expectation of someone's voice or smell. It is a process that draws on our expectation of a reward that is no longer there.","","Grief is a lack of reward: the brain expects a reward that is no longer there."],["Feel your attachment","Spend ten to thirty minutes a day to deeply feel your attachment to the person, animal, or thing you are grieving. Do not try to reduce the intensity of your reaction to this attachment. Experience it fully.","10","Feel your attachment fully, without trying to reduce the intensity of your reaction."],["Avoid what-if thoughts","Try not to dwell on how else a situation might have gone.","","Avoid what-if thoughts about how a situation might have gone differently."]],
   ev:0, evl:"Not reviewed",
-  safety:"This protocol should not replace tools like cognitive behavioral therapy for prolonged grief, which call for keeping up activities like dinner plans and exercise.",
+  safety:"This protocol should not replace tools like cognitive behavioral therapy for prolonged grief, and for doing things that keep you in the flow of life, like still holding dinner plans and getting exercise.",
   sci:["Reward", "Prolonged grief", "Remap", "Attachment"],
   sciInfo:{
     "Reward": "Grief draws on the expectation of a reward that is no longer there.",
-    "Prolonged grief": "The protocol aims to avoid maladaptive grief, also called prolonged grief disorder.",
-    "Remap": "Grief requires the brain to remap; circuits that expected someone to walk in the room are reorganized over time.",
+    "Prolonged grief": "The protocol aims to avoid maladaptive grief, also called complicated or prolonged grief disorder.",
+    "Remap": "Grief requires our brain to remap; circuits that once had us expecting someone we love to walk in the room are still there, and must be reorganized.",
     "Attachment": "Spend ten to thirty minutes a day feeling your attachment fully, without trying to reduce it."
   } },
 ];
