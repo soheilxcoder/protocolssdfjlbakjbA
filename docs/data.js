@@ -462,7 +462,7 @@ const PROTOCOLS = [
 /* ---------------- 06 FOCUS / LEARNING (6) ---------------- */
 /* Evidence is not independently reviewed (ev:0). */
 { id:"focus-1", n:1, cat:"focus", title:"Shift into a State of Alertness and Focus", summary:"Get alert and focused but not stressed, using foundational, behavioral or pharmacological tools. Put your phone away, even out of sight in a bag.",
-  why:"Getting alert and focused is the first step of SDAP. Having the phone in the room, even in a bag behind or under your chair, reduces the ability to focus on cognitive tasks and increases the energy that focus takes.",
+  why:"Getting alert and focused is the first step of self-directed adaptive plasticity (SDAP). Having the phone in the room, even in a bag behind or under your chair, reduces the ability to focus on cognitive tasks and increases the energy that focus takes.",
   steps:[["Get alert, not stressed","Reach a state of elevated autonomic (sympathetic) arousal, but not stress. Use tools from three categories: foundational, behavioral, and pharmacological.","","Reach a state of alertness that is not stress: elevated sympathetic arousal is what focus requires."],["Put your phone away","Put your phone away. You may think you have a focus problem, but you are likely distracted by something in your surroundings, most often the smartphone. Studies show that even having it in the same room, in a bag behind or under your chair, reduces your ability to focus on cognitive tasks and/or increases the energy it takes.","","Even a phone sitting in a bag near you reduces your ability to focus on cognitive tasks."]],
   ev:0, evl:"Not reviewed",
   safety:"Amphetamines were made illegal for non-prescription use in the early 1970s. It is suggested that kids under the age of eighteen avoid energy drinks or pre-workout formulas.",
@@ -486,7 +486,7 @@ const PROTOCOLS = [
     "Positive thinking": "Positive thinking and visualization are great, but too much positive thinking about goal outcomes undermines performance."
   } },
 { id:"focus-3", n:3, cat:"focus", title:"Embrace Errors to Improve Your Performance", summary:"Work at a difficulty just beyond your current ability, so that about 15 percent of attempts are errors for cognitive skills and about 30 percent for motor skills. Do not make errors on purpose.",
-  why:"Errors that come from genuine attempts are the signal for plasticity. If you can do something with proficiency, your nervous system will not change; the gap between your ability and your goal drives learning.",
+  why:"Errors that come from genuine attempts are the signal for plasticity. If you can do something with proficiency, your nervous system will not change; the gap between your ability and your goal drives learning. Some forms of learning do not require making errors.",
   steps:[["Choose a level just beyond your ability","Strive for a difficulty slightly beyond what you can currently do.","","Errors from genuine attempts to learn are the signal for plasticity to occur."],["Aim for the right error rate","Target an error rate of 15 to 30 percent: about 15 percent for cognitive skills and about 30 percent for motor skills.","","An error rate of about 15 percent suits cognitive skills, and about 30 percent suits motor skills."],["Make genuine attempts","Push past what you think you can do and use your mistakes as learning tools. Do not make errors deliberately.","","Making errors deliberately does not produce the same learning result."]],
   ev:0, evl:"Not reviewed",
   safety:"",
