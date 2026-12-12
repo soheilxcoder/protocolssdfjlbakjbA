@@ -41,8 +41,8 @@
     <div class="ob-step active" data-step="0">
       <div class="ob-hero visual-focus"><div class="ob-hero-icon" data-icon="brain"></div></div>
       <h2 class="ob-h">An Operating Manual<br>for the <span class="grad-text">Human Body</span></h2>
-      <p class="ob-p">Choose protocols from the book, plan your day, and track what you do.</p>
-      <p class="ob-fa" lang="fa">پروتکل‌های کتاب را انتخاب کن، روزت را برنامه‌ریزی کن و اجرایش را ثبت کن.</p>
+      <p class="ob-p">Choose protocols, plan your day, and track what you do.</p>
+      <p class="ob-fa" lang="fa">پروتکل‌ها را انتخاب کن، روزت را برنامه‌ریزی کن و اجرایش را ثبت کن.</p>
       <button class="btn-primary ob-next">Get Started</button>
     </div>
 
@@ -171,7 +171,7 @@
         <div class="card hydrate-card">
           <div class="hydration-top"><div class="hydration-title"><span class="hydration-icon" data-icon="drop"></span><span><h4>Hydration</h4><small>DAILY WATER LOG</small></span></div><span class="hydration-amount" id="hydAmount">0.0 L</span></div>
           <div class="hyd-range" aria-hidden="false">
-            <div class="hyd-track" role="progressbar" aria-label="Water logged today against the book target" aria-valuemin="0" aria-valuemax="100" id="hydTrack">
+            <div class="hyd-track" role="progressbar" aria-label="Water logged today against the daily target" aria-valuemin="0" aria-valuemax="100" id="hydTrack">
               <span class="hyd-wake" id="hydWake"></span><span class="hyd-fill" id="hydFill"></span>
             </div>
             <div class="hyd-scale"><span>0</span><span id="hydGoalLbl">2.4 L</span></div>
@@ -196,7 +196,7 @@
         <div class="chips-row" id="libChips"></div>
         <details class="library-filters"><summary>Filters</summary>
         <div class="chips-row" style="margin-top:10px"><button class="chip" id="libNoEquip" aria-pressed="false">No equipment</button></div></details>
-        <div class="section-head"><h3 id="libCount">46 protocols</h3><span class="muted small-text">Organized by the book’s seven chapters</span></div>
+        <div class="section-head"><h3 id="libCount">46 protocols</h3><span class="muted small-text">Organized into seven sections</span></div>
         <div id="libList" class="proto-list"></div>
         <div class="view-spacer"></div>
       </div>
@@ -280,13 +280,13 @@
       <!-- PLAN -->
       <div class="view" id="view-plan">
         <header class="appbar simple"><h1>My Plan</h1><button class="icon-btn" id="planAddBtn" aria-label="Add protocol">+</button></header>
-        <p class="view-lead">Your day, in order. Drag to reorder. The book stresses doing the right things in the right sequence (p. 9).</p>
+        <p class="view-lead">Your day, in order. Drag to reorder. Doing the right things in the right sequence matters.</p>
         <div class="plan-actions">
           <button class="btn-primary" id="buildPlanBtn">Build My Plan</button>
           <button class="btn-ghost" id="checkinBtnPlan">Daily Check-in</button>
         </div>
         <div id="planTimeline" class="plan-timeline"></div>
-        <div class="card plan-note"><strong>Behavior first.</strong><p class="muted">The book advises against piling on supplements for stress. Use several behavioral tools first (p. 268).</p></div>
+        <div class="card plan-note"><strong>Behavior first.</strong><p class="muted">Avoid piling on supplements for stress. Use several behavioral tools first.</p></div>
         <div class="view-spacer"></div>
       </div>
 

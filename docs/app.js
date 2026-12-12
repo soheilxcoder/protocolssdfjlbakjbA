@@ -279,8 +279,8 @@ function renderHome(){
   $('#hydTrack').setAttribute('aria-valuenow', String(Math.min(100, Math.round(ml/GOAL_ML*100))));
   $('#hydGoalLbl').textContent = imperial ? '80 oz' : '2.4 L';
   $('#hydGoal').textContent = fa
-    ? `هدف کتاب: حدود ۸۰ اونس (≈ ۲٫۴ لیتر) در ده ساعت اول روز. نوار روشن: ۱۸ تا ۲۴ اونس هنگام بیداری.`
-    : `Book target: about 80 oz (≈ 2.4 L) across the first 10 hours. Shaded band: 18–24 oz on waking.`;
+    ? `هدف روزانه: حدود ۸۰ اونس (≈ ۲٫۴ لیتر) در ده ساعت اول روز. نوار روشن: ۱۸ تا ۲۴ اونس هنگام بیداری.`
+    : `Daily target: about 80 oz (≈ 2.4 L) across the first 10 hours. Shaded band: 18–24 oz on waking.`;
   $$('.hyd-btns button').forEach(b=>{ const amount=imperial ? `${Math.round(b.dataset.ml/29.5735)} oz` : `${b.dataset.ml} ml`; b.innerHTML=`<span class="hyd-plus" aria-hidden="true">+</span><span>${amount}</span>`; b.setAttribute('aria-label', `Log ${amount} water`); });
   renderDayRing(); renderFoodCard();
 }
@@ -1104,7 +1104,7 @@ $('#menuExperiments')?.addEventListener('click', ()=>{ showView('progress'); });
 
 /* ---------------- ME ---------------- */
 const I18N = { en:{home:'Home',library:'Library',plan:'My Plan',progress:'Progress',community:'Community',me:'Me'},
-               fa:{home:'خانه',library:'کتابخانه',plan:'برنامه من',progress:'پیشرفت',community:'انجمن',me:'من'} };
+               fa:{home:'خانه',library:'مجموعه',plan:'برنامه من',progress:'پیشرفت',community:'انجمن',me:'من'} };
 function applyLang(lang){
   S.settings.lang = lang; save();
   document.documentElement.dataset.lang = lang;
@@ -1514,7 +1514,7 @@ const FA_DICT = {
   "Optional flags. They add a “requires review” note to the supplement, prescription sleep, and resistance or cardio training protocols. This app does not diagnose.":"علامت‌های اختیاری. آن‌ها یادداشت «نیاز به بازبینی» را به پروتکل‌های مکمل، داروی خواب تجویزی و تمرین مقاومتی یا هوازی اضافه می‌کنند. این اپ تشخیص نمی‌دهد.",
   "Plan, track, and review your daily protocols.":"پروتکل‌های روزانه‌ات را برنامه‌ریزی، ثبت و بررسی کن.",
   "No protocol in this app answers that question. Try a topic such as sleep, light, caffeine, breathing, focus, exercise, or nutrition.":"هیچ پروتکلی در این اپ به این پرسش پاسخ نمی‌دهد. موضوعی مثل خواب، نور، کافئین، تنفس، تمرکز، ورزش یا تغذیه را امتحان کن.",
-  "Home":"خانه","Library":"کتابخانه","My Plan":"برنامه من","Progress":"پیشرفت","Me":"من",
+  "Home":"خانه","Library":"مجموعه","My Plan":"برنامه من","Progress":"پیشرفت","Me":"من",
   "Skip":"رد کردن","Your biology.":"زیست‌شناسی تو.","Your protocols.":"پروتکل‌های تو.","Your day.":"روز تو.",
   "Get Started":"شروع کن","Continue →":"ادامه ←","Continue":"ادامه",
   "Small daily protocols can create massive long-term changes.":"پروتکل‌های کوچک روزانه، تغییرات عظیم بلندمدت می‌سازند.",
@@ -1541,10 +1541,10 @@ const FA_DICT = {
   "Hydration":"آب‌رسانی","Water logged only, not total fluid intake. Needs vary; follow any medical fluid limit.":"فقط آب ثبت‌شده نمایش داده می‌شود، نه کل مایعات. نیاز افراد متفاوت است؛ محدودیت مایعات تجویزشده را رعایت کن.","Today's Foundation":"پایه امروز",
   "All":"همه","Favorites":"علاقه‌مندی‌ها","Completed":"کامل‌شده‌ها","Any duration":"هر مدتی",
   "Under 10 min":"کمتر از ۱۰ دقیقه","Under 20 min":"کمتر از ۲۰ دقیقه","30+ min":"۳۰+ دقیقه","Any level":"هر سطحی",
-  "Organized by the book’s seven chapters":"بر اساس هفت فصل کتاب","All Protocols":"همه پروتکل‌ها","Experiments":"آزمایش‌ها",
+  "Organized into seven sections":"بر اساس هفت بخش","All Protocols":"همه پروتکل‌ها","Experiments":"آزمایش‌ها",
   "Exercise":"ورزش","Stress Control":"کنترل استرس","Nutrition":"تغذیه","Light":"نور",
   "Focus, Motivation & Learning":"تمرکز، انگیزه و یادگیری","Focus & Learning":"تمرکز و یادگیری",
-  "Your day, in order. Drag to reorder. The book stresses doing the right things in the right sequence (p. 9).":"روزت به ترتیب. برای جابه‌جایی بکش. کتاب بر انجام کارهای درست به ترتیب درست تأکید دارد (ص. ۹).",
+  "Your day, in order. Drag to reorder. Doing the right things in the right sequence matters.":"روزت به ترتیب. برای جابه‌جایی بکش. انجام کارهای درست به ترتیب درست اهمیت دارد.",
   "Daily Check-in":"چک‌این روزانه","Behavior first.":"اول رفتار.",
   "Add to My Plan":"افزودن به برنامه من","Start Protocol":"شروع پروتکل","Why am I doing this?":"چرا این کار را می‌کنم؟","Test 14 days":"تست ۱۴روزه",
   "WHY IT MATTERS":"چرا مهم است","THE PROTOCOL":"پروتکل","THE SCIENCE — TAP EACH NODE":"علم — هر گره را لمس کن",
@@ -1628,7 +1628,7 @@ const FA_DICT = {
   "0 day streak":"۰ روز پیاپی",
   "0 days":"۰ روز",
   "+ New test":"+ آزمون جدید",
-  "The book advises against piling on supplements for stress. Use several behavioral tools first (p. 268).":"کتاب توصیه می‌کند برای استرس فقط مکمل مصرف نشود. اول چند ابزار رفتاری را به کار بگیر (ص. ۲۶۸).",
+  "Avoid piling on supplements for stress. Use several behavioral tools first.":"برای استرس فقط روی مکمل تکیه نکن. اول چند ابزار رفتاری را به کار بگیر.",
   
   "Topics and replies are public on GitHub. A GitHub account is needed to post or reply. Do not share medical details, private information, or medical advice. Be kind and respectful.":"موضوع‌ها و پاسخ‌ها در GitHub عمومی‌اند. برای ارسال پست یا پاسخ به حساب GitHub نیاز است. جزئیات پزشکی، اطلاعات خصوصی یا توصیهٔ پزشکی نگذار. محترمانه رفتار کن.",
   
