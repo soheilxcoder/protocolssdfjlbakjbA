@@ -371,7 +371,7 @@ window.FA_CONTENT = {
  "For general health, illuminate the largest area of skin, face and head you can.": "برای سلامت عمومی، بزرگ‌ترین سطح ممکن پوست، صورت و سر را در معرض نور قرار بده.",
  "For motor skills, review where you were challenged and made errors.": "برای مهارت‌های حرکتی، بازبینی کن کجا به چالش خوردی و اشتباه کردی.",
  "For motor skills, think about where you were challenged and made errors.": "برای مهارت‌های حرکتی، فکر کن کجا به چالش خوردی و اشتباه کردی.",
- "For vision health, expose your face to long-wavelength light from a concentrated red light source for five to ten minutes once or twice per week, within three hours of waking.": "برای سلامت بینایی، یک یا دو بار در هفته، در سه ساعت اول بعد از بیداری، صورتت را به مدت پنج تا ده دقیقه در معرض نور قرمز با طول موج بلند از یک منبع نور قرمز متمرکز قرار بده.",
+ "For vision health, expose your face to long-wavelength light from a concentrated red light source for five to ten minutes once or twice per week, within three hours of waking. The vision evidence comes from people aged 40 and older, and the effects were seen when exposure was within one to three hours of waking.": "برای سلامت بینایی، یک یا دو بار در هفته، در سه ساعت اول بعد از بیداری، صورتت را به مدت پنج تا ده دقیقه در معرض نور قرمز متمرکز قرار بده. شواهد بینایی از افراد ۴۰ ساله و بالاتر به دست آمده و اثرها وقتی دیده شد که این کار در یک تا سه ساعت اول بعد از بیداری انجام شده بود.",
  "Forgetting": "فراموشی",
  "Founder pose": "حالت بنیان‌گذار",
  "Four movements target the wrist, back, knee, hip and shoulder areas where injuries are common.": "چهار حرکت روی ناحیه‌های مچ، کمر، زانو، لگن و شانه کار می‌کنند، جایی که آسیب‌ها رایج‌اند.",
