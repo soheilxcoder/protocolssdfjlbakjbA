@@ -433,8 +433,9 @@ let currentPid = null;
 
 /* Science text comes only from this protocol's own book-based sciInfo. No shared or generated fallback. */
 function sciText(p, node, level){
-  const info = (p.sciInfo||{})[node] || '';
+  let info = (p.sciInfo||{})[node] || '';
   if(!info) return '';
+  if(S.settings && S.settings.lang==='fa' && window.FA_CONTENT && FA_CONTENT[info]) info = FA_CONTENT[info];
   if(level==='simple') return info.split(/(?<=\.)\s/)[0];
   return info;
 }
@@ -1334,6 +1335,12 @@ $('#menuSafety')?.addEventListener('click', openSafetyProfile);
    exactly like reading the original. Dynamic counters/greetings are handled
    in their renderers. */
 const FA_DICT = {
+  "Nothing matches — yet.":"چیزی پیدا نشد — هنوز.",
+  "Try “sleep”, “stress right now”, or clear a filter.":"«خواب»، «استرس همین حالا» را امتحان کن، یا فیلتر را پاک کن.",
+  "250 ml":"۲۵۰ میلی‌لیتر",
+  "500 ml":"۵۰۰ میلی‌لیتر",
+  "750 ml":"۷۵۰ میلی‌لیتر",
+  "Educational information only — not medical advice. Consult a qualified healthcare professional when appropriate.":"فقط اطلاعات آموزشی است، نه توصیهٔ پزشکی. در صورت لزوم با یک متخصص سلامت صلاحیت‌دار مشورت کن.",
   "✓ In My Plan":"✓ در برنامه‌ام",
   "SLEEP":"خواب",
   "EXERCISE":"ورزش",
@@ -1627,7 +1634,9 @@ const FA_DICT = {
   "Wake 06:45 · 3 protocols/day":"بیدار شدن ۰۶:۴۵ · ۳ پروتکل در روز",
   "High ›":"بالا ›",
 };
-const EN_DICT = Object.fromEntries(Object.entries(FA_DICT).map(([k,v])=>[v,k]));
+/* Persian protocol content (fa-content.js) is merged into the same lookup; EN_DICT reverses it for English mode. */
+const FA_ALL = Object.assign({}, window.FA_CONTENT || {}, FA_DICT);
+const EN_DICT = Object.fromEntries(Object.entries(FA_ALL).map(([k,v])=>[v,k]));
 /* Persian for labels with values or categories (exact matches still come from FA_DICT). Returns null when not matched. */
 const FA_CAT = {'Sleep':'خواب','Exercise':'ورزش','Stress Control':'کنترل استرس','Nutrition':'تغذیه','Light':'نور','Focus, Motivation & Learning':'تمرکز و یادگیری','Personal Growth':'رشد شخصی'};
 function faDynamic(k){
@@ -1641,7 +1650,7 @@ function faDynamic(k){
   if(/^☀\s+Wake$/.test(k)) return '☀ بیداری';
   if((m=k.match(/^(\d+)× done$/))) return `${m[1]}× انجام شده`;
   if((m=k.match(/^Completed (\d+) times?$/))) return `${m[1]} بار انجام شده`;
-  if((m=k.match(/^([\d–\-]+) MIN$/))) return `${m[1]} دقیقه`;
+  if((m=k.match(/^([\d.–\-]+) MIN$/))) return `${m[1]} دقیقه`;
   if((m=k.match(/^(.+) · (.+)$/)) && FA_DICT[m[1]] && FA_DICT[m[2]]) return `${FA_DICT[m[1]]} · ${FA_DICT[m[2]]}`;
   if(/^☾\s+Bed$/.test(k)) return '☾ خواب';
   if((m=k.match(/^Wake (\S+) · (\d+) protocols\/day · (.+)$/))) return `بیداری ${m[1]} · ${m[2]} پروتکل در روز · ${FA_DICT[m[3]]||m[3]}`;
@@ -1649,7 +1658,7 @@ function faDynamic(k){
 }
 function translateTextNodes(lang){
   const root = $('#phone'); if(!root) return;
-  const map = lang==='fa' ? FA_DICT : EN_DICT;
+  const map = lang==='fa' ? FA_ALL : EN_DICT;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(n){
       if(!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;

@@ -1,6 +1,6 @@
 /* Protocols — offline cache (app shell) */
-const CACHE = 'protocols-os-v28';
-const ASSETS = ['./', './index.html', './styles.css', './data.js', './app.js', './icon.svg', './manifest.webmanifest',
+const CACHE = 'protocols-os-v29';
+const ASSETS = ['./', './index.html', './styles.css', './data.js', './fa-content.js', './app.js', './icon.svg', './manifest.webmanifest',
   './assets/art/a01-neural-ambient.webp', './assets/art/a02-neural-brain.webp', './assets/art/a03-focus-introduction.webp',
   './assets/art/a04-sunrise-quote.webp', './assets/art/a05-daily-hero.webp', './assets/art/a06-session-sunrise.webp',
   './assets/art/a07-sleep.webp', './assets/art/a08-exercise.webp', './assets/art/a09-stress.webp',
