@@ -51,10 +51,10 @@ function paintIcons(root=document){ root.querySelectorAll('[data-icon]').forEach
 
 /* ---------------- State ---------------- */
 const KEY = 'protocolsOs.v1';
-// Sleep protocols were renumbered after removing sleep-12 (alcohol). Old IDs map to the new ones.
+// Sleep protocols were renumbered after removing sleep-12. Old IDs map to the new ones.
 const PROTOCOL_ID_ALIASES = {'sleep-13':'sleep-12','sleep-14':'sleep-13','sleep-15':'sleep-14'};
 const ID_VERSION = 2;
-// Old sleep-12 (alcohol) is dropped; old sleep-13..15 move down one number.
+// Old sleep-12 is dropped; old sleep-13..15 move down one number.
 function migrateProtocolIds(obj){
   if(!obj || obj.idVersion>=ID_VERSION) return obj;
   const fix = v => {
