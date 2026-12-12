@@ -83,7 +83,7 @@ function freshState(){
   const S = { idVersion:ID_VERSION, onboarded:false, name:'', goals:['sleep','focus'], baseline:{sleep:3,energy:3,focus:3,stress:3,exercise:'1–2x/week'},
     wake:'06:45', bed:'22:30', dailyCount:3, exp:'Beginner', plan:defaultPlan(), favs:['sleep-1','stress-1'],
     done:{}, checkins:{}, water:{}, notes:{}, journal:[], experiments:[],
-    settings:{ notif:true, appearance:'dark', lang:'en', dlq:'High' }, demo:false };
+    settings:{ notif:true, appearance:'dark', lang:'en' }, demo:false };
   return S;
 }
 let S;
@@ -105,7 +105,6 @@ const FA_TOAST_PATTERNS = [
   [/^Effort (\d+) logged$/, m=>`میزان تلاش ${m[1]} ثبت شد`],
   [/^(.+) added$/, m=>`${m[1]} اضافه شد`],
   [/^14-day test started: (.+)$/, m=>`آزمایش ۱۴ روزه شروع شد: ${m[1]}`],
-  [/^Download quality saved: (.+)$/, m=>`کیفیت دانلود ذخیره شد: ${m[1]}`],
   [/^Units: Imperial \(lb \/ fl oz\)$/, ()=>'واحدها: امپریال (lb / fl oz)'],
   [/^Units: Metric \(kg \/ L\)$/, ()=>'واحدها: متریک (kg / L)'],
 ];
@@ -1131,7 +1130,6 @@ function renderMe(){
   $$('#setLang button').forEach(b=>b.classList.toggle('sel', b.dataset.v===S.settings.lang));
   $$('#setUnits button').forEach(b=>b.classList.toggle('sel', b.dataset.v===(S.settings.units||'metric')));
   $$('#setAppearance button').forEach(b=>b.classList.toggle('sel', b.dataset.v===S.settings.appearance));
-  $('#dlQuality').textContent = `${S.settings.dlq} ›`;
 }
 $('#meName')?.addEventListener('change', e=>{ S.name = e.target.value.trim(); save(); renderMe(); renderHome(); toast('Name saved'); });
 /* Reminders: each planned protocol gets one reminder at its planned time, naming the first real step.
@@ -1192,12 +1190,6 @@ $('#setDark')?.addEventListener('click', ()=>applyAppearance(document.documentEl
 $$('#setAppearance button').forEach(b=>b.addEventListener('click', ()=>{ applyAppearance(b.dataset.v); renderMe(); }));
 $$('#setLang button').forEach(b=>b.addEventListener('click', ()=>applyLang(b.dataset.v)));
 $$('#setUnits button').forEach(b=>b.addEventListener('click', ()=>{ S.settings.units=b.dataset.v; save(); renderMe(); renderHome(); toast(b.dataset.v==='imperial'?'Units: Imperial (lb / fl oz)':'Units: Metric (kg / L)'); }));
-$('#dlQuality')?.parentElement?.addEventListener('click', ()=>{
-  openSheet(`${sheetHead('Download Quality','Text protocols are tiny and load instantly at any quality. This saved preference will apply to future guided-audio downloads (V3).')}
-    <div class="constraint-row">${['High','Medium','Low'].map(q=>`<button class="chip ${S.settings.dlq===q?'sel':''}" data-dlq="${q}">${q}</button>`).join('')}</div>
-    <button class="btn-primary" data-close>Done</button>`);
-  $$('#sheetRoot [data-dlq]').forEach(b=>b.onclick=()=>{ S.settings.dlq=b.dataset.dlq; save(); renderMe(); $$('#sheetRoot [data-dlq]').forEach(x=>x.classList.toggle('sel',x===b)); toast(`Download quality saved: ${b.dataset.dlq}`); });
-});
 $('#meEditGoals')?.addEventListener('click', ()=>{
   openSheet(`${sheetHead('Your goals','Choose up to three. Your plan builds around them.')}
     <div class="goal-grid" id="meGoalGrid">${GOALS.map(g=>`<button class="goal-card ${S.goals.includes(g.id)?'sel':''}" data-goal="${g.id}"><span class="g-ic" style="background:${g.color}">${icon(g.icon)}</span>${g.label}</button>`).join('')}</div>
@@ -1563,7 +1555,7 @@ const FA_DICT = {
   "Today":"امروز","Expressive Writing":"نوشتن اکسپرسیو",
   "Ask the Protocols":"از پروتکل‌ها بپرس","Safety Profile":"پروفایل ایمنی","Saved Protocols":"پروتکل‌های ذخیره‌شده",
   "Settings":"تنظیمات","Notifications":"اعلان‌ها","Dark Mode":"حالت تاریک","Appearance":"ظاهر","Dark":"تاریک","Light":"روشن","System":"سیستم",
-  "Language":"زبان","Download Quality":"کیفیت دانلود","About":"درباره","About the App":"درباره اپ",
+  "Language":"زبان","About":"درباره","About the App":"درباره اپ",
   "Medical Disclaimer":"سلب مسئولیت پزشکی","Clear Progress Data":"پاک کردن داده‌های پیشرفت","Delete All My Data":"حذف همه داده‌های من",
   "Start timer":"شروع تایمر","Save entry":"ذخیره نوشته","Discard text":"دور انداختن متن","Save Check-in":"ذخیره چک‌این",
   "Save Goals":"ذخیره هدف‌ها","Rebuild My Plan →":"بازسازی پلن ←","Apply Plan":"اعمال پلن","Ask":"بپرس",
