@@ -1244,7 +1244,6 @@ $('#menuAbout')?.addEventListener('click', ()=>{
   openSheet(`${sheetHead('About Protocols','Plan, track, and review your protocols')}
     <p class="sheet-sub">A tool for planning, tracking, and reviewing 46 protocols in 7 sections.</p>
     <div class="plan-summary">
-      <div class="ps-row"><span>Version</span><b>1.0</b></div>
       <div class="ps-row"><span>Protocols</span><b>46 in 7 sections</b></div>
       <div class="ps-row"><span>Data</span><b>On this device only</b></div>
     </div>
@@ -1571,12 +1570,12 @@ const FA_DICT = {
   "Notes for next time… what worked, what got in the way.":"یادداشت برای دفعه بعد… چه چیزی جواب داد، چه چیزی مانع شد.",
   "Consistency = days active in the last 7. No single “health score” — just honest signals.":"ثبات یعنی روزهای فعال در ۷ روز اخیر. هیچ «امتیاز سلامت» واحدی نیست — فقط سیگنال‌های صادقانه.",
   "Your day, sequenced.":"روزت چیده شده است.",
-  "Discussion":"گفتگو","Share & Invite":"اشتراک‌گذاری","Refresh":"تازه‌سازی","Start a discussion ↗":"شروع گفتگو ↗","Copy plan link":"کپی لینک برنامه","Copy plan message":"کپی پیام برنامه","Import a friend's plan":"دریافت برنامه دوست","Preview plan":"پیش‌نمایش برنامه","No discussions yet":"هنوز گفتگویی وجود ندارد","Could not load discussions":"بارگذاری گفتگوها ممکن نشد",
+  "Discussion":"گفتگو","Share & Import":"اشتراک و وارد کردن","Share your plan or import a friend's plan.":"برنامه‌ات را به اشتراک بگذار یا برنامهٔ یک دوست را وارد کن.","Refresh":"تازه‌سازی","Start a discussion ↗":"شروع گفتگو ↗","Copy plan link":"کپی لینک برنامه","Copy plan message":"کپی پیام برنامه","Import a friend's plan":"دریافت برنامه دوست","Preview plan":"پیش‌نمایش برنامه","No discussions yet":"هنوز گفتگویی وجود ندارد","Could not load discussions":"بارگذاری گفتگوها ممکن نشد",
   "DAILY WATER LOG":"ثبت آب روزانه","Hydration":"آب‌رسانی","DAILY RHYTHM":"ریتم روزانه","Based on your planned schedule, not a biological measurement.":"بر اساس برنامهٔ تو، نه اندازه‌گیری زیستی.",
   "Filters":"فیلترها","Evidence":"شواهد","Leave this session?":"از این جلسه خارج می‌شوی؟","Leave session":"خروج از جلسه","Progress in this session will not be saved unless you finish the protocol.":"پیشرفت این جلسه تا پایان پروتکل ذخیره نمی‌شود.",
   "Recommended":"پیشنهادشده","Popular":"محبوب","No equipment":"بدون وسیله","Any time":"هر زمانی","Any evidence":"هر سطح شواهدی",
   "Units":"واحدها","Metric":"متریک","Imperial":"امپریال","Terms of Service":"شرایط استفاده","Privacy & Data":"حریم خصوصی و داده‌ها",
-  "Content Editor":"ویرایشگر محتوا","Simple":"ساده","Detailed":"مفصل","Research":"پژوهش",
+  "Simple":"ساده","Detailed":"مفصل","Research":"پژوهش",
   "ALTERNATIVES & RELATED":"جایگزین‌ها و موارد مرتبط","LOW":"کم‌خطر","CAUTION":"احتیاط","PROFESSIONAL GUIDANCE":"نیازمند نظر متخصص",
   "Foundation":"پایه","Core":"اصلی","Optional":"اختیاری","Morning":"صبح","Afternoon":"بعدازظهر","Evening":"عصر","Night":"شب",
   "What's happening?":"چه اتفاقی افتاده است؟","Today's Steps":"قدم‌های امروز","Log steps":"ثبت قدم‌ها",
@@ -1607,7 +1606,7 @@ const FA_DICT = {
   "Moderate":"متوسط",
   "Emerging":"در حال شکل‌گیری",
   "Limited":"محدود",
-  "Not reviewed":"بازبینی نشده",
+  
   "46 protocols":"۴۶ پروتکل",
   "Protocol":"پروتکل",
   "+ My Plan":"+ برنامهٔ من",
@@ -1695,54 +1694,6 @@ function startTranslator(){
   translatorObs.observe($('#phone'), { childList:true, subtree:true, characterData:true });
 }
 
-
-/* ---------------- CMS: Content Editor (admin) ---------------- */
-let cmsCurrent = null;
-function renderCmsList(q=''){
-  const list = PROTOCOLS.filter(p=>`${p.title} ${catOf(p).name}`.toLowerCase().includes(q.toLowerCase()));
-  $('#cmsList').innerHTML = list.length ? list.map(p=>`
-    <button class="proto-row" data-cms-open="${p.id}">
-      <span class="proto-thumb" style="${thumbStyle(p)}">${thumbIcon(p)}</span>
-      <span class="proto-meta"><strong>${esc(p.title)}</strong><small>${esc(catOf(p).name)} · ${S.cmsOverrides[p.id]?'edited on this device':'shipped content'}</small></span>
-      <span class="proto-chev">›</span></button>`).join('')
-    : '<div class="empty-state">No protocols match.</div>';
-  $$('#cmsList [data-cms-open]').forEach(b=>b.onclick=()=>openCmsEditor(b.dataset.cmsOpen));
-}
-function openCmsEditor(pid){
-  const p = byId(pid); if(!p) return; cmsCurrent = pid;
-  const stepsText = p.steps.map(st=>`${st[0]} | ${st[2]} | ${st[1]} | ${st[3]}`).join('\n');
-  $('#cmsEditor').innerHTML = `<div class="card cms-form" style="margin-top:18px">
-    <div class="sheet-close-row"><h3 style="font-size:18px">Edit: ${esc(p.title)}</h3></div>
-    <div class="field-card"><label class="field-label">Title</label><input id="cmsTitle" value="${esc(p.title)}"></div>
-    <div class="field-card"><label class="field-label">Summary</label><textarea id="cmsSummary">${esc(p.summary)}</textarea></div>
-    <div class="field-card"><label class="field-label">Why (science)</label><textarea id="cmsWhy">${esc(p.why)}</textarea></div>
-    <div class="field-card"><label class="field-label">Safety / considerations</label><textarea id="cmsSafety">${esc(p.safety)}</textarea></div>
-    <div class="field-card"><label class="field-label">Steps — one per line: Title | Minutes | Description | Insight</label><textarea id="cmsSteps" style="min-height:130px">${esc(stepsText)}</textarea></div>
-    <button class="btn-primary" id="cmsSave">Publish changes (this device)</button>
-    <button class="btn-ghost" id="cmsResetOne" style="width:100%;margin-top:10px">Reset this protocol to shipped content</button>
-  </div>`;
-  $('#cmsEditor').scrollIntoView({behavior:'smooth', block:'start'});
-  $('#cmsSave').onclick = ()=>{
-    const steps = $('#cmsSteps').value.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>a[0]).map(a=>[a[0], a[2]||'', Math.max(1, parseInt(a[1],10)||1), a[3]||'']);
-    const ov = {
-      title: $('#cmsTitle').value.trim()||p.title,
-      summary: $('#cmsSummary').value.trim(), why: $('#cmsWhy').value.trim(),
-      safety: $('#cmsSafety').value.trim(),
-      ...(steps.length?{steps}:{}),
-    };
-    S.cmsOverrides[pid] = ov; save(); Object.assign(p, ov);
-    toast('Published on this device ✓'); renderCmsList($('#cmsSearch')?.value||''); renderAll();
-  };
-  $('#cmsResetOne').onclick = ()=>{
-    delete S.cmsOverrides[pid]; save(); toast('Resetting…'); setTimeout(()=>location.reload(), 500);
-  };
-}
-function openAdmin(){
-  showView('admin');
-  renderCmsList($('#cmsSearch')?.value||'');
-}
-$('#menuCms')?.addEventListener('click', openAdmin);
-$('#cmsSearch')?.addEventListener('input', e=>renderCmsList(e.target.value));
 
 /* ---------------- ONBOARDING ---------------- */
 let obStep = 0, obGoals = new Set(S.goals?.length?S.goals:['sleep']), obBase = {...S.baseline};

@@ -89,8 +89,6 @@ assert.equal(await page.locator('[data-tab=community]').count(),0,'community tab
 await page.locator('#menuCheckin').click();
 await page.locator('[data-ci=sleep] [data-v="4"]').click();await page.locator('#ciNote').fill('Browser test');await page.locator('#ciSave').click();
 const checkin=await page.evaluate(()=>Object.values(JSON.parse(localStorage.getItem('protocolsOs.v1')).checkins).at(-1));assert.equal(checkin.sleep,4);assert.equal(checkin.note,'Browser test');
-await page.locator('#menuCms').click();await check('admin');const cmsId=await page.locator('#cmsList [data-cms-open]').first().getAttribute('data-cms-open');await page.locator('#cmsList [data-cms-open]').first().click();await page.locator('#cmsTitle').fill('Browser test title');await page.locator('#cmsSave').click();
-assert.equal(await page.evaluate(id=>JSON.parse(localStorage.getItem('protocolsOs.v1')).cmsOverrides[id].title,cmsId),'Browser test title');
 await page.locator('[data-tab=me]').click();await check('me');
 await page.locator('#setAppearance [data-v=light]').click();await check('me');assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
 await page.locator('[data-tab=home]').click();await check('home');assert.equal(await page.locator('#hydAmount').textContent(),'0.75 L');await page.locator('.hyd-btns [data-ml="250"]').click();assert.equal(await page.locator('#hydAmount').textContent(),'1.0 L');
@@ -117,4 +115,4 @@ for(const image of ['a16-all-protocols.webp','a18-experiments.webp','protocols/s
 await onboarding.setOffline(true);await welcome.reload({waitUntil:'domcontentloaded'});await welcome.waitForTimeout(2200);await welcome.locator('#view-home.active').waitFor();
 for(const image of ['protocols/growth-4.webp']){const ok=await welcome.evaluate(async image=>{const r=await fetch(`./assets/art/${image}`);return r.ok && (await r.blob()).size>0;},image);assert.equal(ok,true,`offline image fetch: ${image}`);}
 const offlineArt=await welcome.evaluate(async()=>{const cache=await caches.open('protocols-os-v29');const urls=(await cache.keys()).map(r=>r.url).filter(url=>new URL(url).pathname.includes('/assets/art/') && url.endsWith('.webp'));const results=await Promise.all(urls.map(url=>new Promise(resolve=>{const image=new Image();image.onload=()=>resolve(image.naturalWidth>0);image.onerror=()=>resolve(false);image.src=url;})));return {count:urls.length,failed:results.filter(x=>!x).length};});assert.deepEqual(offlineArt,{count:62,failed:0},'all app images decode offline from the new cache');
-await browser.close();console.log('PASS: Chromium onboarding, navigation, timer, check-in, CMS, sheet escape, responsive layout, light theme, Persian and offline reload');
+await browser.close();console.log('PASS: Chromium onboarding, navigation, timer, check-in, sheet escape, responsive layout, light theme, Persian and offline reload');
