@@ -873,3 +873,11 @@ html[data-lang="fa"] .ob-step[data-step="0"] .ob-p{display:none}
 /* Home category box: Personal Growth spans the full row so the grid does not end on one orphan tile */
 #homeCatTiles .cat-tile[data-cat="growth"]{grid-column:1 / -1;min-height:96px;background:linear-gradient(180deg,rgba(4,12,24,.22),rgba(4,12,24,.91) 88%),#0d1724!important}
 #homeCatTiles .cat-tile[data-cat="growth"]::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tile-art) center / contain no-repeat;-webkit-mask-image:radial-gradient(circle 66px at center,#000 62%,transparent 100%);mask-image:radial-gradient(circle 66px at center,#000 62%,transparent 100%)}
+/* Hydration target bar: today's total vs the book target (~80 oz over 10 h), with the 18–24 oz waking band */
+.hyd-range{margin:14px 0 2px}
+.hyd-track{position:relative;height:12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(92,181,255,.2);overflow:hidden}
+.hyd-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:linear-gradient(90deg,#1d8fe6,#7fd8ff);transition:width .4s ease}
+.hyd-wake{position:absolute;top:0;bottom:0;left:0;width:0;background:rgba(255,255,255,.22);border-left:1px solid rgba(255,255,255,.45);border-right:1px solid rgba(255,255,255,.45);z-index:1}
+.hyd-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+.hyd-goal{font-size:12px;line-height:1.45;color:var(--muted);margin:10px 0 0}
+

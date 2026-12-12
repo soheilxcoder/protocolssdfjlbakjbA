@@ -170,6 +170,13 @@
 
         <div class="card hydrate-card">
           <div class="hydration-top"><div class="hydration-title"><span class="hydration-icon" data-icon="drop"></span><span><h4>Hydration</h4><small>DAILY WATER LOG</small></span></div><span class="hydration-amount" id="hydAmount">0.0 L</span></div>
+          <div class="hyd-range" aria-hidden="false">
+            <div class="hyd-track" role="progressbar" aria-label="Water logged today against the book target" aria-valuemin="0" aria-valuemax="100" id="hydTrack">
+              <span class="hyd-wake" id="hydWake"></span><span class="hyd-fill" id="hydFill"></span>
+            </div>
+            <div class="hyd-scale"><span>0</span><span id="hydGoalLbl">2.4 L</span></div>
+          </div>
+          <p class="hyd-goal" id="hydGoal"></p>
           <p class="muted" id="hydTarget">Water logged only, not total fluid intake. Needs vary; follow any medical fluid limit.</p>
           <div class="hyd-btns">
             <button data-ml="250">+250 ml</button><button data-ml="500">+500 ml</button><button data-ml="750">+750 ml</button>

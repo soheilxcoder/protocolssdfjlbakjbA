@@ -271,6 +271,16 @@ function renderHome(){
   const ml = S.water[todayISO()]||0;
   const imperial = S.settings.units==='imperial';
   $('#hydAmount').textContent = imperial ? `${Math.round(ml/29.5735)} fl oz` : `${(ml/1000).toFixed(2).replace(/0$/, '')} L`;
+  // Book target (Nutrition 2, pp. 309–311): ~80 oz across the first 10 hours; 18–24 oz on waking. 1 US fl oz = 29.5735 ml.
+  const GOAL_ML = 2365, WAKE_LO = 532, WAKE_HI = 709;
+  $('#hydFill').style.width = Math.min(100, ml/GOAL_ML*100).toFixed(1)+'%';
+  $('#hydWake').style.left = (WAKE_LO/GOAL_ML*100).toFixed(1)+'%';
+  $('#hydWake').style.width = ((WAKE_HI-WAKE_LO)/GOAL_ML*100).toFixed(1)+'%';
+  $('#hydTrack').setAttribute('aria-valuenow', String(Math.min(100, Math.round(ml/GOAL_ML*100))));
+  $('#hydGoalLbl').textContent = imperial ? '80 oz' : '2.4 L';
+  $('#hydGoal').textContent = fa
+    ? `هدف کتاب: حدود ۸۰ اونس (≈ ۲٫۴ لیتر) در ده ساعت اول روز. نوار روشن: ۱۸ تا ۲۴ اونس هنگام بیداری.`
+    : `Book target: about 80 oz (≈ 2.4 L) across the first 10 hours. Shaded band: 18–24 oz on waking.`;
   $$('.hyd-btns button').forEach(b=>{ const amount=imperial ? `${Math.round(b.dataset.ml/29.5735)} oz` : `${b.dataset.ml} ml`; b.innerHTML=`<span class="hyd-plus" aria-hidden="true">+</span><span>${amount}</span>`; b.setAttribute('aria-label', `Log ${amount} water`); });
   renderDayRing(); renderFoodCard();
 }
