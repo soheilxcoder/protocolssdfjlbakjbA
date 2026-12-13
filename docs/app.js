@@ -1405,7 +1405,7 @@ const FA_DICT = {
   "Based on":"بر اساس",
   "by Andrew Huberman.":"نوشتهٔ اندرو هوبرمن.",
   "Protocols: An Operating Manual for the Human Body":"پروتکل‌ها: دفترچهٔ راهنمای بدن انسان",
-  "An Operating Manual":"دفترچهٔ راهنمای",
+  "Build your":"برنامهٔ روزانه‌ات را","daily routine":"بساز",
   "for the":"برای",
   "Human Body":"بدن انسان",
   "Protocols per day":"پروتکل در روز",
