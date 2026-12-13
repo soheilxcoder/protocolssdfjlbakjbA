@@ -872,7 +872,7 @@ html[data-lang="fa"] .ob-step[data-step="0"] .ob-p{display:none}
 .cat-grid-2{grid-template-columns:repeat(2,1fr)}
 /* Home category box: Personal Growth spans the full row so the grid does not end on one orphan tile */
 #homeCatTiles .cat-tile[data-cat="growth"]{grid-column:1 / -1;min-height:96px;background:linear-gradient(180deg,rgba(4,12,24,.22),rgba(4,12,24,.91) 88%),#0d1724!important}
-#homeCatTiles .cat-tile[data-cat="growth"]::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tile-art) center / contain no-repeat;-webkit-mask-image:radial-gradient(circle 66px at center,#000 62%,transparent 100%);mask-image:radial-gradient(circle 66px at center,#000 62%,transparent 100%)}
+#homeCatTiles .cat-tile[data-cat="growth"]::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tile-art) center bottom / 100% auto no-repeat}
 /* Hydration target bar: today's total vs the book target (~80 oz over 10 h), with the 18–24 oz waking band */
 .hyd-range{margin:14px 0 2px}
 .hyd-track{position:relative;height:12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(92,181,255,.2);overflow:hidden}
