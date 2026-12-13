@@ -7,8 +7,10 @@ android {
         applicationId "com.protocols.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode (System.getenv("VERSION_CODE") ?: "1").toInteger()
-        versionName System.getenv("VERSION_NAME") ?: "1.0.0"
+        def envVersionCode = System.getenv("VERSION_CODE")
+        def envVersionName = System.getenv("VERSION_NAME")
+        versionCode Integer.parseInt(envVersionCode != null && envVersionCode.trim() != "" ? envVersionCode.trim() : "1")
+        versionName (envVersionName != null && envVersionName.trim() != "" ? envVersionName.trim() : "1.0.0")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
