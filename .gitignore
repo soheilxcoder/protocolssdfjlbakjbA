@@ -1,1 +1,7 @@
 node_modules/
+
+# Release signing material: never commit
+*.jks
+*.keystore
+keystore.properties
+android/keystore.properties
