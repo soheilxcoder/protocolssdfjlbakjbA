@@ -880,4 +880,7 @@ html[data-lang="fa"] .ob-step[data-step="0"] .ob-p{display:none}
 .hyd-wake{position:absolute;top:0;bottom:0;left:0;width:0;background:rgba(255,255,255,.22);border-left:1px solid rgba(255,255,255,.45);border-right:1px solid rgba(255,255,255,.45);z-index:1}
 .hyd-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
 .hyd-goal{font-size:12px;line-height:1.45;color:var(--muted);margin:10px 0 0}
-
+/* English-only (native app): hide Persian-only copy and the language switch */
+html.english-only [lang="fa"], html.english-only #langRow{display:none !important}
+/* Personal Growth tile: keep the art inside the rounded frame */
+#homeCatTiles .cat-tile[data-cat="growth"]{overflow:hidden}

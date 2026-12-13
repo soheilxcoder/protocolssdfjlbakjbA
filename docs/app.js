@@ -55,7 +55,8 @@ const KEY = 'protocolsOs.v1';
 const PROTOCOL_ID_ALIASES = {'sleep-13':'sleep-12','sleep-14':'sleep-13','sleep-15':'sleep-14'};
 const ID_VERSION = 2;
 // Native (Capacitor) builds are English-only: no Persian switch, always English.
-const ENGLISH_ONLY = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+const ENGLISH_ONLY = !!((window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) || location.protocol==='capacitor:' || (location.protocol==='https:' && location.hostname==='localhost'));
+if(ENGLISH_ONLY) document.documentElement.classList.add('english-only');
 // Old sleep-12 is dropped; old sleep-13..15 move down one number.
 function migrateProtocolIds(obj){
   if(!obj || obj.idVersion>=ID_VERSION) return obj;
