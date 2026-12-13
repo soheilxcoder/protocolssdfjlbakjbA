@@ -6,6 +6,9 @@
     "test:browser": "node tests/browser.mjs"
   },
   "devDependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/cli": "^7.6.11",
+    "@capacitor/core": "^7.6.11",
     "jsdom": "26.1.0",
     "playwright-core": "^1.57.0"
   }
