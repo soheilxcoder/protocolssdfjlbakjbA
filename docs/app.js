@@ -54,6 +54,8 @@ const KEY = 'protocolsOs.v1';
 // Sleep protocols were renumbered after removing sleep-12. Old IDs map to the new ones.
 const PROTOCOL_ID_ALIASES = {'sleep-13':'sleep-12','sleep-14':'sleep-13','sleep-15':'sleep-14'};
 const ID_VERSION = 2;
+// Native (Capacitor) builds are English-only: no Persian switch, always English.
+const ENGLISH_ONLY = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 // Old sleep-12 is dropped; old sleep-13..15 move down one number.
 function migrateProtocolIds(obj){
   if(!obj || obj.idVersion>=ID_VERSION) return obj;
@@ -1106,6 +1108,7 @@ $('#menuExperiments')?.addEventListener('click', ()=>{ showView('progress'); });
 const I18N = { en:{home:'Home',library:'Library',plan:'My Plan',progress:'Progress',me:'Me'},
                fa:{home:'خانه',library:'مجموعه',plan:'برنامه من',progress:'پیشرفت',me:'من'} };
 function applyLang(lang){
+  if(ENGLISH_ONLY) lang = 'en';
   S.settings.lang = lang; save();
   document.documentElement.dataset.lang = lang;
   $$('#tabbar [data-i18n]').forEach(el=>{ el.textContent = I18N[lang][el.dataset.i18n] || el.textContent; });
@@ -1794,6 +1797,7 @@ function enterApp(){
   renderAll(); showView('home', false); checkReminders();
 }
 function boot(){
+  if(ENGLISH_ONLY){ S.settings.lang = 'en'; const lr=$('#langRow'); if(lr) lr.style.display='none'; }
   paintIcons();
   $('#splashMark').innerHTML = icon('brain');
   const stopBg = makeNetwork($('#bgCanvas'), 55, 130, 0.22);
