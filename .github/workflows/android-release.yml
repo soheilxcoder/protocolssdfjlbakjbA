@@ -69,10 +69,30 @@ jobs:
           } >> "$GITHUB_ENV"
 
       - name: Build release bundle
+        id: build
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew bundleRelease --no-daemon
+          set +e
+          ./gradlew bundleRelease --no-daemon --stacktrace > "$RUNNER_TEMP/gradle.log" 2>&1
+          code=$?
+          tail -n 120 "$RUNNER_TEMP/gradle.log"
+          exit $code
+
+      - name: Save build log to the branch (for debugging)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin "$BRANCH"
+          git checkout -q -B log-tmp "origin/$BRANCH"
+          mkdir -p ci-logs
+          cp "$RUNNER_TEMP/gradle.log" ci-logs/release-gradle.log 2>/dev/null || echo "no log" > ci-logs/release-gradle.log
+          git add ci-logs/release-gradle.log
+          git commit -qm "CI log: release build ${GITHUB_RUN_ID} [skip ci]" || true
+          git push -q origin "HEAD:refs/heads/$BRANCH" || echo "push failed"
+        env:
+          BRANCH: arena/94ad0e27-protocolssdfjlbakjba
 
       - name: Warn if unsigned
         if: steps.signing.outputs.present != 'true'
