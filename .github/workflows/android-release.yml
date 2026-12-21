@@ -68,6 +68,9 @@ jobs:
             echo "ANDROID_KEY_PASSWORD=$KEY_PW"
           } >> "$GITHUB_ENV"
 
+      - name: Lock this bundle to Persian
+        run: printf "/* Native build language */\nwindow.APP_LOCALE = 'fa';\n" > android/app/src/main/assets/public/locale.js
+
       - name: Build release bundle
         working-directory: android
         run: |

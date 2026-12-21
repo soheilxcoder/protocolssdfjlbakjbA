@@ -55,8 +55,11 @@ const KEY = 'protocolsOs.v1';
 const PROTOCOL_ID_ALIASES = {'sleep-13':'sleep-12','sleep-14':'sleep-13','sleep-15':'sleep-14'};
 const ID_VERSION = 2;
 // Native (Capacitor) builds are English-only: no Persian switch, always English.
-const ENGLISH_ONLY = !!((window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) || location.protocol==='capacitor:' || (location.protocol==='https:' && location.hostname==='localhost'));
-if(ENGLISH_ONLY) document.documentElement.classList.add('english-only');
+const NATIVE_APP = !!((window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) || location.protocol==='capacitor:' || (location.protocol==='https:' && location.hostname==='localhost'));
+const DEFAULT_LANG = (window.APP_LOCALE === 'en') ? 'en' : 'fa';
+/* Native builds ship one language only (set by locale.js during packaging). */
+const LOCKED_LANG = NATIVE_APP ? DEFAULT_LANG : null;
+if(LOCKED_LANG) document.documentElement.classList.add('lang-locked');
 // Old sleep-12 is dropped; old sleep-13..15 move down one number.
 function migrateProtocolIds(obj){
   if(!obj || obj.idVersion>=ID_VERSION) return obj;
@@ -86,7 +89,7 @@ function freshState(){
   const S = { idVersion:ID_VERSION, onboarded:false, name:'', goals:['sleep','focus'], baseline:{sleep:3,energy:3,focus:3,stress:3,exercise:'1–2x/week'},
     wake:'06:45', bed:'22:30', dailyCount:3, exp:'Beginner', plan:defaultPlan(), favs:['sleep-1','stress-1'],
     done:{}, checkins:{}, water:{}, notes:{}, journal:[], experiments:[],
-    settings:{ notif:true, appearance:'dark', lang:'en' }, demo:false };
+    settings:{ notif:true, appearance:'dark', lang:DEFAULT_LANG }, demo:false };
   return S;
 }
 let S;
@@ -1108,15 +1111,16 @@ $('#menuExperiments')?.addEventListener('click', ()=>{ showView('progress'); });
 /* ---------------- ME ---------------- */
 const I18N = { en:{home:'Home',library:'Library',plan:'My Plan',progress:'Progress',me:'Me'},
                fa:{home:'خانه',library:'مجموعه',plan:'برنامه من',progress:'پیشرفت',me:'من'} };
-function applyLang(lang){
-  if(ENGLISH_ONLY) lang = 'en';
+function applyLang(lang, silent){
+  if(LOCKED_LANG) lang = LOCKED_LANG;
   S.settings.lang = lang; save();
   document.documentElement.dataset.lang = lang;
+  document.documentElement.dir = lang==='fa' ? 'rtl' : 'ltr';
   $$('#tabbar [data-i18n]').forEach(el=>{ el.textContent = I18N[lang][el.dataset.i18n] || el.textContent; });
   $$('#setLang button').forEach(b=>b.classList.toggle('sel', b.dataset.v===lang));
   translateTextNodes(lang);
   renderHome(); renderLibrary();
-  toast(lang==='fa' ? 'زبان رابط کاربری: فارسی (متن پروتکل‌ها به انگلیسی)' : 'Interface language: English');
+  if(!silent) toast(lang==='fa' ? 'زبان برنامه: فارسی' : 'Interface language: English');
 }
 function applyAppearance(v){
   S.settings.appearance = v; save();
@@ -1520,7 +1524,7 @@ const FA_DICT = {
   "When does your day":"روز تو کی","actually happen?":"شروع می‌شود؟",
   "Usual wake time":"ساعت معمول بیداری","Usual bedtime":"ساعت معمول خواب",
   "How much time can you commit?":"چقدر وقت می‌توانی بگذاری؟","Exercise experience":"سابقه ورزش",
-  "Build My Plan":"پلن من را بساز","Your plan is ready.":"پلن تو آماده است.","Start My Day →":"روزم را شروع کن ←",
+  "Build My Plan":"برنامهٔ من را بساز","Your plan is ready.":"برنامهٔ تو آماده است.","Start My Day →":"روزم را شروع کن ←",
   "Primary goal":"هدف اصلی","Daily commitment":"تعهد روزانه","Recommended protocols":"پروتکل‌های پیشنهادی",
   "Sleep":"خواب","Focus":"تمرکز","Energy":"انرژی","Performance":"عملکرد","Stress":"استرس","Learning":"یادگیری",
   "Personal Growth":"رشد شخصی","General Health":"سلامت عمومی",
@@ -1654,7 +1658,7 @@ function faDynamic(k){
   if((m=k.match(/^Experiment: (.+)$/))) return `آزمایش: ${m[1]}`;
   if((m=k.match(/^(WIND DOWN|AWAKE WINDOW) · (.+)$/))) return `${FA_DICT[m[1]]} · ${m[2]}`;
   if(/^☀\s+Wake$/.test(k)) return '☀ بیداری';
-  if((m=k.match(/^(\d+)× done$/))) return `${m[1]}× انجام شده`;
+  if((m=k.match(/^(\d+)× done$/))) return `${m[1]} بار انجام شده`;
   if((m=k.match(/^Completed (\d+) times?$/))) return `${m[1]} بار انجام شده`;
   if((m=k.match(/^([\d.–\-]+) MIN$/))) return `${m[1]} دقیقه`;
   if((m=k.match(/^(.+) · (.+)$/)) && FA_DICT[m[1]] && FA_DICT[m[2]]) return `${FA_DICT[m[1]]} · ${FA_DICT[m[2]]}`;
@@ -1794,17 +1798,18 @@ function enterApp(){
   document.documentElement.dataset.lang = S.settings.lang || 'en';
   showScreen('app');
   applyAppearance(S.settings.appearance || 'dark');
-  if(S.settings.lang==='fa') applyLang('fa');
+  if(S.settings.lang==='fa') applyLang('fa', true);
   renderAll(); showView('home', false); checkReminders();
 }
 function boot(){
-  if(ENGLISH_ONLY){ S.settings.lang = 'en'; const lr=$('#langRow'); if(lr) lr.style.display='none'; }
+  if(LOCKED_LANG){ S.settings.lang = LOCKED_LANG; const lr=$('#langRow'); if(lr) lr.style.display='none'; }
   paintIcons();
   $('#splashMark').innerHTML = icon('brain');
   const stopBg = makeNetwork($('#bgCanvas'), 55, 130, 0.22);
   const stopSplash = makeNetwork($('#splashCanvas'), 70, 150, 0.4);
-  document.documentElement.dataset.lang = S.settings.lang || 'en';
-  translateTextNodes(S.settings.lang || 'en');
+  document.documentElement.dataset.lang = S.settings.lang || DEFAULT_LANG;
+  document.documentElement.dir = (S.settings.lang || DEFAULT_LANG)==='fa' ? 'rtl' : 'ltr';
+  translateTextNodes(S.settings.lang || DEFAULT_LANG);
   const done = ()=>{ stopSplash(); if(S.onboarded){ enterApp(); } else { showScreen('onboarding'); renderOnboarding(); } startTranslator(); translateTextNodes(S.settings.lang); };
   let finished = false;
   const fin = ()=>{ if(!finished){ finished=true; done(); } };

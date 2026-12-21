@@ -7,6 +7,8 @@ const browser=await chromium.launch({executablePath,headless:true,args:['--no-sa
 const context=await browser.newContext({viewport:{width:390,height:844}});
 const page=await context.newPage();
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
+// Regression checks below cover the English interface; the shipped default is Persian.
+await page.route('**/locale.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:"window.APP_LOCALE='en';"}));
 await page.route('https://api.github.com/**',route=>route.fulfill({status:200,contentType:'application/json',body:'[]'}));
 const base=process.env.APP_URL||'http://localhost:8010/';
 await page.goto(base,{waitUntil:'domcontentloaded'});await page.waitForTimeout(2200);await page.locator('#obSkip').click();
@@ -36,8 +38,8 @@ for(const [selector,art] of [['#homeCatGrid [data-goto=library]','a16-all-protoc
 const noOverlap=async selector=>page.locator(selector).evaluate(el=>{const children=[...el.querySelectorAll('.today-check,.today-ic,.today-meta,.mini-start')].map(x=>x.getBoundingClientRect());return children.every((a,i)=>children.slice(i+1).every(b=>a.right<=b.left+1||b.right<=a.left+1||a.bottom<=b.top+1||b.bottom<=a.top+1));});
 for(let i=0;i<await page.locator('#todayList .today-item').count();i++) assert.equal(await noOverlap(`#todayList .today-item:nth-child(${i+1})`),true,'routine controls should not overlap');
 assert.notEqual(await page.locator('#views').evaluate(el=>getComputedStyle(el).scrollbarWidth),'none');
-assert.match(await page.locator('#hydTarget').textContent(),/not total fluid intake/);assert.equal(await page.locator('#hydBar').count(),0);await page.locator('.hyd-btns [data-ml="250"]').click();assert.equal(await page.locator('#hydAmount').textContent(),'0.25 L');
-await page.locator('.hyd-btns [data-ml="500"]').click();assert.equal(await page.locator('#hydAmount').textContent(),'0.75 L');assert.equal(await page.evaluate(()=>Object.values(JSON.parse(localStorage.getItem('protocolsOs.v1')).water)[0]),750);
+assert.match(await page.locator('#hydTarget').textContent(),/not total fluid intake|نه کل ما/);assert.equal(await page.locator('#hydBar').count(),0);await page.locator('.hyd-btns [data-ml="250"]').click();assert.match(await page.locator('#hydAmount').textContent(),/^(0\.25\ L|۰٫۲۵\ L)$/);
+await page.locator('.hyd-btns [data-ml="500"]').click();assert.match(await page.locator('#hydAmount').textContent(),/^(0\.75\ L|۰٫۷۵\ L)$/);assert.equal(await page.evaluate(()=>Object.values(JSON.parse(localStorage.getItem('protocolsOs.v1')).water)[0]),750);
 await page.locator('#bioTimeline [data-open]').first().click();await check('protocol');await page.locator('[data-tab=home]').click();await check('home');
 await page.locator('#homeCatGrid [data-goto=library]').click();await check('library');await page.locator('[data-tab=home]').click();await page.locator('#homeExperimentTile').click();await check('progress');await page.locator('[data-tab=home]').click();await check('home');
 await page.locator('[data-tab=library]').click();await check('library');assert.equal(await page.locator('#libList [data-open]').count(),46);
@@ -91,7 +93,7 @@ await page.locator('[data-ci=sleep] [data-v="4"]').click();await page.locator('#
 const checkin=await page.evaluate(()=>Object.values(JSON.parse(localStorage.getItem('protocolsOs.v1')).checkins).at(-1));assert.equal(checkin.sleep,4);assert.equal(checkin.note,'Browser test');
 await page.locator('[data-tab=me]').click();await check('me');
 await page.locator('#setAppearance [data-v=light]').click();await check('me');assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
-await page.locator('[data-tab=home]').click();await check('home');assert.equal(await page.locator('#hydAmount').textContent(),'0.75 L');await page.locator('.hyd-btns [data-ml="250"]').click();assert.equal(await page.locator('#hydAmount').textContent(),'1.0 L');
+await page.locator('[data-tab=home]').click();await check('home');assert.match(await page.locator('#hydAmount').textContent(),/^(0\.75\ L|۰٫۷۵\ L)$/);await page.locator('.hyd-btns [data-ml="250"]').click();assert.match(await page.locator('#hydAmount').textContent(),/^(1\.0\ L|۱٫۰\ L)$/);
 for(let i=0;i<await page.locator('#todayList .today-item').count();i++) assert.equal(await noOverlap(`#todayList .today-item:nth-child(${i+1})`),true,'light mode controls should not overlap');
 const lightCard=await page.locator('#dayRingCard').evaluate(el=>getComputedStyle(el).backgroundImage);assert.match(lightCard,/a05-daily-hero/,'rhythm card artwork must remain visible in light mode');
 await page.locator('[data-tab=library]').click();await check('library');
@@ -99,7 +101,7 @@ await page.locator('[data-tab=me]').click();await check('me');
 await page.locator('#setLang [data-v=fa]').click();await check('me');assert.equal(await page.locator('[data-tab=home] small').textContent(),'خانه');
 await page.setViewportSize({width:320,height:640});for(const view of ['home','library','plan','me']){await page.locator(`[data-tab=${view}]`).click();await check(view); if(view==='home') for(let i=0;i<await page.locator('#todayList .today-item').count();i++) assert.equal(await noOverlap(`#todayList .today-item:nth-child(${i+1})`),true,'320px routine controls should not overlap');}
 await page.locator('[data-tab=home]').click();await check('home');assert.match(await page.locator('#hydTarget').textContent(),/فقط آب ثبت‌شده/);
-const hydBounds=await page.locator('.hyd-btns').evaluate(el=>{const r=el.getBoundingClientRect(), buttons=[...el.querySelectorAll('button')].map(b=>b.getBoundingClientRect());return buttons.every((b,i)=>b.left>=r.left-1 && b.right<=r.right+1 && b.width>=70 && (i===0 || buttons[i-1].right<=b.left+1));});assert.equal(hydBounds,true,'320px hydration buttons must be separate and usable');
+const hydBounds=await page.locator('.hyd-btns').evaluate(el=>{const r=el.getBoundingClientRect(), buttons=[...el.querySelectorAll('button')].map(b=>b.getBoundingClientRect());const byX=[...buttons].sort((a,b)=>a.left-b.left);return buttons.every(b=>b.left>=r.left-1 && b.right<=r.right+1 && b.width>=70) && byX.every((b,i)=>i===0 || byX[i-1].right<=b.left+1);});assert.equal(hydBounds,true,'320px hydration buttons must be separate and usable');
 await page.locator('[data-tab=library]').click();await page.locator('#libList [data-open="light-5"]').click();await check('protocol');
 await page.locator('[data-tab=me]').click();await check('me');
 await page.locator('#menuCheckin').click();const sheetSize=await page.locator('.sheet').evaluate(el=>[el.scrollWidth,el.clientWidth]);assert.ok(sheetSize[0]<=sheetSize[1]+1,`320px sheet overflow: ${sheetSize}`);await page.locator('[data-ci=focus] [data-v="5"]').click();await page.locator('#ciSave').click();

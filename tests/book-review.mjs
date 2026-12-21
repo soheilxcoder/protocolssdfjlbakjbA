@@ -44,7 +44,7 @@ assert.match(items.find(x=>x.id==='nut-3').steps[0][1],/30 to 50 grams/);
 assert.match(items.find(x=>x.id==='nut-4').steps[2][1],/35 g/);
 assert.match(items.find(x=>x.id==='nut-6').steps[0][1],/fermented/);
 assert.match(items.find(x=>x.id==='nut-7').safety,/mercury/);
-assert.match(d.querySelector('#hydTarget').textContent,/not total fluid intake/);
+assert.match(d.querySelector('#hydTarget').textContent,/not total fluid intake|نه کل ما/);
 assert.equal(d.querySelector('#hydBar'),null);
 assert.doesNotMatch(d.querySelector('#foodCard').textContent,/90% unprocessed goal/);
 const light=id=>items.find(x=>x.id===id);

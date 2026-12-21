@@ -1,5 +1,6 @@
 name: Android APK
 
+# Builds one debug APK per language (English and Persian) and commits them to apk/ on this branch.
 on:
   workflow_dispatch:
   push:
@@ -12,6 +13,11 @@ jobs:
   build-apk:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        locale: [en, fa]
     steps:
       - uses: actions/checkout@v4
 
@@ -31,6 +37,9 @@ jobs:
       - name: Sync web assets into the Android project
         run: npx cap sync android
 
+      - name: Lock this APK to its language
+        run: printf "/* Native build language */\nwindow.APP_LOCALE = '%s';\n" "${{ matrix.locale }}" > android/app/src/main/assets/public/locale.js
+
       - name: Accept Android SDK licenses
         run: yes | ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null 2>&1 || true
 
@@ -40,20 +49,30 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
+      - name: Name the APK
+        run: |
+          mkdir -p out
+          if [ "${{ matrix.locale }}" = "en" ]; then NAME=protocols-english-debug.apk; else NAME=protocols-persian-debug.apk; fi
+          cp android/app/build/outputs/apk/debug/app-debug.apk "out/$NAME"
+          echo "APK_NAME=$NAME" >> "$GITHUB_ENV"
+
       - name: Upload APK as artifact
         uses: actions/upload-artifact@v4
         with:
-          name: protocols-english-apk
-          path: android/app/build/outputs/apk/debug/*.apk
+          name: protocols-${{ matrix.locale }}-apk
+          path: out/${{ env.APK_NAME }}
           if-no-files-found: error
 
       - name: Commit APK to the branch (for direct download)
-        if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
         run: |
           mkdir -p apk
-          cp android/app/build/outputs/apk/debug/app-debug.apk apk/protocols-english-debug.apk
+          cp "out/$APK_NAME" "apk/$APK_NAME"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apk/protocols-english-debug.apk
-          git commit -m "Add English-only debug APK build [skip ci]"
-          git push origin HEAD:${GITHUB_REF_NAME}
+          git add "apk/$APK_NAME"
+          git commit -m "Add ${{ matrix.locale }} debug APK build [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do
+            git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep 5
+            git pull -q --rebase origin "${GITHUB_REF_NAME}"
+          done
