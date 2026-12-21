@@ -1,0 +1,14 @@
+# جلوگیری از دسترسی مستقیم به فایل‌های داخلی
+<FilesMatch "^(config\.php|config\.sample\.php)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_authz_core.c>
+  <DirectoryMatch "/(lib|data)/">
+    Require all denied
+  </DirectoryMatch>
+</IfModule>
+Options -Indexes
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "same-origin"
+</IfModule>

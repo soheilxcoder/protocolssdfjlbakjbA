@@ -68,11 +68,11 @@ cd docs && python3 -m http.server 8000
 
 ## تست رابط و مرورگر
 
-`npm ci && npm test` تست‌های داخلی را اجرا می‌کند. برای تست مرورگر واقعی، ابتدا `python3 -m http.server 8010 --directory docs` را اجرا کن، سپس با Chromium نصب‌شده `CHROMIUM_PATH=/path/to/chromium npm run test:browser` را اجرا کن. جزئیات پوشش و محدودیت تست و وضعیت موکاپ‌ها در [`design/ASSET_PROGRESS_FA.md`](design/ASSET_PROGRESS_FA.md) است.
+`npm ci && npm test` تست‌های داخلی را اجرا می‌کند. تست API جامعه با `npm i --no-save @php-wasm/node @php-wasm/universal && npm run test:community` اجرا می‌شود. برای تست مرورگر واقعی، ابتدا `python3 -m http.server 8010 --directory docs` را اجرا کن، سپس با Chromium نصب‌شده `CHROMIUM_PATH=/path/to/chromium npm run test:browser` را اجرا کن. جزئیات پوشش و محدودیت تست و وضعیت موکاپ‌ها در [`design/ASSET_PROGRESS_FA.md`](design/ASSET_PROGRESS_FA.md) است.
 
 ## حریم خصوصی و سلب مسئولیت
 
-- داده‌های شخصی اپ روی دستگاه می‌مانند (`localStorage`) و خودکار ارسال نمی‌شوند. نوشته‌های انجمن عمومی و در GitHub ذخیره می‌شوند؛ لینک برنامه شامل شناسه پروتکل‌ها و ساعت‌هاست و هر دارنده لینک آن را می‌بیند.
+- داده‌های شخصی اپ روی دستگاه می‌مانند (`localStorage`) و خودکار ارسال نمی‌شوند. جامعهٔ پروتکل‌ها (اختیاری) روی هاست شخصی با PHP و MySQL ذخیره می‌شود، نه در GitHub. تا وقتی `COMMUNITY_API` در `docs/community-config.js` تنظیم نشده باشد، تب جامعه نمایش داده نمی‌شود. راهنمای نصب در [`community-server/DEPLOY_FA.md`](community-server/DEPLOY_FA.md) است.
 - این اپ آموزشی است و **مشاوره‌ی پزشکی نیست**؛ تشخیص نمی‌دهد و دوز یا محصولی را توصیه نمی‌کند. برای مکمل‌ها، سرما درمانی، ورزش سنگین و داروهای خواب با پزشک/داروساز مشورت کن.
 - نام کتاب/نویسنده برای معرفی منبع آمده است. برای انتشار تجاری، مجوز استفاده از نام و محتوای کتاب را از ناشر بررسی کن (پیشنهاد سند طراحی: برند مستقل + عبارت «Inspired by Protocols»).
 

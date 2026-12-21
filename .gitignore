@@ -5,3 +5,8 @@ node_modules/
 *.keystore
 keystore.properties
 android/keystore.properties
+
+# Community server: real settings and data must never be committed
+community-server/config.php
+community-server/data/*
+!community-server/data/.htaccess

@@ -901,3 +901,9 @@ html[data-lang="fa"] input, html[data-lang="fa"] textarea{direction:rtl; text-al
 html[data-lang="fa"] input[type="number"], html[data-lang="fa"] input[type="email"]{direction:ltr}
 /* Persian: disclosure chevrons point the other way in right-to-left layouts */
 html[data-lang="fa"] .menu-row i, html[data-lang="fa"] .link-btn i{display:inline-block; transform:scaleX(-1)}
+
+/* قابل مخفی‌شدن (مثلاً تب جامعه تا وقتی سرور تنظیم نشده) */
+#tabbar .tab[hidden]{display:none}
+#tabbar .tab{position:relative}
+.tab-badge{position:absolute;top:0;inset-inline-start:calc(50% + 10px);min-width:16px;height:16px;border-radius:99px;background:var(--red);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.tab-badge[hidden]{display:none}

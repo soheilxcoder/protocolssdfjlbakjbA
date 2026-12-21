@@ -138,12 +138,13 @@ function showScreen(id){ $$('.screen').forEach(s=>s.classList.toggle('active', s
 function showView(name, push=true){
   if(push && !$(`#view-${name}`)?.classList.contains('active')) navStack.push(currentView());
   $$('.view').forEach(v=>v.classList.toggle('active', v.id===`view-${name}`));
-  const tabMap = { home:'home', library:'library', category:'library', protocol:'library', plan:'plan', progress:'progress', me:'me', admin:'me', session:currentTab, complete:'progress' };
+  const tabMap = { home:'home', library:'library', category:'library', protocol:'library', plan:'plan', progress:'progress', community:'community', me:'me', admin:'me', session:currentTab, complete:'progress' };
   if(tabMap[name] && !['session'].includes(name)) currentTab = tabMap[name];
   $$('#tabbar .tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===currentTab));
   $('#views').scrollTop = 0;
   if(name==='home') renderHome(); if(name==='library') renderLibrary(); if(name==='plan') renderPlan();
   if(name==='progress') renderProgress(); if(name==='me') renderMe();
+  if(name==='community' && window.Community) window.Community.show();
 }
 const currentView = () => ($('.view.active')?.id || 'view-home').replace('view-','');
 function goBack(){
