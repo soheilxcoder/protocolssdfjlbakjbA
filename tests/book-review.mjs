@@ -71,7 +71,7 @@ assert.equal(d.querySelector('#wkWeight').value,'');assert.equal(d.querySelector
 d.querySelector('#wkWeight').value='30';d.querySelector('#wkReps').value='8';d.querySelector('#sessionNext').click();
 assert.equal(d.querySelector('#wkWeight').value,'');assert.equal(d.querySelector('#wkReps').value,'');d.querySelector('#sessionNext').click();
 const logs=JSON.parse(w.localStorage.getItem('protocolsOs.v1')).workout['ex-2'];assert.equal(logs.length,1);assert.equal(logs[0].weight,30);
-assert.match(d.querySelector('#wkNote').textContent,/does not record exercise names or full workouts/);
+assert.match(d.querySelector('#wkNote').textContent,/does not record exercise names or full workouts|نام حرکت یا کل تمرین/);
 assert.deepEqual(errors,[]);
 dom.window.close();
 console.log('PASS: 14 sleep, 4 exercise, 6 stress, 7 nutrition and 5 light book checks, safety, travel planning, evidence, and non-duplicated workout logs');

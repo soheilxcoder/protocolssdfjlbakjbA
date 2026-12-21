@@ -611,7 +611,7 @@ function renderSessionStep(){
   sess.total = timedMins*60; sess.remaining = sess.total; sess.running = false;
   stopSessionTimer();
   updateTimerUI();
-  $('#timerToggle').textContent = '▶ Start Timer';
+  $('#timerToggle').textContent = faTitle('▶ Start Timer');
   $('#sessionNext').textContent = sess.idx===p.steps.length-1 ? 'Finish Protocol ✓' : 'Next Step →';
   const wl = $('#workoutLog');
   if(wl){
@@ -622,7 +622,7 @@ function renderSessionStep(){
       const wl2 = $('#workoutLog label'); if(wl2 && wl2.firstChild) wl2.firstChild.textContent = imp ? 'Weight (lb)' : 'Weight (kg)';
       // Do not copy an unrelated exercise's load into the next step or log it again.
       $('#wkWeight').value = ''; $('#wkReps').value = '';
-      $('#wkNote').textContent = 'Optional: log one set per step (weight and reps). This app does not record exercise names or full workouts.';
+      $('#wkNote').textContent = faTitle('Optional: log one set per step (weight and reps). This app does not record exercise names or full workouts.');
     }
   }
 }
@@ -657,19 +657,19 @@ function updateTimerUI(){
 }
 function toggleTimer(){
   if(!sess) return;
-  if(sess.running){ stopSessionTimer(); $('#timerToggle').textContent='▶ Resume'; return; }
+  if(sess.running){ stopSessionTimer(); $('#timerToggle').textContent=faTitle('▶ Resume'); return; }
   if(sess.remaining<=0){ advanceStep(); return; }
-  sess.running = true; $('#timerToggle').textContent='❚❚ Pause';
+  sess.running = true; $('#timerToggle').textContent=faTitle('❚❚ Pause');
   let last = Date.now();
   timerInt = setInterval(()=>{
     const now = Date.now(); sess.remaining -= (now-last)/1000; last = now;
-    if(sess.remaining<=0){ sess.remaining=0; updateTimerUI(); stopSessionTimer(); $('#timerToggle').textContent='✓ Time — Next Step'; toast('Step timer complete ✓'); if(navigator.vibrate) navigator.vibrate(60); return; }
+    if(sess.remaining<=0){ sess.remaining=0; updateTimerUI(); stopSessionTimer(); $('#timerToggle').textContent=faTitle('✓ Time — Next Step'); toast('Step timer complete ✓'); if(navigator.vibrate) navigator.vibrate(60); return; }
     updateTimerUI();
   }, 200);
 }
 $('#timerToggle')?.addEventListener('click', toggleTimer);
-$('#timerBack10')?.addEventListener('click', ()=>{ if(sess){ const wasDone=sess.remaining<=0; sess.remaining+=10; sess.total=Math.max(sess.total,sess.remaining); updateTimerUI(); if(wasDone) $('#timerToggle').textContent='▶ Resume'; }});
-$('#timerFwd10')?.addEventListener('click', ()=>{ if(sess){ sess.remaining=Math.max(0,sess.remaining-10); updateTimerUI(); if(sess.remaining===0){ stopSessionTimer(); $('#timerToggle').textContent='✓ Time — Next Step'; } }});
+$('#timerBack10')?.addEventListener('click', ()=>{ if(sess){ const wasDone=sess.remaining<=0; sess.remaining+=10; sess.total=Math.max(sess.total,sess.remaining); updateTimerUI(); if(wasDone) $('#timerToggle').textContent=faTitle('▶ Resume'); }});
+$('#timerFwd10')?.addEventListener('click', ()=>{ if(sess){ sess.remaining=Math.max(0,sess.remaining-10); updateTimerUI(); if(sess.remaining===0){ stopSessionTimer(); $('#timerToggle').textContent=faTitle('✓ Time — Next Step'); } }});
 $('#sessionSkipStep')?.addEventListener('click', ()=>advanceStep());
 $('#sessionNext')?.addEventListener('click', ()=>advanceStep());
 $('#sessionClose')?.addEventListener('click', ()=>{
@@ -716,7 +716,7 @@ function completeProtocol(p){
   const streak = streakDays();
   $('#completeRing').textContent = '✓';
   $('#completeTitle').textContent = p.title;
-  $('#completeSub').textContent = `Logged for today.`;
+  $('#completeSub').textContent = faTitle('Logged for today.');
   $('#completeStats').innerHTML = `
     <div class="cs"><b>${p.steps.length}</b><small>steps</small></div>
     <div class="cs"><b>${todayDone().length}</b><small>today</small></div>`;
@@ -1118,10 +1118,16 @@ $('#menuExperiments')?.addEventListener('click', ()=>{ showView('progress'); });
 /* ---------------- ME ---------------- */
 const I18N = { en:{home:'Home',library:'Library',plan:'My Plan',progress:'Progress',me:'Me'},
                fa:{home:'خانه',library:'مجموعه',plan:'برنامه من',progress:'پیشرفت',me:'من'} };
+function setDocLang(lang){
+  document.documentElement.lang = lang;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if(metaDesc) metaDesc.setAttribute('content', lang==='fa' ? 'برنامهٔ ۴۶ پروتکل در ۷ بخش را بساز، پیگیری کن و مرور کن.' : 'Plan, track, and review 46 protocols in 7 sections.');
+}
 function applyLang(lang, silent){
   if(LOCKED_LANG) lang = LOCKED_LANG;
   S.settings.lang = lang; save();
   document.documentElement.dataset.lang = lang;
+  setDocLang(lang);
   document.documentElement.dir = lang==='fa' ? 'rtl' : 'ltr';
   $$('#tabbar [data-i18n]').forEach(el=>{ el.textContent = I18N[lang][el.dataset.i18n] || el.textContent; });
   $$('#setLang button').forEach(b=>b.classList.toggle('sel', b.dataset.v===lang));
@@ -1234,8 +1240,8 @@ function openJournalSheet(){
     ${S.journal.length?`<p class="muted small-text" style="margin-top:16px">${S.journal.length} saved entr${S.journal.length>1?'ies':'y'} · last: ${S.journal[S.journal.length-1].date}</p>`:''}`);
   let sec = 15*60, int = null;
   $('#journalTimerBtn').onclick = ()=>{
-    if(int){ clearInterval(int); int=null; $('#journalTimerBtn').textContent='Start timer'; return; }
-    $('#journalTimerBtn').textContent='Pause';
+    if(int){ clearInterval(int); int=null; $('#journalTimerBtn').textContent=faTitle('Start timer'); return; }
+    $('#journalTimerBtn').textContent=faTitle('Pause');
     int = setInterval(()=>{ sec--; $('#journalTimer').textContent = fmtClock(sec); if(sec<=0){ clearInterval(int); int=null; toast('Writing time complete'); } },1000);
   };
   $('#journalSave').onclick = ()=>{
@@ -1821,6 +1827,7 @@ function boot(){
   const stopSplash = makeNetwork($('#splashCanvas'), 70, 150, 0.4);
   document.documentElement.dataset.lang = S.settings.lang || DEFAULT_LANG;
   document.documentElement.dir = (S.settings.lang || DEFAULT_LANG)==='fa' ? 'rtl' : 'ltr';
+  setDocLang(S.settings.lang || DEFAULT_LANG);
   translateTextNodes(S.settings.lang || DEFAULT_LANG);
   const done = ()=>{ stopSplash(); if(S.onboarded){ enterApp(); } else { showScreen('onboarding'); renderOnboarding(); } startTranslator(); translateTextNodes(S.settings.lang); };
   let finished = false;
