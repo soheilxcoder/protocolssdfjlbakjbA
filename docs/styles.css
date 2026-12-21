@@ -899,3 +899,5 @@ html[data-lang="fa"], html[dir="rtl"]{direction:rtl}
 html[data-lang="fa"] body{font-family:var(--font-fa); letter-spacing:0}
 html[data-lang="fa"] input, html[data-lang="fa"] textarea{direction:rtl; text-align:right}
 html[data-lang="fa"] input[type="number"], html[data-lang="fa"] input[type="email"]{direction:ltr}
+/* Persian: disclosure chevrons point the other way in right-to-left layouts */
+html[data-lang="fa"] .menu-row i, html[data-lang="fa"] .link-btn i{display:inline-block; transform:scaleX(-1)}

@@ -115,6 +115,7 @@ const FA_TOAST_PATTERNS = [
   [/^Units: Metric \(kg \/ L\)$/, ()=>'واحدها: متریک (kg / L)'],
 ];
 function faToast(msg){
+  if(typeof FA_ALL!=='undefined' && FA_ALL[msg]) return FA_ALL[msg];
   if(FA_DICT[msg]) return FA_DICT[msg];
   for(const [re,fn] of FA_TOAST_PATTERNS){ const m = msg.match(re); if(m) return fn(m); }
   return msg;
@@ -208,6 +209,9 @@ function spreadEven(ids, wake, bed){
 
 /* ---------------- HOME ---------------- */
 function todayDone(){ return S.done[todayISO()] || []; }
+/* Persian-aware labels: translated titles and Persian digits when the interface is Persian */
+function faTitle(t){ return (S.settings.lang==='fa' && typeof FA_ALL!=='undefined' && FA_ALL[t]) || t; }
+function toFaNum(v){ return String(v).replace(/[0-9]/g, d=>'۰۱۲۳۴۵۶۷۸۹'[d]); }
 function renderHome(){
   const h = new Date().getHours();
   const fa = S.settings.lang==='fa';
@@ -248,7 +252,7 @@ function renderHome(){
     const p = byId(item.id); if(!p) return '';
     const isDone = done.includes(p.id);
     return `<div class="today-item ${isDone?'done':''}">
-      <button class="today-check" data-toggle="${p.id}" aria-label="Mark ${esc(p.title)} ${isDone?'not done':'done'}">✓</button>
+      <button class="today-check" data-toggle="${p.id}" aria-label="${S.settings.lang==='fa' ? (isDone ? esc(faTitle(p.title))+' لغو انجام' : 'علامت‌گذاری '+esc(faTitle(p.title))+' به‌عنوان انجام‌شده') : 'Mark '+esc(p.title)+' '+(isDone?'not done':'done')}">✓</button>
       <span class="today-ic" style="${thumbStyle(p)}">${thumbIcon(p)}</span>
       <span class="today-meta"><strong>${esc(p.title)}</strong><small>${item.time}</small></span>
       ${isDone?`<span class="proto-check">${icon('check')}</span>`:`<button class="mini-start" data-start="${p.id}">Start</button>`}
@@ -260,7 +264,7 @@ function renderHome(){
   const sorted = [...S.plan].sort((a,b)=>minsOf(a.time)-minsOf(b.time));
   $('#bioTimeline').innerHTML = sorted.length ? sorted.map(item=>{
     const p = byId(item.id); const isDone = done.includes(item.id);
-    return `<button class="tl-item ${isDone?'done':''}" data-open="${p.id}" aria-label="Open ${esc(p.title)} at ${item.time}"><span class="tl-time">${item.time}</span><span class="tl-dot"></span><span class="tl-body"><span class="tl-icon" style="${thumbStyle(p)}">${thumbIcon(p)}</span><span class="tl-copy"><strong>${esc(p.title)}</strong><small>${isDone?'Done':''}</small></span><span class="tl-chevron" aria-hidden="true">›</span></span></button>`;
+    return `<button class="tl-item ${isDone?'done':''}" data-open="${p.id}" aria-label="${S.settings.lang==='fa' ? 'باز کردن '+esc(faTitle(p.title))+' ساعت '+toFaNum(item.time) : 'Open '+esc(p.title)+' at '+item.time}"><span class="tl-time">${item.time}</span><span class="tl-dot"></span><span class="tl-body"><span class="tl-icon" style="${thumbStyle(p)}">${thumbIcon(p)}</span><span class="tl-copy"><strong>${esc(p.title)}</strong><small>${isDone?'Done':''}</small></span><span class="tl-chevron" aria-hidden="true">›</span></span></button>`;
   }).join('') : `<p class="muted">Add protocols to see your biological day.</p>`;
   // scores
   const catsInPlan = [...new Set(S.plan.map(x=>byId(x.id)?.cat).filter(Boolean))];
@@ -768,10 +772,10 @@ function renderPlan(){
   $$('#planTimeline [data-reschedule]').forEach(b=>b.onclick=()=>{
     const item = S.plan.find(x=>x.id===b.dataset.reschedule); if(!item) return;
     const p = byId(item.id);
-    openSheet(`${sheetHead('Reschedule','Change the planned time for this protocol.')}
-      <p class="sheet-sub"><b style="color:var(--text)">${esc(p.title)}</b> · currently ${item.time}</p>
-      <div class="field-card"><label class="field-label">New time</label><input type="time" id="rsTime" value="${item.time}"></div>
-      <button class="btn-primary" id="rsSave">Save time</button>`);
+    openSheet(`${sheetHead(S.settings.lang==='fa'?'تغییر زمان':'Reschedule', S.settings.lang==='fa'?'زمان برنامه‌ریزی‌شدهٔ این پروتکل را تغییر بده.':'Change the planned time for this protocol.')}
+      <p class="sheet-sub"><b style="color:var(--text)">${esc(faTitle(p.title))}</b> · ${S.settings.lang==='fa'?'زمان فعلی '+toFaNum(item.time):'currently '+item.time}</p>
+      <div class="field-card"><label class="field-label">${S.settings.lang==='fa'?'زمان جدید':'New time'}</label><input type="time" id="rsTime" value="${item.time}"></div>
+      <button class="btn-primary" id="rsSave">${S.settings.lang==='fa'?'ذخیرهٔ زمان':'Save time'}</button>`);
     $('#rsSave').onclick = ()=>{ item.time = $('#rsTime').value || item.time; S.plan = spreadTimes(S.plan); save(); closeSheet(); renderPlan(); toast('Rescheduled ✓'); };
   });
   $$('#planTimeline [data-remove]').forEach(b=>b.onclick=()=>{ S.plan=S.plan.filter(x=>x.id!==b.dataset.remove); save(); renderPlan(); toast('Removed from plan'); });
@@ -971,7 +975,7 @@ function adaptiveInsight(){
   if(S.plan.length>=4){
     let missed=0;
     for(let i=1;i<=14;i++){ const d=todayISO(addDays(new Date(),-i)); if(!(S.done[d]||[]).length) missed++; else break; }
-    if(missed>=5) return { text:`No completions in the last ${missed} days. Your plan may be too demanding right now — want to reduce it to 3 protocols?`, actionLabel:'Reduce plan to 3', action:()=>{ S.plan=S.plan.slice(0,3); save(); renderAll(); toast('Plan reduced to 3 protocols'); } };
+    if(missed>=5) return { text: S.settings.lang==='fa' ? `در ${toFaNum(missed)} روز گذشته هیچ پروتکلی انجام نشده است. برنامه‌ات شاید در حال حاضر سنگین باشد. می‌خواهی آن را به ۳ پروتکل کاهش دهی؟` : `No completions in the last ${missed} days. Your plan may be too demanding right now — want to reduce it to 3 protocols?`, actionLabel: S.settings.lang==='fa' ? 'کاهش برنامه به ۳ پروتکل' : 'Reduce plan to 3', action:()=>{ S.plan=S.plan.slice(0,3); save(); renderAll(); toast('Plan reduced to 3 protocols'); } };
   }
   const sleepAvg = avgCheckin('sleep',7);
   if(pct>=60 && sleepAvg!==null && sleepAvg<3) return { text:`Your consistency is building (${pct}%), but recent sleep ratings average ${sleepAvg}/5. Consider reviewing your sleep protocols.`, actionLabel:'Open Sleep System', action:()=>openSleepSystem() };
@@ -983,14 +987,14 @@ function renderProgress(){
   const C = 2*Math.PI*52;
   $('#progRing').innerHTML = `<svg viewBox="0 0 120 120"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#168BFF"/><stop offset="1" stop-color="#7DD3FC"/></linearGradient></defs><circle class="ring-bg" cx="60" cy="60" r="52" fill="none" stroke-width="9"/><circle class="ring-fg" cx="60" cy="60" r="52" style="stroke-dasharray:${C};stroke-dashoffset:${C*(1-pct/100)}"/></svg><div class="ring-center"><b>${pct}%</b><small>CONSISTENCY</small></div>`;
   $('#progTodayCount').textContent = `${todayDone().length} / ${S.plan.length}`;
-  $('#progMinutes').textContent = `${completedCount()} completed`;
-  $('#progStreak').textContent = `${streakDays()} day streak`;
-  const lg = $('#progLongest'); if(lg) lg.textContent = `${longestStreak()} days`;
+  $('#progMinutes').textContent = S.settings.lang==='fa' ? `${toFaNum(completedCount())} انجام شد` : `${completedCount()} completed`;
+  $('#progStreak').textContent = S.settings.lang==='fa' ? `${toFaNum(streakDays())} روز پشت سر هم` : `${streakDays()} day streak`;
+  const lg = $('#progLongest'); if(lg) lg.textContent = S.settings.lang==='fa' ? `${toFaNum(longestStreak())} روز` : `${longestStreak()} days`;
   // week chart
   const days=[]; for(let i=6;i>=0;i--){ const d=addDays(new Date(),-i); const iso=todayISO(d); days.push({d, n:(S.done[iso]||[]).length, today:i===0}); }
   const max = Math.max(1,...days.map(x=>x.n));
   $('#weekLabel').textContent = `${todayISO(days[0].d)} → ${todayISO(days[6].d)}`;
-  $('#weekChart').innerHTML = days.map(x=>`<div class="wc-col ${x.today?'today':''}"><div class="wc-bar" style="height:${x.n ? Math.max(6,x.n/max*100) : 0}%" title="${todayISO(x.d)}: ${x.n} completed"></div><small>${'SMTWTFS'[x.d.getDay()]}</small></div>`).join('');
+  $('#weekChart').innerHTML = days.map(x=>`<div class="wc-col ${x.today?'today':''}"><div class="wc-bar" style="height:${x.n ? Math.max(6,x.n/max*100) : 0}%" title="${S.settings.lang==='fa' ? toFaNum(todayISO(x.d))+': '+toFaNum(x.n)+' انجام شد' : todayISO(x.d)+': '+x.n+' completed'}"></div><small>${'SMTWTFS'[x.d.getDay()]}</small></div>`).join('');
   // category bars
   $('#catBars').innerHTML = CATEGORIES.map(c=>{
     const v = catConsistency(c.id,7);
@@ -1017,7 +1021,7 @@ function renderProgress(){
       <div class="rg"><small>Best area</small><b style="color:${best.c.color}">${esc(best.c.name.split(',')[0])}</b></div>
       <div class="rg"><small>Needs attention</small><b style="color:${need.c.color}">${esc(need.c.name.split(',')[0])}</b></div>
     </div>
-    <p class="muted" style="font-size:13.5px;line-height:1.65">Averages (1–5): Sleep ${avg('sleep')} · Energy ${avg('energy')} · Focus ${avg('focus')} · Stress ${avg('stress')}.<br>Keep this plan, shrink it, or test one change next week — your call, your data.</p>
+    <p class="muted" style="font-size:13.5px;line-height:1.65">${S.settings.lang==='fa' ? `میانگین (۱ تا ۵): خواب ${toFaNum(avg('sleep'))} · انرژی ${toFaNum(avg('energy'))} · تمرکز ${toFaNum(avg('focus'))} · استرس ${toFaNum(avg('stress'))}.<br>همین برنامه را نگه دار، کوچک‌ترش کن، یا هفتهٔ بعد یک تغییر را امتحان کن. تصمیم با توست؛ داده‌ها هم مال توست.` : `Averages (1–5): Sleep ${avg('sleep')} · Energy ${avg('energy')} · Focus ${avg('focus')} · Stress ${avg('stress')}.<br>Keep this plan, shrink it, or test one change next week — your call, your data.`}</p>
     ${insight?`<div class="warn-box" style="background:rgba(22,139,255,.08);border-color:rgba(22,139,255,.3);margin-top:14px">💡 ${insight.text} ${insight.action?`<br><button class="link-btn" id="insightAction" style="margin-top:6px">${insight.actionLabel} →</button>`:''}</div>`:''}
     <p style="font-weight:800;margin:16px 0 10px">What worked this week?</p>
     <div class="constraint-row" id="feelRow">${['Morning protocols','Evening protocols','Exercise','Other'].map(f=>`<button class="chip ${(S.weeklyFeel[wkKey]||[]).includes(f)?'sel':''}" data-feel="${f}" style="${(S.weeklyFeel[wkKey]||[]).includes(f)?'background:#168BFF':''}">${f}</button>`).join('')}</div>`;
@@ -1085,7 +1089,7 @@ function renderCalendar(){
   $$('#calGrid [data-cal]').forEach(b=>b.onclick=()=>{
     $$('#calGrid .cal-day').forEach(x=>x.classList.toggle('sel',x===b));
     const iso = b.dataset.cal; const arr = S.done[iso]||[];
-    $('#calDayDetail').innerHTML = `<b style="color:var(--text)">${iso}</b> — ${arr.length? arr.map(id=>`✓ ${esc(byId(id)?.title||id)}`).join('<br>') : 'No protocols logged this day.'}`;
+    $('#calDayDetail').innerHTML = `<b style="color:var(--text)">${iso}</b> — ${arr.length? arr.map(id=>`✓ ${esc(faTitle(byId(id)?.title||id))}`).join('<br>') : (S.settings.lang==='fa'?'هیچ پروتکلی برای این روز ثبت نشده است.':'No protocols logged this day.')}`;
   });
   $('#calDayDetail').innerHTML = `<span class="muted">Tap a day to see what was completed.</span>`;
 }
@@ -1685,6 +1689,11 @@ function translateTextNodes(lang){
   $$('#phone [placeholder]').forEach(el=>{
     const ph = el.getAttribute('placeholder');
     if(ph && Object.prototype.hasOwnProperty.call(map, ph.trim())) el.setAttribute('placeholder', map[ph.trim()]);
+  });
+  $$('#phone [title]').forEach(el=>{
+    if(!el.dataset.enTitle) el.dataset.enTitle = el.getAttribute('title');
+    const en = el.dataset.enTitle.trim();
+    el.setAttribute('title', lang==='fa' && Object.prototype.hasOwnProperty.call(map, en) ? map[en] : el.dataset.enTitle);
   });
   $$('#phone [aria-label]').forEach(el=>{
     if(!el.dataset.enAria) el.dataset.enAria = el.getAttribute('aria-label');
