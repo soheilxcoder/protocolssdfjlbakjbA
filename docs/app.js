@@ -720,7 +720,7 @@ function completeProtocol(p){
   $('#completeStats').innerHTML = `
     <div class="cs"><b>${p.steps.length}</b><small>steps</small></div>
     <div class="cs"><b>${todayDone().length}</b><small>today</small></div>`;
-  $('#completeStreak').textContent = streak>0 ? `🔥 ${streak}-day consistency streak` : '';
+  $('#completeStreak').textContent = streak>0 ? (S.settings.lang==='fa' ? `🔥 ${toFaNum(streak)} روز پیاپی` : `🔥 ${streak}-day consistency streak`) : '';
   const focusBox = $('#completeFocus');
   if(focusBox){
     focusBox.style.display = p.cat==='focus' ? 'block' : 'none';
@@ -1040,32 +1040,35 @@ function renderProgress(){
     const duringSleep = avgCheckinBetween('sleep', e.start, todayISO());
     const beforeSleep = avgCheckinBetween('sleep', todayISO(addDays(parseISO(e.start),-7)), beforeEnd);
     const deltaLine = (duringSleep!==null && beforeSleep!==null) ? `<p class="muted small-text" style="margin-top:6px">Sleep avg during test: <b style="color:var(--text)">${duringSleep}/5</b> (baseline ${beforeSleep}/5)</p>` : '';
-    return `<div class="exp-card" data-exp-open="${i}" style="cursor:pointer"><div class="exp-head"><strong>${esc(p?.title||e.pid)}</strong><span class="exp-status">${day>=e.days?'COMPLETE':'ON TRACK'}</span></div>
+    return `<div class="exp-card" data-exp-open="${i}" style="cursor:pointer"><div class="exp-head"><strong>${esc(p?.title||e.pid)}</strong><span class="exp-status">${S.settings.lang==='fa' ? (day>=e.days?'کامل شد':'در مسیر') : (day>=e.days?'COMPLETE':'ON TRACK')}</span></div>
       <div class="bar" style="margin-bottom:10px"><span style="width:${day/e.days*100}%"></span></div>
-      <p class="muted small-text">Day ${day} / ${e.days} · completed ${doneN}× · <button class="link-btn" data-exp-del="${i}">remove</button></p>
+      <p class="muted small-text">${S.settings.lang==='fa' ? `روز ${toFaNum(day)} از ${toFaNum(e.days)} · انجام‌شده ${toFaNum(doneN)} بار · <button class="link-btn" data-exp-del="${i}">حذف</button>` : `Day ${day} / ${e.days} · completed ${doneN}× · <button class="link-btn" data-exp-del="${i}">remove</button>`}</p>
       ${deltaLine}
-      <p class="muted small-text" style="margin-top:6px">Personal observation — not proof of causation. Tap for details.</p></div>`;
+      <p class="muted small-text" style="margin-top:6px">${S.settings.lang==='fa' ? 'مشاهدهٔ شخصی است، نه اثبات علت و معلول. برای جزئیات ضربه بزن.' : 'Personal observation — not proof of causation. Tap for details.'}</p></div>`;
   }).join('') : `<div class="card"><p class="muted" style="line-height:1.6">No active experiments. Pick one protocol, change one thing, watch what happens for 14 days.</p></div>`;
   $$('#expList [data-exp-open]').forEach(card=>card.onclick=(ev)=>{
     if(ev.target.closest('[data-exp-del]')) return;
     const e = S.experiments[Number(card.dataset.expOpen)]; if(!e) return;
     const p = byId(e.pid); if(!p) return;
     const beforeEnd = todayISO(addDays(parseISO(e.start),-1));
+    const fa = S.settings.lang==='fa';
+    const fn = v => fa ? toFaNum(v) : v;
+    const kLabel = {sleep:fa?'خواب':'Sleep', energy:fa?'انرژی':'Energy', focus:fa?'تمرکز':'Focus', stress:fa?'استرس':'Stress'};
     const rows = ['sleep','energy','focus','stress'].map(k=>{
       const b = avgCheckinBetween(k, todayISO(addDays(parseISO(e.start),-7)), beforeEnd);
       const d2 = avgCheckinBetween(k, e.start, todayISO());
-      return `<div class="ps-row"><span style="text-transform:capitalize">${k}</span><b>${b===null?'—':b+'/5'} → ${d2===null?'—':d2+'/5'}</b></div>`;
+      return `<div class="ps-row"><span>${kLabel[k]}</span><b>${b===null?'—':fn(b)+'/5'} · ${d2===null?'—':fn(d2)+'/5'}</b></div>`;
     }).join('');
-    openSheet(`${sheetHead('Experiment: '+esc(p.title),'Baseline week → test period, from your own daily check-ins.')}
+    openSheet(`${sheetHead(fa?'آزمایش: '+esc(p.title):'Experiment: '+esc(p.title), fa?'یک هفتهٔ پایه، سپس دورهٔ آزمایش؛ بر اساس ثبت‌های روزانهٔ خودت.':'Baseline week → test period, from your own daily check-ins.')}
       <div class="plan-summary">
-        <div class="ps-row"><span>Started</span><b>${e.start}</b></div>
-        <div class="ps-row"><span>Length</span><b>${e.days} days</b></div>
-        <div class="ps-row"><span>Change one thing</span><b>${esc(p.title)}</b></div>
+        <div class="ps-row"><span>${fa?'شروع':'Started'}</span><b>${fn(e.start)}</b></div>
+        <div class="ps-row"><span>${fa?'مدت':'Length'}</span><b>${fa?toFaNum(e.days)+' روز':e.days+' days'}</b></div>
+        <div class="ps-row"><span>${fa?'تغییر یک چیز':'Change one thing'}</span><b>${esc(faTitle(p.title))}</b></div>
       </div>
-      <h4 style="margin:16px 0 10px">Baseline → During test (1–5)</h4>
+      <h4 style="margin:16px 0 10px">${fa?'پیش از آزمایش و در طول آزمایش (۱ تا ۵)':'Baseline → During test (1–5)'}</h4>
       <div class="plan-summary">${rows}</div>
-      <p class="muted small-text">Personal observation — not proof of causation. Keep other variables as stable as practical.</p>
-      <button class="btn-primary" data-close>Close</button>`);
+      <p class="muted small-text">${fa ? 'مشاهدهٔ شخصی است، نه اثبات علت و معلول. تا جای ممکن بقیهٔ متغیرها را ثابت نگه دار.' : 'Personal observation — not proof of causation. Keep other variables as stable as practical.'}</p>
+      <button class="btn-primary" data-close>${fa?'بستن':'Close'}</button>`);
   });
   $$('#expList [data-exp-del]').forEach(b=>b.onclick=()=>{ S.experiments.splice(Number(b.dataset.expDel),1); save(); renderProgress(); });
   // history
@@ -1098,15 +1101,15 @@ function openExperimentSheet(pidPreset){
     <label class="field-label">Protocol</label>
     <div class="pick-list" id="expPick" style="max-height:30vh">${PROTOCOLS.map(p=>`<button class="pick-item ${p.id===pidPreset?'sel':''}" data-exp-pick="${p.id}"><span class="today-ic" style="${thumbStyle(p)};width:36px;height:36px">${thumbIcon(p)}</span><span>${esc(p.title)}</span><span class="pk-check">✓</span></button>`).join('')}</div>
     <label class="field-label">Test length</label>
-    <div class="seg-row" id="expDays">${[7,14,21].map(v=>`<button data-v="${v}" class="${v===14?'sel':''}">${v} days</button>`).join('')}</div>
-    <div class="warn-box" style="background:rgba(62,207,142,.08);border-color:rgba(62,207,142,.3)">Result label, always: <b>Personal observation — not proof of causation.</b></div>
-    <button class="btn-primary" id="expStart">Start Experiment</button>`);
+    <div class="seg-row" id="expDays">${[7,14,21].map(v=>`<button data-v="${v}" class="${v===14?'sel':''}">${S.settings.lang==='fa'?toFaNum(v)+' روز':v+' days'}</button>`).join('')}</div>
+    <div class="warn-box" style="background:rgba(62,207,142,.08);border-color:rgba(62,207,142,.3)">${S.settings.lang==='fa'?'برچسب نتیجه، همیشه: <b>مشاهدهٔ شخصی است، نه اثبات علت و معلول.</b>':'Result label, always: <b>Personal observation — not proof of causation.</b>'}</div>
+    <button class="btn-primary" id="expStart">${S.settings.lang==='fa'?'شروع آزمایش':'Start Experiment'}</button>`);
   let pid = pidPreset || 'sleep-1', days = 14;
   $$('#expPick [data-exp-pick]').forEach(b=>b.onclick=()=>{ pid=b.dataset.expPick; $$('#expPick [data-exp-pick]').forEach(x=>x.classList.toggle('sel',x===b)); });
   $$('#expDays button').forEach(b=>b.onclick=()=>{ days=Number(b.dataset.v); $$('#expDays button').forEach(x=>x.classList.toggle('sel',x===b)); });
   $('#expStart').onclick = ()=>{
     S.experiments.push({ pid, start:todayISO(), days }); save(); closeSheet();
-    toast(`14-day test started: ${byId(pid).title}`); showView('progress');
+    toast(S.settings.lang==='fa' ? `آزمایش ${toFaNum(days)} روزه شروع شد: ${faTitle(byId(pid).title)}` : `${days}-day test started: ${byId(pid).title}`); showView('progress');
   };
 }
 $('#newExpBtn')?.addEventListener('click', ()=>openExperimentSheet());
@@ -1426,7 +1429,7 @@ const FA_DICT = {
   "Start":"شروع",
   "CONSISTENCY":"ثبات",
   "English":"انگلیسی",
-  "→ stable":"→ پایدار",
+  "→ stable":"— پایدار",
   "WIND DOWN":"آرام‌سازی شب",
   "AWAKE WINDOW":"پنجرهٔ بیداری",
   "Protocols":"پروتکل‌ها",
