@@ -180,6 +180,7 @@ function hDeleteMe(): void
             recountPost((int)$cp['post_id']);
         }
         Db::run('DELETE FROM blocks WHERE blocker_id = ? OR blocked_id = ?', [$uid, $uid]);
+        Db::run('DELETE FROM buddies WHERE requester_id = ? OR addressee_id = ?', [$uid, $uid]);
         Db::run('DELETE FROM challenge_checkins WHERE user_id = ?', [$uid]);
         Db::run('DELETE FROM challenge_members WHERE user_id = ?', [$uid]);
         Db::run('DELETE FROM sessions WHERE user_id = ?', [$uid]);
@@ -214,6 +215,7 @@ function hProfile(string $handle): void
         'stats' => ['posts' => (int)$stats['posts'], 'helpful' => (int)$stats['helpful']],
         'posts' => array_map(static fn($r) => postOut($r, $viewer), $rows),
         'is_me' => $viewer === (int)$t['id'],
+        'buddy' => $viewer ? buddyState($viewer, (int)$t['id']) : 'none',
     ]);
 }
 
@@ -1001,4 +1003,114 @@ function hAdminChallengeSet(string $id): void
     }
     Db::run('UPDATE challenges SET status = ? WHERE id = ?', [$action === 'archive' ? 'archived' : 'active', (int)$id]);
     jsonOut(['ok' => true]);
+}
+
+/* ---------------- buddies (همراهی متقابل، اختیاری) ---------------- */
+
+function buddyState(int $viewer, int $other): string
+{
+    $row = buddyRow($viewer, $other);
+    if (!$row) {
+        return 'none';
+    }
+    if ($row['status'] === 'accepted') {
+        return 'accepted';
+    }
+    return (int)$row['requester_id'] === $viewer ? 'pending_out' : 'pending_in';
+}
+
+function buddyRow(int $a, int $b): ?array
+{
+    return Db::one(
+        'SELECT * FROM buddies WHERE (requester_id = ? AND addressee_id = ?) OR (requester_id = ? AND addressee_id = ?)',
+        [$a, $b, $b, $a]
+    );
+}
+
+function hBuddies(): void
+{
+    $u = requireUser();
+    $uid = (int)$u['id'];
+    $rows = Db::all(
+        "SELECT b.*, ru.handle AS r_handle, ru.status AS r_status, au.handle AS a_handle, au.status AS a_status
+         FROM buddies b
+         JOIN users ru ON ru.id = b.requester_id
+         JOIN users au ON au.id = b.addressee_id
+         WHERE (b.requester_id = ? OR b.addressee_id = ?) AND ru.status = 'active' AND au.status = 'active'
+         ORDER BY b.created_at DESC",
+        [$uid, $uid]
+    );
+    $items = [];
+    $blocked = blockedIds($uid);
+    foreach ($rows as $r) {
+        $outgoing = (int)$r['requester_id'] === $uid;
+        $other = $outgoing
+            ? ['id' => (int)$r['addressee_id'], 'handle' => $r['a_handle']]
+            : ['id' => (int)$r['requester_id'], 'handle' => $r['r_handle']];
+        if (in_array($other['id'], $blocked, true)) {
+            continue;
+        }
+        $items[] = [
+            'user' => $other,
+            'status' => $r['status'],
+            'direction' => $r['status'] === 'pending' ? ($outgoing ? 'out' : 'in') : 'both',
+            'created_at' => $r['created_at'],
+        ];
+    }
+    jsonOut(['items' => $items]);
+}
+
+function hBuddyRequest(string $id): void
+{
+    $u = requireUser();
+    $uid = (int)$u['id'];
+    $target = (int)$id;
+    if ($target === $uid) {
+        fail(422, 'self', 'نمی‌توانید خودتان را همراه خود کنید.');
+    }
+    if (!Db::one("SELECT id FROM users WHERE id = ? AND status = 'active'", [$target])) {
+        fail(404, 'not_found', 'کاربر پیدا نشد.');
+    }
+    if (in_array($target, blockedIds($uid), true)) {
+        fail(403, 'blocked', 'امکان ارسال درخواست به این کاربر نیست.');
+    }
+    $row = buddyRow($uid, $target);
+    if ($row) {
+        if ($row['status'] === 'accepted') {
+            fail(409, 'exists', 'شما از قبل همراه هستید.');
+        }
+        if ((int)$row['requester_id'] === $uid) {
+            fail(409, 'pending', 'درخواست شما قبلاً فرستاده شده است.');
+        }
+        // این کاربر قبلاً به ما درخواست داده: با پذیرش خودکار، همراهی برقرار می‌شود
+        Db::run("UPDATE buddies SET status = 'accepted', accepted_at = ? WHERE requester_id = ? AND addressee_id = ?", [now(), $target, $uid]);
+        jsonOut(['status' => 'accepted']);
+    }
+    rateLimit('u:' . $uid, 'buddy', 20, 86400, 'تعداد درخواست همراهی امروز شما به سقف رسیده است.');
+    Db::run("INSERT INTO buddies (requester_id, addressee_id, status, created_at) VALUES (?, ?, 'pending', ?)", [$uid, $target, now()]);
+    jsonOut(['status' => 'pending'], 201);
+}
+
+function hBuddyAccept(string $id): void
+{
+    $u = requireUser();
+    $uid = (int)$u['id'];
+    $row = buddyRow($uid, (int)$id);
+    if (!$row || $row['status'] !== 'pending' || (int)$row['addressee_id'] !== $uid) {
+        fail(404, 'not_found', 'درخواست همراهی پیدا نشد.');
+    }
+    Db::run("UPDATE buddies SET status = 'accepted', accepted_at = ? WHERE requester_id = ? AND addressee_id = ?", [now(), (int)$id, $uid]);
+    jsonOut(['status' => 'accepted']);
+}
+
+function hBuddyRemove(string $id): void
+{
+    $u = requireUser();
+    $uid = (int)$u['id'];
+    $row = buddyRow($uid, (int)$id);
+    if (!$row) {
+        fail(404, 'not_found', 'این همراهی پیدا نشد.');
+    }
+    Db::run('DELETE FROM buddies WHERE requester_id = ? AND addressee_id = ?', [$row['requester_id'], $row['addressee_id']]);
+    jsonOut(['removed' => true]);
 }

@@ -118,3 +118,4 @@
 .cm-notif p{margin:0 0 6px;font-size:14px;line-height:1.8}
 .cm-loading{padding:40px 0}
 @media (prefers-reduced-motion:no-preference){.cm-card{transition:transform .15s ease}.cm-card:active{transform:scale(.99)}}
+.cm-buddy-acts{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}

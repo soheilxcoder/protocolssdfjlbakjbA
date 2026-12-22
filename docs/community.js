@@ -346,7 +346,7 @@
           exp +
           reactBar(p, 'post') +
           '<div class="cm-tools cm-post-tools">' +
-            (p.mine ? '<button class="cm-mini" data-cm="edit" data-id="' + p.id + '">ویرایش</button><button class="cm-mini" data-cm="del-post" data-id="' + p.id + '">حذف</button>'
+            (p.mine ? '<button class="cm-mini" data-cm="edit" data-id="' + p.id + '">ویرایش</button>' + ((p.status === 'hidden' || p.status === 'removed') ? '<button class="cm-mini" data-cm="appeal" data-id="' + p.id + '">' + ic('flag') + ' درخواست بررسی مجدد</button>' : '') + '<button class="cm-mini" data-cm="del-post" data-id="' + p.id + '">حذف</button>'
                     : '<button class="cm-mini" data-cm="report" data-type="post" data-id="' + p.id + '">گزارش</button><button class="cm-mini" data-cm="block" data-handle="' + esc(p.author.handle) + '" data-uid="' + p.author.id + '">مسدود کردن</button>') +
           '</div>' +
         '</article>' +
@@ -404,7 +404,7 @@
       return '<label class="cm-radio"><input type="radio" name="reason" value="' + k + '"><span>' + REASONS[k] + '</span></label>';
     }).join('');
     openSheetSafe(
-      '<div class="sheet-close-row"><div><h3>گزارش</h3><p class="sheet-sub">گزارش شما محرمانه است. تیم جامعه ظرف ۴۸ ساعت بررسی می‌کند.</p></div><button class="icon-btn" data-close aria-label="بستن">' + ic('x') + '</button></div>' +
+      '<div class="sheet-close-row"><div><h3>گزارش</h3><p class="sheet-sub">گزارش شما محرمانه است و تیم جامعه آن را بررسی می‌کند.</p></div><button class="icon-btn" data-close aria-label="بستن">' + ic('x') + '</button></div>' +
       '<form id="cmReport" class="cm-sheet-form">' + opts +
       '<textarea name="note" rows="2" maxlength="500" placeholder="توضیح کوتاه (اختیاری)"></textarea>' +
       '<button class="btn-primary" type="submit">ارسال گزارش</button></form>'
@@ -542,6 +542,31 @@
   }
 
   /* ---------- profile / me / protocol ---------- */
+  function buddyButton(u, state) {
+    if (!st.me) return '';
+    var map = {
+      none: '<button class="cm-mini" data-cm="buddy-ask" data-uid="' + u.id + '">' + ic('users') + ' درخواست همراهی</button>',
+      pending_out: '<span class="cm-muted cm-small">درخواست همراهی ارسال شده است</span>',
+      pending_in: '<button class="cm-mini" data-cm="buddy-accept" data-uid="' + u.id + '">' + ic('check') + ' پذیرش همراهی</button>',
+      accepted: '<span class="cm-tag cm-tag-exp">همراه شما</span>'
+    };
+    return map[state] || '';
+  }
+
+  function renderBuddies(el) {
+    el.innerHTML = header('همراهان', true) + '<div class="cm-loading cm-muted cm-center">در حال بارگذاری…</div>';
+    api('buddies').then(function (j) {
+      var intro = '<p class="cm-muted cm-small">همراهی اختیاری است. همراه، فقط ببیند که شما امروز ثبت کرده‌اید یا نه؛ جزئیات دیگری نمی‌بیند. هر زمان می‌توانید همراهی را لغو کنید.</p>';
+      if (!j.items.length) { el.innerHTML = header('همراهان', true) + intro + '<div class="cm-empty"><p>هنوز همراهی ندارید. از صفحهٔ یک کاربر می‌توانید درخواست همراهی بفرستید.</p></div>'; return; }
+      el.innerHTML = header('همراهان', true) + intro + '<div class="cm-list">' + j.items.map(function (b) {
+        var label = b.status === 'accepted' ? 'همراه' : (b.direction === 'in' ? 'درخواست دریافتی' : 'درخواست ارسالی');
+        var acts = (b.direction === 'in' ? '<button class="cm-mini" data-cm="buddy-accept" data-uid="' + b.user.id + '">پذیرش</button>' : '') +
+          '<button class="cm-mini" data-cm="buddy-remove" data-uid="' + b.user.id + '">' + (b.direction === 'in' ? 'رد' : (b.status === 'accepted' ? 'لغو همراهی' : 'لغو درخواست')) + '</button>';
+        return '<div class="cm-row-btn"><button class="cm-author-link" data-profile="' + esc(b.user.handle) + '">' + esc(b.user.handle) + '</button><span class="cm-muted">' + label + '</span><span class="cm-buddy-acts">' + acts + '</span></div>';
+      }).join('') + '</div>';
+    }).catch(function (e) { el.innerHTML = header('همراهان', true) + '<div class="cm-empty"><p>' + esc(e.message) + '</p></div>'; });
+  }
+
   function renderProfile(el, handle) {
     el.innerHTML = header(handle, true) + '<div class="cm-loading cm-muted cm-center">در حال بارگذاری…</div>';
     api('users/' + encodeURIComponent(handle)).then(function (j) {
@@ -550,7 +575,7 @@
         '<div class="cm-profile"><div class="cm-avatar">' + esc(u.handle.charAt(0)) + '</div><div><h3>' + esc(u.handle) + '</h3>' +
         '<p class="cm-muted">عضو از ' + esc(faDate(u.joined)) + '</p></div></div>' +
         '<div class="cm-stats"><div><b>' + num(j.stats.posts) + '</b><span>پست</span></div><div><b>' + num(j.stats.helpful) + '</b><span>واکنش مفید</span></div></div>' +
-        (j.is_me ? '' : '<div class="cm-tools"><button class="cm-mini" data-cm="block" data-handle="' + esc(u.handle) + '" data-uid="' + u.id + '">مسدود کردن</button></div>') +
+        (j.is_me ? '' : '<div class="cm-tools">' + buddyButton(u, j.buddy) + '<button class="cm-mini" data-cm="block" data-handle="' + esc(u.handle) + '" data-uid="' + u.id + '">مسدود کردن</button></div>') +
         '<h3 class="cm-section">پست‌ها</h3>' +
         (j.posts.length ? j.posts.map(feedCard).join('') : '<p class="cm-muted cm-center">هنوز پستی نیست.</p>');
     }).catch(function (e) { el.innerHTML = header('کاربر', true) + '<div class="cm-empty"><p>' + esc(e.message) + '</p></div>'; });
@@ -569,6 +594,7 @@
       '<div class="cm-list">' +
         '<button class="cm-row-btn" data-cm="notifs">' + ic('bell') + '<span>اعلان‌ها</span>' + (st.unread ? '<b class="cm-count">' + num(st.unread) + '</b>' : '') + '</button>' +
         '<button class="cm-row-btn" data-profile="' + esc(st.me.handle) + '">' + ic('user') + '<span>صفحهٔ من</span></button>' +
+        '<button class="cm-row-btn" data-cm="buddies">' + ic('users') + '<span>همراهان</span></button>' +
         '<button class="cm-row-btn" data-cm="blocks">' + ic('lock') + '<span>کاربران مسدود</span></button>' +
         (st.isStaff ? '<a class="cm-row-btn" href="' + esc(API.replace(/api\/index\.php$/, 'admin/')) + '" target="_blank" rel="noopener">' + ic('award') + '<span>پنل تیم جامعه</span></a>' : '') +
       '</div>' +
@@ -697,6 +723,7 @@
       case 'me': renderMeScreen(s); break;
       case 'notifs': renderNotifs(s); break;
       case 'blocks': renderBlocks(s); break;
+      case 'buddies': renderBuddies(s); break;
       case 'proto': renderProto(s, t.params.id); break;
       default: renderList(s);
     }
@@ -766,6 +793,7 @@
         break;
       case 'reply': setReply(el.dataset.id); break;
       case 'report': openReport(el.dataset.type, el.dataset.id); break;
+      case 'appeal': openAppeal(el.dataset.id); break;
       case 'block':
         confirmBox('مسدود کردن ' + el.dataset.handle, 'محتوای این کاربر را دیگر نمی‌بینید و او هم محتوای شما را نمی‌بیند.', 'مسدود کردن', function () {
           api('users/' + el.dataset.uid + '/block', { method: 'POST' }).then(function () {
@@ -776,6 +804,10 @@
         break;
       case 'unblock': api('users/' + el.dataset.uid + '/block', { method: 'DELETE' }).then(function () { renderBlocks(root.querySelector('.cm-screen')); }).catch(fail); break;
       case 'blocks': go('blocks'); break;
+      case 'buddies': go('buddies'); break;
+      case 'buddy-ask': buddyCall('POST', el.dataset.uid, '', 'درخواست همراهی فرستاده شد.'); break;
+      case 'buddy-accept': buddyCall('POST', el.dataset.uid, '/accept', 'همراهی برقرار شد.'); break;
+      case 'buddy-remove': buddyCall('DELETE', el.dataset.uid, '', 'تغییر ثبت شد.'); break;
       case 'notifs': go('notifs'); break;
       case 'rules': showRules(); break;
       case 'contact': showContact(); break;
@@ -785,6 +817,31 @@
       case 'delete-account': openDelete(); break;
       default: break;
     }
+  }
+
+  function buddyCall(method, uid, suffix, okMsg) {
+    if (!st.me) { openAuth('login'); return; }
+    var path = 'buddies/' + uid + suffix;
+    api(path, { method: method }).then(function (j) {
+      say(okMsg);
+      var screen = root.querySelector('.cm-screen');
+      if (top().view === 'buddies') renderBuddies(screen);
+      else if (top().view === 'profile') renderProfile(screen, top().params.handle);
+    }).catch(fail);
+  }
+
+  function openAppeal(id) {
+    openSheetSafe(
+      '<div class="sheet-close-row"><div><h3>درخواست بررسی مجدد</h3><p class="sheet-sub">توضیح دهید چرا فکر می‌کنید این پست باید دوباره بررسی شود (حداقل ۱۰ نویسه).</p></div><button class="icon-btn" data-close aria-label="بستن">' + ic('x') + '</button></div>' +
+      '<form id="cmAppeal" class="cm-sheet-form"><textarea name="note" rows="4" maxlength="500" required minlength="10" placeholder="توضیح شما"></textarea>' +
+      '<p class="cm-err" id="cmAppealErr" role="alert"></p><button class="btn-primary" type="submit">ارسال درخواست</button></form>'
+    );
+    document.getElementById('cmAppeal').onsubmit = function (e) {
+      e.preventDefault();
+      api('posts/' + id + '/appeal', { method: 'POST', body: { note: e.target.note.value.trim() } })
+        .then(function (j) { closeSheetSafe(); say(j.message); })
+        .catch(function (ex) { document.getElementById('cmAppealErr').textContent = ex.message; });
+    };
   }
 
   function openDelete() {
@@ -820,7 +877,10 @@
     loadMe();
   }
 
-  window.Community = { show: show, enableTab: enableTab, reset: reset, back: back, loadMe: loadMe };
+  window.Community = {
+    show: show, enableTab: enableTab, reset: reset, back: back, loadMe: loadMe,
+    openProto: function (id) { reset('proto', { id: id }); }
+  };
   if (mountRoot()) {
     enableTab();
   }

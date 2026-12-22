@@ -79,6 +79,7 @@ r = await api('auth/register', { method: 'POST', body: { handle: 'Alice', passwo
 ok(r.status === 409, 'handle case-insensitive unique');
 r = await api('auth/register', { method: 'POST', body: { handle: 'bob_2', password: 'longenough1', accept: true } });
 const bob = r.j.token; const bobId = r.j.user.id;
+const carolId = async () => (await api('me', { token: carol })).j.user.id;
 r = await api('auth/register', { method: 'POST', body: { handle: 'carol', password: 'longenough1', accept: true } });
 const carol = r.j.token;
 r = await api('auth/register', { method: 'POST', body: { handle: 'dave', password: 'longenough1', accept: true } });
@@ -305,6 +306,30 @@ r = await api('me/delete', { method: 'POST', token: dave, body: { password: 'lon
 ok(r.status === 200 && r.j.deleted, 'delete account', r.text);
 r = await api('posts/' + pub, { token: carol });
 ok(r.status === 200, 'post still loads after author deletion');
+
+
+// buddies: request, auto-accept on reciprocal request, accept, remove, block hides
+r = await api('users/' + bobId + '/block', { method: 'POST', token: carol });
+r = await api('buddies/' + bobId, { method: 'POST', token: carol });
+ok(r.status === 403, 'blocked user cannot be buddy request target', r.text);
+autoClear = true; await clearRate();
+r = await api('users/' + bobId + '/block', { method: 'DELETE', token: carol });
+r = await api('buddies/' + bobId, { method: 'POST', token: carol });
+ok(r.status === 201 && r.j.status === 'pending', 'buddy request pending', r.text);
+r = await api('buddies/' + bobId, { method: 'POST', token: carol });
+ok(r.status === 409, 'duplicate buddy request refused', r.text);
+r = await api('buddies', { token: bob });
+ok(r.j.items.length === 1 && r.j.items[0].direction === 'in', 'addressee sees incoming request', r.text);
+r = await api('buddies/' + bobId + '/accept', { method: 'POST', token: carol });
+ok(r.status === 404, 'requester cannot accept own request', r.text);
+r = await api('buddies/' + (await carolId()) + '/accept', { method: 'POST', token: bob });
+ok(r.status === 200 && r.j.status === 'accepted', 'addressee accepts', r.text);
+r = await api('buddies', { token: carol });
+ok(r.j.items[0].status === 'accepted' && r.j.items[0].direction === 'both', 'accepted buddy listed');
+r = await api('buddies/' + bobId, { method: 'DELETE', token: carol });
+r = await api('buddies', { token: carol });
+ok(r.j.items.length === 0, 'buddy removed');
+autoClear = false;
 
 // rate limits (auto-clear off)
 autoClear = false;

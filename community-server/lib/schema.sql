@@ -138,3 +138,13 @@ CREATE INDEX idx_reactions_target ON reactions (target_type, target_id);
 CREATE INDEX idx_reports_target ON reports (target_type, target_id, status);
 CREATE INDEX idx_rate ON rate_events (k, act, created_at);
 CREATE INDEX idx_sessions_user ON sessions (user_id);
+
+CREATE TABLE IF NOT EXISTS buddies (
+  requester_id INT NOT NULL,
+  addressee_id INT NOT NULL,
+  status VARCHAR(10) NOT NULL DEFAULT 'pending',
+  created_at VARCHAR(19) NOT NULL,
+  accepted_at VARCHAR(19) NULL,
+  UNIQUE (requester_id, addressee_id)
+) {ENGINE};
+CREATE INDEX idx_buddies_addressee ON buddies (addressee_id, status);

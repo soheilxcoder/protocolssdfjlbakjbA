@@ -44,6 +44,7 @@ const P24 = {
   flame:'<path d="M12 22c4 0 7-2.8 7-6.5 0-3-2-5.5-3.5-7C14 7 13 5.5 13 2c-3 2-5 4.5-5 7-1-.5-1.7-1.3-2-2.5C5.4 8 5 10 5 12.5 5 18 8 22 12 22z"/>',
   lightbulb:'<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/>',
   brain:'<circle cx="12" cy="4.5" r="2.3" fill="currentColor" stroke="none"/><circle cx="4.8" cy="9" r="2.3" fill="currentColor" stroke="none"/><circle cx="19.2" cy="9" r="2.3" fill="currentColor" stroke="none"/><circle cx="7.5" cy="15.5" r="2.3" fill="currentColor" stroke="none"/><circle cx="16.5" cy="15.5" r="2.3" fill="currentColor" stroke="none"/><circle cx="12" cy="20" r="2.3" fill="currentColor" stroke="none"/><path d="M10.2 6 6.5 7.8M13.8 6l3.7 1.8M6.3 10.8l.8 2.8M17.7 10.8l-.8 2.8M9.3 17.2l1.5 1M14.7 17.2l-1.5 1M7 11l3 3.4M17 11l-3 3.4"/>',
+  message:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.9A8 8 0 1 1 21 12z"/>',
   move:'<path d="M12 2v20M2 12h20"/><path d="m8 6 4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4M18 8l4 4-4 4"/>',
 };
 const icon = (name, cls='ic') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P24[name]||P24.layers}</svg>`;
@@ -483,6 +484,7 @@ function openProtocol(pid){
       </div>
       <div class="pd-actions">
         <button class="btn-ghost" id="pdTestBtn">${icon('flask')} Test 14 days</button>
+        <button class="btn-ghost" id="pdCommunityBtn" hidden>${icon('message')} گفتگو دربارهٔ این پروتکل</button>
         <button class="btn-ghost" id="pdWhyBtn">${icon('lightbulb')} Why am I doing this?</button>
       </div>
       <nav class="pd-tabs" id="pdTabs">
@@ -569,6 +571,8 @@ function openProtocol(pid){
       <button class="btn-primary" data-close>Back to protocol</button>`);
   };
   $('#pdTestBtn').onclick = ()=>openExperimentSheet(pid);
+  const cmBtn = $('#pdCommunityBtn');
+  if(cmBtn && window.Community){ cmBtn.hidden = false; cmBtn.onclick = ()=>{ showView('community'); window.Community.openProto(pid); }; }
 }
 
 /* ---------------- SESSION ENGINE ---------------- */
