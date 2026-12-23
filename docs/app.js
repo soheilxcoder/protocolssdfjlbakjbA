@@ -1707,33 +1707,35 @@ function translateTextNodes(lang){
     }
   });
   let node; const nodes=[]; while((node=walker.nextNode())) nodes.push(node);
+  // Only write when the value really changes: a no-op write still queues a mutation, which would re-trigger the observer.
+  const setText = (n, v)=>{ if(n.nodeValue!==v) n.nodeValue = v; };
+  const setAttr = (el, name, v)=>{ if(el.getAttribute(name)!==v) el.setAttribute(name, v); };
   nodes.forEach(n=>{ const t=n.nodeValue, k=t.trim();
-    if(lang==='fa' && !Object.prototype.hasOwnProperty.call(map,k)) { const d=faDynamic(k); if(d!==null){ n.nodeValue = t.replace(k, d); return; } }
-    n.nodeValue = t.replace(k, map[k]); });
+    if(lang==='fa' && !Object.prototype.hasOwnProperty.call(map,k)) { const d=faDynamic(k); if(d!==null){ setText(n, t.replace(k, d)); return; } }
+    if(Object.prototype.hasOwnProperty.call(map,k)) setText(n, t.replace(k, map[k])); });
   $$('#phone [placeholder]').forEach(el=>{
     const ph = el.getAttribute('placeholder');
-    if(ph && Object.prototype.hasOwnProperty.call(map, ph.trim())) el.setAttribute('placeholder', map[ph.trim()]);
+    if(ph && Object.prototype.hasOwnProperty.call(map, ph.trim())) setAttr(el, 'placeholder', map[ph.trim()]);
   });
   $$('#phone [title]').forEach(el=>{
     if(!el.dataset.enTitle) el.dataset.enTitle = el.getAttribute('title');
     const en = el.dataset.enTitle.trim();
-    el.setAttribute('title', lang==='fa' && Object.prototype.hasOwnProperty.call(map, en) ? map[en] : el.dataset.enTitle);
+    setAttr(el, 'title', lang==='fa' && Object.prototype.hasOwnProperty.call(map, en) ? map[en] : el.dataset.enTitle);
   });
   $$('#phone [aria-label]').forEach(el=>{
     if(!el.dataset.enAria) el.dataset.enAria = el.getAttribute('aria-label');
     const en = el.dataset.enAria.trim();
-    el.setAttribute('aria-label', lang==='fa' && Object.prototype.hasOwnProperty.call(map, en) ? map[en] : el.dataset.enAria);
+    setAttr(el, 'aria-label', lang==='fa' && Object.prototype.hasOwnProperty.call(map, en) ? map[en] : el.dataset.enAria);
   });
 }
 let translatorObs = null;
 function startTranslator(){
   if(translatorObs || !window.MutationObserver) return;
-  let pending = false;
-  translatorObs = new MutationObserver(()=>{
-    if(pending) return; pending = true;
-    setTimeout(()=>{ pending=false; translateTextNodes(S.settings.lang); }, 30);
-  });
-  translatorObs.observe($('#phone'), { childList:true, subtree:true, characterData:true });
+  // Runs as a microtask right after each DOM change, before the browser paints,
+  // so a newly rendered screen never shows its English source text.
+  // typeof guard: a page torn down right after a render (window closed) must not throw from a queued callback
+  translatorObs = new MutationObserver(()=>{ if(typeof document==='undefined' || !document.getElementById('phone')) return; translateTextNodes(S.settings.lang); });
+  translatorObs.observe($('#phone'), { childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:['placeholder','title','aria-label'] });
 }
 
 
