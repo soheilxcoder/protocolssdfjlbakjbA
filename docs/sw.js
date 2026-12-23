@@ -1,5 +1,5 @@
 /* Protocols — offline cache (app shell) */
-const CACHE = 'protocols-os-v33';
+const CACHE = 'protocols-os-v34';
 const ASSETS = ['./', './index.html', './styles.css', './locale.js', './data.js', './fa-content.js', './app.js', './community-config.js',
   './fonts/yekanbakh/YekanBakh-Regular.woff2', './fonts/yekanbakh/YekanBakh-SemiBold.woff2', './fonts/yekanbakh/YekanBakh-Bold.woff2', './fonts/yekanbakh/YekanBakh-ExtraBold.woff2', './fonts/yekanbakh/YekanBakh-Black.woff2', './icon.svg', './manifest.webmanifest',
   './assets/art/a01-neural-ambient.webp', './assets/art/a02-neural-brain.webp', './assets/art/a03-focus-introduction.webp',
