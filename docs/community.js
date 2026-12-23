@@ -597,7 +597,16 @@
         '<div class="cm-stats"><div><b>' + num(j.stats.posts) + '</b><span>پست</span></div><div><b>' + num(j.stats.likes) + '</b><span>لایک دریافتی</span></div><div><b>' + num(j.stats.comments) + '</b><span>دیدگاه</span></div></div>' +
         (j.is_me ? '' : '<div class="cm-tools">' + buddyButton(u, j.buddy) + '<button class="cm-mini" data-cm="block" data-handle="' + esc(u.handle) + '" data-uid="' + u.id + '">مسدود کردن</button></div>') +
         '<h3 class="cm-section">پست‌ها</h3>' +
-        (j.posts.length ? j.posts.map(feedCard).join('') : '<p class="cm-muted cm-center">هنوز پستی نیست.</p>');
+        (j.posts.length ? j.posts.map(feedCard).join('') : '<p class="cm-muted cm-center">هنوز پستی نیست.</p>') +
+        '<h3 class="cm-section">دیدگاه‌ها</h3>' +
+        ((j.comments || []).length
+          ? (j.comments || []).map(function (c) {
+              return '<article class="cm-card cm-comment-card" data-open="' + c.post.id + '" tabindex="0">' +
+                '<div class="cm-row"><span class="cm-tag">دیدگاه</span><span class="cm-muted">' + esc(faDate(c.created_at)) + '</span></div>' +
+                '<p class="cm-proto">' + esc(c.post.title) + '</p>' +
+                '<p class="cm-excerpt">' + esc(c.body) + '</p></article>';
+            }).join('')
+          : '<p class="cm-muted cm-center">هنوز دیدگاهی نیست.</p>');
     }).catch(function (e) { el.innerHTML = header('کاربر', true) + '<div class="cm-empty"><p>' + esc(e.message) + '</p></div>'; });
   }
 

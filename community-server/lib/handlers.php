@@ -218,9 +218,31 @@ function hProfile(string $handle): void
             'comments' => (int)Db::val("SELECT COUNT(*) FROM comments WHERE user_id = ? AND status = 'published'", [$t['id']]),
         ],
         'posts' => array_map(static fn($r) => postOut($r, $viewer), $rows),
+        'comments' => profileComments((int)$t['id'], $viewer),
         'is_me' => $viewer === (int)$t['id'],
         'buddy' => $viewer ? buddyState($viewer, (int)$t['id']) : 'none',
     ]);
+}
+
+/* Recent published comments by a user, on posts the viewer can see (same visibility rules as posts). */
+function profileComments(int $userId, int $viewer): array
+{
+    [$vis, $vp] = visiblePostSql($viewer);
+    $rows = Db::all(
+        "SELECT c.id, c.body, c.created_at, p.id AS post_id, p.title AS post_title, p.protocol_id
+         FROM comments c
+         JOIN posts p ON p.id = c.post_id
+         JOIN users u ON u.id = p.user_id
+         WHERE c.user_id = ? AND c.status = 'published' AND $vis
+         ORDER BY c.created_at DESC LIMIT 20",
+        array_merge([$userId], $vp)
+    );
+    return array_map(static fn($r) => [
+        'id' => (int)$r['id'],
+        'body' => $r['body'],
+        'created_at' => $r['created_at'],
+        'post' => ['id' => (int)$r['post_id'], 'title' => $r['post_title'], 'protocol_id' => $r['protocol_id']],
+    ], $rows);
 }
 
 function hBlocks(): void

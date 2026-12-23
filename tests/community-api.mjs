@@ -187,9 +187,15 @@ ok(r.status === 200 && !r.j.blocked, 'unblock');
 r = await api('posts/' + pub, { token: carol });
 ok(r.status === 200, 'carol sees post');
 
+// profile lists the user's recent comments (on visible posts)
+r = await api('posts/' + pub + '/comments', { method: 'POST', token: carol, body: { body: 'کامنت تست پروفایل' } });
+ok(r.status === 201, 'comment for profile list', r.text);
+await clearRate();
+r = await api('users/carol');
+ok(Array.isArray(r.j.comments) && r.j.comments.some(c => c.body === 'کامنت تست پروفایل' && c.post && c.post.id === pub), 'profile lists comments', r.text.slice(0, 300));
 // profile
 r = await api('users/bob_2');
-ok(r.j.user.handle === 'bob_2' && r.j.stats.posts >= 1 && 'likes' in r.j.stats, 'profile by handle');
+ok(r.j.user.handle === 'bob_2' && r.j.stats.posts >= 1 && 'likes' in r.j.stats, 'profile by handle', r.text.slice(0, 400));
 
 // reports: auto-hide after 3 distinct reports
 const rp = async (tok, id) => { const x = await api('reports', { method: 'POST', token: tok, body: { target_type: 'post', target_id: id, reason: 'harassment', note: 'test' } }); await clearRate(); return x; };

@@ -1265,28 +1265,63 @@ function openJournalSheet(){
   };
   $('#journalDelete').onclick = ()=>{ $('#journalText').value=''; toast('Discarded'); };
 }
+/* Legal and about sheets: written in Persian for the Persian edition, English otherwise. */
+const isFaUI = () => S.settings.lang === 'fa';
 $('#menuPrivacy')?.addEventListener('click', ()=>{
+  if(isFaUI()){
+    openSheet(`${sheetHead('حریم خصوصی و داده‌ها','')}
+    <p class="sheet-sub">برنامه، انجام‌ها، ثبت‌های روزانه، یادداشت‌ها، دفترچه و گزارش تمرین‌ها در همین مرورگر (localStorage) ذخیره می‌شوند و برنامه آن‌ها را به‌طور خودکار بالا نمی‌فرستد. بخش گفتگو روی سرور اختصاصی همین برنامه اجرا می‌شود؛ هر چیزی که در گفتگو منتشر کنید برای سایر کاربران قابل‌مشاهده است. لینک برنامه شناسهٔ پروتکل‌ها و زمان‌ها را دارد و هر کسی که آن را بفرستید می‌تواند آن را بخواند.</p>
+    <p class="sheet-sub">کنترل با شماست: <b style="color:var(--text)">پاک کردن داده‌های پیشرفت</b> تاریخچه و دفترچه را پاک می‌کند؛ <b style="color:var(--text)">حذف همه داده‌های من</b> همه‌چیز از جمله نمایه و برنامه را پاک می‌کند. پاک کردن داده‌های سایت در مرورگر هم همین کار را انجام می‌دهد.</p>
+    <button class="btn-primary" data-close>بستن</button>`);
+    return;
+  }
   openSheet(`${sheetHead('Privacy & Data','')}
-    <p class="sheet-sub">Your plan, completions, check-ins, notes, journal and workout log are stored in this browser (localStorage). The app does not automatically upload them. Community uses GitHub: its public topics are loaded from GitHub, and anything you post there is public. A plan link contains protocol IDs and times and can be read by anyone you share it with.</p>
+    <p class="sheet-sub">Your plan, completions, check-ins, notes, journal and workout log are stored in this browser (localStorage). The app does not automatically upload them. Community runs on the app's own server; anything you post there is visible to other users. A plan link contains protocol IDs and times and can be read by anyone you share it with.</p>
     <p class="sheet-sub">You control it: <b style="color:var(--text)">Clear Progress Data</b> removes history and journal; <b style="color:var(--text)">Delete All My Data</b> removes everything including your profile and plan. Clearing browser site data does the same.</p>
     <button class="btn-primary" data-close>Close</button>`);
 });
 $('#menuTerms')?.addEventListener('click', ()=>{
+  if(isFaUI()){
+    openSheet(`${sheetHead('شرایط استفاده','')}
+    <p class="sheet-sub">پروتکل‌ها ابزاری برای ثبت و پیگیری شخصی است. خلاصه‌های پروتکل‌ها بازنویسی اصلی‌ای هستند که برای این برنامه نوشته شده‌اند.</p>
+    <p class="sheet-sub">برنامه «همان‌طور که هست» و بدون ضمانت ارائه می‌شود. مشاورهٔ پزشکی، تشخیص یا درمان ارائه نمی‌دهد. برای مکمل‌ها و داروهای خواب تجویزی، پیش از شروع با پزشک مشورت کنید. خلاصه‌ها جایگزین مراقبت حرفه‌ای نیستند. امکانات و محتوا ممکن است تغییر کنند؛ داده‌های روی دستگاه شما متعلق به خودتان است و هر زمان می‌توانید آن‌ها را پاک کنید.</p>
+    <button class="btn-primary" data-close>متوجه شدم</button>`);
+    return;
+  }
   openSheet(`${sheetHead('Terms of Service','')}
     <p class="sheet-sub">Protocols is a self-tracking tool. Protocol summaries are original paraphrases written for this app.</p>
     <p class="sheet-sub">The app is provided “as is” without warranties. It does not provide medical advice, diagnosis, or treatment. For supplements and prescription sleep aids, consult a physician before you start. Protocol summaries are not a substitute for professional care. Features and content may change; your on-device data is yours to delete at any time.</p>
     <button class="btn-primary" data-close>I understand</button>`);
 });
 $('#menuAbout')?.addEventListener('click', ()=>{
-  openSheet(`${sheetHead('About Protocols','Plan, track, and review your protocols')}
-    <p class="sheet-sub">A tool for planning, tracking, and reviewing 46 protocols in 7 sections.</p>
+  const fd = (v)=> isFaUI() ? toFaNum(v) : String(v);
+  const n = fd(PROTOCOLS.length), sec = fd(7);
+  if(isFaUI()){
+    openSheet(`${sheetHead('درباره پروتکل‌ها','برنامه‌ریزی، پیگیری و مرور پروتکل‌هایتان')}
+    <p class="sheet-sub">ابزاری برای برنامه‌ریزی، پیگیری و مرور ${n} پروتکل در ${sec} بخش.</p>
     <div class="plan-summary">
-      <div class="ps-row"><span>Protocols</span><b>46 in 7 sections</b></div>
+      <div class="ps-row"><span>پروتکل‌ها</span><b>${n} در ${sec} بخش</b></div>
+      <div class="ps-row"><span>داده‌ها</span><b>فقط روی همین دستگاه</b></div>
+    </div>
+    <button class="btn-primary" data-close>بستن</button>`);
+    return;
+  }
+  openSheet(`${sheetHead('About Protocols','Plan, track, and review your protocols')}
+    <p class="sheet-sub">A tool for planning, tracking, and reviewing ${n} protocols in ${sec} sections.</p>
+    <div class="plan-summary">
+      <div class="ps-row"><span>Protocols</span><b>${n} in ${sec} sections</b></div>
       <div class="ps-row"><span>Data</span><b>On this device only</b></div>
     </div>
     <button class="btn-primary" data-close>Close</button>`);
 });
 $('#menuDisclaimer')?.addEventListener('click', ()=>{
+  if(isFaUI()){
+    openSheet(`${sheetHead('سلب مسئولیت پزشکی','')}
+    <p class="sheet-sub">این برنامه اطلاعات آموزشی دربارهٔ عادت‌های روزانهٔ مبتنی بر علم ارائه می‌دهد. <b style="color:var(--text)">این توصیهٔ پزشکی نیست</b>، هیچ بیماری‌ای را تشخیص یا درمان نمی‌کند و جایگزین مراقبت متخصص سلامت نیست.</p>
+    <p class="sheet-sub">مکمل‌ها و داروهای خواب تجویزی: پیش از شروع، توقف یا تغییر آن‌ها با پزشک مشورت کنید. بررسی کنید که مکملی با داروی دیگری که مصرف می‌کنید تداخل نداشته باشد. سرما درمانی: بیش از زمانی که پروتکل توضیح می‌دهد در آب سرد نمانید و پس از تمرین مقاومتی حداقل شش ساعت صبر کنید.</p>
+    <button class="btn-primary" data-close>متوجه شدم</button>`);
+    return;
+  }
   openSheet(`${sheetHead('Medical disclaimer','')}
     <p class="sheet-sub">This app provides educational information about science-informed daily practices. It is <b style="color:var(--text)">not medical advice</b>, does not diagnose or treat any condition, and does not replace care from a qualified healthcare professional.</p>
     <p class="sheet-sub">Supplements and prescription sleep aids: consult a physician before you start, stop, or change them. Check that a supplement does not interfere with any medication you take. Cold exposure: do not stay in cold water longer than the protocol describes, and wait at least six hours after resistance training before cold exposure.</p>
@@ -1494,6 +1529,10 @@ const FA_DICT = {
   "Plan imported":"برنامه وارد شد",
   "Shared plan received. Preview before importing.":"برنامهٔ اشتراکی دریافت شد. پیش از وارد کردن پیش‌نمایش را ببین.",
   "End this session?":"این جلسه تمام شود؟",
+  "Saved to Favorites":"به علاقه‌مندی‌ها ذخیره شد",
+  "Removed from Favorites":"از علاقه‌مندی‌ها حذف شد",
+  "Back to protocol":"بازگشت به پروتکل",
+  "Progress in this session won't be saved unless you finish the protocol.":"پیشرفت این جلسه ذخیره نمی‌شود، مگر اینکه پروتکل را تمام کنی.",
   "Reschedule":"زمان‌بندی دوباره",
   "Test this protocol":"این پروتکل را امتحان کن",
   "Medical disclaimer":"سلب مسئولیت پزشکی",
@@ -1690,6 +1729,8 @@ function faDynamic(k){
   if((m=k.match(/^Completed (\d+) times?$/))) return `${m[1]} بار انجام شده`;
   if((m=k.match(/^([\d.–\-]+) MIN$/))) return `${m[1]} دقیقه`;
   if((m=k.match(/^(.+) · (.+)$/)) && FA_DICT[m[1]] && FA_DICT[m[2]]) return `${FA_DICT[m[1]]} · ${FA_DICT[m[2]]}`;
+  if(k.includes(' · ') && k.split(' · ').every(part => FA_DICT[part])) return k.split(' · ').map(part => FA_DICT[part]).join(' · ');
+  if((m=k.match(/^Part of (.+)\.$/))) return `بخشی از ${FA_CAT[m[1]] || FA_DICT[m[1]] || m[1]}.`;
   if(/^☾\s+Bed$/.test(k)) return '☾ خواب';
   if((m=k.match(/^Wake (\S+) · (\d+) protocols\/day · (.+)$/))) return `بیداری ${m[1]} · ${m[2]} پروتکل در روز · ${FA_DICT[m[3]]||m[3]}`;
   return null;
