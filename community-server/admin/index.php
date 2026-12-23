@@ -1,5 +1,5 @@
 <?php
-/* پنل تیم جامعه: فقط برای حساب‌های مدیر و تیم تعدیل. همه کارها از طریق API انجام می‌شود. */
+/* پنل تیم گفتگو: فقط برای حساب‌های مدیر و تیم تعدیل. همه کارها از طریق API انجام می‌شود. */
 declare(strict_types=1);
 header('Content-Type: text/html; charset=utf-8');
 header('X-Robots-Tag: noindex, nofollow');
@@ -10,7 +10,7 @@ header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-in
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>پنل تیم جامعه</title>
+<title>پنل تیم گفتگو</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Tahoma,Vazirmatn,sans-serif;background:#070b14;color:#e8eefc;line-height:1.8}
@@ -37,7 +37,7 @@ pre{white-space:pre-wrap;word-break:break-word;margin:6px 0 0;font:inherit;color
 </style>
 </head>
 <body>
-<header><h1>پنل تیم جامعه</h1><button class="act" id="logout" hidden>خروج</button></header>
+<header><h1>پنل تیم گفتگو</h1><button class="act" id="logout" hidden>خروج</button></header>
 <div id="login" style="max-width:380px;margin:40px auto;padding:0 20px">
   <div class="card">
     <h2 style="margin-top:0;font-size:17px">ورود تیم تعدیل</h2>
@@ -204,7 +204,7 @@ pre{white-space:pre-wrap;word-break:break-word;margin:6px 0 0;font:inherit;color
     var err = document.getElementById('lerr');
     api('auth/login', {method:'POST', body:{handle:document.getElementById('lh').value.trim(), password:document.getElementById('lp').value}})
       .then(function(j){
-        if (j.user.role!=='admin' && j.user.role!=='mod') { err.textContent='این حساب دسترسی تیم جامعه ندارد.'; api('auth/logout',{method:'POST'}).catch(function(){}); return; }
+        if (j.user.role!=='admin' && j.user.role!=='mod') { err.textContent='این حساب دسترسی تیم گفتگو ندارد.'; api('auth/logout',{method:'POST'}).catch(function(){}); return; }
         token = j.token; sessionStorage.setItem(TOKEN, token); me = j.user; enter();
       }).catch(function(e){ err.textContent = e.message; });
   };

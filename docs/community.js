@@ -1,4 +1,4 @@
-/* جامعه پروتکل‌ها — رابط کاربری (فقط فارسی). داده‌ها روی سرور شخصی ذخیره می‌شوند. */
+/* گفتگوی پروتکل‌ها — رابط کاربری (فقط فارسی). داده‌ها روی سرور شخصی ذخیره می‌شوند. */
 (function () {
   'use strict';
   var API = window.COMMUNITY_API;
@@ -62,12 +62,12 @@
     self_harm: 'تشویق به آسیب به خود',
     other: 'سایر موارد'
   };
-  var REACTS = [
-    { k: 'done', label: 'انجام دادم', icon: 'check' },
-    { k: 'helpful', label: 'مفید بود', icon: 'heart' },
-    { k: 'support', label: 'حمایت', icon: 'users' }
-  ];
+  var DONE = { k: 'done', label: 'انجام دادم', icon: 'check' };
+  var UP = { k: 'up', label: 'لایک', icon: 'up' };
+  var DOWN = { k: 'down', label: 'دیسلایک', icon: 'down' };
   var EXTRA = {
+    up: '<g transform="rotate(0 12 12)"><path d="M7 10v11"/><path d="M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 8A2 2 0 0 1 17.5 22H7V10l4.5-7.4a2 2 0 0 1 3.5 1.3z"/></g>',
+    down: '<g transform="rotate(180 12 12)"><path d="M7 10v11"/><path d="M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 8A2 2 0 0 1 17.5 22H7V10l4.5-7.4a2 2 0 0 1 3.5 1.3z"/></g>',
     flag: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
     lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     send: '<path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4z"/>',
@@ -103,7 +103,7 @@
     return fetch(url, init).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (j) {
         if (!res.ok) {
-          var err = new Error(j.message || 'خطا در ارتباط با جامعه.');
+          var err = new Error(j.message || 'خطا در ارتباط با گفتگو.');
           err.code = j.error || 'error';
           err.status = res.status;
           throw err;
@@ -111,7 +111,7 @@
         return j;
       });
     }, function () {
-      var err = new Error('اتصال به جامعه برقرار نشد. اینترنت خود را بررسی کنید.');
+      var err = new Error('اتصال به گفتگو برقرار نشد. اینترنت خود را بررسی کنید.');
       err.code = 'network';
       throw err;
     });
@@ -188,7 +188,7 @@
       '<p class="cm-excerpt">' + esc(p.body) + '</p>' +
       exp +
       '<div class="cm-foot"><span>' + ic('check') + num(p.counts.done) + '</span>' +
-      '<span>' + ic('heart') + num(p.counts.helpful) + '</span>' +
+      '<span>' + ic('up') + num(p.counts.score) + '</span>' +
       '<span>' + ic('message') + num(p.counts.comments) + '</span>' +
       '<span class="cm-author">' + esc(p.author.handle) + '</span></div>' +
       '</article>';
@@ -207,11 +207,11 @@
     }).join('');
     el.innerHTML =
       '<div class="cm-hero">' +
-        '<div><h2>جامعه پروتکل‌ها</h2><p>تجربه‌های واقعی، پرسش و گفتگو دربارهٔ هر پروتکل.</p></div>' +
+        '<div><h2>گفتگوی پروتکل‌ها</h2><p>تجربه‌های واقعی، پرسش و گفتگو دربارهٔ هر پروتکل.</p></div>' +
         (st.me ? '<button class="cm-iconbtn" data-cm="me" aria-label="حساب من">' + ic('user') + (st.unread ? '<span class="cm-dot"></span>' : '') + '</button>'
                : '<button class="btn-primary small" data-cm="login">ورود</button>') +
       '</div>' +
-      '<div class="cm-rules-note">گفتگوها برای تجربهٔ شخصی است و جایگزین مشاورهٔ پزشک نیست. قوانین جامعه را رعایت کنید.</div>' +
+      '<div class="cm-rules-note">گفتگوها برای تجربهٔ شخصی است و جایگزین مشاورهٔ پزشک نیست. قوانین گفتگو را رعایت کنید.</div>' +
       '<div id="cmChallenges"></div>' +
       '<div class="cm-search">' + ic('search') + '<input id="cmQ" type="search" placeholder="جستجو در تجربه‌ها و گفتگوها" value="' + esc(f.q) + '" aria-label="جستجو"></div>' +
       '<div class="cm-seg-row" role="tablist">' + sorts + '</div>' +
@@ -288,24 +288,44 @@
   }
 
   /* ---------- post detail ---------- */
+  function voteBtn(target, type, r) {
+    var on = (target.my_reactions || []).indexOf(r.k) !== -1;
+    return '<button class="cm-vote cm-vote-' + r.k + (on ? ' on' : '') + '" data-react="' + r.k + '" data-type="' + type +
+      '" data-id="' + target.id + '" aria-pressed="' + on + '">' + ic(r.icon) + '<span>' + r.label + '</span></button>';
+  }
+
   function reactBar(target, type) {
-    return '<div class="cm-react" role="group" aria-label="واکنش">' + REACTS.map(function (r) {
-      var on = (target.my_reactions || []).indexOf(r.k) !== -1;
-      var count = (type === 'post' ? target.counts[r.k] : target.counts[r.k]) || 0;
-      return '<button class="cm-react-btn' + (on ? ' on' : '') + '" data-react="' + r.k + '" data-type="' + type + '" data-id="' + target.id + '" aria-pressed="' + on + '">' +
-        ic(r.icon) + '<span>' + r.label + '</span><b>' + num(count) + '</b></button>';
-    }).join('') + '</div>';
+    var c = target.counts || {};
+    var mine = target.my_reactions || [];
+    var doneOn = mine.indexOf('done') !== -1;
+    var done = type === 'post'
+      ? '<button class="cm-react-btn' + (doneOn ? ' on' : '') + '" data-react="done" data-type="post" data-id="' + target.id + '" aria-pressed="' + doneOn + '">' +
+        ic('check') + '<span>انجام دادم</span><b>' + num(c.done) + '</b></button>'
+      : '';
+    return '<div class="cm-react" role="group" aria-label="رأی و واکنش">' + done +
+      '<div class="cm-vote-group">' + voteBtn(target, type, UP) +
+      '<span class="cm-score" aria-live="polite">' + num(c.score) + '</span>' + voteBtn(target, type, DOWN) + '</div></div>';
+  }
+
+  function commentVote(c) {
+    var mine = c.my_reactions || [];
+    function b(r) {
+      var on = mine.indexOf(r.k) !== -1;
+      return '<button class="cm-mini' + (on ? ' on' : '') + '" data-react="' + r.k + '" data-type="comment" data-id="' + c.id +
+        '" aria-pressed="' + on + '" aria-label="' + r.label + '">' + ic(r.icon) + '<span>' + r.label + '</span></button>';
+    }
+    return '<span class="cm-vote-mini" role="group" aria-label="رأی">' + b(UP) + '<b class="cm-score">' + num((c.counts || {}).score) + '</b>' + b(DOWN) + '</span>';
   }
 
   function commentHtml(c, post, isReply) {
     var badge = c.is_best ? '<span class="cm-tag cm-tag-exp">پاسخ برتر</span>' : '';
     var body = c.placeholder
-      ? '<p class="cm-removed">این دیدگاه توسط تیم جامعه محدود شده است.</p>'
+      ? '<p class="cm-removed">این دیدگاه توسط تیم گفتگو محدود شده است.</p>'
       : '<p class="cm-body">' + esc(c.body) + '</p>';
     var tools = '';
     if (!c.placeholder) {
       tools += '<button class="cm-mini" data-cm="reply" data-id="' + c.id + '">پاسخ</button>';
-      tools += '<button class="cm-mini" data-react="helpful" data-type="comment" data-id="' + c.id + '" aria-pressed="' + ((c.my_reactions || []).indexOf('helpful') !== -1) + '">' + ic('heart') + ' ' + num(c.counts.helpful) + '</button>';
+      tools += commentVote(c);
       if (post.mine && post.kind === 'question' && !isReply) {
         tools += '<button class="cm-mini" data-best="' + c.id + '">' + (c.is_best ? 'لغو پاسخ برتر' : 'پاسخ برتر') + '</button>';
       }
@@ -329,7 +349,7 @@
           (p.before_avg != null ? '<div><b>' + fa(p.before_avg) + '</b><span>قبل از ۵</span></div>' : '') +
           (p.after_avg != null ? '<div><b>' + fa(p.after_avg) + '</b><span>بعد از ۵</span></div>' : '') + '</div>';
       }
-      var review = p.status === 'pending' ? '<div class="cm-notice">این پست در انتظار بررسی تیم جامعه است و فقط شما می‌بینید.</div>' : '';
+      var review = p.status === 'pending' ? '<div class="cm-notice">این پست در انتظار بررسی تیم گفتگو است و فقط شما می‌بینید.</div>' : '';
       var moderation = (p.mine && p.mod_note) ? '<div class="cm-notice">' + esc(p.mod_note) + '</div>' : '';
       var comments = p.comments.map(function (c) { return commentHtml(c, p, false); }).join('');
       var proto = p.protocol_id
@@ -391,8 +411,8 @@
             top.outerHTML = reactBar(post, 'post');
           }
         } else {
-          btn.setAttribute('aria-pressed', String(j.my_reactions.indexOf(kind) !== -1));
-          btn.innerHTML = ic('heart') + ' ' + num(j.counts.helpful);
+          var wrap = btn.closest('.cm-vote-mini');
+          if (wrap) wrap.outerHTML = commentVote({ id: +id, counts: j.counts, my_reactions: j.my_reactions });
         }
       })
       .catch(fail);
@@ -404,7 +424,7 @@
       return '<label class="cm-radio"><input type="radio" name="reason" value="' + k + '"><span>' + REASONS[k] + '</span></label>';
     }).join('');
     openSheetSafe(
-      '<div class="sheet-close-row"><div><h3>گزارش</h3><p class="sheet-sub">گزارش شما محرمانه است و تیم جامعه آن را بررسی می‌کند.</p></div><button class="icon-btn" data-close aria-label="بستن">' + ic('x') + '</button></div>' +
+      '<div class="sheet-close-row"><div><h3>گزارش</h3><p class="sheet-sub">گزارش شما محرمانه است و تیم گفتگو آن را بررسی می‌کند.</p></div><button class="icon-btn" data-close aria-label="بستن">' + ic('x') + '</button></div>' +
       '<form id="cmReport" class="cm-sheet-form">' + opts +
       '<textarea name="note" rows="2" maxlength="500" placeholder="توضیح کوتاه (اختیاری)"></textarea>' +
       '<button class="btn-primary" type="submit">ارسال گزارش</button></form>'
@@ -574,7 +594,7 @@
       el.innerHTML = header(u.handle, true) +
         '<div class="cm-profile"><div class="cm-avatar">' + esc(u.handle.charAt(0)) + '</div><div><h3>' + esc(u.handle) + '</h3>' +
         '<p class="cm-muted">عضو از ' + esc(faDate(u.joined)) + '</p></div></div>' +
-        '<div class="cm-stats"><div><b>' + num(j.stats.posts) + '</b><span>پست</span></div><div><b>' + num(j.stats.helpful) + '</b><span>واکنش مفید</span></div></div>' +
+        '<div class="cm-stats"><div><b>' + num(j.stats.posts) + '</b><span>پست</span></div><div><b>' + num(j.stats.likes) + '</b><span>لایک دریافتی</span></div><div><b>' + num(j.stats.comments) + '</b><span>دیدگاه</span></div></div>' +
         (j.is_me ? '' : '<div class="cm-tools">' + buddyButton(u, j.buddy) + '<button class="cm-mini" data-cm="block" data-handle="' + esc(u.handle) + '" data-uid="' + u.id + '">مسدود کردن</button></div>') +
         '<h3 class="cm-section">پست‌ها</h3>' +
         (j.posts.length ? j.posts.map(feedCard).join('') : '<p class="cm-muted cm-center">هنوز پستی نیست.</p>');
@@ -583,7 +603,7 @@
 
   function renderMeScreen(el) {
     if (!st.me) {
-      el.innerHTML = header('حساب جامعه', false) +
+      el.innerHTML = header('حساب گفتگو', false) +
         '<div class="cm-empty cm-signin"><p>برای ثبت تجربه، گفتگو و واکنش، وارد شوید یا حساب بسازید.</p>' +
         '<button class="btn-primary" data-cm="login">ورود یا ساخت حساب</button></div>' + rulesBlock();
       return;
@@ -596,7 +616,7 @@
         '<button class="cm-row-btn" data-profile="' + esc(st.me.handle) + '">' + ic('user') + '<span>صفحهٔ من</span></button>' +
         '<button class="cm-row-btn" data-cm="buddies">' + ic('users') + '<span>همراهان</span></button>' +
         '<button class="cm-row-btn" data-cm="blocks">' + ic('lock') + '<span>کاربران مسدود</span></button>' +
-        (st.isStaff ? '<a class="cm-row-btn" href="' + esc(API.replace(/api\/index\.php$/, 'admin/')) + '" target="_blank" rel="noopener">' + ic('award') + '<span>پنل تیم جامعه</span></a>' : '') +
+        (st.isStaff ? '<a class="cm-row-btn" href="' + esc(API.replace(/api\/index\.php$/, 'admin/')) + '" target="_blank" rel="noopener">' + ic('award') + '<span>پنل تیم گفتگو</span></a>' : '') +
       '</div>' +
       '<div class="cm-list">' +
         '<button class="cm-row-btn" data-cm="logout">' + ic('logout') + '<span>خروج از حساب</span></button>' +
@@ -605,27 +625,27 @@
   }
   function rulesBlock() {
     return '<div class="cm-list">' +
-      '<button class="cm-row-btn" data-cm="rules">' + ic('shield') + '<span>قوانین جامعه</span></button>' +
-      '<button class="cm-row-btn" data-cm="contact">' + ic('info') + '<span>تماس با تیم جامعه</span></button>' +
+      '<button class="cm-row-btn" data-cm="rules">' + ic('shield') + '<span>قوانین گفتگو</span></button>' +
+      '<button class="cm-row-btn" data-cm="contact">' + ic('info') + '<span>تماس با تیم گفتگو</span></button>' +
     '</div>';
   }
   function showRules() {
     openSheetSafe(
-      '<div class="sheet-close-row"><div><h3>قوانین جامعه</h3></div><button class="icon-btn" data-close aria-label="بستن">' + ic('x') + '</button></div>' +
+      '<div class="sheet-close-row"><div><h3>قوانین گفتگو</h3></div><button class="icon-btn" data-close aria-label="بستن">' + ic('x') + '</button></div>' +
       '<ol class="cm-rules">' +
         '<li>با احترام بنویسید. آزار، تحقیر و تهدید ممنوع است.</li>' +
         '<li>تجربهٔ شخصی بنویسید. توصیهٔ پزشکی، ادعای درمان قطعی یا تشویق به قطع دارو ممنوع است.</li>' +
         '<li>تبلیغ، فروش، هرزنامه و لینک خرید ممنوع است.</li>' +
         '<li>اطلاعات شخصی خود و دیگران، از جمله شماره تماس و نشانی، را منتشر نکنید.</li>' +
         '<li>محتوای جنسی و هر چیزی که آسیب به خود را تشویق کند، ممنوع است.</li>' +
-        '<li>موارد ناقض را گزارش یا مسدود کنید. تیم جامعه گزارش‌ها را بررسی و در صورت تخلف محتوا را حذف یا حساب را محدود می‌کند.</li>' +
+        '<li>موارد ناقض را گزارش یا مسدود کنید. تیم گفتگو گزارش‌ها را بررسی و در صورت تخلف محتوا را حذف یا حساب را محدود می‌کند.</li>' +
       '</ol>' +
-      '<p class="cm-muted cm-small">تصمیم‌های تیم جامعه را می‌توانید از همان پست با گزینهٔ «درخواست بررسی مجدد» به چالش بکشید.</p>'
+      '<p class="cm-muted cm-small">تصمیم‌های تیم گفتگو را می‌توانید از همان پست با گزینهٔ «درخواست بررسی مجدد» به چالش بکشید.</p>'
     );
   }
   function showContact() {
     openSheetSafe(
-      '<div class="sheet-close-row"><div><h3>تماس با تیم جامعه</h3></div><button class="icon-btn" data-close aria-label="بستن">' + ic('x') + '</button></div>' +
+      '<div class="sheet-close-row"><div><h3>تماس با تیم گفتگو</h3></div><button class="icon-btn" data-close aria-label="بستن">' + ic('x') + '</button></div>' +
       '<p>برای گزارش، درخواست بررسی یا پرسش دربارهٔ حساب، از دکمه‌های گزارش داخل برنامه استفاده کنید. نشانی ایمیل پشتیبانی به‌زودی اعلام می‌شود.</p>'
     );
   }
@@ -653,6 +673,26 @@
     }).catch(function (e) { el.innerHTML = header('کاربران مسدود', true) + '<div class="cm-empty"><p>' + esc(e.message) + '</p></div>'; });
   }
 
+  /* Discussion block inside a protocol page. navigate(view, params) opens a community screen. */
+  function mountProto(id, box, navigate, onReady) {
+    if (!box) return;
+    box.onclick = null;
+    api('posts', { query: { protocol: id, sort: 'top', limit: 5 } }).then(function (j) {
+      var items = j.items || [];
+      box.innerHTML =
+        '<div class="cm-actions-row"><button class="btn-primary small" data-cm="compose-proto" data-id="' + esc(id) + '">' + ic('pen') + ' ثبت تجربه یا پرسش</button></div>' +
+        (items.length ? items.map(feedCard).join('') : '<div class="cm-empty"><p>هنوز گفتگویی دربارهٔ این پروتکل نیست. اولین نفر باشید.</p></div>') +
+        (items.length ? '<div class="cm-actions-row"><button class="btn-ghost small" data-cm="proto-all">همهٔ گفتگوهای این پروتکل</button></div>' : '');
+      box.onclick = function (e) {
+        var el;
+        if ((el = e.target.closest('[data-cm="compose-proto"]'))) { navigate('compose', { proto: id }); return; }
+        if ((el = e.target.closest('[data-cm="proto-all"]'))) { navigate('proto', { id: id }); return; }
+        if ((el = e.target.closest('[data-open]'))) { navigate('post', { id: +el.dataset.open }); }
+      };
+      if (onReady) onReady();
+    }).catch(function () { box.innerHTML = ''; });
+  }
+
   function renderProto(el, id) {
     el.innerHTML = header(protoName(id), true) + '<div class="cm-loading cm-muted cm-center">در حال بارگذاری…</div>';
     api('posts', { query: { protocol: id, sort: 'top', limit: 20 } }).then(function (j) {
@@ -668,7 +708,7 @@
   function openAuth(mode, after) {
     var isLogin = mode !== 'register';
     openSheetSafe(
-      '<div class="sheet-close-row"><div><h3>' + (isLogin ? 'ورود به جامعه' : 'ساخت حساب') + '</h3>' +
+      '<div class="sheet-close-row"><div><h3>' + (isLogin ? 'ورود به گفتگو' : 'ساخت حساب') + '</h3>' +
       '<p class="sheet-sub">' + (isLogin ? 'نام مستعار و رمز عبور خود را وارد کنید.' : 'نام مستعار دلخواه انتخاب کنید. نام واقعی لازم نیست.') + '</p></div>' +
       '<button class="icon-btn" data-close aria-label="بستن">' + ic('x') + '</button></div>' +
       '<form id="cmAuth" class="cm-sheet-form">' +
@@ -676,7 +716,7 @@
         '<input id="cmH" name="handle" autocomplete="username" required minlength="3" maxlength="24" pattern="[\\p{L}\\p{N}_]{3,24}">' +
         '<label class="cm-label" for="cmP">رمز عبور</label>' +
         '<input id="cmP" name="password" type="password" autocomplete="' + (isLogin ? 'current-password' : 'new-password') + '" required minlength="8" maxlength="200">' +
-        (isLogin ? '' : '<label class="cm-check"><input type="checkbox" name="accept" required> <span>قوانین جامعه را خوانده‌ام و می‌پذیرم.</span></label><button class="cm-link" type="button" data-cm="rules">مشاهدهٔ قوانین</button>') +
+        (isLogin ? '' : '<label class="cm-check"><input type="checkbox" name="accept" required> <span>قوانین گفتگو را خوانده‌ام و می‌پذیرم.</span></label><button class="cm-link" type="button" data-cm="rules">مشاهدهٔ قوانین</button>') +
         '<p class="cm-err" id="cmAuthErr" role="alert"></p>' +
         '<button class="btn-primary" type="submit">' + (isLogin ? 'ورود' : 'ساخت حساب') + '</button>' +
         '<button class="btn-ghost" type="button" id="cmSwitch" style="width:100%;margin-top:10px">' + (isLogin ? 'حساب ندارید؟ بسازید' : 'حساب دارید؟ وارد شوید') + '</button>' +
@@ -879,7 +919,8 @@
 
   window.Community = {
     show: show, enableTab: enableTab, reset: reset, back: back, loadMe: loadMe,
-    openProto: function (id) { reset('proto', { id: id }); }
+    openProto: function (id) { reset('proto', { id: id }); },
+    mountProto: mountProto
   };
   if (mountRoot()) {
     enableTab();

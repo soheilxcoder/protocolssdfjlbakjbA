@@ -119,3 +119,20 @@
 .cm-loading{padding:40px 0}
 @media (prefers-reduced-motion:no-preference){.cm-card{transition:transform .15s ease}.cm-card:active{transform:scale(.99)}}
 .cm-buddy-acts{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+
+/* ---- votes (لایک / دیسلایک) and per-protocol discussion ---- */
+.cm-react{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:space-between;gap:8px;margin:14px 0 6px}
+.cm-react > .cm-react-btn{flex:0 0 auto;min-width:112px;flex-direction:row;justify-content:center;gap:6px;padding:0 14px;height:44px}
+.cm-vote-group{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:14px;background:var(--card2);border:1px solid var(--border);margin-inline-start:auto}
+.cm-vote{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer}
+.cm-vote .cm-ic{width:18px;height:18px}
+.cm-vote.on{color:var(--primary2);background:color-mix(in srgb,var(--primary) 16%,transparent)}
+.cm-vote-down.on{color:#e0605e;background:color-mix(in srgb,#e0605e 14%,transparent)}
+.cm-score{min-width:32px;text-align:center;font-weight:800;font-size:14px;color:var(--text)}
+.cm-vote-mini{display:inline-flex;align-items:center;gap:4px}
+.cm-vote-mini .cm-mini.on{color:var(--primary2)}
+.cm-vote-mini .cm-mini:last-of-type.on{color:#e0605e}
+.cm-vote-mini .cm-score{min-width:20px;font-size:12px}
+#pdDiscuss .cm-card{margin-top:10px}
+.pd-discuss-intro{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:10px}
+.pd-discuss-box .cm-actions-row{margin:10px 0}

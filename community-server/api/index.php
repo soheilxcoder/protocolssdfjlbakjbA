@@ -63,6 +63,7 @@ const ROUTES = [
     ['GET', 'admin/users', 'hAdminUsers'],
     ['POST', 'admin/users/(\d+)', 'hAdminUser'],
     ['GET', 'admin/log', 'hAdminLog'],
+    ['GET', 'admin/diagnose', 'hAdminDiagnose'],
     ['GET', 'admin/challenges', 'hAdminChallenges'],
     ['POST', 'admin/challenges', 'hAdminChallengeCreate'],
     ['POST', 'admin/challenges/(\d+)', 'hAdminChallengeSet'],

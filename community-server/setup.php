@@ -35,7 +35,7 @@ if (is_file($lock)) {
 $cfg = cfg();
 $token = (string)($_REQUEST['token'] ?? '');
 if ($token === '' || !hash_equals((string)$cfg['setup_token'], $token) || str_starts_with((string)$cfg['setup_token'], 'REPLACE_')) {
-    page('راه‌اندازی جامعه', '<h1>راه‌اندازی جامعه</h1><p class="note">برای ادامه، آدرس این صفحه را با پارامتر token از فایل config.php باز کنید.</p>');
+    page('راه‌اندازی گفتگو', '<h1>راه‌اندازی گفتگو</h1><p class="note">برای ادامه، آدرس این صفحه را با پارامتر token از فایل config.php باز کنید.</p>');
 }
 
 $error = '';

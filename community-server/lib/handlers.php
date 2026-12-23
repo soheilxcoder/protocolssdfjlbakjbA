@@ -41,7 +41,7 @@ function hRegister(): void
 {
     $in = body();
     if (empty($in['accept'])) {
-        fail(422, 'accept', 'برای ساخت حساب باید قوانین جامعه را بپذیرید.');
+        fail(422, 'accept', 'برای ساخت حساب باید قوانین گفتگو را بپذیرید.');
     }
     $handle = pick($in, 'handle');
     if (!validHandle($handle)) {
@@ -81,7 +81,7 @@ function hLogin(): void
         fail(401, 'bad_login', 'نام مستعار یا رمز عبور درست نیست.');
     }
     if ($u['status'] === 'banned') {
-        fail(403, 'banned', 'این حساب محدود شده است. برای بررسی با تیم جامعه تماس بگیرید.');
+        fail(403, 'banned', 'این حساب محدود شده است. برای بررسی با تیم گفتگو تماس بگیرید.');
     }
     if ($u['status'] !== 'active') {
         fail(401, 'bad_login', 'نام مستعار یا رمز عبور درست نیست.');
@@ -202,7 +202,7 @@ function hProfile(string $handle): void
         fail(404, 'not_found', 'کاربر پیدا نشد.');
     }
     $stats = Db::one(
-        "SELECT COUNT(*) AS posts, COALESCE(SUM(helpful_count), 0) AS helpful FROM posts WHERE user_id = ? AND status = 'published'",
+        "SELECT COUNT(*) AS posts, COALESCE(SUM(up_count), 0) AS likes FROM posts WHERE user_id = ? AND status = 'published'",
         [$t['id']]
     );
     [$vis, $vp] = visiblePostSql($viewer);
@@ -212,7 +212,11 @@ function hProfile(string $handle): void
     );
     jsonOut([
         'user' => ['id' => (int)$t['id'], 'handle' => $t['handle'], 'joined' => substr((string)$t['created_at'], 0, 10)],
-        'stats' => ['posts' => (int)$stats['posts'], 'helpful' => (int)$stats['helpful']],
+        'stats' => [
+            'posts' => (int)$stats['posts'],
+            'likes' => (int)$stats['likes'],
+            'comments' => (int)Db::val("SELECT COUNT(*) FROM comments WHERE user_id = ? AND status = 'published'", [$t['id']]),
+        ],
         'posts' => array_map(static fn($r) => postOut($r, $viewer), $rows),
         'is_me' => $viewer === (int)$t['id'],
         'buddy' => $viewer ? buddyState($viewer, (int)$t['id']) : 'none',
@@ -352,7 +356,7 @@ function hPostCreate(): void
     $row = Db::one(POST_SELECT . ' WHERE p.id = ?', [$id]);
     jsonOut([
         'post' => postOut($row, (int)$u['id']),
-        'message' => $pending ? 'پست شما ثبت شد و پس از بررسی تیم جامعه نمایش داده می‌شود.' : 'پست شما منتشر شد.',
+        'message' => $pending ? 'پست شما ثبت شد و پس از بررسی تیم گفتگو نمایش داده می‌شود.' : 'پست شما منتشر شد.',
     ], 201);
 }
 
@@ -377,7 +381,7 @@ function hPostEdit(string $id): void
         fail(404, 'not_found', 'این پست پیدا نشد.');
     }
     if (!in_array($row['status'], ['published', 'pending'], true)) {
-        fail(409, 'locked', 'این پست توسط تیم جامعه محدود شده و قابل ویرایش نیست.');
+        fail(409, 'locked', 'این پست توسط تیم گفتگو محدود شده و قابل ویرایش نیست.');
     }
     $v = validatePostFields(array_merge(body(), ['kind' => $row['kind']]), $row);
     $held = holdReasons($v['title'] . "\n" . $v['body']);
@@ -527,7 +531,8 @@ function hReact(): void
     $in = body();
     $type = pick($in, 'target_type');
     $kind = pick($in, 'kind');
-    if (!in_array($type, ['post', 'comment'], true) || !in_array($kind, ['done', 'helpful', 'support'], true)) {
+    $allowed = $type === 'post' ? ['done', 'up', 'down'] : ['up', 'down'];
+    if (!in_array($type, ['post', 'comment'], true) || !in_array($kind, $allowed, true)) {
         fail(422, 'react', 'واکنش نامعتبر است.');
     }
     $id = (int)($in['target_id'] ?? 0);
@@ -536,22 +541,31 @@ function hReact(): void
         fail(422, 'own', 'به محتوای خودتان نمی‌توانید واکنش بدهید.');
     }
     rateLimit('u:' . $u['id'], 'react', 120, 60, 'واکنش‌ها خیلی سریع ثبت می‌شوند. کمی صبر کنید.');
-    $existing = Db::one('SELECT id FROM reactions WHERE user_id = ? AND target_type = ? AND target_id = ? AND kind = ?', [$u['id'], $type, $id, $kind]);
-    if ($existing) {
-        Db::run('DELETE FROM reactions WHERE id = ?', [$existing['id']]);
-    } else {
-        Db::run('INSERT INTO reactions (user_id, target_type, target_id, kind, created_at) VALUES (?, ?, ?, ?, ?)', [$u['id'], $type, $id, $kind, now()]);
-    }
+    Db::tx(function () use ($u, $type, $id, $kind) {
+        $existing = Db::one('SELECT id FROM reactions WHERE user_id = ? AND target_type = ? AND target_id = ? AND kind = ?', [$u['id'], $type, $id, $kind]);
+        if ($existing) {
+            Db::run('DELETE FROM reactions WHERE id = ?', [$existing['id']]);
+        } else {
+            // لایک و دیسلایک با هم نیستند: انتخاب یکی، دیگری را برمی‌دارد
+            if ($kind === 'up' || $kind === 'down') {
+                $opposite = $kind === 'up' ? 'down' : 'up';
+                Db::run('DELETE FROM reactions WHERE user_id = ? AND target_type = ? AND target_id = ? AND kind = ?', [$u['id'], $type, $id, $opposite]);
+            }
+            Db::run('INSERT INTO reactions (user_id, target_type, target_id, kind, created_at) VALUES (?, ?, ?, ?, ?)', [$u['id'], $type, $id, $kind, now()]);
+        }
+    });
     if ($type === 'post') {
         recountPost($id);
-        $row = Db::one('SELECT done_count, helpful_count, support_count FROM posts WHERE id = ?', [$id]);
+        $row = Db::one('SELECT done_count, up_count, down_count FROM posts WHERE id = ?', [$id]);
     } else {
         recountComment($id);
-        $row = Db::one('SELECT done_count, helpful_count, support_count FROM comments WHERE id = ?', [$id]);
+        $row = Db::one('SELECT up_count, down_count FROM comments WHERE id = ?', [$id]);
     }
     $mine = reactionsMap((int)$u['id'], $type, [$id]);
     jsonOut([
-        'counts' => ['done' => (int)$row['done_count'], 'helpful' => (int)$row['helpful_count'], 'support' => (int)$row['support_count']],
+        'counts' => $type === 'post'
+            ? ['done' => (int)$row['done_count'], 'up' => (int)$row['up_count'], 'down' => (int)$row['down_count'], 'score' => (int)$row['up_count'] - (int)$row['down_count']]
+            : ['up' => (int)$row['up_count'], 'down' => (int)$row['down_count'], 'score' => (int)$row['up_count'] - (int)$row['down_count']],
         'my_reactions' => $mine[$id] ?? [],
     ]);
 }
@@ -604,7 +618,7 @@ function hReport(): void
     if ($distinct >= (int)(cfg()['report_auto_hide_threshold'] ?? 3) && $t['status'] === 'published') {
         applyModAction($type, $id, 'hide', 'auto_hidden', 0);
     }
-    jsonOut(['message' => 'گزارش شما ثبت شد. تیم جامعه آن را بررسی می‌کند.'], 201);
+    jsonOut(['message' => 'گزارش شما ثبت شد. تیم گفتگو آن را بررسی می‌کند.'], 201);
 }
 
 /* ---------------- challenges ---------------- */
@@ -1113,4 +1127,61 @@ function hBuddyRemove(string $id): void
     }
     Db::run('DELETE FROM buddies WHERE requester_id = ? AND addressee_id = ?', [$row['requester_id'], $row['addressee_id']]);
     jsonOut(['removed' => true]);
+}
+
+/* ---------------- تشخیص سلامت (فقط مدیر) ---------------- */
+
+function hAdminDiagnose(): void
+{
+    requireAdmin();
+    $checks = [];
+    $add = static function (string $name, bool $ok, string $detail = '') use (&$checks) {
+        $checks[] = ['name' => $name, 'ok' => $ok, 'detail' => $detail];
+    };
+    $cfg = cfg();
+    $driver = (string)($cfg['db']['driver'] ?? '');
+    $add('نسخهٔ PHP (حداقل ۸٫۱)', version_compare(PHP_VERSION, '8.1.0', '>='), PHP_VERSION);
+    foreach (['pdo', 'json', 'mbstring'] as $ext) {
+        $add('افزونهٔ ' . $ext, extension_loaded($ext));
+    }
+    $add('درایور پایگاه داده', in_array($driver, ['mysql', 'sqlite'], true), $driver);
+    if ($driver === 'mysql') {
+        $add('افزونهٔ pdo_mysql', extension_loaded('pdo_mysql'));
+    }
+    $add('setup.php حذف شده', !file_exists(__DIR__ . '/../setup.php'), '');
+    $add('setup_token تغییر کرده', !str_starts_with((string)$cfg['setup_token'], 'REPLACE_') && strlen((string)$cfg['setup_token']) >= 16);
+    $add('ip_salt تغییر کرده', !str_starts_with((string)$cfg['ip_salt'], 'REPLACE_') && strlen((string)$cfg['ip_salt']) >= 16);
+    $add('پوشهٔ data قابل نوشتن', is_writable(__DIR__ . '/../data'));
+
+    try {
+        $pdo = Db::pdo();
+        $version = $driver === 'sqlite' ? Db::val('SELECT sqlite_version()') : Db::val('SELECT VERSION()');
+        $add('اتصال به پایگاه داده', true, (string)$version);
+        $tables = ['users', 'sessions', 'posts', 'comments', 'reactions', 'reports', 'blocks', 'mod_log',
+                   'rate_events', 'challenges', 'challenge_members', 'challenge_checkins', 'buddies'];
+        $missing = [];
+        foreach ($tables as $t) {
+            try {
+                Db::val("SELECT COUNT(*) FROM $t");
+            } catch (Throwable $e) {
+                $missing[] = $t;
+            }
+        }
+        $add('جدول‌های لازم', !$missing, $missing ? 'ناموجود: ' . implode(', ', $missing) : 'همه ساخته شده‌اند');
+        // نوشتن و خواندن واقعی؛ تغییرات در پایان برگردانده می‌شوند
+        $roundTrip = false;
+        $pdo->beginTransaction();
+        try {
+            Db::run('INSERT INTO rate_events (k, act, created_at) VALUES (?, ?, ?)', ['diagnose', 'diagnose', now()]);
+            $roundTrip = (int)Db::val("SELECT COUNT(*) FROM rate_events WHERE k = 'diagnose'") >= 1;
+        } finally {
+            $pdo->rollBack();
+        }
+        $add('نوشتن و خواندن از پایگاه داده', $roundTrip);
+    } catch (Throwable $e) {
+        error_log('community diagnose: ' . $e->getMessage());
+        $add('اتصال به پایگاه داده', false, 'اتصال برقرار نشد. مقادیر db در config.php را بررسی کنید.');
+    }
+    $ok = !array_filter($checks, static fn($c) => !$c['ok']);
+    jsonOut(['ok' => $ok, 'checks' => $checks, 'time' => now()]);
 }

@@ -54,8 +54,8 @@ function recountPost(int $id): void
     Db::run(
         "UPDATE posts SET
            done_count = (SELECT COUNT(*) FROM reactions WHERE target_type = 'post' AND target_id = ? AND kind = 'done'),
-           helpful_count = (SELECT COUNT(*) FROM reactions WHERE target_type = 'post' AND target_id = ? AND kind = 'helpful'),
-           support_count = (SELECT COUNT(*) FROM reactions WHERE target_type = 'post' AND target_id = ? AND kind = 'support'),
+           up_count = (SELECT COUNT(*) FROM reactions WHERE target_type = 'post' AND target_id = ? AND kind = 'up'),
+           down_count = (SELECT COUNT(*) FROM reactions WHERE target_type = 'post' AND target_id = ? AND kind = 'down'),
            comment_count = (SELECT COUNT(*) FROM comments WHERE post_id = ? AND status = 'published')
          WHERE id = ?",
         [$id, $id, $id, $id, $id]
@@ -66,12 +66,23 @@ function recountComment(int $id): void
 {
     Db::run(
         "UPDATE comments SET
-           done_count = (SELECT COUNT(*) FROM reactions WHERE target_type = 'comment' AND target_id = ? AND kind = 'done'),
-           helpful_count = (SELECT COUNT(*) FROM reactions WHERE target_type = 'comment' AND target_id = ? AND kind = 'helpful'),
-           support_count = (SELECT COUNT(*) FROM reactions WHERE target_type = 'comment' AND target_id = ? AND kind = 'support')
+           up_count = (SELECT COUNT(*) FROM reactions WHERE target_type = 'comment' AND target_id = ? AND kind = 'up'),
+           down_count = (SELECT COUNT(*) FROM reactions WHERE target_type = 'comment' AND target_id = ? AND kind = 'down')
          WHERE id = ?",
-        [$id, $id, $id, $id]
+        [$id, $id, $id]
     );
+}
+
+/** امتیاز Wilson (کران پایین فاصلهٔ اطمینان ۹۵٪) برای رتبه‌بندی منصفانهٔ دیدگاه‌ها. */
+function wilsonScore(int $up, int $down): float
+{
+    $n = $up + $down;
+    if ($n === 0) {
+        return 0.0;
+    }
+    $z = 1.96;
+    $p = $up / $n;
+    return ($p + $z * $z / (2 * $n) - $z * sqrt(($p * (1 - $p) + $z * $z / (4 * $n)) / $n)) / (1 + $z * $z / $n);
 }
 
 function authorOut(array $row, string $prefix = 'author_'): array
@@ -103,8 +114,9 @@ function postOut(array $p, int $viewer, array $kinds = []): array
         'after_avg' => $p['after_avg'] !== null ? (float)$p['after_avg'] : null,
         'counts' => [
             'done' => (int)$p['done_count'],
-            'helpful' => (int)$p['helpful_count'],
-            'support' => (int)$p['support_count'],
+            'up' => (int)$p['up_count'],
+            'down' => (int)$p['down_count'],
+            'score' => (int)$p['up_count'] - (int)$p['down_count'],
             'comments' => (int)$p['comment_count'],
         ],
         'mine' => $mine,
@@ -127,9 +139,9 @@ function commentOut(array $c, int $viewer, array $kinds, bool $placeholder): arr
         'is_best' => (int)$c['is_best'] === 1,
         'author' => authorOut($c),
         'counts' => [
-            'done' => (int)$c['done_count'],
-            'helpful' => (int)$c['helpful_count'],
-            'support' => (int)$c['support_count'],
+            'up' => (int)$c['up_count'],
+            'down' => (int)$c['down_count'],
+            'score' => (int)$c['up_count'] - (int)$c['down_count'],
         ],
         'my_reactions' => $kinds,
         'mine' => $mine,
@@ -170,6 +182,22 @@ function commentTree(int $postId, int $viewer): array
         }
         $out[] = $item;
     }
+    $rank = static function (array $a, array $b): int {
+        if ($a['is_best'] !== $b['is_best']) {
+            return $a['is_best'] ? -1 : 1;
+        }
+        $wa = wilsonScore($a['counts']['up'], $a['counts']['down']);
+        $wb = wilsonScore($b['counts']['up'], $b['counts']['down']);
+        if (abs($wa - $wb) > 1e-9) {
+            return $wa < $wb ? 1 : -1;
+        }
+        return strcmp($a['created_at'], $b['created_at']);
+    };
+    foreach ($out as &$top) {
+        usort($top['replies'], $rank);
+    }
+    unset($top);
+    usort($out, $rank);
     return $out;
 }
 
@@ -208,7 +236,7 @@ function feedList(int $viewer, array $f): array
     }
     $order = ($f['sort'] ?? 'new') === 'new'
         ? 'p.created_at DESC, p.id DESC'
-        : '(p.done_count + 2 * p.helpful_count + p.support_count) DESC, p.created_at DESC, p.id DESC';
+        : '(p.up_count - p.down_count) DESC, p.created_at DESC, p.id DESC';
     $limit = max(1, min(50, (int)($f['limit'] ?? 20)));
     $offset = max(0, (int)($f['offset'] ?? 0));
     $rows = Db::all(POST_SELECT . ' WHERE ' . implode(' AND ', $where) . " ORDER BY $order LIMIT $limit OFFSET $offset", $params);

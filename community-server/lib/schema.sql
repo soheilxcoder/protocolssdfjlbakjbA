@@ -59,8 +59,8 @@ CREATE TABLE IF NOT EXISTS posts (
   status VARCHAR(12) NOT NULL DEFAULT 'published',
   mod_note VARCHAR(255) NULL,
   done_count INT NOT NULL DEFAULT 0,
-  helpful_count INT NOT NULL DEFAULT 0,
-  support_count INT NOT NULL DEFAULT 0,
+  up_count INT NOT NULL DEFAULT 0,
+  down_count INT NOT NULL DEFAULT 0,
   comment_count INT NOT NULL DEFAULT 0,
   created_at VARCHAR(19) NOT NULL,
   updated_at VARCHAR(19) NOT NULL
@@ -75,9 +75,8 @@ CREATE TABLE IF NOT EXISTS comments (
   status VARCHAR(12) NOT NULL DEFAULT 'published',
   mod_note VARCHAR(255) NULL,
   is_best INT NOT NULL DEFAULT 0,
-  done_count INT NOT NULL DEFAULT 0,
-  helpful_count INT NOT NULL DEFAULT 0,
-  support_count INT NOT NULL DEFAULT 0,
+  up_count INT NOT NULL DEFAULT 0,
+  down_count INT NOT NULL DEFAULT 0,
   created_at VARCHAR(19) NOT NULL,
   updated_at VARCHAR(19) NOT NULL
 ) {ENGINE};

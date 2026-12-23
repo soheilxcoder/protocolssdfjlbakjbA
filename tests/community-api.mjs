@@ -57,7 +57,7 @@ const clearRate = () => raw('reset.php');
 
 // setup
 let s = await raw('setup.php', { query: '?token=wrong' });
-ok(s.text.includes('راه‌اندازی جامعه'), 'setup gate');
+ok(s.text.includes('راه‌اندازی گفتگو'), 'setup gate');
 s = await raw('setup.php', { method: 'POST', query: '?token=tok123456789012345', form: 'handle=admin_one&password=verysecurepass1' });
 ok(s.text.includes('نصب انجام شد'), 'setup installs', s.text.slice(0, 300));
 s = await raw('setup.php', { query: '?token=tok123456789012345' });
@@ -157,17 +157,21 @@ ok(r.j.post.comments.length === 1 && r.j.post.comments[0].replies.length === 1, 
 ok(r.j.post.counts.comments === 2, 'comment count', JSON.stringify(r.j.post.counts));
 
 // reactions toggle
-r = await api('react', { method: 'POST', token: carol, body: { target_type: 'post', target_id: pub, kind: 'helpful' } });
-ok(r.j.counts.helpful === 1 && r.j.my_reactions.includes('helpful'), 'react on');
-r = await api('react', { method: 'POST', token: carol, body: { target_type: 'post', target_id: pub, kind: 'helpful' } });
-ok(r.j.counts.helpful === 0 && r.j.my_reactions.length === 0, 'react toggles off');
+r = await api('react', { method: 'POST', token: carol, body: { target_type: 'post', target_id: pub, kind: 'up' } });
+ok(r.j.counts.up === 1 && r.j.my_reactions.includes('up'), 'react up on');
+r = await api('react', { method: 'POST', token: carol, body: { target_type: 'post', target_id: pub, kind: 'up' } });
+ok(r.j.counts.up === 0 && r.j.my_reactions.length === 0, 'react toggles off');
 r = await api('react', { method: 'POST', token: bob, body: { target_type: 'post', target_id: pub, kind: 'done' } });
 ok(r.status === 422 && r.j.error === 'own', 'cannot react to own post');
-r = await api('react', { method: 'POST', token: dave, body: { target_type: 'comment', target_id: c1, kind: 'support' } });
-ok(r.j?.counts?.support === 1, 'react to comment', r.text);
+r = await api('react', { method: 'POST', token: dave, body: { target_type: 'comment', target_id: c1, kind: 'down' } });
+ok(r.j?.counts?.down === 1 && r.j.counts.score === -1, 'downvote comment', r.text);
+r = await api('react', { method: 'POST', token: dave, body: { target_type: 'comment', target_id: c1, kind: 'up' } });
+ok(r.j?.counts?.up === 1 && r.j.counts.down === 0 && r.j.counts.score === 1 && r.j.my_reactions.join() === 'up', 'upvote replaces own downvote', r.text);
+r = await api('react', { method: 'POST', token: dave, body: { target_type: 'comment', target_id: c1, kind: 'done' } });
+ok(r.status === 422, 'done is not allowed on comments', r.text);
 r = await api('react', { method: 'POST', token: dave, body: { target_type: 'post', target_id: pub, kind: 'done' } });
 r = await api('posts/' + pub);
-ok(r.j.post.counts.done === 1 && r.j.post.counts.helpful === 0, 'counts refreshed');
+ok(r.j.post.counts.done === 1 && r.j.post.counts.up === 0, 'counts refreshed');
 
 // best answer only on question
 r = await api('comments/' + c1 + '/best', { method: 'POST', token: bob });
@@ -185,7 +189,7 @@ ok(r.status === 200, 'carol sees post');
 
 // profile
 r = await api('users/bob_2');
-ok(r.j.user.handle === 'bob_2' && r.j.stats.posts >= 1, 'profile by handle');
+ok(r.j.user.handle === 'bob_2' && r.j.stats.posts >= 1 && 'likes' in r.j.stats, 'profile by handle');
 
 // reports: auto-hide after 3 distinct reports
 const rp = async (tok, id) => { const x = await api('reports', { method: 'POST', token: tok, body: { target_type: 'post', target_id: id, reason: 'harassment', note: 'test' } }); await clearRate(); return x; };

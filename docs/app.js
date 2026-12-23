@@ -488,7 +488,7 @@ function openProtocol(pid){
         <button class="btn-ghost" id="pdWhyBtn">${icon('lightbulb')} Why am I doing this?</button>
       </div>
       <nav class="pd-tabs" id="pdTabs">
-        <button data-sec="pdWhy" class="sel">Why</button><button data-sec="pdHow">Steps</button><button data-sec="pdScience">Science</button><button data-sec="pdSafety">Safety</button><button data-sec="pdTrack">Track</button>
+        <button data-sec="pdWhy" class="sel">Why</button><button data-sec="pdHow">Steps</button><button data-sec="pdScience">Science</button><button data-sec="pdSafety">Safety</button><button data-sec="pdDiscuss" id="pdDiscussTab" hidden>گفتگو</button><button data-sec="pdTrack">Track</button>
       </nav>
       <section class="pd-sec" id="pdWhy"><h4>WHY IT MATTERS</h4><p>${esc(p.why)}</p></section>
       <section class="pd-sec" id="pdHow"><h4>THE PROTOCOL</h4>
@@ -501,6 +501,7 @@ function openProtocol(pid){
         <div class="sci-chain">${p.sci.map((n,i)=>`${i?'<div class="sci-arrow">↓</div>':''}<button class="sci-node ${i===0?'sel':''}" data-node="${esc(n)}">${esc(n)}</button>`).join('')}</div>
         <div class="sci-detail" id="sciDetail">${esc(sciText(p, p.sci[0], 'detailed'))}</div>
       </section>
+      <section class="pd-sec" id="pdDiscuss" hidden><h4>گفتگو دربارهٔ این پروتکل</h4><p class="pd-discuss-intro">تجربه‌ها، پرسش‌ها و دیدگاه‌های دیگران دربارهٔ <b>${esc(p.title)}</b>. گفتگو جایگزین مشاورهٔ پزشک نیست.</p><div id="pdDiscussBox" class="pd-discuss-box"></div></section>
       <section class="pd-sec" id="pdSafety">${p.safety?`<div class="safety-box"><h4>SAFETY / CONSIDERATIONS</h4><p>${esc(p.safety)}</p></div>`:''}
       <p style="margin-top:12px;font-size:13px">Educational information only — not medical advice. Consult a qualified healthcare professional when appropriate.</p></section>
       <section class="pd-sec"><h4>ALTERNATIVES &amp; RELATED</h4><div class="proto-list">${alternatives.map(protoRow).join('')}</div></section>
@@ -518,6 +519,15 @@ function openProtocol(pid){
     ((pid==='ex-2'||pid==='ex-3') && fl.injury);
   if(needsReview){
     const sb = $('#pdSafety'); if(sb) sb.insertAdjacentHTML('afterbegin', '<div class="req-review">⚠ <b>Requires review.</b> Your Safety Profile flags a relevant consideration for this protocol. Read the safety guidance below and talk to a qualified professional before starting.</div>');
+  }
+  // per-protocol discussion inside the page (shown only when the community server answers)
+  if(window.Community && window.Community.mountProto){
+    window.Community.mountProto(pid, $('#pdDiscussBox'), function(view, params){
+      showView('community'); window.Community.reset(view, params);
+    }, function(){
+      const s = $('#pdDiscuss'); if(s) s.hidden = false;
+      const t = $('#pdDiscussTab'); if(t) t.hidden = false;
+    });
   }
   // science nodes + 3 depth levels (Simple / Detailed / Research)
 
