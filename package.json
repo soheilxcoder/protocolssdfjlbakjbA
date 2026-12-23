@@ -2,9 +2,9 @@
   "name": "protocols-os-tests",
   "private": true,
   "scripts": {
-    "test": "node tests/reset.mjs && node tests/art.mjs && node tests/book-review.mjs",
+    "test": "node tests/reset.mjs && node tests/art.mjs && node tests/book-review.mjs && node tests/community-local.mjs",
     "test:browser": "node tests/browser.mjs",
-    "test:community": "node tests/community-api.mjs"
+    "test:community": "node tests/community-api.mjs && node tests/community-local.mjs"
   },
   "devDependencies": {
     "@capacitor/android": "^7.6.11",

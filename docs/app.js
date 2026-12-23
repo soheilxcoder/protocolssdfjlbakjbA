@@ -1270,13 +1270,13 @@ const isFaUI = () => S.settings.lang === 'fa';
 $('#menuPrivacy')?.addEventListener('click', ()=>{
   if(isFaUI()){
     openSheet(`${sheetHead('حریم خصوصی و داده‌ها','')}
-    <p class="sheet-sub">برنامه، انجام‌ها، ثبت‌های روزانه، یادداشت‌ها، دفترچه و گزارش تمرین‌ها در همین مرورگر (localStorage) ذخیره می‌شوند و برنامه آن‌ها را به‌طور خودکار بالا نمی‌فرستد. بخش گفتگو روی سرور اختصاصی همین برنامه اجرا می‌شود؛ هر چیزی که در گفتگو منتشر کنید برای سایر کاربران قابل‌مشاهده است. لینک برنامه شناسهٔ پروتکل‌ها و زمان‌ها را دارد و هر کسی که آن را بفرستید می‌تواند آن را بخواند.</p>
+    <p class="sheet-sub">برنامه، انجام‌ها، ثبت‌های روزانه، یادداشت‌ها، دفترچه و گزارش تمرین‌ها در همین مرورگر (localStorage) ذخیره می‌شوند و برنامه آن‌ها را به‌طور خودکار بالا نمی‌فرستد. گفتگو فعلاً فقط روی همین دستگاه ذخیره می‌شود و کاربر دیگری آن را نمی‌بیند؛ وقتی سرور گفتگو راه‌اندازی شود، هر چیزی که منتشر کنید برای سایر کاربران قابل‌مشاهده خواهد بود. لینک برنامه شناسهٔ پروتکل‌ها و زمان‌ها را دارد و هر کسی که آن را بفرستید می‌تواند آن را بخواند.</p>
     <p class="sheet-sub">کنترل با شماست: <b style="color:var(--text)">پاک کردن داده‌های پیشرفت</b> تاریخچه و دفترچه را پاک می‌کند؛ <b style="color:var(--text)">حذف همه داده‌های من</b> همه‌چیز از جمله نمایه و برنامه را پاک می‌کند. پاک کردن داده‌های سایت در مرورگر هم همین کار را انجام می‌دهد.</p>
     <button class="btn-primary" data-close>بستن</button>`);
     return;
   }
   openSheet(`${sheetHead('Privacy & Data','')}
-    <p class="sheet-sub">Your plan, completions, check-ins, notes, journal and workout log are stored in this browser (localStorage). The app does not automatically upload them. Community runs on the app's own server; anything you post there is visible to other users. A plan link contains protocol IDs and times and can be read by anyone you share it with.</p>
+    <p class="sheet-sub">Your plan, completions, check-ins, notes, journal and workout log are stored in this browser (localStorage). The app does not automatically upload them. Community is available in the Persian edition only and is stored on this device for now. A plan link contains protocol IDs and times and can be read by anyone you share it with.</p>
     <p class="sheet-sub">You control it: <b style="color:var(--text)">Clear Progress Data</b> removes history and journal; <b style="color:var(--text)">Delete All My Data</b> removes everything including your profile and plan. Clearing browser site data does the same.</p>
     <button class="btn-primary" data-close>Close</button>`);
 });

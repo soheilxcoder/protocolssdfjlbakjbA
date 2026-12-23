@@ -87,6 +87,17 @@
   /* ---------- api ---------- */
   function api(route, opts) {
     opts = opts || {};
+    if (!API) {
+      /* بدون سرور اختصاصی: همان مسیرها روی همین دستگاه اجرا می‌شوند (community-local.js). */
+      if (!window.CommunityLocal) return Promise.reject(Object.assign(new Error('گفتگو در دسترس نیست.'), { code: 'unavailable', status: 503 }));
+      return window.CommunityLocal.request(route, { method: opts.method, query: opts.query, body: opts.body, token: st.token })
+        .catch(function (e) {
+          var err = new Error((e && e.message) || 'خطا در گفتگو.');
+          err.code = (e && e.code) || 'error';
+          err.status = (e && e.status) || 500;
+          throw err;
+        });
+    }
     var url = API + '?r=' + encodeURIComponent(route);
     if (opts.query) {
       Object.keys(opts.query).forEach(function (k) {
@@ -212,6 +223,7 @@
                : '<button class="btn-primary small" data-cm="login">ورود</button>') +
       '</div>' +
       '<div class="cm-rules-note">گفتگوها برای تجربهٔ شخصی است و جایگزین مشاورهٔ پزشک نیست. قوانین گفتگو را رعایت کنید.</div>' +
+      (API ? '' : '<div class="cm-rules-note">فعلاً گفتگوها فقط روی همین دستگاه ذخیره می‌شوند. وقتی سرور گفتگو راه‌اندازی شود، همهٔ کاربران آن‌ها را می‌بینند.</div>') +
       '<div id="cmChallenges"></div>' +
       '<div class="cm-search">' + ic('search') + '<input id="cmQ" type="search" placeholder="جستجو در تجربه‌ها و گفتگوها" value="' + esc(f.q) + '" aria-label="جستجو"></div>' +
       '<div class="cm-seg-row" role="tablist">' + sorts + '</div>' +
@@ -457,11 +469,11 @@
     params = params || {};
     var edit = params.edit || null;
     if (!st.me) { openAuth('login', function () { reset('compose', params); }); return; }
+    var kind = edit ? edit.kind : (params.challenge ? 'discussion' : 'experience');
+    var preProto = edit ? edit.protocol_id : (params.proto || '');
     var protoOpts = '<option value="">انتخاب پروتکل</option>' + protos().map(function (p) {
       return '<option value="' + esc(p.id) + '"' + (preProto === p.id ? ' selected' : '') + '>' + esc(p.title) + '</option>';
     }).join('');
-    var kind = edit ? edit.kind : (params.challenge ? 'discussion' : (params.proto ? 'experience' : 'experience'));
-    var preProto = edit ? edit.protocol_id : (params.proto || '');
     el.innerHTML = header(edit ? 'ویرایش' : 'ثبت', true) +
       '<form id="cmCompose" class="cm-compose">' +
         '<div class="cm-seg-row" role="radiogroup">' +
