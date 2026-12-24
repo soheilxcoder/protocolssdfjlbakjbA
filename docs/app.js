@@ -421,7 +421,13 @@ function renderLibrary(){
   if(libTab==='done') list = list.filter(p=>Object.values(S.done).some(a=>a.includes(p.id)));
   if(libNoEquip) list = list.filter(p=>!['ex-2','ex-3','light-5','stress-2'].includes(p.id));
   $('#libCount').textContent = S.settings.lang==='fa' ? `${list.length} پروتکل` : `${list.length} protocol${list.length!==1?'s':''}`;
-  $('#libList').innerHTML = list.length ? list.map(protoRow).join('') :
+  // Default view (All, no category, no search): group protocols under their category headings.
+  const grouped = libTab==='all' && !libCat && !libQuery.trim();
+  const listHtml = !grouped ? list.map(protoRow).join('') : CATEGORIES.map(c=>{
+    const items = list.filter(p=>p.cat===c.id);
+    return items.length ? `<div class="plan-group-head">${esc(c.name)}</div>${items.map(protoRow).join('')}` : '';
+  }).join('');
+  $('#libList').innerHTML = list.length ? listHtml :
     `<div class="empty-state">Nothing matches — yet.<br>Try “sleep”, “stress right now”, or clear a filter.</div>`;
 }
 $('#libSearch').addEventListener('input', e=>{ libQuery=e.target.value; renderLibrary(); });
@@ -1790,7 +1796,19 @@ const FA_EXTRA = {
   "Each bar shows how many of the last 7 days had a completed protocol in that area.":"هر نوار نشان می‌دهد از ۷ روز اخیر، در چند روز این حوزه حداقل یک پروتکل انجام شده است"
 };
 Object.assign(FA_DICT, FA_EXTRA);
-const FA_ALL = Object.assign({}, window.FA_CONTENT || {}, FA_DICT);
+// Sheet sentences that were still English: check-in and journal sheets.
+const FA_ADD = {
+  "Getting alert and focused is the first step of self-directed adaptive plasticity (SDAP). Having the phone in the room, even in a bag behind or under your chair, reduces the ability to focus on cognitive tasks and increases the energy that focus takes.":"هوشیار و متمرکز بودن نخستین گام «انطباق‌پذیری عصبی خودهدایت‌شونده» است. وجود تلفن در اتاق، حتی در کیفی پشت یا زیر صندلی، توانایی تمرکز بر کارهای شناختی را کم می‌کند و انرژی لازم برای تمرکز را بالا می‌برد.",
+  "Anything unusual today? (optional)":"امروز چیز غیرعادی‌ای بود؟ (اختیاری)",
+  "What's on your mind?":"امروز چه چیزی ذهنت را مشغول کرده؟",
+  "Private by design — entries never leave this device. 15–20 min, honest, unedited.":"خصوصی طراحی شده است؛ نوشته‌ها هرگز از این دستگاه خارج نمی‌شوند. ۱۵ تا ۲۰ دقیقه، صادقانه و بدون ویرایش",
+  "How was today? Thirty seconds, honest signals.":"امروز چطور گذشت؟ سی ثانیه، با نشانه‌های صادقانه",
+  "How stressed you felt (5 = very)":"چقدر استرس داشتی؟ (۵ یعنی خیلی زیاد)",
+  "ability to concentrate":"توانایی تمرکز",
+  "last night":"دیشب",
+  "daytime":"طول روز"
+};
+const FA_ALL = Object.assign({}, window.FA_CONTENT || {}, FA_DICT, FA_ADD);
 const EN_DICT = Object.fromEntries(Object.entries(FA_ALL).map(([k,v])=>[v,k]));
 /* Persian for labels with values or categories (exact matches still come from FA_DICT). Returns null when not matched. */
 const FA_CAT = {'Sleep':'خواب','Exercise':'ورزش','Stress Control':'کنترل استرس','Nutrition':'تغذیه','Light':'نور','Focus, Motivation & Learning':'تمرکز و یادگیری','Personal Growth':'رشد شخصی'};
