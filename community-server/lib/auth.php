@@ -29,7 +29,7 @@ function requireUser(): array
 {
     $u = currentUser();
     if ($u === null) {
-        fail(401, 'auth_required', 'برای این کار ابتدا وارد حساب خود شوید.');
+        fail(401, 'auth_required', 'برای این کار ابتدا وارد حساب خود شوید');
     }
     return $u;
 }
@@ -43,7 +43,7 @@ function requireStaff(): array
 {
     $u = requireUser();
     if (!isStaff($u)) {
-        fail(403, 'forbidden', 'دسترسی ندارید.');
+        fail(403, 'forbidden', 'دسترسی ندارید');
     }
     return $u;
 }
@@ -52,7 +52,7 @@ function requireAdmin(): array
 {
     $u = requireUser();
     if ($u['role'] !== 'admin') {
-        fail(403, 'forbidden', 'این بخش فقط برای مدیر است.');
+        fail(403, 'forbidden', 'این بخش فقط برای مدیر است');
     }
     return $u;
 }

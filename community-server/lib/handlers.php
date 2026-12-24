@@ -16,7 +16,7 @@ function ensureDate(string $d, string $field): string
 {
     $ok = (bool)preg_match('/^\d{4}-\d{2}-\d{2}$/', $d) && checkdate((int)substr($d, 5, 2), (int)substr($d, 8, 2), (int)substr($d, 0, 4));
     if (!$ok) {
-        fail(422, $field, 'تاریخ نامعتبر است.');
+        fail(422, $field, 'تاریخ نامعتبر است');
     }
     return $d;
 }
@@ -41,20 +41,20 @@ function hRegister(): void
 {
     $in = body();
     if (empty($in['accept'])) {
-        fail(422, 'accept', 'برای ساخت حساب باید قوانین گفتگو را بپذیرید.');
+        fail(422, 'accept', 'برای ساخت حساب باید قوانین گفتگو را بپذیرید');
     }
     $handle = pick($in, 'handle');
     if (!validHandle($handle)) {
-        fail(422, 'handle', 'نام مستعار باید ۳ تا ۲۴ نویسه باشد و فقط حرف، عدد یا _ داشته باشد.');
+        fail(422, 'handle', 'نام مستعار باید ۳ تا ۲۴ نویسه باشد و فقط حرف، عدد یا _ داشته باشد');
     }
     $pass = (string)($in['password'] ?? '');
     if (mb_strlen($pass) < 8 || mb_strlen($pass) > 200) {
-        fail(422, 'password', 'رمز عبور باید حداقل ۸ نویسه باشد.');
+        fail(422, 'password', 'رمز عبور باید حداقل ۸ نویسه باشد');
     }
-    rateLimit('ip:' . ipKey(), 'register', 5, 3600, 'از این شبکه حساب‌های زیادی ساخته شده است. بعداً دوباره تلاش کنید.');
+    rateLimit('ip:' . ipKey(), 'register', 5, 3600, 'از این شبکه حساب‌های زیادی ساخته شده است، بعداً دوباره تلاش کنید');
     $key = mb_strtolower($handle);
     if (Db::one('SELECT id FROM users WHERE handle_key = ?', [$key])) {
-        fail(409, 'handle_taken', 'این نام مستعار قبلاً گرفته شده است.');
+        fail(409, 'handle_taken', 'این نام مستعار قبلاً گرفته شده است');
     }
     $id = Db::insert(
         'INSERT INTO users (handle, handle_key, pass_hash, role, status, created_at) VALUES (?, ?, ?, ?, ?, ?)',
@@ -72,19 +72,19 @@ function hLogin(): void
     $ipk = 'ip:' . ipKey();
     $hk = 'h:' . mb_strtolower($handle);
     if (rateCount($ipk, 'login_fail', 900) >= 30 || rateCount($hk, 'login_fail', 900) >= 8) {
-        fail(429, 'rate_limited', 'تلاش‌های ناموفق زیاد بود. ۱۵ دقیقه بعد دوباره تلاش کنید.');
+        fail(429, 'rate_limited', 'تلاش‌های ناموفق زیاد بود، ۱۵ دقیقه بعد دوباره تلاش کنید');
     }
     $u = $handle === '' ? null : Db::one('SELECT * FROM users WHERE handle_key = ?', [mb_strtolower($handle)]);
     if (!$u || $u['pass_hash'] === '' || !password_verify($pass, $u['pass_hash'])) {
         rateHit($ipk, 'login_fail');
         rateHit($hk, 'login_fail');
-        fail(401, 'bad_login', 'نام مستعار یا رمز عبور درست نیست.');
+        fail(401, 'bad_login', 'نام مستعار یا رمز عبور درست نیست');
     }
     if ($u['status'] === 'banned') {
-        fail(403, 'banned', 'این حساب محدود شده است. برای بررسی با تیم گفتگو تماس بگیرید.');
+        fail(403, 'banned', 'این حساب محدود شده است، برای بررسی با تیم گفتگو تماس بگیرید');
     }
     if ($u['status'] !== 'active') {
-        fail(401, 'bad_login', 'نام مستعار یا رمز عبور درست نیست.');
+        fail(401, 'bad_login', 'نام مستعار یا رمز عبور درست نیست');
     }
     jsonOut(['token' => issueSession((int)$u['id']), 'user' => userOut($u)]);
 }
@@ -160,7 +160,7 @@ function hDeleteMe(): void
     $u = requireUser();
     $in = body();
     if (!password_verify((string)($in['password'] ?? ''), $u['pass_hash'])) {
-        fail(401, 'bad_password', 'رمز عبور درست نیست.');
+        fail(401, 'bad_password', 'رمز عبور درست نیست');
     }
     $uid = (int)$u['id'];
     Db::tx(function () use ($uid) {
@@ -199,7 +199,7 @@ function hProfile(string $handle): void
     $viewer = viewerId();
     $t = Db::one("SELECT * FROM users WHERE handle_key = ? AND status = 'active'", [mb_strtolower(rawurldecode($handle))]);
     if (!$t || ($viewer && in_array((int)$t['id'], blockedIds($viewer), true))) {
-        fail(404, 'not_found', 'کاربر پیدا نشد.');
+        fail(404, 'not_found', 'کاربر پیدا نشد');
     }
     $stats = Db::one(
         "SELECT COUNT(*) AS posts, COALESCE(SUM(up_count), 0) AS likes FROM posts WHERE user_id = ? AND status = 'published'",
@@ -260,10 +260,10 @@ function hBlock(string $id): void
     $u = requireUser();
     $target = (int)$id;
     if ($target === (int)$u['id']) {
-        fail(422, 'self', 'نمی‌توانید خودتان را مسدود کنید.');
+        fail(422, 'self', 'نمی‌توانید خودتان را مسدود کنید');
     }
     if (!Db::one("SELECT id FROM users WHERE id = ? AND status = 'active'", [$target])) {
-        fail(404, 'not_found', 'کاربر پیدا نشد.');
+        fail(404, 'not_found', 'کاربر پیدا نشد');
     }
     if (!Db::one('SELECT 1 FROM blocks WHERE blocker_id = ? AND blocked_id = ?', [$u['id'], $target])) {
         Db::run('INSERT INTO blocks (blocker_id, blocked_id, created_at) VALUES (?, ?, ?)', [$u['id'], $target, now()]);
@@ -290,7 +290,7 @@ function hFeed(): void
         $sort = 'new';
     }
     if ($kind !== '' && !in_array($kind, ['experience', 'question', 'discussion'], true)) {
-        fail(422, 'kind', 'نوع پست نامعتبر است.');
+        fail(422, 'kind', 'نوع پست نامعتبر است');
     }
     if ($protocol !== '' && !preg_match('/^[a-z0-9-]{2,40}$/', $protocol)) {
         $protocol = '';
@@ -311,30 +311,30 @@ function validatePostFields(array $in, ?array $existing = null): array
 {
     $kind = $existing['kind'] ?? pick($in, 'kind');
     if (!in_array($kind, ['experience', 'question', 'discussion'], true)) {
-        fail(422, 'kind', 'نوع پست نامعتبر است.');
+        fail(422, 'kind', 'نوع پست نامعتبر است');
     }
     $protocol = $existing['protocol_id'] ?? (pick($in, 'protocol_id') ?: null);
     if ($protocol !== null && !preg_match('/^[a-z0-9-]{2,40}$/', $protocol)) {
-        fail(422, 'protocol', 'پروتکل نامعتبر است.');
+        fail(422, 'protocol', 'پروتکل نامعتبر است');
     }
     if ($kind === 'experience' && $protocol === null) {
-        fail(422, 'protocol', 'برای ثبت تجربه، یک پروتکل انتخاب کنید.');
+        fail(422, 'protocol', 'برای ثبت تجربه، یک پروتکل انتخاب کنید');
     }
-    $title = requireTextRange(cleanText((string)($in['title'] ?? '')), 5, 160, 'title', 'عنوان باید بین ۵ تا ۱۶۰ نویسه باشد.');
+    $title = requireTextRange(cleanText((string)($in['title'] ?? '')), 5, 160, 'title', 'عنوان باید بین ۵ تا ۱۶۰ نویسه باشد');
     $min = $kind === 'experience' ? 40 : 10;
     $body = requireTextRange(
         cleanText((string)($in['body'] ?? '')),
         $min,
         4000,
         'body',
-        $kind === 'experience' ? 'تجربه باید بین ۴۰ تا ۴۰۰۰ نویسه باشد.' : 'متن باید بین ۱۰ تا ۴۰۰۰ نویسه باشد.'
+        $kind === 'experience' ? 'تجربه باید بین ۴۰ تا ۴۰۰۰ نویسه باشد' : 'متن باید بین ۱۰ تا ۴۰۰۰ نویسه باشد'
     );
     $out = ['kind' => $kind, 'protocol' => $protocol, 'title' => $title, 'body' => $body,
             'duration' => null, 'before' => null, 'after' => null, 'challenge' => null];
     if ($kind === 'experience') {
         $d = (int)($in['duration_days'] ?? 0);
         if (!in_array($d, [7, 14, 21, 30], true)) {
-            fail(422, 'duration', 'مدت آزمایش باید ۷، ۱۴، ۲۱ یا ۳۰ روز باشد.');
+            fail(422, 'duration', 'مدت آزمایش باید ۷، ۱۴، ۲۱ یا ۳۰ روز باشد');
         }
         $out['duration'] = $d;
         $out['before'] = scoreOrNull($in['before_avg'] ?? null);
@@ -342,7 +342,7 @@ function validatePostFields(array $in, ?array $existing = null): array
     }
     if (isset($in['challenge_id']) && $in['challenge_id'] !== '' && $in['challenge_id'] !== null) {
         if ($kind !== 'discussion') {
-            fail(422, 'challenge', 'گفتگوی چالش فقط از نوع گفتگو است.');
+            fail(422, 'challenge', 'گفتگوی چالش فقط از نوع گفتگو است');
         }
         $out['challenge'] = (int)$in['challenge_id'];
     }
@@ -357,11 +357,11 @@ function hPostCreate(): void
     if ($v['challenge'] !== null) {
         $ch = Db::one("SELECT * FROM challenges WHERE id = ? AND status = 'active'", [$v['challenge']]);
         if (!$ch || !Db::one('SELECT 1 FROM challenge_members WHERE challenge_id = ? AND user_id = ?', [$ch['id'], $u['id']])) {
-            fail(403, 'challenge', 'برای گفتگو در این چالش ابتدا به آن بپیوندید.');
+            fail(403, 'challenge', 'برای گفتگو در این چالش ابتدا به آن بپیوندید');
         }
     }
-    rateLimit('u:' . $u['id'], 'post', 1, 60, 'هر یک دقیقه فقط یک پست می‌توانید بفرستید.');
-    rateLimit('u:' . $u['id'], 'post_day', 40, 86400, 'به سقف پست‌های امروز رسیده‌اید. فردا دوباره بفرستید.');
+    rateLimit('u:' . $u['id'], 'post', 1, 60, 'هر یک دقیقه فقط یک پست می‌توانید بفرستید');
+    rateLimit('u:' . $u['id'], 'post_day', 40, 86400, 'به سقف پست‌های امروز رسیده‌اید، فردا دوباره بفرستید');
 
     $reasons = holdReasons($v['title'] . "\n" . $v['body']);
     $priorPosts = (int)Db::val('SELECT COUNT(*) FROM posts WHERE user_id = ?', [$u['id']]);
@@ -378,7 +378,7 @@ function hPostCreate(): void
     $row = Db::one(POST_SELECT . ' WHERE p.id = ?', [$id]);
     jsonOut([
         'post' => postOut($row, (int)$u['id']),
-        'message' => $pending ? 'پست شما ثبت شد و پس از بررسی تیم گفتگو نمایش داده می‌شود.' : 'پست شما منتشر شد.',
+        'message' => $pending ? 'پست شما ثبت شد و پس از بررسی تیم گفتگو نمایش داده می‌شود' : 'پست شما منتشر شد',
     ], 201);
 }
 
@@ -387,7 +387,7 @@ function hPostShow(string $id): void
     $viewer = viewerId();
     $row = visiblePost((int)$id, $viewer);
     if (!$row) {
-        fail(404, 'not_found', 'این پست پیدا نشد یا دیگر در دسترس نیست.');
+        fail(404, 'not_found', 'این پست پیدا نشد یا دیگر در دسترس نیست');
     }
     $kinds = reactionsMap($viewer, 'post', [$row['id']]);
     $out = postOut($row, $viewer, $kinds[(int)$row['id']] ?? []);
@@ -400,10 +400,10 @@ function hPostEdit(string $id): void
     $u = requireUser();
     $row = Db::one(POST_SELECT . ' WHERE p.id = ?', [(int)$id]);
     if (!$row || (int)$row['user_id'] !== (int)$u['id']) {
-        fail(404, 'not_found', 'این پست پیدا نشد.');
+        fail(404, 'not_found', 'این پست پیدا نشد');
     }
     if (!in_array($row['status'], ['published', 'pending'], true)) {
-        fail(409, 'locked', 'این پست توسط تیم گفتگو محدود شده و قابل ویرایش نیست.');
+        fail(409, 'locked', 'این پست توسط تیم گفتگو محدود شده و قابل ویرایش نیست');
     }
     $v = validatePostFields(array_merge(body(), ['kind' => $row['kind']]), $row);
     $held = holdReasons($v['title'] . "\n" . $v['body']);
@@ -422,7 +422,7 @@ function hPostDelete(string $id): void
     $pid = (int)$id;
     $row = Db::one('SELECT * FROM posts WHERE id = ?', [$pid]);
     if (!$row || (int)$row['user_id'] !== (int)$u['id']) {
-        fail(404, 'not_found', 'این پست پیدا نشد.');
+        fail(404, 'not_found', 'این پست پیدا نشد');
     }
     Db::tx(function () use ($pid) {
         Db::run("DELETE FROM reactions WHERE target_type = 'comment' AND target_id IN (SELECT id FROM comments WHERE post_id = ?)", [$pid]);
@@ -438,17 +438,17 @@ function hAppeal(string $id): void
     $u = requireUser();
     $row = Db::one('SELECT * FROM posts WHERE id = ?', [(int)$id]);
     if (!$row || (int)$row['user_id'] !== (int)$u['id'] || !in_array($row['status'], ['hidden', 'removed'], true)) {
-        fail(404, 'not_found', 'این پست پیدا نشد.');
+        fail(404, 'not_found', 'این پست پیدا نشد');
     }
     if (Db::one("SELECT id FROM reports WHERE reporter_id = ? AND target_type = 'post' AND target_id = ? AND status = 'open'", [$u['id'], $row['id']])) {
-        fail(409, 'duplicate', 'درخواست بررسی مجدد شما قبلاً ثبت شده است.');
+        fail(409, 'duplicate', 'درخواست بررسی مجدد شما قبلاً ثبت شده است');
     }
-    $note = requireTextRange(cleanText((string)(body()['note'] ?? '')), 10, 500, 'note', 'توضیح درخواست باید حداقل ۱۰ نویسه باشد.');
+    $note = requireTextRange(cleanText((string)(body()['note'] ?? '')), 10, 500, 'note', 'توضیح درخواست باید حداقل ۱۰ نویسه باشد');
     Db::run(
         "INSERT INTO reports (reporter_id, target_type, target_id, reason, note, status, created_at) VALUES (?, 'post', ?, 'appeal', ?, 'open', ?)",
         [$u['id'], $row['id'], $note, now()]
     );
-    jsonOut(['message' => 'درخواست بررسی مجدد ثبت شد.'], 201);
+    jsonOut(['message' => 'درخواست بررسی مجدد ثبت شد'], 201);
 }
 
 /* ---------------- comments and reactions ---------------- */
@@ -458,19 +458,19 @@ function hCommentCreate(string $postId): void
     $u = requireUser();
     $post = visiblePost((int)$postId, (int)$u['id']);
     if (!$post) {
-        fail(404, 'not_found', 'این پست پیدا نشد یا دیگر در دسترس نیست.');
+        fail(404, 'not_found', 'این پست پیدا نشد یا دیگر در دسترس نیست');
     }
     $in = body();
-    $text = requireTextRange(cleanText((string)($in['body'] ?? '')), 1, 1000, 'body', 'دیدگاه باید بین ۱ تا ۱۰۰۰ نویسه باشد.');
+    $text = requireTextRange(cleanText((string)($in['body'] ?? '')), 1, 1000, 'body', 'دیدگاه باید بین ۱ تا ۱۰۰۰ نویسه باشد');
     $parentId = isset($in['parent_id']) && $in['parent_id'] !== '' ? (int)$in['parent_id'] : null;
     if ($parentId !== null) {
         $parent = Db::one('SELECT * FROM comments WHERE id = ? AND post_id = ?', [$parentId, $post['id']]);
         if (!$parent || $parent['parent_id'] !== null || !in_array($parent['status'], ['published', 'pending'], true)) {
-            fail(422, 'parent', 'امکان پاسخ به این دیدگاه نیست. پاسخ‌ها فقط یک سطح دارند.');
+            fail(422, 'parent', 'امکان پاسخ به این دیدگاه نیست، پاسخ‌ها فقط یک سطح دارند');
         }
     }
-    rateLimit('u:' . $u['id'], 'comment', 1, 15, 'هر ۱۵ ثانیه فقط یک دیدگاه می‌توانید بفرستید.');
-    rateLimit('u:' . $u['id'], 'comment_day', 300, 86400, 'به سقف دیدگاه‌های امروز رسیده‌اید.');
+    rateLimit('u:' . $u['id'], 'comment', 1, 15, 'هر ۱۵ ثانیه فقط یک دیدگاه می‌توانید بفرستید');
+    rateLimit('u:' . $u['id'], 'comment_day', 300, 86400, 'به سقف دیدگاه‌های امروز رسیده‌اید');
     $pending = holdReasons($text) !== [];
     $ts = now();
     $id = Db::insert(
@@ -481,7 +481,7 @@ function hCommentCreate(string $postId): void
     $row = Db::one(COMMENT_SELECT . ' WHERE c.id = ?', [$id]);
     jsonOut([
         'comment' => commentOut($row, (int)$u['id'], [], false),
-        'message' => $pending ? 'دیدگاه شما پس از بررسی نمایش داده می‌شود.' : null,
+        'message' => $pending ? 'دیدگاه شما پس از بررسی نمایش داده می‌شود' : null,
     ], 201);
 }
 
@@ -490,7 +490,7 @@ function hCommentDelete(string $id): void
     $u = requireUser();
     $c = Db::one('SELECT * FROM comments WHERE id = ?', [(int)$id]);
     if (!$c || (int)$c['user_id'] !== (int)$u['id']) {
-        fail(404, 'not_found', 'این دیدگاه پیدا نشد.');
+        fail(404, 'not_found', 'این دیدگاه پیدا نشد');
     }
     $cid = (int)$id;
     Db::tx(function () use ($c, $cid) {
@@ -512,10 +512,10 @@ function hBest(string $id): void
     $c = Db::one('SELECT * FROM comments WHERE id = ?', [(int)$id]);
     $post = $c ? Db::one('SELECT * FROM posts WHERE id = ?', [$c['post_id']]) : null;
     if (!$c || !$post || (int)$post['user_id'] !== (int)$u['id'] || $post['kind'] !== 'question') {
-        fail(403, 'forbidden', 'فقط نویسندهٔ سؤال می‌تواند پاسخ مفید را مشخص کند.');
+        fail(403, 'forbidden', 'فقط نویسندهٔ سؤال می‌تواند پاسخ مفید را مشخص کند');
     }
     if ($c['status'] !== 'published') {
-        fail(409, 'locked', 'این دیدگاه قابل انتخاب نیست.');
+        fail(409, 'locked', 'این دیدگاه قابل انتخاب نیست');
     }
     $makeBest = (int)$c['is_best'] !== 1;
     Db::tx(function () use ($post, $c, $makeBest) {
@@ -542,7 +542,7 @@ function reactionTarget(string $type, int $id, int $viewer): array
         }
     }
     if (!$t) {
-        fail(404, 'not_found', 'این مورد پیدا نشد یا دیگر در دسترس نیست.');
+        fail(404, 'not_found', 'این مورد پیدا نشد یا دیگر در دسترس نیست');
     }
     return $t;
 }
@@ -555,14 +555,14 @@ function hReact(): void
     $kind = pick($in, 'kind');
     $allowed = $type === 'post' ? ['done', 'up', 'down'] : ['up', 'down'];
     if (!in_array($type, ['post', 'comment'], true) || !in_array($kind, $allowed, true)) {
-        fail(422, 'react', 'واکنش نامعتبر است.');
+        fail(422, 'react', 'واکنش نامعتبر است');
     }
     $id = (int)($in['target_id'] ?? 0);
     $t = reactionTarget($type, $id, (int)$u['id']);
     if ((int)$t['user_id'] === (int)$u['id']) {
-        fail(422, 'own', 'به محتوای خودتان نمی‌توانید واکنش بدهید.');
+        fail(422, 'own', 'به محتوای خودتان نمی‌توانید واکنش بدهید');
     }
-    rateLimit('u:' . $u['id'], 'react', 120, 60, 'واکنش‌ها خیلی سریع ثبت می‌شوند. کمی صبر کنید.');
+    rateLimit('u:' . $u['id'], 'react', 120, 60, 'واکنش‌ها خیلی سریع ثبت می‌شوند، کمی صبر کنید');
     Db::tx(function () use ($u, $type, $id, $kind) {
         $existing = Db::one('SELECT id FROM reactions WHERE user_id = ? AND target_type = ? AND target_id = ? AND kind = ?', [$u['id'], $type, $id, $kind]);
         if ($existing) {
@@ -602,7 +602,7 @@ function targetExists(string $type, int $id): array
         $row = Db::one('SELECT id, user_id, status, post_id FROM comments WHERE id = ?', [$id]);
     }
     if (!$row) {
-        fail(404, 'not_found', 'این مورد پیدا نشد.');
+        fail(404, 'not_found', 'این مورد پیدا نشد');
     }
     return $row;
 }
@@ -614,20 +614,20 @@ function hReport(): void
     $type = pick($in, 'target_type');
     $reason = pick($in, 'reason');
     if (!in_array($type, ['post', 'comment'], true)) {
-        fail(422, 'target', 'نوع مورد نامعتبر است.');
+        fail(422, 'target', 'نوع مورد نامعتبر است');
     }
     if (!isset(REPORT_REASONS[$reason]) || $reason === 'appeal') {
-        fail(422, 'reason', 'دلیل گزارش را انتخاب کنید.');
+        fail(422, 'reason', 'دلیل گزارش را انتخاب کنید');
     }
     $id = (int)($in['target_id'] ?? 0);
     $t = reactionTarget($type, $id, (int)$u['id']);
     if ((int)$t['user_id'] === (int)$u['id']) {
-        fail(422, 'own', 'نمی‌توانید محتوای خودتان را گزارش کنید.');
+        fail(422, 'own', 'نمی‌توانید محتوای خودتان را گزارش کنید');
     }
     if (Db::one("SELECT id FROM reports WHERE reporter_id = ? AND target_type = ? AND target_id = ? AND status = 'open'", [$u['id'], $type, $id])) {
-        fail(409, 'duplicate', 'این مورد را قبلاً گزارش کرده‌اید.');
+        fail(409, 'duplicate', 'این مورد را قبلاً گزارش کرده‌اید');
     }
-    rateLimit('u:' . $u['id'], 'report', 20, 86400, 'تعداد گزارش‌های امروز شما به سقف رسیده است.');
+    rateLimit('u:' . $u['id'], 'report', 20, 86400, 'تعداد گزارش‌های امروز شما به سقف رسیده است');
     $note = mb_substr(cleanText((string)($in['note'] ?? '')), 0, 500);
     Db::run(
         "INSERT INTO reports (reporter_id, target_type, target_id, reason, note, status, created_at) VALUES (?, ?, ?, ?, ?, 'open', ?)",
@@ -640,7 +640,7 @@ function hReport(): void
     if ($distinct >= (int)(cfg()['report_auto_hide_threshold'] ?? 3) && $t['status'] === 'published') {
         applyModAction($type, $id, 'hide', 'auto_hidden', 0);
     }
-    jsonOut(['message' => 'گزارش شما ثبت شد. تیم گفتگو آن را بررسی می‌کند.'], 201);
+    jsonOut(['message' => 'گزارش شما ثبت شد، تیم گفتگو آن را بررسی می‌کند'], 201);
 }
 
 /* ---------------- challenges ---------------- */
@@ -683,7 +683,7 @@ function activeChallenge(int $id): array
 {
     $c = Db::one("SELECT * FROM challenges WHERE id = ? AND status = 'active' AND ends_on >= ?", [$id, today()]);
     if (!$c) {
-        fail(404, 'not_found', 'این چالش فعال نیست.');
+        fail(404, 'not_found', 'این چالش فعال نیست');
     }
     return $c;
 }
@@ -714,11 +714,11 @@ function hCheckin(string $id): void
     $u = requireUser();
     $c = activeChallenge((int)$id);
     if (!Db::one('SELECT 1 FROM challenge_members WHERE challenge_id = ? AND user_id = ?', [$c['id'], $u['id']])) {
-        fail(403, 'not_joined', 'برای ثبت روزانه ابتدا به چالش بپیوندید.');
+        fail(403, 'not_joined', 'برای ثبت روزانه ابتدا به چالش بپیوندید');
     }
     $today = today();
     if ($today < $c['starts_on']) {
-        fail(422, 'not_started', 'این چالش هنوز شروع نشده است.');
+        fail(422, 'not_started', 'این چالش هنوز شروع نشده است');
     }
     if (!Db::one('SELECT 1 FROM challenge_checkins WHERE challenge_id = ? AND user_id = ? AND day = ?', [$c['id'], $u['id'], $today])) {
         Db::run('INSERT INTO challenge_checkins (challenge_id, user_id, day, created_at) VALUES (?, ?, ?, ?)', [$c['id'], $u['id'], $today, now()]);
@@ -815,7 +815,7 @@ function applyModAction(string $type, int $id, string $action, string $code, int
     $table = $type === 'post' ? 'posts' : 'comments';
     $row = Db::one("SELECT * FROM $table WHERE id = ?", [$id]);
     if (!$row) {
-        fail(404, 'not_found', 'این مورد پیدا نشد.');
+        fail(404, 'not_found', 'این مورد پیدا نشد');
     }
     $note = MOD_REASONS[$code] ?? MOD_REASONS['other'];
     switch ($action) {
@@ -833,7 +833,7 @@ function applyModAction(string $type, int $id, string $action, string $code, int
         case 'dismiss':
             break;
         default:
-            fail(422, 'action', 'کار نامعتبر است.');
+            fail(422, 'action', 'کار نامعتبر است');
     }
     if ($type === 'post') {
         recountPost($id);
@@ -848,7 +848,7 @@ function banUser(int $uid, string $code, int $modId): void
 {
     $u = Db::one('SELECT * FROM users WHERE id = ?', [$uid]);
     if (!$u || $u['role'] === 'admin') {
-        fail(422, 'ban', 'این کاربر قابل محدودسازی نیست.');
+        fail(422, 'ban', 'این کاربر قابل محدودسازی نیست');
     }
     Db::tx(function () use ($uid, $code, $modId) {
         Db::run("UPDATE users SET status = 'banned', ban_reason = ? WHERE id = ?", [MOD_REASONS[$code] ?? MOD_REASONS['other'], $uid]);
@@ -863,7 +863,7 @@ function hAdminResolve(string $reportId): void
     $staff = requireStaff();
     $r = Db::one('SELECT * FROM reports WHERE id = ?', [(int)$reportId]);
     if (!$r) {
-        fail(404, 'not_found', 'گزارش پیدا نشد.');
+        fail(404, 'not_found', 'گزارش پیدا نشد');
     }
     $in = body();
     $action = pick($in, 'action');
@@ -876,7 +876,7 @@ function hAdminResolve(string $reportId): void
             ? Db::one('SELECT user_id FROM posts WHERE id = ?', [$r['target_id']])
             : Db::one('SELECT user_id FROM comments WHERE id = ?', [$r['target_id']]);
         if (!$owner) {
-            fail(404, 'not_found', 'این مورد پیدا نشد.');
+            fail(404, 'not_found', 'این مورد پیدا نشد');
         }
         banUser((int)$owner['user_id'], $code, (int)$staff['id']);
         $status = 'actioned';
@@ -886,7 +886,7 @@ function hAdminResolve(string $reportId): void
         }
         $status = $action === 'dismiss' ? 'dismissed' : 'actioned';
     } else {
-        fail(422, 'action', 'کار نامعتبر است.');
+        fail(422, 'action', 'کار نامعتبر است');
     }
     Db::run(
         "UPDATE reports SET status = ?, resolved_at = ?, resolved_by = ? WHERE target_type = ? AND target_id = ? AND status = 'open'",
@@ -921,7 +921,7 @@ function hAdminContent(string $type, string $id): void
         $table = $type === 'post' ? 'posts' : 'comments';
         $row = Db::one("SELECT user_id FROM $table WHERE id = ?", [(int)$id]);
         if (!$row) {
-            fail(404, 'not_found', 'این مورد پیدا نشد.');
+            fail(404, 'not_found', 'این مورد پیدا نشد');
         }
         banUser((int)$row['user_id'], $code, (int)$staff['id']);
     } else {
@@ -954,13 +954,13 @@ function hAdminUser(string $id): void
     $staff = requireStaff();
     $uid = (int)$id;
     if ($uid === (int)$staff['id']) {
-        fail(422, 'self', 'این کار را روی حساب خودتان نمی‌توانید انجام دهید.');
+        fail(422, 'self', 'این کار را روی حساب خودتان نمی‌توانید انجام دهید');
     }
     $action = pick(body(), 'action');
     $code = pick(body(), 'reason_code', 'other');
     $target = Db::one("SELECT * FROM users WHERE id = ? AND status <> 'deleted'", [$uid]);
     if (!$target) {
-        fail(404, 'not_found', 'کاربر پیدا نشد.');
+        fail(404, 'not_found', 'کاربر پیدا نشد');
     }
     switch ($action) {
         case 'ban':
@@ -974,7 +974,7 @@ function hAdminUser(string $id): void
         case 'make_mod':
         case 'remove_mod':
             if ($staff['role'] !== 'admin') {
-                fail(403, 'forbidden', 'فقط مدیر می‌تواند نقش تیم تعدیل را تغییر دهد.');
+                fail(403, 'forbidden', 'فقط مدیر می‌تواند نقش تیم تعدیل را تغییر دهد');
             }
             $role = $action === 'make_mod' ? 'mod' : 'user';
             Db::run('UPDATE users SET role = ? WHERE id = ?', [$role, $uid]);
@@ -982,7 +982,7 @@ function hAdminUser(string $id): void
                 [$staff['id'], 'user', $uid, $action, null, now()]);
             break;
         default:
-            fail(422, 'action', 'کار نامعتبر است.');
+            fail(422, 'action', 'کار نامعتبر است');
     }
     jsonOut(['ok' => true]);
 }
@@ -1011,17 +1011,17 @@ function hAdminChallengeCreate(): void
 {
     $staff = requireStaff();
     $in = body();
-    $title = requireTextRange(cleanText((string)($in['title'] ?? '')), 3, 120, 'title', 'عنوان چالش باید بین ۳ تا ۱۲۰ نویسه باشد.');
-    $desc = requireTextRange(cleanText((string)($in['description'] ?? '')), 10, 1000, 'description', 'توضیح چالش باید بین ۱۰ تا ۱۰۰۰ نویسه باشد.');
+    $title = requireTextRange(cleanText((string)($in['title'] ?? '')), 3, 120, 'title', 'عنوان چالش باید بین ۳ تا ۱۲۰ نویسه باشد');
+    $desc = requireTextRange(cleanText((string)($in['description'] ?? '')), 10, 1000, 'description', 'توضیح چالش باید بین ۱۰ تا ۱۰۰۰ نویسه باشد');
     $start = ensureDate(pick($in, 'starts_on'), 'starts_on');
     $end = ensureDate(pick($in, 'ends_on'), 'ends_on');
     $days = (int)round((strtotime($end) - strtotime($start)) / 86400) + 1;
     if ($days < 1 || $days > 60) {
-        fail(422, 'ends_on', 'مدت چالش باید بین ۱ تا ۶۰ روز باشد.');
+        fail(422, 'ends_on', 'مدت چالش باید بین ۱ تا ۶۰ روز باشد');
     }
     $protocol = pick($in, 'protocol_id') ?: null;
     if ($protocol !== null && !preg_match('/^[a-z0-9-]{2,40}$/', $protocol)) {
-        fail(422, 'protocol', 'پروتکل نامعتبر است.');
+        fail(422, 'protocol', 'پروتکل نامعتبر است');
     }
     $id = Db::insert(
         "INSERT INTO challenges (title, description, protocol_id, starts_on, ends_on, status, created_by, created_at) VALUES (?, ?, ?, ?, ?, 'active', ?, ?)",
@@ -1035,7 +1035,7 @@ function hAdminChallengeSet(string $id): void
     requireStaff();
     $action = pick(body(), 'action');
     if (!in_array($action, ['archive', 'activate'], true)) {
-        fail(422, 'action', 'کار نامعتبر است.');
+        fail(422, 'action', 'کار نامعتبر است');
     }
     Db::run('UPDATE challenges SET status = ? WHERE id = ?', [$action === 'archive' ? 'archived' : 'active', (int)$id]);
     jsonOut(['ok' => true]);
@@ -1102,27 +1102,27 @@ function hBuddyRequest(string $id): void
     $uid = (int)$u['id'];
     $target = (int)$id;
     if ($target === $uid) {
-        fail(422, 'self', 'نمی‌توانید خودتان را همراه خود کنید.');
+        fail(422, 'self', 'نمی‌توانید خودتان را همراه خود کنید');
     }
     if (!Db::one("SELECT id FROM users WHERE id = ? AND status = 'active'", [$target])) {
-        fail(404, 'not_found', 'کاربر پیدا نشد.');
+        fail(404, 'not_found', 'کاربر پیدا نشد');
     }
     if (in_array($target, blockedIds($uid), true)) {
-        fail(403, 'blocked', 'امکان ارسال درخواست به این کاربر نیست.');
+        fail(403, 'blocked', 'امکان ارسال درخواست به این کاربر نیست');
     }
     $row = buddyRow($uid, $target);
     if ($row) {
         if ($row['status'] === 'accepted') {
-            fail(409, 'exists', 'شما از قبل همراه هستید.');
+            fail(409, 'exists', 'شما از قبل همراه هستید');
         }
         if ((int)$row['requester_id'] === $uid) {
-            fail(409, 'pending', 'درخواست شما قبلاً فرستاده شده است.');
+            fail(409, 'pending', 'درخواست شما قبلاً فرستاده شده است');
         }
         // این کاربر قبلاً به ما درخواست داده: با پذیرش خودکار، همراهی برقرار می‌شود
         Db::run("UPDATE buddies SET status = 'accepted', accepted_at = ? WHERE requester_id = ? AND addressee_id = ?", [now(), $target, $uid]);
         jsonOut(['status' => 'accepted']);
     }
-    rateLimit('u:' . $uid, 'buddy', 20, 86400, 'تعداد درخواست همراهی امروز شما به سقف رسیده است.');
+    rateLimit('u:' . $uid, 'buddy', 20, 86400, 'تعداد درخواست همراهی امروز شما به سقف رسیده است');
     Db::run("INSERT INTO buddies (requester_id, addressee_id, status, created_at) VALUES (?, ?, 'pending', ?)", [$uid, $target, now()]);
     jsonOut(['status' => 'pending'], 201);
 }
@@ -1133,7 +1133,7 @@ function hBuddyAccept(string $id): void
     $uid = (int)$u['id'];
     $row = buddyRow($uid, (int)$id);
     if (!$row || $row['status'] !== 'pending' || (int)$row['addressee_id'] !== $uid) {
-        fail(404, 'not_found', 'درخواست همراهی پیدا نشد.');
+        fail(404, 'not_found', 'درخواست همراهی پیدا نشد');
     }
     Db::run("UPDATE buddies SET status = 'accepted', accepted_at = ? WHERE requester_id = ? AND addressee_id = ?", [now(), (int)$id, $uid]);
     jsonOut(['status' => 'accepted']);
@@ -1145,7 +1145,7 @@ function hBuddyRemove(string $id): void
     $uid = (int)$u['id'];
     $row = buddyRow($uid, (int)$id);
     if (!$row) {
-        fail(404, 'not_found', 'این همراهی پیدا نشد.');
+        fail(404, 'not_found', 'این همراهی پیدا نشد');
     }
     Db::run('DELETE FROM buddies WHERE requester_id = ? AND addressee_id = ?', [$row['requester_id'], $row['addressee_id']]);
     jsonOut(['removed' => true]);
@@ -1202,7 +1202,7 @@ function hAdminDiagnose(): void
         $add('نوشتن و خواندن از پایگاه داده', $roundTrip);
     } catch (Throwable $e) {
         error_log('community diagnose: ' . $e->getMessage());
-        $add('اتصال به پایگاه داده', false, 'اتصال برقرار نشد. مقادیر db در config.php را بررسی کنید.');
+        $add('اتصال به پایگاه داده', false, 'اتصال برقرار نشد، مقادیر db در config.php را بررسی کنید');
     }
     $ok = !array_filter($checks, static fn($c) => !$c['ok']);
     jsonOut(['ok' => $ok, 'checks' => $checks, 'time' => now()]);

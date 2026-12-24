@@ -73,7 +73,7 @@ function recountComment(int $id): void
     );
 }
 
-/** امتیاز Wilson (کران پایین فاصلهٔ اطمینان ۹۵٪) برای رتبه‌بندی منصفانهٔ دیدگاه‌ها. */
+/** امتیاز Wilson (کران پایین فاصلهٔ اطمینان ۹۵٪) برای رتبه‌بندی منصفانهٔ دیدگاه‌ها */
 function wilsonScore(int $up, int $down): float
 {
     $n = $up + $down;
@@ -85,7 +85,7 @@ function wilsonScore(int $up, int $down): float
     return ($p + $z * $z / (2 * $n) - $z * sqrt(($p * (1 - $p) + $z * $z / (4 * $n)) / $n)) / (1 + $z * $z / $n);
 }
 
-/** امتیاز داغ‌بودن (شبیه رتبه‌بندی Reddit): لگاریتم امتیاز + تازگی. */
+/** امتیاز داغ‌بودن (شبیه رتبه‌بندی Reddit): لگاریتم امتیاز + تازگی */
 function hotScore(array $p): float
 {
     $s = (int)$p['up_count'] - (int)$p['down_count'];
@@ -107,7 +107,7 @@ function authorOut(array $row, string $prefix = 'author_'): array
 
 function postOut(array $p, int $viewer, array $kinds = []): array
 {
-    // پست‌های در انتظار، پنهان یا حذف‌شده فقط برای نویسنده قابل مشاهده‌اند (بقیه 404 می‌گیرند).
+    // پست‌های در انتظار، پنهان یا حذف‌شده فقط برای نویسنده قابل مشاهده‌اند (بقیه 404 می‌گیرند)
     $mine = (int)$p['user_id'] === $viewer;
     return [
         'id' => (int)$p['id'],

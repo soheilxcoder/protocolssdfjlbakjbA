@@ -1,5 +1,5 @@
 <?php
-/* پنل تیم گفتگو: فقط برای حساب‌های مدیر و تیم تعدیل. همه کارها از طریق API انجام می‌شود. */
+/* پنل تیم گفتگو: فقط برای حساب‌های مدیر و تیم تعدیل، همه کارها از طریق API انجام می‌شود */
 declare(strict_types=1);
 header('Content-Type: text/html; charset=utf-8');
 header('X-Robots-Tag: noindex, nofollow');
@@ -86,11 +86,11 @@ pre{white-space:pre-wrap;word-break:break-word;margin:6px 0 0;font:inherit;color
   VIEWS.overview = function(c){ api('admin/overview').then(function(o){
     c.innerHTML = '<div class="grid">' +
       [['گزارش باز',o.open_reports],['پست در انتظار',o.pending_posts],['دیدگاه در انتظار',o.pending_comments],['پنهان‌شده',o.hidden_items],['کاربران فعال',o.users],['محدودشده',o.banned],['چالش فعال',o.active_challenges]].map(function(x){ return '<div class="stat"><span class="muted">'+x[0]+'</span><b>'+(x[1]||0)+'</b></div>'; }).join('') + '</div>' +
-      '<p class="muted">برای رسیدگی، از تب‌های بالا استفاده کنید. هر تصمیم در گزارش فعالیت ثبت می‌شود.</p>';
+      '<p class="muted">برای رسیدگی، از تب‌های بالا استفاده کنید، هر تصمیم در گزارش فعالیت ثبت می‌شود</p>';
   }).catch(fail); };
 
   function targetBox(t){
-    if(!t) return '<p class="muted">این مورد دیگر وجود ندارد.</p>';
+    if(!t) return '<p class="muted">این مورد دیگر وجود ندارد</p>';
     return '<div class="card"><span class="tag">'+(t.type==='post'?'پست':'دیدگاه')+'</span><span class="tag">وضعیت: '+esc(t.status)+'</span>'+
       (t.author.deleted?'':'<span class="tag">نویسنده: '+esc(t.author.handle)+'</span>')+
       (t.title?'<h3 style="margin:8px 0 2px;font-size:16px">'+esc(t.title)+'</h3>':'')+
@@ -112,7 +112,7 @@ pre{white-space:pre-wrap;word-break:break-word;margin:6px 0 0;font:inherit;color
           var ac = status==='open' ? '<div>'+actionButtons(r.id)+'<button class="act" data-do="dismiss" data-rid="'+r.id+'">رد گزارش</button></div>' : '';
           return '<div class="card"><span class="tag">'+esc(r.reason_label)+'</span><span class="tag">گزارش‌های باز: '+r.open_reports_for_target+'</span><span class="muted"> از '+esc(r.reporter)+' · '+date(r.created_at)+'</span>'+
             (r.note?'<p class="muted">توضیح: '+esc(r.note)+'</p>':'')+targetBox(r.target)+ac+'</div>';
-        }).join('') : '<p class="muted">موردی نیست.</p>');
+        }).join('') : '<p class="muted">موردی نیست</p>');
       c.querySelectorAll('[data-status]').forEach(function(b){ b.onclick=function(){ c.dataset.status=b.dataset.status; VIEWS.reports(c); }; });
       c.dataset.pending = '';
     }).catch(fail);
@@ -126,7 +126,7 @@ pre{white-space:pre-wrap;word-break:break-word;margin:6px 0 0;font:inherit;color
         '<button class="act" data-do="approve" data-type="'+r.type+'" data-id="'+r.id+'">تأیید و انتشار</button>'+
         '<button class="act danger" data-do="reject" data-type="'+r.type+'" data-id="'+r.id+'">رد</button>'+
         '<button class="act danger" data-do="ban" data-type="'+r.type+'" data-id="'+r.id+'">محدودسازی نویسنده</button></div>';
-    }).join('') : '<p class="muted">صف بررسی خالی است.</p>');
+    }).join('') : '<p class="muted">صف بررسی خالی است</p>');
   }).catch(fail); };
 
   VIEWS.users = function(c){
@@ -157,7 +157,7 @@ pre{white-space:pre-wrap;word-break:break-word;margin:6px 0 0;font:inherit;color
       j.items.map(function(x){ return '<div class="card"><strong>'+esc(x.title)+'</strong> <span class="tag">'+esc(x.starts_on)+' تا '+esc(x.ends_on)+'</span><span class="tag">'+x.members+' شرکت‌کننده</span><span class="tag">'+(x.status==='active'?'فعال':'بایگانی')+'</span><div><button class="act" data-do="'+(x.status==='active'?'archive':'activate')+'" data-chid="'+x.id+'">'+(x.status==='active'?'بایگانی':'فعال‌سازی')+'</button></div></div>'; }).join('');
     document.getElementById('cnew').onclick = function(){
       api('admin/challenges', {method:'POST', body:{title:ct.value, description:cd.value, starts_on:cs.value, ends_on:ce.value, protocol_id:cp.value}})
-        .then(function(){ toast('چالش ساخته شد.'); VIEWS.challenges(c); }).catch(fail);
+        .then(function(){ toast('چالش ساخته شد'); VIEWS.challenges(c); }).catch(fail);
     };
     var ct=c.querySelector('#ct'), cd=c.querySelector('#cd'), cs=c.querySelector('#cs'), ce=c.querySelector('#ce'), cp=c.querySelector('#cp');
   }).catch(fail); };
@@ -204,7 +204,7 @@ pre{white-space:pre-wrap;word-break:break-word;margin:6px 0 0;font:inherit;color
     var err = document.getElementById('lerr');
     api('auth/login', {method:'POST', body:{handle:document.getElementById('lh').value.trim(), password:document.getElementById('lp').value}})
       .then(function(j){
-        if (j.user.role!=='admin' && j.user.role!=='mod') { err.textContent='این حساب دسترسی تیم گفتگو ندارد.'; api('auth/logout',{method:'POST'}).catch(function(){}); return; }
+        if (j.user.role!=='admin' && j.user.role!=='mod') { err.textContent='این حساب دسترسی تیم گفتگو ندارد'; api('auth/logout',{method:'POST'}).catch(function(){}); return; }
         token = j.token; sessionStorage.setItem(TOKEN, token); me = j.user; enter();
       }).catch(function(e){ err.textContent = e.message; });
   };

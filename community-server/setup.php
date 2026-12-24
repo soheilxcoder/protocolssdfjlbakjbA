@@ -1,8 +1,8 @@
 <?php
 /*
- * راه‌اندازی یک‌باره: ساخت جدول‌ها و اولین مدیر.
- * بعد از موفقیت، فایل data/setup.lock ساخته می‌شود و این صفحه دیگر کار نمی‌کند.
- * پس از نصب، این فایل را از هاست حذف کنید.
+ * راه‌اندازی یک‌باره: ساخت جدول‌ها و اولین مدیر
+ * بعد از موفقیت، فایل data/setup.lock ساخته می‌شود و این صفحه دیگر کار نمی‌کند
+ * پس از نصب، این فایل را از هاست حذف کنید
  */
 declare(strict_types=1);
 require __DIR__ . '/lib/util.php';
@@ -30,12 +30,12 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
 
 $lock = __DIR__ . '/data/setup.lock';
 if (is_file($lock)) {
-    page('نصب انجام شده', '<h1>نصب انجام شده است</h1><p class="note">این صفحه دیگر فعال نیست. فایل setup.php را از هاست حذف کنید.</p>');
+    page('نصب انجام شده', '<h1>نصب انجام شده است</h1><p class="note">این صفحه دیگر فعال نیست، فایل setup.php را از هاست حذف کنید</p>');
 }
 $cfg = cfg();
 $token = (string)($_REQUEST['token'] ?? '');
 if ($token === '' || !hash_equals((string)$cfg['setup_token'], $token) || str_starts_with((string)$cfg['setup_token'], 'REPLACE_')) {
-    page('راه‌اندازی گفتگو', '<h1>راه‌اندازی گفتگو</h1><p class="note">برای ادامه، آدرس این صفحه را با پارامتر token از فایل config.php باز کنید.</p>');
+    page('راه‌اندازی گفتگو', '<h1>راه‌اندازی گفتگو</h1><p class="note">برای ادامه، آدرس این صفحه را با پارامتر token از فایل config.php باز کنید</p>');
 }
 
 $error = '';
@@ -43,9 +43,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $handle = trim((string)($_POST['handle'] ?? ''));
     $pass = (string)($_POST['password'] ?? '');
     if (!validHandle($handle)) {
-        $error = 'نام مستعار مدیر باید ۳ تا ۲۴ نویسه و فقط حرف، عدد یا _ باشد.';
+        $error = 'نام مستعار مدیر باید ۳ تا ۲۴ نویسه و فقط حرف، عدد یا _ باشد';
     } elseif (mb_strlen($pass) < 12) {
-        $error = 'رمز عبور مدیر باید حداقل ۱۲ نویسه باشد.';
+        $error = 'رمز عبور مدیر باید حداقل ۱۲ نویسه باشد';
     } else {
         try {
             $pdo = Db::pdo();
@@ -66,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $key = mb_strtolower($handle);
             $exists = Db::one('SELECT id FROM users WHERE handle_key = ?', [$key]);
             if ($exists) {
-                $error = 'این نام مستعار از قبل وجود دارد.';
+                $error = 'این نام مستعار از قبل وجود دارد';
             } else {
                 Db::run(
                     "INSERT INTO users (handle, handle_key, pass_hash, role, status, created_at) VALUES (?, ?, ?, 'admin', 'active', ?)",
@@ -77,12 +77,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 file_put_contents($lock, 'installed ' . now());
                 page('نصب انجام شد', '<h1 class="ok">نصب انجام شد</h1>
-                  <p>جدول‌ها ساخته شد و حساب مدیر ایجاد شد.</p>
-                  <p class="note">حالا این فایل (setup.php) را از هاست حذف کنید. سپس وارد پنل مدیریت شوید: <code>admin/</code></p>');
+                  <p>جدول‌ها ساخته شد و حساب مدیر ایجاد شد</p>
+                  <p class="note">حالا این فایل (setup.php) را از هاست حذف کنید، سپس وارد پنل مدیریت شوید: <code>admin/</code></p>');
             }
         } catch (Throwable $ex) {
             error_log('community setup: ' . $ex->getMessage());
-            $error = 'اتصال به پایگاه داده برقرار نشد. مقادیر config.php را بررسی کنید.';
+            $error = 'اتصال به پایگاه داده برقرار نشد، مقادیر config.php را بررسی کنید';
         }
     }
 }
@@ -95,4 +95,4 @@ page('ساخت مدیر', '<h1>ساخت حساب مدیر</h1>' . $msg . '
     <label for="p">رمز عبور (حداقل ۱۲ نویسه)</label><input id="p" name="password" type="password" required minlength="12">
     <button type="submit">ساخت جدول‌ها و مدیر</button>
   </form>
-  <p class="note">این صفحه فقط یک‌بار کار می‌کند.</p>');
+  <p class="note">این صفحه فقط یک‌بار کار می‌کند</p>');

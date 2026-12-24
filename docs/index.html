@@ -33,16 +33,16 @@
   <!-- ============ ONBOARDING ============ -->
   <section id="onboarding" class="screen">
     <div class="ob-topbar">
-      <button class="icon-btn ob-back" id="obBack" aria-label="Back">‹</button>
+      <button class="icon-btn ob-back" id="obBack" aria-label="Back"><span data-icon="chevRight"></span></button>
       <div class="ob-dots" id="obDots"></div>
       <button class="ob-skip" id="obSkip">Skip</button>
     </div>
 
     <div class="ob-step active" data-step="0">
       <div class="ob-hero visual-focus"><div class="ob-hero-icon" data-icon="brain"></div></div>
-      <h2 class="ob-h">Build your<br><span class="grad-text">daily routine</span></h2>
+      <h2 class="ob-h">Build your daily routine</h2>
       <p class="ob-p">Choose protocols, plan your day, and track what you do.</p>
-      <p class="ob-fa" lang="fa">پروتکل‌ها را انتخاب کن، روزت را برنامه‌ریزی کن و اجرایش را ثبت کن.</p>
+      <p class="ob-fa" lang="fa">پروتکل‌ها را انتخاب کن، روزت را برنامه‌ریزی کن و اجرایش را ثبت کن</p>
       <button class="btn-primary ob-next">Get Started</button>
     </div>
 
@@ -68,7 +68,7 @@
 
     <div class="ob-step" data-step="3">
       <p class="eyebrow">STEP 1 · YOUR GOAL</p>
-      <h2 class="ob-h small">What would you like<br>to improve?</h2>
+      <h2 class="ob-h small">What would you like to improve?</h2>
       <p class="ob-p">Choose up to three. Your plan builds around them.</p>
       <div class="goal-grid" id="goalGrid"></div>
       <button class="btn-primary ob-next">Continue</button>
@@ -84,7 +84,7 @@
 
     <div class="ob-step" data-step="5">
       <p class="eyebrow">STEP 3 · YOUR SCHEDULE</p>
-      <h2 class="ob-h small">When does your day<br>actually happen?</h2>
+      <h2 class="ob-h small">When does your day actually happen?</h2>
       <div class="field-card">
         <label class="field-label" for="obWake">Usual wake time</label>
         <input type="time" id="obWake" value="06:45">
@@ -136,7 +136,7 @@
             <h2 id="heroTitle">Morning Light</h2>
             <p id="heroDesc">Focus · Energy · Wellbeing</p>
             <div class="hero-foot">
-              <button class="btn-primary small" id="heroStart">▶ Start Today</button>
+              <button class="btn-primary small" id="heroStart">Start Today</button>
               <span class="hero-time" id="heroTime"></span>
             </div>
           </div>
@@ -203,7 +203,7 @@
 
       <!-- CATEGORY -->
       <div class="view" id="view-category">
-        <header class="appbar simple"><button class="icon-btn back-btn" data-back aria-label="Back">‹</button><h1 id="catTitle">Sleep</h1><span class="appbar-spacer"></span></header>
+        <header class="appbar simple"><button class="icon-btn back-btn" data-back aria-label="Back"><span data-icon="chevRight"></span></button><h1 id="catTitle">Sleep</h1><span class="appbar-spacer"></span></header>
         <div class="cat-hero" id="catHero"></div>
         <div id="catStepsCard"></div>
         <div class="chips-row" id="catSubs"></div>
@@ -214,7 +214,7 @@
       <!-- PROTOCOL DETAIL -->
       <div class="view" id="view-protocol">
         <header class="appbar simple overlay">
-          <button class="icon-btn back-btn" data-back aria-label="Back">‹</button>
+          <button class="icon-btn back-btn" data-back aria-label="Back"><span data-icon="chevRight"></span></button>
           <span class="appbar-title-sm" id="pdCrumb">Protocol</span>
           <div class="appbar-actions">
             <button class="icon-btn" id="pdShare" aria-label="Share"></button>
@@ -224,14 +224,14 @@
         <div id="pdContent"></div>
         <div class="pd-sticky">
           <button class="btn-ghost" id="pdAddPlan">+ My Plan</button>
-          <button class="btn-primary grow" id="pdStart">▶ Start Protocol</button>
+          <button class="btn-primary grow" id="pdStart">Start Protocol</button>
         </div>
       </div>
 
       <!-- SESSION / EXECUTION -->
       <div class="view" id="view-session">
         <header class="appbar simple">
-          <button class="icon-btn" id="sessionClose" aria-label="End session">‹</button>
+          <button class="icon-btn" id="sessionClose" aria-label="End session"><span data-icon="x"></span></button>
           <h1 class="appbar-title-sm" id="sessionStepLabel">Step 1 of 4</h1>
           <span class="appbar-spacer"></span>
         </header>
@@ -253,7 +253,7 @@
           <button class="timer-skip" id="timerFwd10" aria-label="Forward 10 seconds">↻<small>10</small></button>
         </div>
         <div class="session-controls">
-          <button class="btn-primary" id="timerToggle">▶ Start Timer</button>
+          <button class="btn-primary" id="timerToggle">Start Timer</button>
           <button class="btn-ghost" id="sessionSkipStep">Skip step</button>
         </div>
         <div class="insight-card" id="sessionInsight"></div>
@@ -279,7 +279,7 @@
 
       <!-- PLAN -->
       <div class="view" id="view-plan">
-        <header class="appbar simple"><h1>My Plan</h1><button class="icon-btn" id="planAddBtn" aria-label="Add protocol">+</button></header>
+        <header class="appbar simple"><h1>My Plan</h1><button class="pill-btn" id="planAddBtn" aria-label="Add protocol to plan"><span aria-hidden="true">+</span> Add protocol to plan</button></header>
         <p class="view-lead">Your day, in order. Drag to reorder. Doing the right things in the right sequence matters.</p>
         <div class="plan-actions">
           <button class="btn-primary" id="buildPlanBtn">Build My Plan</button>
@@ -292,19 +292,20 @@
 
       <!-- PROGRESS -->
       <div class="view" id="view-progress">
-        <header class="appbar simple"><h1>Your Progress</h1><button class="icon-btn" id="progCheckinBtn" aria-label="Daily check-in"><span data-icon="check"></span></button></header>
+        <header class="appbar simple"><h1>Your Progress</h1><button class="pill-btn" id="progCheckinBtn" aria-label="Daily check-in">Daily check-in</button></header>
         <div class="card progress-hero">
           <div class="ring-box" id="progRing"></div>
           <div class="prog-stats">
-            <p><span class="check-ic">✓</span> <strong id="progTodayCount">0 / 0</strong> protocols today</p>
-            <p><span class="check-ic">✓</span> <strong id="progMinutes">0 completed</strong></p>
-            <p><span class="check-ic">✓</span> <strong id="progStreak">0 day streak</strong></p>
+            <p><span class="check-ic"><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> <strong id="progTodayCount">0 / 0</strong> protocols today</p>
+            <p><span class="check-ic"><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> <strong id="progMinutes">0 completed</strong></p>
+            <p><span class="check-ic"><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> <strong id="progStreak">0 day streak</strong></p>
             <p><span class="check-ic">★</span> Longest: <strong id="progLongest">0 days</strong></p>
           </div>
         </div>
         <div class="section-head"><h3>This Week</h3><span class="muted small-text" id="weekLabel"></span></div>
         <div class="card"><div class="week-chart" id="weekChart"></div></div>
         <div class="section-head"><h3>Consistency by Area</h3></div>
+        <p class="muted small-text score-note">Each bar shows how many of the last 7 days had a completed protocol in that area.</p>
         <div class="card" id="catBars"></div>
         <div class="section-head"><h3>Last 12 Weeks</h3></div>
         <div class="card"><div class="heatmap" id="heatmap"></div><p class="muted small-text">Each square is one day.</p></div>

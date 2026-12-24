@@ -11,7 +11,7 @@ function cfg(): array
         if (!is_file($path)) {
             http_response_code(500);
             header('Content-Type: application/json; charset=utf-8');
-            echo json_encode(['error' => 'config', 'message' => 'فایل config.php هنوز ساخته نشده است.'], JSON_UNESCAPED_UNICODE);
+            echo json_encode(['error' => 'config', 'message' => 'فایل config.php هنوز ساخته نشده است'], JSON_UNESCAPED_UNICODE);
             exit;
         }
         $c = require $path;
@@ -79,7 +79,7 @@ function rateHit(string $key, string $act): void
 }
 
 /** Fails with 429 when $max events happened in the window; otherwise records this attempt. */
-function rateLimit(string $key, string $act, int $max, int $windowSec, string $message = 'تعداد درخواست‌ها زیاد است. کمی بعد دوباره تلاش کنید.'): void
+function rateLimit(string $key, string $act, int $max, int $windowSec, string $message = 'تعداد درخواست‌ها زیاد است، کمی بعد دوباره تلاش کنید'): void
 {
     if (rateCount($key, $act, $windowSec) >= $max) {
         fail(429, 'rate_limited', $message);
@@ -93,11 +93,11 @@ function scoreOrNull($v): ?float
         return null;
     }
     if (!is_numeric($v)) {
-        fail(422, 'score', 'امتیاز باید عددی بین ۱ و ۵ باشد.');
+        fail(422, 'score', 'امتیاز باید عددی بین ۱ و ۵ باشد');
     }
     $f = (float)$v;
     if ($f < 1 || $f > 5) {
-        fail(422, 'score', 'امتیاز باید بین ۱ و ۵ باشد.');
+        fail(422, 'score', 'امتیاز باید بین ۱ و ۵ باشد');
     }
     return round($f, 1);
 }

@@ -910,3 +910,51 @@ html[data-lang="fa"] .menu-row i, html[data-lang="fa"] .link-btn i{display:inlin
 
 #pdCommunityBtn[hidden]{display:none}
 .pd-tabs button[hidden]{display:none}
+
+
+/* ---- Persian edition polish: fonts, direction, controls ---- */
+html[data-lang="fa"] *:not(svg):not(svg *){font-family:var(--font-fa);letter-spacing:0;text-transform:none}
+html[data-lang="fa"] input:not([type="time"]):not([type="number"]),
+html[data-lang="fa"] textarea{direction:rtl;text-align:right}
+html[data-lang="fa"] input::placeholder,
+html[data-lang="fa"] textarea::placeholder{text-align:right}
+html[data-lang="fa"] .eyebrow{text-align:center}
+html[data-lang="fa"] .ob-step .btn-primary,
+html[data-lang="fa"] .sheet .btn-primary{font-family:var(--font-fa)}
+.score-note{margin:-4px 0 10px}
+.pill-btn{height:36px;padding:0 13px;border-radius:99px;background:rgba(22,139,255,.14);border:1px solid rgba(22,139,255,.3);color:var(--primary2);font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.pill-btn span{font-size:17px;line-height:1}
+
+/* Toast: keep it inside the phone frame, centred */
+#toast{left:50%;right:auto;inset-inline-start:auto;width:max-content;max-width:calc(100% - 40px);white-space:normal}
+
+/* Onboarding goal step fits one screen */
+.goal-grid .goal-card{min-height:0;padding:10px 12px;flex-direction:row;align-items:center;gap:10px;font-size:14px;border-radius:14px}
+.goal-grid .goal-card .g-ic{width:34px;height:34px;border-radius:11px;flex:none}
+.goal-grid{gap:8px;margin:14px 0 16px}
+.rate-legend{display:block;font-size:12px;color:var(--muted);margin-top:6px;text-align:start}
+
+/* My Plan rows: title wraps, actions on their own line */
+.plan-timeline .plan-item{display:grid;grid-template-columns:40px 42px minmax(0,1fr) auto;align-items:center;gap:8px 10px}
+.plan-timeline .plan-item .plan-time{grid-row:1;grid-column:1}
+.plan-timeline .plan-item .today-ic{grid-row:1;grid-column:2}
+.plan-timeline .plan-item .today-meta{grid-row:1;grid-column:3;min-width:0}
+.plan-timeline .plan-item .today-meta strong{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35}
+.plan-timeline .plan-item .mini-start{grid-row:1;grid-column:4}
+.plan-timeline .plan-item .plan-drag{grid-row:2;grid-column:1;text-align:center}
+.plan-timeline .plan-item .plan-tools{grid-row:2;grid-column:2 / 5;display:flex;justify-content:flex-end;align-items:center;gap:6px}
+
+/* Community: expandable filter menus */
+.cm-dds{display:flex;gap:10px;margin:12px 0}
+.cm-dd{flex:1;position:relative;background:var(--card);border:1px solid var(--border);border-radius:14px}
+.cm-dd summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;font-size:13px;font-weight:700}
+.cm-dd summary::-webkit-details-marker{display:none}
+.cm-dd summary::after{content:"";width:7px;height:7px;flex:none;border-inline-end:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-top:-3px}
+.cm-dd[open] summary::after{transform:rotate(-135deg);margin-top:3px}
+.cm-dd-label{color:var(--muted);font-weight:600}
+.cm-dd-menu{position:absolute;top:calc(100% + 6px);inset-inline:0;z-index:20;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:2px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.cm-dd-item{text-align:start;padding:10px 12px;border-radius:10px;font-size:14px}
+.cm-dd-item.sel{color:var(--primary2);font-weight:700;background:rgba(22,139,255,.12)}
+
+.check-ic svg,.pk-check svg{width:14px;height:14px;vertical-align:-2px}
+.today-check svg{width:16px;height:16px}

@@ -42,6 +42,7 @@ const P24 = {
   layers:'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/>',
   drop:'<path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z"/><path d="M9 16a3 3 0 0 0 3 3"/>',
   flame:'<path d="M12 22c4 0 7-2.8 7-6.5 0-3-2-5.5-3.5-7C14 7 13 5.5 13 2c-3 2-5 4.5-5 7-1-.5-1.7-1.3-2-2.5C5.4 8 5 10 5 12.5 5 18 8 22 12 22z"/>',
+  chevRight:'<path d="M9 18l6-6-6-6"/>', chevLeft:'<path d="M15 18l-6-6 6-6"/>', x:'<path d="M18 6L6 18M6 6l12 12"/>',
   lightbulb:'<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/>',
   brain:'<circle cx="12" cy="4.5" r="2.3" fill="currentColor" stroke="none"/><circle cx="4.8" cy="9" r="2.3" fill="currentColor" stroke="none"/><circle cx="19.2" cy="9" r="2.3" fill="currentColor" stroke="none"/><circle cx="7.5" cy="15.5" r="2.3" fill="currentColor" stroke="none"/><circle cx="16.5" cy="15.5" r="2.3" fill="currentColor" stroke="none"/><circle cx="12" cy="20" r="2.3" fill="currentColor" stroke="none"/><path d="M10.2 6 6.5 7.8M13.8 6l3.7 1.8M6.3 10.8l.8 2.8M17.7 10.8l-.8 2.8M9.3 17.2l1.5 1M14.7 17.2l-1.5 1M7 11l3 3.4M17 11l-3 3.4"/>',
   message:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.9A8 8 0 1 1 21 12z"/>',
@@ -183,9 +184,9 @@ function protoRow(p){
   const doneEver = Object.values(S.done).some(a=>a.includes(p.id));
   return `<button class="proto-row" data-open="${p.id}">
     <span class="proto-thumb" style="${thumbStyle(p)}">${thumbIcon(p)}</span>
-    <span class="proto-meta"><strong>${esc(p.title)}</strong><small>${p.steps.length} steps · ${catOf(p).name}</small></span>
+    <span class="proto-meta"><strong>${esc(p.title)}</strong><small>${S.settings.lang==='fa' ? toFaNum(p.steps.length)+' مرحله · '+faTitle(catOf(p).name) : p.steps.length+' steps · '+catOf(p).name}</small></span>
     ${doneEver?`<span class="proto-check">${icon('check')}</span>`:''}
-    <span class="proto-chev">›</span></button>`;
+    <span class="proto-chev">${icon('chevLeft')}</span></button>`;
 }
 document.addEventListener('click', e=>{
   const o = e.target.closest('[data-open]'); if(o) openProtocol(o.dataset.open);
@@ -222,7 +223,7 @@ function renderHome(){
   const greet = fa ? (h<5?'هنوز بیداری؟':h<12?'صبح بخیر':h<18?'ظهر بخیر':'عصر بخیر') : (h<5 ? 'Still up?' : h<12 ? 'Good morning' : h<18 ? 'Good afternoon' : 'Good evening');
   const firstName = (S.name||'').trim().split(' ')[0];
   $('#homeGreeting').textContent = firstName ? (fa ? `${greet}، ${firstName}` : `${greet}, ${firstName}`) : greet;
-  $('#homeSub').textContent = fa ? (h<12?'اولین پروتکل امروز آماده است.':h<18?'نصف روزت گذشته است.':'از ساعت پایانی روزت محافظت کن.') : (h<12 ? 'Your first protocol is ready.' : h<18 ? "You're halfway through your day." : 'Protect your final hour.');
+  $('#homeSub').textContent = fa ? (h<12?'اولین پروتکل امروز آماده است':h<18?'نصف روزت گذشته است':'از ساعت پایانی روزت محافظت کن') : (h<12 ? 'Your first protocol is ready.' : h<18 ? "You're halfway through your day." : 'Protect your final hour.');
   $('#homeAvatar').textContent = (S.name||'').trim() ? S.name.trim()[0].toUpperCase() : '•';
   const amb = h<6 ? 'rgba(70,90,255,.15)' : h<12 ? 'rgba(255,180,60,.14)' : h<17 ? 'rgba(22,139,255,.16)' : h<21 ? 'rgba(255,120,60,.13)' : 'rgba(90,80,255,.14)';
   document.documentElement.style.setProperty('--amb-a', amb);
@@ -250,13 +251,13 @@ function renderHome(){
   // today list
   const total = S.plan.length, dn = S.plan.filter(x=>done.includes(x.id)).length;
   $('#todayBar').style.width = total? `${Math.round(dn/total*100)}%`:'0%';
-  $('#todayBarLabel').textContent = (S.settings.lang==='fa' ? (total===dn && total>0 ? 'روز کامل شد ✓' : `${dn} از ${total} کامل شد`) : (total===dn && total>0 ? 'Day complete ✓' : `${dn} / ${total} completed`));
+  $('#todayBarLabel').textContent = (S.settings.lang==='fa' ? (total===dn && total>0 ? 'روز کامل شد' : `${dn} از ${total} کامل شد`) : (total===dn && total>0 ? 'Day complete' : `${dn} / ${total} completed`));
   const bellDot = $('#homeBellBtn .dot-badge'); if(bellDot) bellDot.style.display = (total>dn) ? '' : 'none';
   $('#todayList').innerHTML = S.plan.length ? [...S.plan].sort((a,b)=>minsOf(a.time)-minsOf(b.time)).map(item=>{
     const p = byId(item.id); if(!p) return '';
     const isDone = done.includes(p.id);
     return `<div class="today-item ${isDone?'done':''}">
-      <button class="today-check" data-toggle="${p.id}" aria-label="${S.settings.lang==='fa' ? (isDone ? esc(faTitle(p.title))+' لغو انجام' : 'علامت‌گذاری '+esc(faTitle(p.title))+' به‌عنوان انجام‌شده') : 'Mark '+esc(p.title)+' '+(isDone?'not done':'done')}">✓</button>
+      <button class="today-check" data-toggle="${p.id}" aria-label="${S.settings.lang==='fa' ? (isDone ? esc(faTitle(p.title))+' لغو انجام' : 'علامت‌گذاری '+esc(faTitle(p.title))+' به‌عنوان انجام‌شده') : 'Mark '+esc(p.title)+' '+(isDone?'not done':'done')}">${icon('check')}</button>
       <span class="today-ic" style="${thumbStyle(p)}">${thumbIcon(p)}</span>
       <span class="today-meta"><strong>${esc(p.title)}</strong><small>${item.time}</small></span>
       ${isDone?`<span class="proto-check">${icon('check')}</span>`:`<button class="mini-start" data-start="${p.id}">Start</button>`}
@@ -276,7 +277,7 @@ function renderHome(){
   $('#homeScores').innerHTML = showCats.map(cid=>{
     const c = CATEGORIES.find(x=>x.id===cid); const v = catConsistency(cid,7);
     const delta = v - catConsistencyWindow(cid,7,7);
-    const arrow = delta>=5 ? `↑ +${delta}%` : delta<=-5 ? `↓ ${delta}%` : '→ stable';
+    const arrow = delta>=5 ? `↑ +${delta}%` : delta<=-5 ? `↓ ${delta}%` : (fa?'→ پایدار':'→ stable');
     return `<div class="score-row"><span class="s-name">${esc(c.name.split(',')[0])}</span><div class="bar"><span style="width:${v}%;background:linear-gradient(90deg,${c.color},${c.color2})"></span></div><span class="s-val">${v}%</span><span class="s-delta ${delta<=-5?'down':''}">${arrow}</span></div>`;
   }).join('') + `<p class="muted small-text">Consistency = days active in the last 7. No single “health score” — just honest signals.</p>`;
   // hydration
@@ -293,7 +294,7 @@ function renderHome(){
   $('#hydGoalLbl').textContent = faDigits(imperial ? '80 oz' : '2.4 L');
   $('#hydZero').textContent = faDigits('0');
   $('#hydGoal').textContent = fa
-    ? `هدف روزانه: حدود ۸۰ اونس (≈ ۲٫۴ لیتر) در ده ساعت اول روز. نوار روشن: ۱۸ تا ۲۴ اونس هنگام بیداری.`
+    ? `هدف روزانه: حدود ۸۰ اونس (≈ ۲٫۴ لیتر) در ده ساعت اول روز، نوار روشن: ۱۸ تا ۲۴ اونس هنگام بیداری`
     : `Daily target: about 80 oz (≈ 2.4 L) across the first 10 hours. Shaded band: 18–24 oz on waking.`;
   $$('.hyd-btns button').forEach(b=>{ const amount=imperial ? `${Math.round(b.dataset.ml/29.5735)} oz` : `${b.dataset.ml} ml`; b.innerHTML=`<span class="hyd-plus" aria-hidden="true">+</span><span>${amount}</span>`; b.setAttribute('aria-label', `Log ${amount} water`); });
   renderDayRing(); renderFoodCard();
@@ -322,7 +323,7 @@ function renderFoodCard(){
   const rows = [['whole','90 percent or more of your food','Unprocessed or minimally processed'],['protein','Protein at each full meal','Protein sources'],['fiber','Fibrous vegetables','And some fruit as your main carbohydrate'],['fats','Healthy fats','With most meals and snacks'],['water','Stay hydrated','Water through the day']];
   const pct7 = k => { let a=0; for(let i=0;i<7;i++){ if(S.food[todayISO(addDays(new Date(),-i))]?.[k]) a++; } return Math.round(a/7*100); };
   el.innerHTML = `<div class="hydrate-head"><h4>Today's Nutrition</h4><span>Protocols</span></div>` +
-    rows.map(([k,label,sub])=>`<button class="food-row ${cur[k]?'on':''}" data-food="${k}"><span>${label}<br><small class="muted">${sub} · ${pct7(k)}% this week</small></span><span class="fd-check">✓</span></button>`).join('') +
+    rows.map(([k,label,sub])=>`<button class="food-row ${cur[k]?'on':''}" data-food="${k}"><span>${label}<br><small class="muted">${sub} · ${pct7(k)}% this week</small></span><span class="fd-check"></span></button>`).join('') +
     `<p class="muted small-text" style="margin-top:8px">Tick each nutrition protocol you followed today.</p>`;
   $$('#foodCard [data-food]').forEach(b=>b.onclick=()=>{
     const k=b.dataset.food; S.food[t] = S.food[t]||{}; S.food[t][k]=!S.food[t][k]; save(); renderFoodCard();
@@ -331,7 +332,7 @@ function renderFoodCard(){
 function toggleToday(pid){
   const t = todayISO(); S.done[t] = S.done[t]||[];
   const i = S.done[t].indexOf(pid);
-  if(i>=0){ S.done[t].splice(i,1); toast('Unchecked'); } else { S.done[t].push(pid); toast('Done — logged for today ✓'); }
+  if(i>=0){ S.done[t].splice(i,1); toast('Unchecked'); } else { S.done[t].push(pid); toast('Done — logged for today'); }
   save(); renderHome();
 }
 function catConsistencyWindow(cid, start, days){
@@ -358,7 +359,7 @@ $('#stressBanner').addEventListener('click', ()=>{
     ['Performance pressure','focus-1','Shift into a State of Alertness and Focus'],
   ];
   openSheet(`${sheetHead("What's happening?",'Choose an optional practice; timings vary. For persistent symptoms, seek professional support.')}
-    <div class="proto-list">${routes.map(([label,pid,desc])=>{ const p=byId(pid); return `<button class="proto-row" data-route="${pid}"><span class="proto-thumb" style="${thumbStyle(p)}">${thumbIcon(p)}</span><span class="proto-meta"><strong>${label}</strong><small>${desc}</small></span><span class="proto-chev">›</span></button>`; }).join('')}</div>
+    <div class="proto-list">${routes.map(([label,pid,desc])=>{ const p=byId(pid); return `<button class="proto-row" data-route="${pid}"><span class="proto-thumb" style="${thumbStyle(p)}">${thumbIcon(p)}</span><span class="proto-meta"><strong>${label}</strong><small>${desc}</small></span><span class="proto-chev">${icon('chevLeft')}</span></button>`; }).join('')}</div>
     <button class="btn-ghost" id="stressAll" style="width:100%;margin-top:12px">All Stress Control protocols</button>`);
   $$('#sheetRoot [data-route]').forEach(b=>b.onclick=()=>{ closeSheet(); startSession(b.dataset.route); });
   $('#stressAll').onclick = ()=>{ closeSheet(); openCategory('stress'); };
@@ -445,7 +446,7 @@ function openCategory(cid){
         <div class="steps-row"><input id="stepsInput" type="number" inputmode="numeric" placeholder="e.g. 7842" value="${cur||''}"><button id="stepsSave">Log steps</button></div></div>`;
       $('#stepsSave').onclick = ()=>{
         const v = Math.max(0, parseInt($('#stepsInput').value,10)||0);
-        S.steps[todayISO()] = v; save(); openCategory('exercise'); toast('Steps logged ✓');
+        S.steps[todayISO()] = v; save(); openCategory('exercise'); toast('Steps logged');
       };
     } else sc.innerHTML = '';
   }
@@ -503,7 +504,7 @@ function openProtocol(pid){
         <div class="sci-chain">${p.sci.map((n,i)=>`${i?'<div class="sci-arrow">↓</div>':''}<button class="sci-node ${i===0?'sel':''}" data-node="${esc(n)}">${esc(n)}</button>`).join('')}</div>
         <div class="sci-detail" id="sciDetail">${esc(sciText(p, p.sci[0], 'detailed'))}</div>
       </section>
-      <section class="pd-sec" id="pdDiscuss" hidden><h4>گفتگو دربارهٔ این پروتکل</h4><p class="pd-discuss-intro">تجربه‌ها، پرسش‌ها و دیدگاه‌های دیگران دربارهٔ <b>${esc(p.title)}</b>. گفتگو جایگزین مشاورهٔ پزشک نیست.</p><div id="pdDiscussBox" class="pd-discuss-box"></div></section>
+      <section class="pd-sec" id="pdDiscuss" hidden><h4>گفتگو دربارهٔ این پروتکل</h4><p class="pd-discuss-intro">تجربه‌ها، پرسش‌ها و دیدگاه‌های دیگران دربارهٔ <b>${esc(p.title)}</b>. گفتگو جایگزین مشاورهٔ پزشک نیست</p><div id="pdDiscussBox" class="pd-discuss-box"></div></section>
       <section class="pd-sec" id="pdSafety">${p.safety?`<div class="safety-box"><h4>SAFETY / CONSIDERATIONS</h4><p>${esc(p.safety)}</p></div>`:''}
       <p style="margin-top:12px;font-size:13px">Educational information only — not medical advice. Consult a qualified healthcare professional when appropriate.</p></section>
       <section class="pd-sec"><h4>ALTERNATIVES &amp; RELATED</h4><div class="proto-list">${alternatives.map(protoRow).join('')}</div></section>
@@ -558,7 +559,7 @@ function openProtocol(pid){
   // actions
   $('#pdStart').onclick = ()=>startSession(pid);
   const addBtn = $('#pdAddPlan');
-  const syncAdd = ()=>{ const has = S.plan.some(x=>x.id===pid); addBtn.textContent = has ? '✓ In My Plan' : '+ My Plan'; };
+  const syncAdd = ()=>{ const has = S.plan.some(x=>x.id===pid); addBtn.textContent = has ? 'In My Plan' : '+ My Plan'; };
   syncAdd();
   addBtn.onclick = ()=>{
     if(S.plan.some(x=>x.id===pid)){ S.plan = S.plan.filter(x=>x.id!==pid); toast('Removed from My Plan'); }
@@ -628,8 +629,8 @@ function renderSessionStep(){
   sess.total = timedMins*60; sess.remaining = sess.total; sess.running = false;
   stopSessionTimer();
   updateTimerUI();
-  $('#timerToggle').textContent = faTitle('▶ Start Timer');
-  $('#sessionNext').textContent = sess.idx===p.steps.length-1 ? 'Finish Protocol ✓' : 'Next Step →';
+  $('#timerToggle').textContent = faTitle('Start Timer');
+  $('#sessionNext').textContent = sess.idx===p.steps.length-1 ? 'Finish Protocol' : 'Next Step →';
   const wl = $('#workoutLog');
   if(wl){
     const show = p.id==='ex-2';
@@ -674,19 +675,19 @@ function updateTimerUI(){
 }
 function toggleTimer(){
   if(!sess) return;
-  if(sess.running){ stopSessionTimer(); $('#timerToggle').textContent=faTitle('▶ Resume'); return; }
+  if(sess.running){ stopSessionTimer(); $('#timerToggle').textContent=faTitle('Resume'); return; }
   if(sess.remaining<=0){ advanceStep(); return; }
-  sess.running = true; $('#timerToggle').textContent=faTitle('❚❚ Pause');
+  sess.running = true; $('#timerToggle').textContent=faTitle('Pause');
   let last = Date.now();
   timerInt = setInterval(()=>{
     const now = Date.now(); sess.remaining -= (now-last)/1000; last = now;
-    if(sess.remaining<=0){ sess.remaining=0; updateTimerUI(); stopSessionTimer(); $('#timerToggle').textContent=faTitle('✓ Time — Next Step'); toast('Step timer complete ✓'); if(navigator.vibrate) navigator.vibrate(60); return; }
+    if(sess.remaining<=0){ sess.remaining=0; updateTimerUI(); stopSessionTimer(); $('#timerToggle').textContent=faTitle('Time — Next Step'); toast('Step timer complete'); if(navigator.vibrate) navigator.vibrate(60); return; }
     updateTimerUI();
   }, 200);
 }
 $('#timerToggle')?.addEventListener('click', toggleTimer);
-$('#timerBack10')?.addEventListener('click', ()=>{ if(sess){ const wasDone=sess.remaining<=0; sess.remaining+=10; sess.total=Math.max(sess.total,sess.remaining); updateTimerUI(); if(wasDone) $('#timerToggle').textContent=faTitle('▶ Resume'); }});
-$('#timerFwd10')?.addEventListener('click', ()=>{ if(sess){ sess.remaining=Math.max(0,sess.remaining-10); updateTimerUI(); if(sess.remaining===0){ stopSessionTimer(); $('#timerToggle').textContent=faTitle('✓ Time — Next Step'); } }});
+$('#timerBack10')?.addEventListener('click', ()=>{ if(sess){ const wasDone=sess.remaining<=0; sess.remaining+=10; sess.total=Math.max(sess.total,sess.remaining); updateTimerUI(); if(wasDone) $('#timerToggle').textContent=faTitle('Resume'); }});
+$('#timerFwd10')?.addEventListener('click', ()=>{ if(sess){ sess.remaining=Math.max(0,sess.remaining-10); updateTimerUI(); if(sess.remaining===0){ stopSessionTimer(); $('#timerToggle').textContent=faTitle('Time — Next Step'); } }});
 $('#sessionSkipStep')?.addEventListener('click', ()=>advanceStep());
 $('#sessionNext')?.addEventListener('click', ()=>advanceStep());
 $('#sessionClose')?.addEventListener('click', ()=>{
@@ -731,7 +732,7 @@ function completeProtocol(p){
   if(!S.done[t].includes(p.id)) S.done[t].push(p.id);
   save(); sess = null;
   const streak = streakDays();
-  $('#completeRing').textContent = '✓';
+  $('#completeRing').innerHTML = icon('check');
   $('#completeTitle').textContent = p.title;
   $('#completeSub').textContent = faTitle('Logged for today.');
   $('#completeStats').innerHTML = `
@@ -781,19 +782,19 @@ function renderPlan(){
       <span class="plan-drag" title="Drag to reorder">${icon('move')}</span>
       <button class="plan-time" data-reschedule="${p.id}" title="Tap to reschedule">${item.time}</button>
       <span class="today-ic" style="${thumbStyle(p)}">${thumbIcon(p)}</span>
-      <span class="today-meta"><strong>${esc(p.title)}</strong><small>${done.includes(p.id)?'done ✓':''}</small></span>
+      <span class="today-meta"><strong>${esc(p.title)}</strong><small>${done.includes(p.id)?'done':''}</small></span>
       <button class="mini-start" data-start="${p.id}">Start</button>
-      <button class="plan-move" data-move="-1" data-pid="${p.id}" aria-label="Move earlier">↑</button><button class="plan-move" data-move="1" data-pid="${p.id}" aria-label="Move later">↓</button><button class="plan-remove" data-remove="${p.id}" aria-label="Remove">×</button></div>`;
+      <span class="plan-tools"><button class="plan-move" data-move="-1" data-pid="${p.id}" aria-label="Move earlier">↑</button><button class="plan-move" data-move="1" data-pid="${p.id}" aria-label="Move later">↓</button><button class="plan-remove" data-remove="${p.id}" aria-label="Remove">×</button></span></div>`;
   }).join('');
   $$('#planTimeline [data-start]').forEach(b=>b.onclick=()=>startSession(b.dataset.start));
   $$('#planTimeline [data-reschedule]').forEach(b=>b.onclick=()=>{
     const item = S.plan.find(x=>x.id===b.dataset.reschedule); if(!item) return;
     const p = byId(item.id);
-    openSheet(`${sheetHead(S.settings.lang==='fa'?'تغییر زمان':'Reschedule', S.settings.lang==='fa'?'زمان برنامه‌ریزی‌شدهٔ این پروتکل را تغییر بده.':'Change the planned time for this protocol.')}
+    openSheet(`${sheetHead(S.settings.lang==='fa'?'تغییر زمان':'Reschedule', S.settings.lang==='fa'?'زمان برنامه‌ریزی‌شدهٔ این پروتکل را تغییر بده':'Change the planned time for this protocol.')}
       <p class="sheet-sub"><b style="color:var(--text)">${esc(faTitle(p.title))}</b> · ${S.settings.lang==='fa'?'زمان فعلی '+toFaNum(item.time):'currently '+item.time}</p>
       <div class="field-card"><label class="field-label">${S.settings.lang==='fa'?'زمان جدید':'New time'}</label><input type="time" id="rsTime" value="${item.time}"></div>
       <button class="btn-primary" id="rsSave">${S.settings.lang==='fa'?'ذخیرهٔ زمان':'Save time'}</button>`);
-    $('#rsSave').onclick = ()=>{ item.time = $('#rsTime').value || item.time; S.plan = spreadTimes(S.plan); save(); closeSheet(); renderPlan(); toast('Rescheduled ✓'); };
+    $('#rsSave').onclick = ()=>{ item.time = $('#rsTime').value || item.time; S.plan = spreadTimes(S.plan); save(); closeSheet(); renderPlan(); toast('Rescheduled'); };
   });
   $$('#planTimeline [data-remove]').forEach(b=>b.onclick=()=>{ S.plan=S.plan.filter(x=>x.id!==b.dataset.remove); save(); renderPlan(); toast('Removed from plan'); });
   $$('#planTimeline [data-move]').forEach(b=>b.onclick=()=>{
@@ -832,7 +833,7 @@ function openAddProtocolSheet(){
     const list = searchProtocols(q).filter(p=>!S.plan.some(x=>x.id===p.id));
     $('#pickList').innerHTML = list.length ? list.map(p=>`
       <button class="pick-item" data-pick="${p.id}"><span class="today-ic" style="${thumbStyle(p)};width:38px;height:38px">${thumbIcon(p)}</span>
-      <span><b>${esc(p.title)}</b><br><small class="muted">${catOf(p).name}</small></span><span class="pk-check">✓</span></button>`).join('')
+      <span><b>${esc(p.title)}</b><br><small class="muted">${catOf(p).name}</small></span><span class="pk-check">${icon('check')}</span></button>`).join('')
       : '<p class="muted" style="padding:14px">Everything matching is already in your plan.</p>';
     $$('#pickList [data-pick]').forEach(b=>b.onclick=()=>{
       const p = byId(b.dataset.pick);
@@ -914,7 +915,7 @@ function openBuildPlanSheet(){
   const preview = ()=>{
     const {picked,total,limit,notes} = buildPlanIds([goal], count, cons, exp, S.baseline);
     $('#bpPreview').innerHTML = `
-      ${total>limit?`<div class="warn-box">That goal could fill ${total} protocols. That's probably too much to sustain — start with ${limit}. You can add more later.</div>`:''}
+      ${total>limit?`<div class="warn-box">${S.settings.lang==='fa' ? `این هدف می‌تواند ${toFaNum(total)} پروتکل را پر کند، احتمالاً برای ادامه دادن زیاد است، پس با ${toFaNum(limit)} شروع کن، بعداً می‌توانی بیشتر اضافه کنی` : `That goal could fill ${total} protocols. That's probably too much to sustain — start with ${limit}. You can add more later.`}</div>`:''}
       ${notes.map(n=>`<div class="warn-box" style="background:rgba(22,139,255,.08);border-color:rgba(22,139,255,.3)">ℹ ${n}</div>`).join('')}
       <div class="proto-list">${picked.map((id,i)=>`<div><span class="tier-label">${i<2?'Foundation':i<4?'Core':'Optional'}</span>${protoRow(byId(id))}</div>`).join('')}</div>
       <p class="muted small-text" style="margin-top:10px">Foundation behaviors first; supplements and devices last, always.</p>`;
@@ -930,7 +931,7 @@ function openBuildPlanSheet(){
     const wake = cons.nightShift ? '14:00' : S.wake;
     S.plan = spreadEven(picked, wake, S.bed);
     S.goals = [goal]; S.dailyCount = count; S.exp = exp; save(); closeSheet();
-    renderPlan(); renderHome(); toast('Your plan is ready ✓'); showView('plan');
+    renderPlan(); renderHome(); toast('Your plan is ready'); showView('plan');
   };
 }
 $('#buildPlanBtn')?.addEventListener('click', openBuildPlanSheet);
@@ -956,7 +957,7 @@ function openCheckinSheet(){
   });
   $('#ciSave').onclick = ()=>{
     vals.note = $('#ciNote').value; S.checkins[t] = vals; save(); closeSheet(); renderHome(); renderProgress();
-    toast('Check-in saved ✓');
+    toast('Check-in saved');
   };
 }
 $('#checkinBtnPlan')?.addEventListener('click', openCheckinSheet);
@@ -992,7 +993,7 @@ function adaptiveInsight(){
   if(S.plan.length>=4){
     let missed=0;
     for(let i=1;i<=14;i++){ const d=todayISO(addDays(new Date(),-i)); if(!(S.done[d]||[]).length) missed++; else break; }
-    if(missed>=5) return { text: S.settings.lang==='fa' ? `در ${toFaNum(missed)} روز گذشته هیچ پروتکلی انجام نشده است. برنامه‌ات شاید در حال حاضر سنگین باشد. می‌خواهی آن را به ۳ پروتکل کاهش دهی؟` : `No completions in the last ${missed} days. Your plan may be too demanding right now — want to reduce it to 3 protocols?`, actionLabel: S.settings.lang==='fa' ? 'کاهش برنامه به ۳ پروتکل' : 'Reduce plan to 3', action:()=>{ S.plan=S.plan.slice(0,3); save(); renderAll(); toast('Plan reduced to 3 protocols'); } };
+    if(missed>=5) return { text: S.settings.lang==='fa' ? `در ${toFaNum(missed)} روز گذشته هیچ پروتکلی انجام نشده است، برنامه‌ات شاید در حال حاضر سنگین باشد، می‌خواهی آن را به ۳ پروتکل کاهش دهی؟` : `No completions in the last ${missed} days. Your plan may be too demanding right now — want to reduce it to 3 protocols?`, actionLabel: S.settings.lang==='fa' ? 'کاهش برنامه به ۳ پروتکل' : 'Reduce plan to 3', action:()=>{ S.plan=S.plan.slice(0,3); save(); renderAll(); toast('Plan reduced to 3 protocols'); } };
   }
   const sleepAvg = avgCheckin('sleep',7);
   if(pct>=60 && sleepAvg!==null && sleepAvg<3) return { text:`Your consistency is building (${pct}%), but recent sleep ratings average ${sleepAvg}/5. Consider reviewing your sleep protocols.`, actionLabel:'Open Sleep System', action:()=>openSleepSystem() };
@@ -1010,7 +1011,7 @@ function renderProgress(){
   // week chart
   const days=[]; for(let i=6;i>=0;i--){ const d=addDays(new Date(),-i); const iso=todayISO(d); days.push({d, n:(S.done[iso]||[]).length, today:i===0}); }
   const max = Math.max(1,...days.map(x=>x.n));
-  $('#weekLabel').textContent = `${todayISO(days[0].d)} → ${todayISO(days[6].d)}`;
+  $('#weekLabel').textContent = S.settings.lang==='fa' ? `${new Intl.DateTimeFormat('fa-IR-u-ca-persian',{day:'numeric',month:'long'}).format(days[0].d)} تا ${new Intl.DateTimeFormat('fa-IR-u-ca-persian',{day:'numeric',month:'long',year:'numeric'}).format(days[6].d)}` : `${todayISO(days[0].d)} → ${todayISO(days[6].d)}`;
   $('#weekChart').innerHTML = days.map(x=>`<div class="wc-col ${x.today?'today':''}"><div class="wc-bar" style="height:${x.n ? Math.max(6,x.n/max*100) : 0}%" title="${S.settings.lang==='fa' ? toFaNum(todayISO(x.d))+': '+toFaNum(x.n)+' انجام شد' : todayISO(x.d)+': '+x.n+' completed'}"></div><small>${'SMTWTFS'[x.d.getDay()]}</small></div>`).join('');
   // category bars
   $('#catBars').innerHTML = CATEGORIES.map(c=>{
@@ -1038,7 +1039,7 @@ function renderProgress(){
       <div class="rg"><small>Best area</small><b style="color:${best.c.color}">${esc(best.c.name.split(',')[0])}</b></div>
       <div class="rg"><small>Needs attention</small><b style="color:${need.c.color}">${esc(need.c.name.split(',')[0])}</b></div>
     </div>
-    <p class="muted" style="font-size:13.5px;line-height:1.65">${S.settings.lang==='fa' ? `میانگین (۱ تا ۵): خواب ${toFaNum(avg('sleep'))} · انرژی ${toFaNum(avg('energy'))} · تمرکز ${toFaNum(avg('focus'))} · استرس ${toFaNum(avg('stress'))}.<br>همین برنامه را نگه دار، کوچک‌ترش کن، یا هفتهٔ بعد یک تغییر را امتحان کن. تصمیم با توست؛ داده‌ها هم مال توست.` : `Averages (1–5): Sleep ${avg('sleep')} · Energy ${avg('energy')} · Focus ${avg('focus')} · Stress ${avg('stress')}.<br>Keep this plan, shrink it, or test one change next week — your call, your data.`}</p>
+    <p class="muted" style="font-size:13.5px;line-height:1.65">${S.settings.lang==='fa' ? `میانگین (۱ تا ۵): خواب ${toFaNum(avg('sleep'))} · انرژی ${toFaNum(avg('energy'))} · تمرکز ${toFaNum(avg('focus'))} · استرس ${toFaNum(avg('stress'))}.<br>همین برنامه را نگه دار، کوچک‌ترش کن، یا هفتهٔ بعد یک تغییر را امتحان کن، تصمیم با توست؛ داده‌ها هم مال توست` : `Averages (1–5): Sleep ${avg('sleep')} · Energy ${avg('energy')} · Focus ${avg('focus')} · Stress ${avg('stress')}.<br>Keep this plan, shrink it, or test one change next week — your call, your data.`}</p>
     ${insight?`<div class="warn-box" style="background:rgba(22,139,255,.08);border-color:rgba(22,139,255,.3);margin-top:14px">💡 ${insight.text} ${insight.action?`<br><button class="link-btn" id="insightAction" style="margin-top:6px">${insight.actionLabel} →</button>`:''}</div>`:''}
     <p style="font-weight:800;margin:16px 0 10px">What worked this week?</p>
     <div class="constraint-row" id="feelRow">${['Morning protocols','Evening protocols','Exercise','Other'].map(f=>`<button class="chip ${(S.weeklyFeel[wkKey]||[]).includes(f)?'sel':''}" data-feel="${f}" style="${(S.weeklyFeel[wkKey]||[]).includes(f)?'background:#168BFF':''}">${f}</button>`).join('')}</div>`;
@@ -1061,7 +1062,7 @@ function renderProgress(){
       <div class="bar" style="margin-bottom:10px"><span style="width:${day/e.days*100}%"></span></div>
       <p class="muted small-text">${S.settings.lang==='fa' ? `روز ${toFaNum(day)} از ${toFaNum(e.days)} · انجام‌شده ${toFaNum(doneN)} بار · <button class="link-btn" data-exp-del="${i}">حذف</button>` : `Day ${day} / ${e.days} · completed ${doneN}× · <button class="link-btn" data-exp-del="${i}">remove</button>`}</p>
       ${deltaLine}
-      <p class="muted small-text" style="margin-top:6px">${S.settings.lang==='fa' ? 'مشاهدهٔ شخصی است، نه اثبات علت و معلول. برای جزئیات ضربه بزن.' : 'Personal observation — not proof of causation. Tap for details.'}</p></div>`;
+      <p class="muted small-text" style="margin-top:6px">${S.settings.lang==='fa' ? 'مشاهدهٔ شخصی است، نه اثبات علت و معلول، برای جزئیات ضربه بزن' : 'Personal observation — not proof of causation. Tap for details.'}</p></div>`;
   }).join('') : `<div class="card"><p class="muted" style="line-height:1.6">No active experiments. Pick one protocol, change one thing, watch what happens for 14 days.</p></div>`;
   $$('#expList [data-exp-open]').forEach(card=>card.onclick=(ev)=>{
     if(ev.target.closest('[data-exp-del]')) return;
@@ -1076,7 +1077,7 @@ function renderProgress(){
       const d2 = avgCheckinBetween(k, e.start, todayISO());
       return `<div class="ps-row"><span>${kLabel[k]}</span><b>${b===null?'—':fn(b)+'/5'} · ${d2===null?'—':fn(d2)+'/5'}</b></div>`;
     }).join('');
-    openSheet(`${sheetHead(fa?'آزمایش: '+esc(p.title):'Experiment: '+esc(p.title), fa?'یک هفتهٔ پایه، سپس دورهٔ آزمایش؛ بر اساس ثبت‌های روزانهٔ خودت.':'Baseline week → test period, from your own daily check-ins.')}
+    openSheet(`${sheetHead(fa?'آزمایش: '+esc(p.title):'Experiment: '+esc(p.title), fa?'یک هفتهٔ پایه، سپس دورهٔ آزمایش؛ بر اساس ثبت‌های روزانهٔ خودت':'Baseline week → test period, from your own daily check-ins.')}
       <div class="plan-summary">
         <div class="ps-row"><span>${fa?'شروع':'Started'}</span><b>${fn(e.start)}</b></div>
         <div class="ps-row"><span>${fa?'مدت':'Length'}</span><b>${fa?toFaNum(e.days)+' روز':e.days+' days'}</b></div>
@@ -1084,7 +1085,7 @@ function renderProgress(){
       </div>
       <h4 style="margin:16px 0 10px">${fa?'پیش از آزمایش و در طول آزمایش (۱ تا ۵)':'Baseline → During test (1–5)'}</h4>
       <div class="plan-summary">${rows}</div>
-      <p class="muted small-text">${fa ? 'مشاهدهٔ شخصی است، نه اثبات علت و معلول. تا جای ممکن بقیهٔ متغیرها را ثابت نگه دار.' : 'Personal observation — not proof of causation. Keep other variables as stable as practical.'}</p>
+      <p class="muted small-text">${fa ? 'مشاهدهٔ شخصی است، نه اثبات علت و معلول، تا جای ممکن بقیهٔ متغیرها را ثابت نگه دار' : 'Personal observation — not proof of causation. Keep other variables as stable as practical.'}</p>
       <button class="btn-primary" data-close>${fa?'بستن':'Close'}</button>`);
   });
   $$('#expList [data-exp-del]').forEach(b=>b.onclick=()=>{ S.experiments.splice(Number(b.dataset.expDel),1); save(); renderProgress(); });
@@ -1094,7 +1095,7 @@ function renderProgress(){
     : `<p class="muted">No completions logged yet. Finish your first protocol from Home.</p>`;
 }
 let calCursor = new Date();
-function renderCalendar(){
+function renderCalendarGregorian(){
   const y = calCursor.getFullYear(), m = calCursor.getMonth();
   $('#calLabel').textContent = calCursor.toLocaleString(S.settings.lang==='fa'?'fa-IR':'en', {month:'long', year:'numeric'});
   const first = new Date(y,m,1); const startDow = (first.getDay()+6)%7;
@@ -1109,17 +1110,43 @@ function renderCalendar(){
   $$('#calGrid [data-cal]').forEach(b=>b.onclick=()=>{
     $$('#calGrid .cal-day').forEach(x=>x.classList.toggle('sel',x===b));
     const iso = b.dataset.cal; const arr = S.done[iso]||[];
-    $('#calDayDetail').innerHTML = `<b style="color:var(--text)">${iso}</b> — ${arr.length? arr.map(id=>`✓ ${esc(faTitle(byId(id)?.title||id))}`).join('<br>') : (S.settings.lang==='fa'?'هیچ پروتکلی برای این روز ثبت نشده است.':'No protocols logged this day.')}`;
+    $('#calDayDetail').innerHTML = `<b style="color:var(--text)">${iso}</b> — ${arr.length? arr.map(id=>`${icon('check')} ${esc(faTitle(byId(id)?.title||id))}`).join('<br>') : (S.settings.lang==='fa'?'هیچ پروتکلی برای این روز ثبت نشده است':'No protocols logged this day.')}`;
   });
   $('#calDayDetail').innerHTML = `<span class="muted">Tap a day to see what was completed.</span>`;
+}
+const CAL_FA_DOW = ['ش','ی','د','س','چ','پ','ج'];
+const jalParts = d => { const p = new Intl.DateTimeFormat('en-u-ca-persian', {year:'numeric', month:'numeric', day:'numeric'}).formatToParts(d); const g = t => +p.find(x=>x.type===t).value; return {y:g('year'), m:g('month'), d:g('day')}; };
+function renderCalendar(){
+  if(S.settings.lang!=='fa') return renderCalendarGregorian();
+  const F = o => new Intl.DateTimeFormat('fa-IR-u-ca-persian', o);
+  let first = new Date(calCursor.getFullYear(), calCursor.getMonth(), calCursor.getDate());
+  for(let guard=0; jalParts(first).d!==1 && guard<40; guard++) first = addDays(first,-1);
+  const monthNo = jalParts(first).m;
+  $('#calLabel').textContent = F({month:'long', year:'numeric'}).format(first);
+  const startDow = (first.getDay()+1)%7;
+  let html = CAL_FA_DOW.map(d=>`<span class="cal-dow">${d}</span>`).join('');
+  for(let i=0;i<startDow;i++) html += '<span></span>';
+  for(let day=new Date(first); jalParts(day).m===monthNo; day=addDays(day,1)){
+    const iso = todayISO(day); const n = (S.done[iso]||[]).length;
+    html += `<button class="cal-day ${n?'has':''} ${iso===todayISO()?'today':''}" data-cal="${iso}">${toFaNum(jalParts(day).d)}${n?'<span class="cal-dot"></span>':''}</button>`;
+  }
+  $('#calGrid').innerHTML = html;
+  $$('#calGrid [data-cal]').forEach(b=>b.onclick=()=>{
+    $$('#calGrid .cal-day').forEach(x=>x.classList.toggle('sel',x===b));
+    const [y,mo,dd] = b.dataset.cal.split('-').map(Number);
+    const when = F({weekday:'long', day:'numeric', month:'long', year:'numeric'}).format(new Date(y,mo-1,dd));
+    const arr = S.done[b.dataset.cal]||[];
+    $('#calDayDetail').innerHTML = `<b style="color:var(--text)">${when}</b><br>` + (arr.length ? arr.map(id=>`${icon('check')} ${esc(faTitle(byId(id)?.title||id))}`).join('<br>') : 'برای این روز پروتکلی ثبت نشده است');
+  });
+  $('#calDayDetail').innerHTML = `<span class="muted">روزی را انتخاب کن تا پروتکل‌های انجام‌شده‌اش را ببینی</span>`;
 }
 function openExperimentSheet(pidPreset){
   openSheet(`${sheetHead('Test this protocol','Change one thing. Keep the rest stable. Baseline first, then the test.')}
     <label class="field-label">Protocol</label>
-    <div class="pick-list" id="expPick" style="max-height:30vh">${PROTOCOLS.map(p=>`<button class="pick-item ${p.id===pidPreset?'sel':''}" data-exp-pick="${p.id}"><span class="today-ic" style="${thumbStyle(p)};width:36px;height:36px">${thumbIcon(p)}</span><span>${esc(p.title)}</span><span class="pk-check">✓</span></button>`).join('')}</div>
+    <div class="pick-list" id="expPick" style="max-height:30vh">${PROTOCOLS.map(p=>`<button class="pick-item ${p.id===pidPreset?'sel':''}" data-exp-pick="${p.id}"><span class="today-ic" style="${thumbStyle(p)};width:36px;height:36px">${thumbIcon(p)}</span><span>${esc(p.title)}</span><span class="pk-check">${icon('check')}</span></button>`).join('')}</div>
     <label class="field-label">Test length</label>
     <div class="seg-row" id="expDays">${[7,14,21].map(v=>`<button data-v="${v}" class="${v===14?'sel':''}">${S.settings.lang==='fa'?toFaNum(v)+' روز':v+' days'}</button>`).join('')}</div>
-    <div class="warn-box" style="background:rgba(62,207,142,.08);border-color:rgba(62,207,142,.3)">${S.settings.lang==='fa'?'برچسب نتیجه، همیشه: <b>مشاهدهٔ شخصی است، نه اثبات علت و معلول.</b>':'Result label, always: <b>Personal observation — not proof of causation.</b>'}</div>
+    <div class="warn-box" style="background:rgba(62,207,142,.08);border-color:rgba(62,207,142,.3)">${S.settings.lang==='fa'?'برچسب نتیجه، همیشه: <b>مشاهدهٔ شخصی است، نه اثبات علت و معلول</b>':'Result label, always: <b>Personal observation — not proof of causation.</b>'}</div>
     <button class="btn-primary" id="expStart">${S.settings.lang==='fa'?'شروع آزمایش':'Start Experiment'}</button>`);
   let pid = pidPreset || 'sleep-1', days = 14;
   $$('#expPick [data-exp-pick]').forEach(b=>b.onclick=()=>{ pid=b.dataset.expPick; $$('#expPick [data-exp-pick]').forEach(x=>x.classList.toggle('sel',x===b)); });
@@ -1138,7 +1165,7 @@ const I18N = { en:{home:'Home',library:'Library',plan:'My Plan',progress:'Progre
 function setDocLang(lang){
   document.documentElement.lang = lang;
   const metaDesc = document.querySelector('meta[name="description"]');
-  if(metaDesc) metaDesc.setAttribute('content', lang==='fa' ? 'برنامهٔ ۴۶ پروتکل در ۷ بخش را بساز، پیگیری کن و مرور کن.' : 'Plan, track, and review 46 protocols in 7 sections.');
+  if(metaDesc) metaDesc.setAttribute('content', lang==='fa' ? 'برنامهٔ ۴۶ پروتکل در ۷ بخش را بساز، پیگیری کن و مرور کن' : 'Plan, track, and review 46 protocols in 7 sections.');
 }
 function applyLang(lang, silent){
   if(LOCKED_LANG) lang = LOCKED_LANG;
@@ -1164,7 +1191,9 @@ function renderMe(){
   $('#meAvatar').textContent = (S.name||'').trim() ? S.name.trim()[0].toUpperCase() : '•';
   const ni = $('#meName'); if(document.activeElement!==ni) ni.value = S.name;
   const goalLabels = S.goals.map(g=>GOALS.find(x=>x.id===g)?.label||g).join(' · ');
-  $('#meMeta').innerHTML = `Goals: ${esc(goalLabels)}<br>Wake ${S.wake} · ${S.dailyCount||3} protocols/day · ${esc(S.exp)}`;
+  $('#meMeta').innerHTML = S.settings.lang==='fa'
+    ? `اهداف: ${esc(S.goals.map(g=>faTitle(GOALS.find(x=>x.id===g)?.label||g)).join(' · '))}<br>بیدار شدن ${toFaNum(S.wake)} · ${toFaNum(S.dailyCount||3)} پروتکل در روز · ${esc(faTitle(S.exp))}`
+    : `Goals: ${esc(goalLabels)}<br>Wake ${S.wake} · ${S.dailyCount||3} protocols/day · ${esc(S.exp)}`;
   $('#setNotif').classList.toggle('on', !!S.settings.notif);
   $$('#setLang button').forEach(b=>b.classList.toggle('sel', b.dataset.v===S.settings.lang));
   $$('#setUnits button').forEach(b=>b.classList.toggle('sel', b.dataset.v===(S.settings.units||'metric')));
@@ -1220,7 +1249,7 @@ $('#setNotif')?.addEventListener('click', async ()=>{
       const next = S.plan.map(x=>({x, m:minsOf(x.time)})).sort((a,b)=>a.m-b.m).map(o=>o.x)[0];
       const r = next ? reminderText(next) : null;
       new Notification('Protocols', { body: r ? `Reminders on. Next at ${next.time}: ${r.title}` : 'Reminders on. Add protocols to My Plan to get reminders.' });
-      toast('Reminders on ✓');
+      toast('Reminders on');
       checkReminders();
     } else toast('Browser notifications are blocked. Reminders still show in the bell panel while the app is open.');
   }catch(e){ toast('Reminders on (in-app only)'); }
@@ -1244,6 +1273,7 @@ $('#meEditGoals')?.addEventListener('click', ()=>{
   $('#meGoalBuild').onclick = ()=>{ closeSheet(); openBuildPlanSheet(); };
 });
 $('#menuSaved')?.addEventListener('click', ()=>{ libTab='fav'; $$('#libTabs button').forEach(x=>x.classList.toggle('sel',x.dataset.tab==='fav')); showView('library'); });
+$('#tabbar [data-tab="library"]')?.addEventListener('click', ()=>{ if(libTab!=='all'){ libTab='all'; $$('#libTabs button').forEach(x=>x.classList.toggle('sel',x.dataset.tab==='all')); renderLibrary(); } });
 $('#menuJournal')?.addEventListener('click', openJournalSheet);
 function openJournalSheet(){
   openSheet(`${sheetHead('Expressive Writing','Private by design — entries never leave this device. 15–20 min, honest, unedited.')}
@@ -1263,7 +1293,7 @@ function openJournalSheet(){
   };
   $('#journalSave').onclick = ()=>{
     const text = $('#journalText').value.trim(); if(!text){ toast('Write something first'); return; }
-    S.journal.push({date:todayISO(), text}); save(); closeSheet(); toast('Entry saved privately ✓');
+    S.journal.push({date:todayISO(), text}); save(); closeSheet(); toast('Entry saved privately');
   };
   $('#journalDelete').onclick = ()=>{ $('#journalText').value=''; toast('Discarded'); };
 }
@@ -1272,8 +1302,8 @@ const isFaUI = () => S.settings.lang === 'fa';
 $('#menuPrivacy')?.addEventListener('click', ()=>{
   if(isFaUI()){
     openSheet(`${sheetHead('حریم خصوصی و داده‌ها','')}
-    <p class="sheet-sub">برنامه، انجام‌ها، ثبت‌های روزانه، یادداشت‌ها، دفترچه و گزارش تمرین‌ها در همین مرورگر ذخیره می‌شوند و برنامه آن‌ها را به‌طور خودکار بالا نمی‌فرستد. گفتگو فعلاً فقط روی همین دستگاه ذخیره می‌شود و کاربر دیگری آن را نمی‌بیند؛ وقتی سرور گفتگو راه‌اندازی شود، هر چیزی که منتشر کنید برای سایر کاربران قابل‌مشاهده خواهد بود. لینک برنامه شناسهٔ پروتکل‌ها و زمان‌ها را دارد و هر کسی که آن را بفرستید می‌تواند آن را بخواند.</p>
-    <p class="sheet-sub">کنترل با شماست: <b style="color:var(--text)">پاک کردن داده‌های پیشرفت</b> تاریخچه و دفترچه را پاک می‌کند؛ <b style="color:var(--text)">حذف همه داده‌های من</b> همه‌چیز از جمله نمایه و برنامه را پاک می‌کند. پاک کردن داده‌های سایت در مرورگر هم همین کار را انجام می‌دهد.</p>
+    <p class="sheet-sub">برنامه، انجام‌ها، ثبت‌های روزانه، یادداشت‌ها، دفترچه و گزارش تمرین‌ها در همین مرورگر ذخیره می‌شوند و برنامه آن‌ها را به‌طور خودکار بالا نمی‌فرستد، گفتگو فعلاً فقط روی همین دستگاه ذخیره می‌شود و کاربر دیگری آن را نمی‌بیند؛ وقتی سرور گفتگو راه‌اندازی شود، هر چیزی که منتشر کنید برای سایر کاربران قابل‌مشاهده خواهد بود، لینک برنامه شناسهٔ پروتکل‌ها و زمان‌ها را دارد و هر کسی که آن را بفرستید می‌تواند آن را بخواند</p>
+    <p class="sheet-sub">کنترل با شماست: <b style="color:var(--text)">پاک کردن داده‌های پیشرفت</b> تاریخچه و دفترچه را پاک می‌کند؛ <b style="color:var(--text)">حذف همه داده‌های من</b> همه‌چیز از جمله نمایه و برنامه را پاک می‌کند، پاک کردن داده‌های سایت در مرورگر هم همین کار را انجام می‌دهد</p>
     <button class="btn-primary" data-close>بستن</button>`);
     return;
   }
@@ -1285,8 +1315,8 @@ $('#menuPrivacy')?.addEventListener('click', ()=>{
 $('#menuTerms')?.addEventListener('click', ()=>{
   if(isFaUI()){
     openSheet(`${sheetHead('شرایط استفاده','')}
-    <p class="sheet-sub">پروتکل‌ها ابزاری برای ثبت و پیگیری شخصی است. خلاصه‌های پروتکل‌ها بازنویسی اصلی‌ای هستند که برای این برنامه نوشته شده‌اند.</p>
-    <p class="sheet-sub">برنامه «همان‌طور که هست» و بدون ضمانت ارائه می‌شود. مشاورهٔ پزشکی، تشخیص یا درمان ارائه نمی‌دهد. برای مکمل‌ها و داروهای خواب تجویزی، پیش از شروع با پزشک مشورت کنید. خلاصه‌ها جایگزین مراقبت حرفه‌ای نیستند. امکانات و محتوا ممکن است تغییر کنند؛ داده‌های روی دستگاه شما متعلق به خودتان است و هر زمان می‌توانید آن‌ها را پاک کنید.</p>
+    <p class="sheet-sub">پروتکل‌ها ابزاری برای ثبت و پیگیری شخصی است، خلاصه‌های پروتکل‌ها بازنویسی اصلی‌ای هستند که برای این برنامه نوشته شده‌اند</p>
+    <p class="sheet-sub">برنامه «همان‌طور که هست» و بدون ضمانت ارائه می‌شود، مشاورهٔ پزشکی، تشخیص یا درمان ارائه نمی‌دهد، برای مکمل‌ها و داروهای خواب تجویزی، پیش از شروع با پزشک مشورت کنید، خلاصه‌ها جایگزین مراقبت حرفه‌ای نیستند، امکانات و محتوا ممکن است تغییر کنند؛ داده‌های روی دستگاه شما متعلق به خودتان است و هر زمان می‌توانید آن‌ها را پاک کنید</p>
     <button class="btn-primary" data-close>متوجه شدم</button>`);
     return;
   }
@@ -1300,7 +1330,7 @@ $('#menuAbout')?.addEventListener('click', ()=>{
   const n = fd(PROTOCOLS.length), sec = fd(7);
   if(isFaUI()){
     openSheet(`${sheetHead('درباره پروتکل‌ها','برنامه‌ریزی، پیگیری و مرور پروتکل‌هایتان')}
-    <p class="sheet-sub">ابزاری برای برنامه‌ریزی، پیگیری و مرور ${n} پروتکل در ${sec} بخش.</p>
+    <p class="sheet-sub">ابزاری برای برنامه‌ریزی، پیگیری و مرور ${n} پروتکل در ${sec} بخش</p>
     <div class="plan-summary">
       <div class="ps-row"><span>پروتکل‌ها</span><b>${n} در ${sec} بخش</b></div>
       <div class="ps-row"><span>داده‌ها</span><b>فقط روی همین دستگاه</b></div>
@@ -1319,8 +1349,8 @@ $('#menuAbout')?.addEventListener('click', ()=>{
 $('#menuDisclaimer')?.addEventListener('click', ()=>{
   if(isFaUI()){
     openSheet(`${sheetHead('سلب مسئولیت پزشکی','')}
-    <p class="sheet-sub">این برنامه اطلاعات آموزشی دربارهٔ عادت‌های روزانهٔ مبتنی بر علم ارائه می‌دهد. <b style="color:var(--text)">این توصیهٔ پزشکی نیست</b>، هیچ بیماری‌ای را تشخیص یا درمان نمی‌کند و جایگزین مراقبت متخصص سلامت نیست.</p>
-    <p class="sheet-sub">مکمل‌ها و داروهای خواب تجویزی: پیش از شروع، توقف یا تغییر آن‌ها با پزشک مشورت کنید. بررسی کنید که مکملی با داروی دیگری که مصرف می‌کنید تداخل نداشته باشد. سرما درمانی: بیش از زمانی که پروتکل توضیح می‌دهد در آب سرد نمانید و پس از تمرین مقاومتی حداقل شش ساعت صبر کنید.</p>
+    <p class="sheet-sub">این برنامه اطلاعات آموزشی دربارهٔ عادت‌های روزانهٔ مبتنی بر علم ارائه می‌دهد <b style="color:var(--text)">این توصیهٔ پزشکی نیست</b>، هیچ بیماری‌ای را تشخیص یا درمان نمی‌کند و جایگزین مراقبت متخصص سلامت نیست</p>
+    <p class="sheet-sub">مکمل‌ها و داروهای خواب تجویزی: پیش از شروع، توقف یا تغییر آن‌ها با پزشک مشورت کنید، بررسی کنید که مکملی با داروی دیگری که مصرف می‌کنید تداخل نداشته باشد، سرما درمانی: بیش از زمانی که پروتکل توضیح می‌دهد در آب سرد نمانید و پس از تمرین مقاومتی حداقل شش ساعت صبر کنید</p>
     <button class="btn-primary" data-close>متوجه شدم</button>`);
     return;
   }
@@ -1354,34 +1384,40 @@ function askKnowledgeBase(q){
   return { top, others: hits.slice(1,3) };
 }
 function openAskAI(){
-  openSheet(`${sheetHead('Ask the Protocols','Answers come only from the protocols in this app. Educational guidance only, never a diagnosis.')}
-    <div class="search-wrap"><span class="search-ic">${icon('search')}</span><input id="askInput" placeholder="Ask a question… e.g. Why morning light?"></div>
+  const fa = S.settings.lang==='fa';
+  const tr = s => (fa ? (FA_ALL[s] || s) : s);
+  const L = fa ? {why:'چرا:', how:'چگونه:', safety:'ایمنی:', based:'مبنا:', also:'مرتبط هم هست:', ask:'بپرس', none:'هیچ پروتکلی در این برنامه به این پرسش پاسخ نمی‌دهد، موضوعی مثل خواب، نور، کافئین، تنفس، تمرکز، ورزش یا تغذیه را امتحان کن', disc:'صرفاً راهنمای آموزشی است، نه توصیهٔ پزشکی یا تشخیص، برای تصمیم‌های شخصی با یک متخصص صلاحیت‌دار مشورت کن', ph:'سؤالت را بپرس… مثلاً چرا نور صبح؟'}
+    : {why:'Why:', how:'How:', safety:'Safety:', based:'Based on:', also:'Also relevant:', ask:'Ask', none:'No protocol in this app answers that question. Try a topic such as sleep, light, caffeine, breathing, focus, exercise, or nutrition.', disc:'Educational guidance only — not medical advice, not a diagnosis. For personal decisions, consult a qualified professional.', ph:'Ask a question… e.g. Why morning light?'};
+  const SUG = [['Why does morning light work?','چرا نور صبح مؤثر است؟'],['What should I do when stressed right now?','وقتی همین الان استرس دارم چه کار کنم؟'],['When should I stop caffeine for sleep?','برای خواب، کی باید کافئین را کنار بگذارم؟'],['Is cold exposure safe for me?','قرار گرفتن در سرما برای من بی‌خطر است؟'],['What if I miss a day?','اگر یک روز را از دست بدهم چه؟']];
+  openSheet(`${sheetHead(fa?'از پروتکل‌ها بپرس':'Ask the Protocols', fa?'پاسخ‌ها فقط از پروتکل‌های همین برنامه می‌آیند، صرفاً راهنمای آموزشی است، نه تشخیص':'Answers come only from the protocols in this app. Educational guidance only, never a diagnosis.')}
+    <div class="search-wrap"><span class="search-ic">${icon('search')}</span><input id="askInput" placeholder="${esc(L.ph)}"></div>
     <div class="ask-suggest">
-      ${['Why does morning light work?','What should I do when stressed right now?','When should I stop caffeine for sleep?','Is cold exposure safe for me?','What if I miss a day?'].map(x=>`<button class="chip" data-ask-suggest="${esc(x)}">${esc(x)}</button>`).join('')}
+      ${SUG.map(([en,f])=>{ const q = fa?f:en; return `<button class="chip" data-ask-suggest="${esc(en)}">${esc(q)}</button>`; }).join('')}
     </div>
     <div id="askAnswer"></div>
-    <button class="btn-primary" id="askBtn">Ask</button>`);
+    <button class="btn-primary" id="askBtn">${L.ask}</button>`);
   const run = (q)=>{
     const hit = askKnowledgeBase(q);
     const box = $('#askAnswer'); if(!box) return;
     if(!hit){
-      box.innerHTML = `<div class="ask-answer">No protocol in this app answers that question. Try a topic such as sleep, light, caffeine, breathing, focus, exercise, or nutrition.<br><br><b>Based on:</b> no matching protocol.</div>`;
+      box.innerHTML = `<div class="ask-answer">${esc(L.none)}<br><br><b>${esc(L.based)}</b> ${fa?'هیچ پروتکل مطابقی نیست':'no matching protocol.'}</div>`;
       return;
     }
     const p = hit.top;
-    const sensitive = p.id==='sleep-14' || /(safe|dose|supplement|cold|pregnancy|medication|heart|blood pressure)/i.test(q);
+    const sensitive = p.id==='sleep-14' || /(safe|dose|supplement|cold|pregnancy|medication|heart|blood pressure|سرما|مکمل|دارو|بی‌خطر)/i.test(q);
+    const protoName = fa ? `پروتکل «${tr(p.title)}»` : `Protocol “${p.title}”`;
     box.innerHTML = `<div class="ask-answer">
-      <b>${esc(p.title)}</b> (${esc(catOf(p).name)}) — ${esc(p.summary)}<br><br>
-      <b>Why:</b> ${esc(p.why)}<br><br>
-      <b>How:</b> ${p.steps.slice(0,2).map((st,i)=>`${i+1}. ${esc(st[0])}`).join(' · ')}${p.steps.length>2?' …':''}<br>
-      ${sensitive && p.safety ? `<br><b>Safety:</b> ${esc(p.safety)}<br>` : ''}
-      <br><b>Based on:</b> Protocol “${esc(p.title)}” ${hit.others.length?`<br>Also relevant: ${hit.others.map(x=>esc(x.title)).join(', ')}`:''}
-      <br><br><small>Educational guidance only — not medical advice, not a diagnosis. For personal decisions, consult a qualified professional.</small>
+      <b>${esc(tr(p.title))}</b> (${esc(tr(catOf(p).name))}) — ${esc(tr(p.summary))}<br><br>
+      <b>${L.why}</b> ${esc(tr(p.why))}<br><br>
+      <b>${L.how}</b> ${p.steps.slice(0,2).map((st,i)=>`${i+1}. ${esc(tr(st[0]))}`).join(fa?'، ':' · ')}${p.steps.length>2?' …':''}<br>
+      ${sensitive && p.safety ? `<br><b>${L.safety}</b> ${esc(tr(p.safety))}<br>` : ''}
+      <br><b>${L.based}</b> ${esc(protoName)} ${hit.others.length?`<br>${L.also} ${hit.others.map(x=>esc(tr(x.title))).join(fa?'، ':', ')}`:''}
+      <br><br><small>${esc(L.disc)}</small>
     </div>`;
   };
   $('#askBtn').onclick = ()=>run($('#askInput').value);
   $('#askInput').addEventListener('keydown', e=>{ if(e.key==='Enter') run(e.target.value); });
-  $$('#sheetRoot [data-ask-suggest]').forEach(b=>b.onclick=()=>{ $('#askInput').value=b.dataset.askSuggest; run(b.dataset.askSuggest); });
+  $$('#sheetRoot [data-ask-suggest]').forEach(b=>b.onclick=()=>{ const q = fa ? (SUG.find(x=>x[0]===b.dataset.askSuggest)||[])[1] || b.dataset.askSuggest : b.dataset.askSuggest; $('#askInput').value=q; run(q); });
 }
 $('#menuAskAI')?.addEventListener('click', openAskAI);
 
@@ -1410,13 +1446,13 @@ $('#menuSafety')?.addEventListener('click', openSafetyProfile);
    exactly like reading the original. Dynamic counters/greetings are handled
    in their renderers. */
 const FA_DICT = {
-  "Nothing matches — yet.":"چیزی پیدا نشد — هنوز.",
-  "Try “sleep”, “stress right now”, or clear a filter.":"«خواب»، «استرس همین حالا» را امتحان کن، یا فیلتر را پاک کن.",
+  "Nothing matches — yet.":"چیزی پیدا نشد — هنوز",
+  "Try “sleep”, “stress right now”, or clear a filter.":"«خواب»، «استرس همین حالا» را امتحان کن، یا فیلتر را پاک کن",
   "250 ml":"۲۵۰ میلی‌لیتر",
   "500 ml":"۵۰۰ میلی‌لیتر",
   "750 ml":"۷۵۰ میلی‌لیتر",
-  "Educational information only — not medical advice. Consult a qualified healthcare professional when appropriate.":"فقط اطلاعات آموزشی است، نه توصیهٔ پزشکی. در صورت لزوم با یک متخصص سلامت صلاحیت‌دار مشورت کن.",
-  "✓ In My Plan":"✓ در برنامه‌ام",
+  "Educational information only — not medical advice. Consult a qualified healthcare professional when appropriate.":"فقط اطلاعات آموزشی است، نه توصیهٔ پزشکی، در صورت لزوم با یک متخصص سلامت صلاحیت‌دار مشورت کن",
+  "In My Plan":"در برنامه‌ام",
   "SLEEP":"خواب",
   "EXERCISE":"ورزش",
   "STRESS CONTROL":"کنترل استرس",
@@ -1478,7 +1514,7 @@ const FA_DICT = {
   "Resolve Inner Pain Points Through Expressive Writing":"نقاط دردناک درونی را از طریق نوشتن بیانگر حل کن",
   "Reframe Loss to Effectively Move Through Grief":"از دست دادن را بازتعریف کن تا به شکل مؤثری از غم عبور کنی",
   "Based on":"بر اساس",
-  "by Andrew Huberman.":"نوشتهٔ اندرو هوبرمن.",
+  "by Andrew Huberman.":"نوشتهٔ اندرو هوبرمن",
   "Protocols: An Operating Manual for the Human Body":"پروتکل‌ها: دفترچهٔ راهنمای بدن انسان",
   "Build your":"برنامهٔ روزانه‌ات را","daily routine":"بساز",
   "for the":"برای",
@@ -1491,50 +1527,50 @@ const FA_DICT = {
   "WIND DOWN":"آرام‌سازی شب",
   "AWAKE WINDOW":"پنجرهٔ بیداری",
   "Protocols":"پروتکل‌ها",
-  "No data yet — and that is fine. Complete your first protocol from Home and this review fills itself in. Streak, weekly chart, and heatmap run on your real completions only.":"هنوز داده‌ای نیست و این طبیعی است. اولین پروتکلت را از خانه کامل کن تا این بخش خودش پر شود. رشتهٔ روزها، نمودار هفتگی و نقشهٔ حرارتی فقط بر اساس انجام‌های واقعی تو محاسبه می‌شوند.",
-  "No active experiments. Pick one protocol, change one thing, watch what happens for 14 days.":"آزمایش فعالی نیست. یک پروتکل انتخاب کن، یک چیز را تغییر بده و ۱۴ روز نتیجه را ببین.",
-  "No completions logged yet. Finish your first protocol from Home.":"هنوز انجامی ثبت نشده. اولین پروتکلت را از خانه تمام کن.",
+  "No data yet — and that is fine. Complete your first protocol from Home and this review fills itself in. Streak, weekly chart, and heatmap run on your real completions only.":"هنوز داده‌ای نیست و این طبیعی است، اولین پروتکلت را از خانه کامل کن تا این بخش خودش پر شود، رشتهٔ روزها، نمودار هفتگی و نقشهٔ حرارتی فقط بر اساس انجام‌های واقعی تو محاسبه می‌شوند",
+  "No active experiments. Pick one protocol, change one thing, watch what happens for 14 days.":"آزمایش فعالی نیست، یک پروتکل انتخاب کن، یک چیز را تغییر بده و ۱۴ روز نتیجه را ببین",
+  "No completions logged yet. Finish your first protocol from Home.":"هنوز انجامی ثبت نشده، اولین پروتکلت را از خانه تمام کن",
   "Unchecked":"علامت برداشته شد",
-  "Done — logged for today ✓":"انجام شد — برای امروز ثبت شد ✓",
-  "Steps logged ✓":"مراحل ثبت شد ✓",
+  "Done — logged for today":"انجام شد — برای امروز ثبت شد",
+  "Steps logged":"مراحل ثبت شد",
   "Note saved":"یادداشت ذخیره شد",
   "Removed from My Plan":"از برنامهٔ من حذف شد",
   "Added to My Plan":"به برنامهٔ من اضافه شد",
   "Copied to clipboard":"در کلیپ‌بورد کپی شد",
   "Sharing unavailable here":"اشتراک‌گذاری اینجا در دسترس نیست",
-  "Step timer complete ✓":"تایمر مرحله تمام شد ✓",
-  "Rescheduled ✓":"زمان‌بندی دوباره تنظیم شد ✓",
+  "Step timer complete":"تایمر مرحله تمام شد",
+  "Rescheduled":"زمان‌بندی دوباره تنظیم شد",
   "Removed from plan":"از برنامه حذف شد",
-  "Your plan is ready ✓":"برنامهٔ تو آماده است ✓",
-  "Check-in saved ✓":"چک‌این ذخیره شد ✓",
+  "Your plan is ready":"برنامهٔ تو آماده است",
+  "Check-in saved":"چک‌این ذخیره شد",
   "Plan reduced to 3 protocols":"برنامه به ۳ پروتکل کاهش یافت",
   "Name saved":"نام ذخیره شد",
   "Reminders off":"یادآورها خاموش شد",
-  "This browser does not support reminders. Plan times still show in My Plan.":"این مرورگر از یادآور پشتیبانی نمی‌کند. زمان‌های برنامه همچنان در «برنامهٔ من» نشان داده می‌شود.",
-  "Reminders on ✓":"یادآورها روشن شد ✓",
-  "Browser notifications are blocked. Reminders still show in the bell panel while the app is open.":"اعلان‌های مرورگر مسدود است. تا وقتی برنامه باز است، یادآورها در پنل زنگ‌دار نشان داده می‌شوند.",
+  "This browser does not support reminders. Plan times still show in My Plan.":"این مرورگر از یادآور پشتیبانی نمی‌کند، زمان‌های برنامه همچنان در «برنامهٔ من» نشان داده می‌شود",
+  "Reminders on":"یادآورها روشن شد",
+  "Browser notifications are blocked. Reminders still show in the bell panel while the app is open.":"اعلان‌های مرورگر مسدود است، تا وقتی برنامه باز است، یادآورها در پنل زنگ‌دار نشان داده می‌شوند",
   "Reminders on (in-app only)":"یادآورها روشن شد (فقط داخل برنامه)",
   "Up to three goals":"حداکثر سه هدف",
   "Goals saved":"اهداف ذخیره شد",
   "Writing time complete":"زمان نوشتن تمام شد",
   "Write something first":"اول چیزی بنویس",
-  "Entry saved privately ✓":"یادداشت به‌صورت خصوصی ذخیره شد ✓",
+  "Entry saved privately":"یادداشت به‌صورت خصوصی ذخیره شد",
   "Discarded":"کنار گذاشته شد",
   "Progress data cleared":"داده‌های پیشرفت پاک شد",
   "Safety profile saved":"پروفایل ایمنی ذخیره شد",
-  "Published on this device ✓":"روی همین دستگاه منتشر شد ✓",
+  "Published on this device":"روی همین دستگاه منتشر شد",
   "Resetting…":"در حال بازنشانی…",
   "Pick up to three":"حداکثر سه مورد انتخاب کن",
   "Please enter your name":"لطفاً نامت را وارد کن",
   "Choose at least one goal":"حداقل یک هدف انتخاب کن",
-  "Welcome to your protocol system ✓":"به سیستم پروتکل‌های خود خوش آمدی ✓",
+  "Welcome to your protocol system":"به سیستم پروتکل‌های خود خوش آمدی",
   "Plan imported":"برنامه وارد شد",
-  "Shared plan received. Preview before importing.":"برنامهٔ اشتراکی دریافت شد. پیش از وارد کردن پیش‌نمایش را ببین.",
+  "Shared plan received. Preview before importing.":"برنامهٔ اشتراکی دریافت شد، پیش از وارد کردن پیش‌نمایش را ببین",
   "End this session?":"این جلسه تمام شود؟",
   "Saved to Favorites":"به علاقه‌مندی‌ها ذخیره شد",
   "Removed from Favorites":"از علاقه‌مندی‌ها حذف شد",
   "Back to protocol":"بازگشت به پروتکل",
-  "Progress in this session won't be saved unless you finish the protocol.":"پیشرفت این جلسه ذخیره نمی‌شود، مگر اینکه پروتکل را تمام کنی.",
+  "Progress in this session won't be saved unless you finish the protocol.":"پیشرفت این جلسه ذخیره نمی‌شود، مگر اینکه پروتکل را تمام کنی",
   "Reschedule":"زمان‌بندی دوباره",
   "Test this protocol":"این پروتکل را امتحان کن",
   "Medical disclaimer":"سلب مسئولیت پزشکی",
@@ -1543,7 +1579,7 @@ const FA_DICT = {
   "Copy manually":"دستی کپی کن",
   "Preview shared plan":"پیش‌نمایش برنامهٔ اشتراکی",
   "Today's Nutrition":"تغذیهٔ امروز",
-  "Tick each nutrition protocol you followed today.":"پروتکل‌های تغذیه‌ای را که امروز رعایت کردی علامت بزن.",
+  "Tick each nutrition protocol you followed today.":"پروتکل‌های تغذیه‌ای را که امروز رعایت کردی علامت بزن",
   "90 percent or more of your food":"۹۰ درصد یا بیشتر از غذایت",
   "Unprocessed or minimally processed":"فرآوری‌نشده یا کم‌فرآوری‌شده",
   "Protein at each full meal":"پروتئین در هر وعدهٔ کامل",
@@ -1554,19 +1590,19 @@ const FA_DICT = {
   "With most meals and snacks":"در بیشتر وعده‌ها و میان‌وعده‌ها",
   "Stay hydrated":"آب کافی بنوش",
   "Water through the day":"آب در طول روز",
-  "Personal tests":"آزمایش‌های شخصی",
+  "Personal tests":"تست‌های شخصی",
   "INHALE":"دم",
   "SECOND SHARP INHALE":"دم دوم تند",
   "SLOW EXHALE":"بازدم آرام",
   "DONE":"تمام",
-  "Logged for today.":"برای امروز ثبت شد.",
-  "Protocols planned for today that are not done yet.":"پروتکل‌های امروز که هنوز انجام نشده‌اند.",
-  "Answers come only from the protocols in this app. Educational guidance only, never a diagnosis.":"پاسخ‌ها فقط از پروتکل‌های همین اپ‌اند. فقط راهنمای آموزشی است، هرگز تشخیص نیست.",
-  "Seven thousand steps per day is a good goal, and ten thousand is even better.":"هفت هزار قدم در روز هدف خوبی است و ده هزار قدم حتی بهتر.",
-  "Four quick questions. Choose your answers to see the protocols that match them. This is not a diagnosis.":"چهار پرسش کوتاه. پاسخ‌هایت را انتخاب کن تا پروتکل‌های مرتبط نشان داده شوند. این تشخیص نیست.",
-  "Choose your protocols, plan your day, and track what you do.":"پروتکل‌هایت را انتخاب کن، روزت را برنامه‌ریزی کن و اجرایت را ثبت کن.",
+  "Logged for today.":"برای امروز ثبت شد",
+  "Protocols planned for today that are not done yet.":"پروتکل‌های امروز که هنوز انجام نشده‌اند",
+  "Answers come only from the protocols in this app. Educational guidance only, never a diagnosis.":"پاسخ‌ها فقط از پروتکل‌های همین اپ‌اند، فقط راهنمای آموزشی است، هرگز تشخیص نیست",
+  "Seven thousand steps per day is a good goal, and ten thousand is even better.":"هفت هزار قدم در روز هدف خوبی است و ده هزار قدم حتی بهتر",
+  "Four quick questions. Choose your answers to see the protocols that match them. This is not a diagnosis.":"چهار پرسش کوتاه، پاسخ‌هایت را انتخاب کن تا پروتکل‌های مرتبط نشان داده شوند، این تشخیص نیست",
+  "Choose your protocols, plan your day, and track what you do.":"پروتکل‌هایت را انتخاب کن، روزت را برنامه‌ریزی کن و اجرایت را ثبت کن",
   "YOUR PLAN":"برنامهٔ تو",
-  "Better living through chemistry still requires better living.":"زندگی بهتر با شیمی، همچنان به زندگی بهتر نیاز دارد.",
+  "Better living through chemistry still requires better living.":"زندگی بهتر با شیمی، همچنان به زندگی بهتر نیاز دارد",
   "Reminders":"یادآورها",
   "Your goals":"اهداف تو",
   "About Protocols":"درباره‌ی Protocols",
@@ -1580,20 +1616,20 @@ const FA_DICT = {
   "Tired after waking":"خستگی بعد از بیدار شدن",
   "Prescribed medication":"داروی تجویزی",
   "Recent injury":"آسیب اخیر",
-  "Optional flags. They add a “requires review” note to the supplement, prescription sleep, and resistance or cardio training protocols. This app does not diagnose.":"علامت‌های اختیاری. آن‌ها یادداشت «نیاز به بازبینی» را به پروتکل‌های مکمل، داروی خواب تجویزی و تمرین مقاومتی یا هوازی اضافه می‌کنند. این اپ تشخیص نمی‌دهد.",
-  "Plan, track, and review your daily protocols.":"پروتکل‌های روزانه‌ات را برنامه‌ریزی، ثبت و بررسی کن.",
-  "No protocol in this app answers that question. Try a topic such as sleep, light, caffeine, breathing, focus, exercise, or nutrition.":"هیچ پروتکلی در این اپ به این پرسش پاسخ نمی‌دهد. موضوعی مثل خواب، نور، کافئین، تنفس، تمرکز، ورزش یا تغذیه را امتحان کن.",
+  "Optional flags. They add a “requires review” note to the supplement, prescription sleep, and resistance or cardio training protocols. This app does not diagnose.":"علامت‌های اختیاری، آن‌ها یادداشت «نیاز به بازبینی» را به پروتکل‌های مکمل، داروی خواب تجویزی و تمرین مقاومتی یا هوازی اضافه می‌کنند، این اپ تشخیص نمی‌دهد",
+  "Plan, track, and review your daily protocols.":"پروتکل‌های روزانه‌ات را برنامه‌ریزی، ثبت و بررسی کن",
+  "No protocol in this app answers that question. Try a topic such as sleep, light, caffeine, breathing, focus, exercise, or nutrition.":"هیچ پروتکلی در این اپ به این پرسش پاسخ نمی‌دهد، موضوعی مثل خواب، نور، کافئین، تنفس، تمرکز، ورزش یا تغذیه را امتحان کن",
   "Home":"خانه","Library":"مجموعه","My Plan":"برنامه من","Progress":"پیشرفت","Me":"من",
-  "Skip":"رد کردن","Your biology.":"زیست‌شناسی تو.","Your protocols.":"پروتکل‌های تو.","Your day.":"روز تو.",
+  "Skip":"رد کردن","Your biology.":"زیست‌شناسی تو","Your protocols.":"پروتکل‌های تو","Your day.":"روز تو",
   "Get Started":"شروع کن","Continue →":"ادامه ←","Continue":"ادامه",
-  "Small daily protocols can create massive long-term changes.":"پروتکل‌های کوچک روزانه، تغییرات عظیم بلندمدت می‌سازند.",
+  "Small daily protocols can create massive long-term changes.":"پروتکل‌های کوچک روزانه، تغییرات عظیم بلندمدت می‌سازند",
   "What would you like":"می‌خواهی چه چیزی","to improve?":"را بهبود بدهی؟",
-  "Choose up to three. Your plan builds around them.":"تا سه مورد انتخاب کن؛ پلن بر اساس آن‌ها ساخته می‌شود.",
-  "Let's build your baseline":"بگذار پایه‌ات را بسازیم","Honest answers now make the plan yours.":"جواب‌های صادقانه، پلن را مال تو می‌کند.",
+  "Choose up to three. Your plan builds around them.":"تا سه مورد انتخاب کن؛ پلن بر اساس آن‌ها ساخته می‌شود",
+  "Let's build your baseline":"بگذار پایه‌ات را بسازیم","Honest answers now make the plan yours.":"جواب‌های صادقانه، پلن را مال تو می‌کند",
   "When does your day":"روز تو کی","actually happen?":"شروع می‌شود؟",
   "Usual wake time":"ساعت معمول بیداری","Usual bedtime":"ساعت معمول خواب",
   "How much time can you commit?":"چقدر وقت می‌توانی بگذاری؟","Exercise experience":"سابقه ورزش",
-  "Build My Plan":"برنامهٔ من را بساز","Your plan is ready.":"برنامهٔ تو آماده است.","Start My Day →":"روزم را شروع کن ←",
+  "Build My Plan":"برنامهٔ من را بساز","Your plan is ready.":"برنامهٔ تو آماده است","Start My Day →":"روزم را شروع کن ←",
   "Primary goal":"هدف اصلی","Daily commitment":"تعهد روزانه","Recommended protocols":"پروتکل‌های پیشنهادی",
   "Sleep":"خواب","Focus":"تمرکز","Energy":"انرژی","Performance":"عملکرد","Stress":"استرس","Learning":"یادگیری",
   "Personal Growth":"رشد شخصی","General Health":"سلامت عمومی",
@@ -1602,32 +1638,32 @@ const FA_DICT = {
   "How often do you exercise?":"هر چند وقت ورزش می‌کنی؟","Rarely":"به‌ندرت","1–2x/week":"۱–۲ بار در هفته","3–4x/week":"۳–۴ بار در هفته","5+x/week":"۵+ بار در هفته","Back":"بازگشت",
   "5 min":"۵ دقیقه","15 min":"۱۵ دقیقه","30 min":"۳۰ دقیقه","60+ min":"۶۰+ دقیقه",
   "Beginner":"مبتدی","Intermediate":"متوسط","Advanced":"پیشرفته",
-  "Welcome back!":"خوش برگشتی!","Optimize your potential.":"پتانسیلت را بهینه کن.",
+  "Welcome back!":"خوش برگشتی!","Optimize your potential.":"پتانسیلت را بهینه کن",
   "DAILY PROTOCOL":"پروتکل روزانه","MORNING PROTOCOL":"پروتکل صبحگاهی","Start Today":"امروز شروع کن",
   "Protocol Categories":"دسته‌بندی پروتکل‌ها","See All ›":"مشاهده همه ›","Today's Protocols":"پروتکل‌های امروز","My Plan ›":"برنامه من ›",
   "Stressed right now?":"الان استرس داری؟","1–3 physiological sighs":"۱ تا ۳ آه فیزیولوژیک",
   "Your Biological Day":"روز بیولوژیک تو","Consistency":"ثبات","Progress ›":"پیشرفت ›",
-  "Hydration":"آب‌رسانی","Water logged only, not total fluid intake. Needs vary; follow any medical fluid limit.":"فقط آب ثبت‌شده نمایش داده می‌شود، نه کل مایعات. نیاز افراد متفاوت است؛ محدودیت مایعات تجویزشده را رعایت کن.","Today's Foundation":"پایه امروز",
+  "Hydration":"آب‌رسانی","Water logged only, not total fluid intake. Needs vary; follow any medical fluid limit.":"فقط آب ثبت‌شده نمایش داده می‌شود، نه کل مایعات، نیاز افراد متفاوت است؛ محدودیت مایعات تجویزشده را رعایت کن","Today's Foundation":"پایه امروز",
   "All":"همه","Favorites":"علاقه‌مندی‌ها","Completed":"کامل‌شده‌ها","Any duration":"هر مدتی",
   "Under 10 min":"کمتر از ۱۰ دقیقه","Under 20 min":"کمتر از ۲۰ دقیقه","30+ min":"۳۰+ دقیقه","Any level":"هر سطحی",
   "Organized into seven sections":"بر اساس هفت بخش","All Protocols":"همه پروتکل‌ها","Experiments":"آزمایش‌ها",
   "Exercise":"ورزش","Stress Control":"کنترل استرس","Nutrition":"تغذیه","Light":"نور",
   "Focus, Motivation & Learning":"تمرکز، انگیزه و یادگیری","Focus & Learning":"تمرکز و یادگیری",
-  "Your day, in order. Drag to reorder. Doing the right things in the right sequence matters.":"روزت به ترتیب. برای جابه‌جایی بکش. انجام کارهای درست به ترتیب درست اهمیت دارد.",
-  "Daily Check-in":"چک‌این روزانه","Behavior first.":"اول رفتار.",
+  "Your day, in order. Drag to reorder. Doing the right things in the right sequence matters.":"روزت به ترتیب، برای جابه‌جایی بکش، انجام کارهای درست به ترتیب درست اهمیت دارد",
+  "Daily Check-in":"چک‌این روزانه","Behavior first.":"اول رفتار",
   "Add to My Plan":"افزودن به برنامه من","Start Protocol":"شروع پروتکل","Why am I doing this?":"چرا این کار را می‌کنم؟","Test 14 days":"تست ۱۴روزه",
   "WHY IT MATTERS":"چرا مهم است","THE PROTOCOL":"پروتکل","THE SCIENCE — TAP EACH NODE":"علم — هر گره را لمس کن",
   "EVIDENCE":"شواهد","REFERENCES":"منابع","SAFETY / CONSIDERATIONS":"ایمنی / نکات مهم","MY TRACKING":"پیگیری من",
-  "Start Timer":"شروع تایمر","Resume":"ادامه","Pause":"توقف","Skip step":"رد کردن قدم","Next Step →":"قدم بعدی ←","Finish Protocol ✓":"پروتکل تمام شد ✓","KEY INSIGHT":"نکته کلیدی",
-  "PROTOCOL COMPLETE":"پروتکل کامل شد","Nice work.":"آفرین.","Done":"تمام","View Progress":"مشاهده پیشرفت",
+  "Start Timer":"شروع تایمر","Resume":"ادامه","Pause":"توقف","Skip step":"رد کردن قدم","Next Step →":"قدم بعدی ←","Finish Protocol":"پروتکل تمام شد","KEY INSIGHT":"نکته کلیدی",
+  "PROTOCOL COMPLETE":"پروتکل کامل شد","Nice work.":"آفرین","Done":"تمام","View Progress":"مشاهده پیشرفت",
   "steps":"قدم","invested":"دقیقه","today":"امروز",
   "Your Progress":"پیشرفت تو","protocols today":"پروتکل امروز","min total":"دقیقه کل","completed":"تکمیل‌شده","day streak":"روز پشت سر هم",
   "This Week":"این هفته","Consistency by Area":"ثبات بر اساس حوزه","Last 12 Weeks":"۱۲ هفته اخیر",
-  "Each square is one day.":"هر مربع یک روز است.",
-  "Calendar":"تقویم","Tap a day to see what was completed.":"یک روز را لمس کن تا ببینی چه چیزی کامل شده است.",
+  "Each square is one day.":"هر مربع یک روز است",
+  "Calendar":"تقویم","Tap a day to see what was completed.":"یک روز را لمس کن تا ببینی چه چیزی کامل شده است",
   "Weekly Review":"مرور هفتگی","New test":"تست جدید","History":"تاریخچه",
   "Goals":"هدف‌ها",
-  "Get unlimited access to all protocols, exclusive content and more.":"دسترسی نامحدود به همه پروتکل‌ها و محتوای ویژه.",
+  "Get unlimited access to all protocols, exclusive content and more.":"دسترسی نامحدود به همه پروتکل‌ها و محتوای ویژه",
   "All Protocols Unlocked":"همه پروتکل‌ها باز است","Offline Access":"دسترسی آفلاین","Exclusive Insights":"نکته‌های ویژه","No Ads":"بدون تبلیغ",
   "Today":"امروز","Expressive Writing":"نوشتن اکسپرسیو",
   "Ask the Protocols":"از پروتکل‌ها بپرس","Safety Profile":"پروفایل ایمنی","Saved Protocols":"پروتکل‌های ذخیره‌شده",
@@ -1645,12 +1681,12 @@ const FA_DICT = {
   "Search protocols… try “sleep” or “stress right now”":"جستجوی پروتکل… مثلاً «خواب» یا «الان استرس دارم»",
   "Search protocols…":"جستجوی پروتکل…","Ask a question… e.g. Why morning light?":"سؤالت را بپرس… مثلاً چرا نور صبح؟",
   "What's on your mind?":"چه چیزی در ذهنت است؟","Optional note…":"یادداشت اختیاری…",
-  "Notes for next time… what worked, what got in the way.":"یادداشت برای دفعه بعد… چه چیزی جواب داد، چه چیزی مانع شد.",
-  "Consistency = days active in the last 7. No single “health score” — just honest signals.":"ثبات یعنی روزهای فعال در ۷ روز اخیر. هیچ «امتیاز سلامت» واحدی نیست — فقط سیگنال‌های صادقانه.",
-  "Your day, sequenced.":"روزت چیده شده است.",
-  "Discussion":"گفتگو","Share & Import":"اشتراک و وارد کردن","Share your plan or import a friend's plan.":"برنامه‌ات را به اشتراک بگذار یا برنامهٔ یک دوست را وارد کن.","Refresh":"تازه‌سازی","Start a discussion ↗":"شروع گفتگو ↗","Copy plan link":"کپی لینک برنامه","Copy plan message":"کپی پیام برنامه","Import a friend's plan":"دریافت برنامه دوست","Preview plan":"پیش‌نمایش برنامه","No discussions yet":"هنوز گفتگویی وجود ندارد","Could not load discussions":"بارگذاری گفتگوها ممکن نشد",
-  "DAILY WATER LOG":"ثبت آب روزانه","Hydration":"آب‌رسانی","DAILY RHYTHM":"ریتم روزانه","Based on your planned schedule, not a biological measurement.":"بر اساس برنامهٔ تو، نه اندازه‌گیری زیستی.",
-  "Filters":"فیلترها","Evidence":"شواهد","Leave this session?":"از این جلسه خارج می‌شوی؟","Leave session":"خروج از جلسه","Progress in this session will not be saved unless you finish the protocol.":"پیشرفت این جلسه تا پایان پروتکل ذخیره نمی‌شود.",
+  "Notes for next time… what worked, what got in the way.":"یادداشت برای دفعه بعد… چه چیزی جواب داد، چه چیزی مانع شد",
+  "Consistency = days active in the last 7. No single “health score” — just honest signals.":"ثبات یعنی روزهای فعال در ۷ روز اخیر، هیچ «امتیاز سلامت» واحدی نیست — فقط سیگنال‌های صادقانه",
+  "Your day, sequenced.":"روزت چیده شده است",
+  "Discussion":"گفتگو","Share & Import":"اشتراک و وارد کردن","Share your plan or import a friend's plan.":"برنامه‌ات را به اشتراک بگذار یا برنامهٔ یک دوست را وارد کن","Refresh":"تازه‌سازی","Start a discussion ↗":"شروع گفتگو ↗","Copy plan link":"کپی لینک برنامه","Copy plan message":"کپی پیام برنامه","Import a friend's plan":"دریافت برنامه دوست","Preview plan":"پیش‌نمایش برنامه","No discussions yet":"هنوز گفتگویی وجود ندارد","Could not load discussions":"بارگذاری گفتگوها ممکن نشد",
+  "DAILY WATER LOG":"ثبت آب روزانه","Hydration":"آب‌رسانی","DAILY RHYTHM":"ریتم روزانه","Based on your planned schedule, not a biological measurement.":"بر اساس برنامهٔ تو، نه اندازه‌گیری زیستی",
+  "Filters":"فیلترها","Evidence":"شواهد","Leave this session?":"از این جلسه خارج می‌شوی؟","Leave session":"خروج از جلسه","Progress in this session will not be saved unless you finish the protocol.":"پیشرفت این جلسه تا پایان پروتکل ذخیره نمی‌شود",
   "Recommended":"پیشنهادشده","Popular":"محبوب","No equipment":"بدون وسیله","Any time":"هر زمانی","Any evidence":"هر سطح شواهدی",
   "Units":"واحدها","Metric":"متریک","Imperial":"امپریال","Terms of Service":"شرایط استفاده","Privacy & Data":"حریم خصوصی و داده‌ها",
   "Simple":"ساده","Detailed":"مفصل","Research":"پژوهش",
@@ -1661,12 +1697,12 @@ const FA_DICT = {
   "Longest:":"طولانی‌ترین:","Clear Progress Data":"پاک کردن داده‌های پیشرفت",
   "Publish changes (this device)":"انتشار تغییرات (روی این دستگاه)","Reset this protocol to shipped content":"بازگرداندن این پروتکل به محتوای اصلی",
   "Focus quality · 1–5":"کیفیت تمرکز · ۱ تا ۵","How hard did it feel? · 1–10":"چقدر سخت بود؟ · ۱ تا ۱۰",
-  "Optional: log one set per step (weight and reps). This app does not record exercise names or full workouts.":"اختیاری: برای هر قدم یک ست (وزن و تکرار) ثبت کن. این اپ نام حرکت یا کل تمرین را ثبت نمی‌کند.",
-  "Manual entry. 7,000 is a general suggestion, not a required or personal target; choose movement appropriate for you.":"ورود دستی. ۷۰۰۰ قدم پیشنهاد عمومی است، نه هدف الزامی یا شخصی؛ متناسب با شرایط خودت حرکت کن.",
-  "Optional single set per step; exercise names and full workouts are not recorded.":"ثبت اختیاری یک ست در هر مرحله؛ نام حرکت و تمرین کامل ثبت نمی‌شود.",
+  "Optional: log one set per step (weight and reps) This app does not record exercise names or full workouts.":"اختیاری: برای هر قدم یک ست (وزن و تکرار) ثبت کن، این اپ نام حرکت یا کل تمرین را ثبت نمی‌کند",
+  "Manual entry. 7,000 is a general suggestion, not a required or personal target; choose movement appropriate for you.":"ورود دستی، ۷۰۰۰ قدم پیشنهاد عمومی است، نه هدف الزامی یا شخصی؛ متناسب با شرایط خودت حرکت کن",
+  "Optional single set per step; exercise names and full workouts are not recorded.":"ثبت اختیاری یک ست در هر مرحله؛ نام حرکت و تمرین کامل ثبت نمی‌شود",
   "YOUR NAME":"نام شما",
   "What should we call you?":"چطور صدایت کنیم؟",
-  "Your name is used only on this device to greet you.":"نامت فقط روی همین دستگاه برای سلام کردن استفاده می‌شود.",
+  "Your name is used only on this device to greet you.":"نامت فقط روی همین دستگاه برای سلام کردن استفاده می‌شود",
   "Your name":"نام شما",
   "STEP 1 · YOUR GOAL":"مرحلهٔ ۱ · هدفت",
   "STEP 2 · BASELINE":"مرحلهٔ ۲ · وضعیت فعلی",
@@ -1674,7 +1710,7 @@ const FA_DICT = {
   "How many protocols a day?":"هر روز چند پروتکل؟",
   "Morning Light":"نور صبحگاهی",
   "Focus · Energy · Wellbeing":"تمرکز · انرژی · سلامت روان",
-  "▶ Start Today":"▶ شروع امروز",
+  "Start Today":"شروع امروز",
   "0 / 0 completed":"۰ / ۰ انجام شد",
   "0.0 L":"۰.۰ لیتر",
   "+250 ml":"+۲۵۰ میلی‌لیتر",
@@ -1688,25 +1724,25 @@ const FA_DICT = {
   "46 protocols":"۴۶ پروتکل",
   "Protocol":"پروتکل",
   "+ My Plan":"+ برنامهٔ من",
-  "▶ Start Protocol":"▶ شروع پروتکل",
+  "Start Protocol":"شروع پروتکل",
   "Step 1 of 4":"مرحلهٔ ۱ از ۴",
   "Weight (kg)":"وزن (کیلوگرم)",
   "Reps":"تکرار",
-  "▶ Start Timer":"▶ شروع تایمر",
+  "Start Timer":"شروع تایمر",
   "0 completed":"۰ انجام شد",
   "0 day streak":"۰ روز پیاپی",
   "0 days":"۰ روز",
   "+ New test":"+ آزمون جدید",
-  "Avoid piling on supplements for stress. Use several behavioral tools first.":"برای استرس فقط روی مکمل تکیه نکن. اول چند ابزار رفتاری را به کار بگیر.",
+  "Avoid piling on supplements for stress. Use several behavioral tools first.":"برای استرس فقط روی مکمل تکیه نکن، اول چند ابزار رفتاری را به کار بگیر",
   
-  "Topics and replies are public on GitHub. A GitHub account is needed to post or reply. Do not share medical details, private information, or medical advice. Be kind and respectful.":"موضوع‌ها و پاسخ‌ها در GitHub عمومی‌اند. برای ارسال پست یا پاسخ به حساب GitHub نیاز است. جزئیات پزشکی، اطلاعات خصوصی یا توصیهٔ پزشکی نگذار. محترمانه رفتار کن.",
+  "Topics and replies are public on GitHub. A GitHub account is needed to post or reply. Do not share medical details, private information, or medical advice. Be kind and respectful.":"موضوع‌ها و پاسخ‌ها در GitHub عمومی‌اند، برای ارسال پست یا پاسخ به حساب GitHub نیاز است، جزئیات پزشکی، اطلاعات خصوصی یا توصیهٔ پزشکی نگذار، محترمانه رفتار کن",
   
   
   "View discussions on GitHub ↗":"مشاهدهٔ گفتگوها در GitHub ↗",
-  "Paste a plan link or code. Preview it before replacing your plan. Links contain protocol IDs and times, not your name or progress; anyone with the link can view them.":"لینک یا کد برنامه را جای‌گذاری کن. پیش از جایگزینی برنامه‌ات پیش‌نمایش ببین. لینک‌ها شناسهٔ پروتکل و زمان دارند، نه نام یا پیشرفت تو؛ هر کس لینک را داشته باشد می‌تواند آن را ببیند.",
-  "Admin panel for protocol content. Edits are saved on this device and applied everywhere instantly. Use Reset to return to the shipped content.":"پنل مدیریت محتوای پروتکل. ویرایش‌ها روی همین دستگاه ذخیره و بلافاصله همه‌جا اعمال می‌شوند. برای بازگشت به محتوای اولیه از Reset استفاده کن.",
+  "Paste a plan link or code. Preview it before replacing your plan. Links contain protocol IDs and times, not your name or progress; anyone with the link can view them.":"لینک یا کد برنامه را جای‌گذاری کن، پیش از جایگزینی برنامه‌ات پیش‌نمایش ببین، لینک‌ها شناسهٔ پروتکل و زمان دارند، نه نام یا پیشرفت تو؛ هر کس لینک را داشته باشد می‌تواند آن را ببیند",
+  "Admin panel for protocol content. Edits are saved on this device and applied everywhere instantly. Use Reset to return to the shipped content.":"پنل مدیریت محتوای پروتکل، ویرایش‌ها روی همین دستگاه ذخیره و بلافاصله همه‌جا اعمال می‌شوند، برای بازگشت به محتوای اولیه از Reset استفاده کن",
   "Goals: Sleep · Focus":"اهداف: خواب · تمرکز",
-  "Educational guidance only — not medical advice.":"راهنمای آموزشی است، نه توصیهٔ پزشکی.",
+  "Educational guidance only — not medical advice.":"راهنمای آموزشی است، نه توصیهٔ پزشکی",
   "Enter your name":"نام خود را وارد کن",
   "Paste invite link or code…":"لینک یا کد دعوت را جای‌گذاری کن…",
   "Search content…":"جستجوی محتوا…",
@@ -1714,6 +1750,39 @@ const FA_DICT = {
   "High ›":"بالا ›",
 };
 /* Persian protocol content (fa-content.js) is merged into the same lookup; EN_DICT reverses it for English mode. */
+
+/* Persian edition: exact English source strings used in templates, merged over FA_DICT (later keys win). */
+const FA_EXTRA = {
+  "Build your daily routine":"برنامهٔ روزانه‌ات را بساز",
+  "What would you like to improve?":"چه چیزی را می‌خواهی بهبود بدهی؟",
+  "Choose up to three. Your plan builds around them.":"حداکثر سه مورد را انتخاب کن، برنامه‌ات دور همین‌ها ساخته می‌شود",
+  "Let's build your baseline":"بگذار پایه‌ات را بسازیم",
+  "Honest answers now make the plan yours.":"جواب‌های صادقانه، برنامه را مال تو می‌کند",
+  "Better living through chemistry still requires better living.":"زندگی بهتر با عادت‌های روزانهٔ بهتر ساخته می‌شود",
+  "Your name is used only on this device to greet you.":"با نامت پروفایلت را می‌سازیم، فقط روی همین دستگاه برای سلام کردن استفاده می‌شود",
+  "YOUR NAME":"نامت",
+  "Your name":"نامت",
+  "Daily Check-in":"ثبت روزانه",
+  "Daily check-in":"ثبت روزانه",
+  "Save Check-in":"ذخیرهٔ ثبت روزانه",
+  "Check-in saved":"ثبت روزانه ذخیره شد",
+  "Expressive Writing":"نوشتن بیانگر",
+  "Private by design — entries never leave this device. 15–20 min, honest, unedited.":"حریم خصوصی: نوشته‌ها هرگز از این دستگاه خارج نمی‌شوند، ۱۵ تا ۲۰ دقیقه، صادقانه و بدون ویرایش",
+  "Experiments":"آزمایش‌های شخصی",
+  "+ New test":"+ آزمایش جدید",
+  "Add protocol to plan":"افزودن پروتکل به برنامه",
+  "Tap to add. Foundations first — you can always remove later.":"برای افزودن ضربه بزن، اول پایه‌ها، و هر وقت خواستی می‌توانی حذف کنی",
+  "Everything matching is already in your plan.":"همه‌ی موارد مطابق از قبل در برنامه‌ات هستند",
+  "A recommendation system — not medical advice. You stay in control.":"این یک پیشنهاد است، نه توصیهٔ پزشکی، کنترل با توست",
+  "Foundation behaviors first; supplements and devices last, always.":"رفتارهای پایه اول؛ مکمل‌ها و دستگاه‌ها همیشه آخر",
+  "done":"انجام شد",
+  "Tap a day to see what was completed.":"روزی را انتخاب کن تا پروتکل‌های انجام‌شده‌اش را ببینی",
+  "Library":"مجموعه",
+  "Ask":"بپرس",
+  "When does your day actually happen?":"روزت واقعاً کی شروع می‌شود؟",
+  "Each bar shows how many of the last 7 days had a completed protocol in that area.":"هر نوار نشان می‌دهد از ۷ روز اخیر، در چند روز این حوزه حداقل یک پروتکل انجام شده است"
+};
+Object.assign(FA_DICT, FA_EXTRA);
 const FA_ALL = Object.assign({}, window.FA_CONTENT || {}, FA_DICT);
 const EN_DICT = Object.fromEntries(Object.entries(FA_ALL).map(([k,v])=>[v,k]));
 /* Persian for labels with values or categories (exact matches still come from FA_DICT). Returns null when not matched. */
@@ -1799,10 +1868,11 @@ function renderOnboarding(){
     });
   }
   if(obStep===4){
+    const LEGEND = {sleep:['1 = very poor, 5 = excellent','۱ یعنی خیلی بد، ۵ یعنی عالی'], energy:['1 = very low, 5 = very high','۱ یعنی خیلی کم، ۵ یعنی خیلی زیاد'], focus:['1 = very scattered, 5 = very sharp','۱ یعنی خیلی پراکنده، ۵ یعنی خیلی متمرکز'], stress:['1 = very calm, 5 = very stressed','۱ یعنی خیلی آرام، ۵ یعنی خیلی پرفشار']};
     const rows = [['sleep','Sleep','How would you rate your sleep?'],['energy','Energy','How is your daytime energy?'],['focus','Focus','How is your ability to focus?'],['stress','Stress','How stressed do you usually feel? (5 = very)']];
     $('#baselineWrap').innerHTML = rows.map(([k,label,sub])=>`
       <div class="baseline-row"><div class="b-head"><strong>${label}</strong><span>${sub}</span></div>
-      <div class="rate-row" data-base="${k}">${[1,2,3,4,5].map(v=>`<button data-v="${v}" class="${obBase[k]===v?'sel':''}">${v}</button>`).join('')}</div></div>`).join('') +
+      <div class="rate-row" data-base="${k}">${[1,2,3,4,5].map(v=>`<button data-v="${v}" class="${obBase[k]===v?'sel':''}">${v}</button>`).join('')}</div><small class="rate-legend">${S.settings.lang==='fa'?LEGEND[k][1]:LEGEND[k][0]}</small></div>`).join('') +
       `<label class="field-label">How often do you exercise?</label>
        <div class="seg-row" id="obExSeg">${['Rarely','1–2x/week','3–4x/week','5+x/week'].map(v=>`<button data-v="${v}" class="${obBase.exercise===v?'sel':''}">${v}</button>`).join('')}</div>`;
     $$('#baselineWrap [data-base] button').forEach(b=>b.onclick=()=>{ const k=b.parentElement.dataset.base; obBase[k]=Number(b.dataset.v); $$('#baselineWrap [data-base="'+k+'"] button').forEach(x=>x.classList.toggle('sel',x===b)); });
@@ -1842,7 +1912,7 @@ $('#obFinish')?.addEventListener('click', ()=>{
   const {picked} = buildPlanIds([...obGoals], S.dailyCount||3, planConstraints(), S.exp||'Beginner', S.baseline);
   S.plan = spreadEven(picked, S.wake, S.bed);
   S.onboarded = true; save(); enterApp();
-  toast('Welcome to your protocol system ✓');
+  toast('Welcome to your protocol system');
 });
 $$('#obTimeSeg button').forEach(b=>b.addEventListener('click', ()=>{ $$('#obTimeSeg button').forEach(x=>x.classList.toggle('sel',x===b)); }));
 $$('#obExpSeg button').forEach(b=>b.addEventListener('click', ()=>{ $$('#obExpSeg button').forEach(x=>x.classList.toggle('sel',x===b)); }));

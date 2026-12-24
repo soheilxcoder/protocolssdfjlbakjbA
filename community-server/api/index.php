@@ -89,6 +89,6 @@ try {
     }
 } catch (PDOException $e) {
     error_log('community: ' . $e->getMessage());
-    fail(500, 'server', 'خطای سرور رخ داد. کمی بعد دوباره تلاش کنید.');
+    fail(500, 'server', 'خطای سرور رخ داد، کمی بعد دوباره تلاش کنید');
 }
-fail(404, 'not_found', 'این مسیر پیدا نشد.');
+fail(404, 'not_found', 'این مسیر پیدا نشد');
