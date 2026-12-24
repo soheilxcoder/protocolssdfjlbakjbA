@@ -301,7 +301,7 @@
     if (countEl) countEl.textContent = st.items.length ? (num(st.items.length) + (st.hasMore ? '+' : '') + ' گفتگو') : '';
     if (!listEl) return;
     if (!st.items.length) {
-      listEl.innerHTML = '<div class="cm-empty"><p>هنوز چیزی اینجا نیست. اولین تجربه را شما ثبت کنید.</p></div>';
+      listEl.innerHTML = '<div class="cm-empty"><p>هنوز چیزی اینجا نیست. اولین تجربه را شما ثبت کنید.</p>' + demoButton('btn-ghost') + '</div>';
     } else {
       listEl.innerHTML = st.items.map(feedCard).join('');
     }
@@ -485,6 +485,10 @@
     document.getElementById('cmConfirm').onclick = function () { closeSheetSafe(); fn(); };
   }
 
+  /* Sample account for trying the discussion space on this device (only without a server). */
+  function demoButton(cls) {
+    return API ? '' : '<button class="' + cls + '" type="button" data-cm="demo">ورود با حساب نمونه</button>';
+  }
   function openSheetSafe(html) { if (typeof window.openSheet === 'function') window.openSheet(html); }
   function closeSheetSafe() { if (typeof window.closeSheet === 'function') window.closeSheet(); }
 
@@ -650,7 +654,7 @@
     if (!st.me) {
       el.innerHTML = header('حساب گفتگو', false) +
         '<div class="cm-empty cm-signin"><p>برای ثبت تجربه، گفتگو و واکنش، وارد شوید یا حساب بسازید.</p>' +
-        '<button class="btn-primary" data-cm="login">ورود یا ساخت حساب</button></div>' + rulesBlock();
+        '<button class="btn-primary" data-cm="login">ورود یا ساخت حساب</button>' + demoButton('btn-ghost') + '</div>' + rulesBlock();
       return;
     }
     el.innerHTML = header('حساب من', false) +
@@ -765,9 +769,14 @@
         '<p class="cm-err" id="cmAuthErr" role="alert"></p>' +
         '<button class="btn-primary" type="submit">' + (isLogin ? 'ورود' : 'ساخت حساب') + '</button>' +
         '<button class="btn-ghost" type="button" id="cmSwitch" style="width:100%;margin-top:10px">' + (isLogin ? 'حساب ندارید؟ بسازید' : 'حساب دارید؟ وارد شوید') + '</button>' +
+        (isLogin && !API ? '<button class="btn-ghost" type="button" id="cmDemoAuth" style="width:100%;margin-top:10px">ورود با حساب نمونه</button>' : '') +
       '</form>'
     );
     document.getElementById('cmSwitch').onclick = function () { openAuth(isLogin ? 'register' : 'login', after); };
+    var demoBtn = document.getElementById('cmDemoAuth');
+    if (demoBtn) demoBtn.onclick = function () { demoLogin(after); };
+    var rulesBtn = document.querySelector('#cmAuth [data-cm="rules"]');
+    if (rulesBtn) rulesBtn.onclick = function () { showRules(); };
     document.getElementById('cmAuth').onsubmit = function (e) {
       e.preventDefault();
       var f = e.target;
@@ -789,6 +798,17 @@
         .catch(function (ex) { err.textContent = ex.message; })
         .then(function () { btn.disabled = false; });
     };
+  }
+
+  function demoLogin(after) {
+    api('demo/login', { method: 'POST' })
+      .then(function (j) { setToken(j.token); st.me = j.user; return loadMe(); })
+      .then(function () {
+        closeSheetSafe();
+        say('حساب نمونه وارد شد. گفتگوی نمونه بارگذاری شد.');
+        if (after) after(); else if (st.stack.length) render();
+      })
+      .catch(function (ex) { say(ex.message); });
   }
 
   /* ---------- screens ---------- */
@@ -861,6 +881,7 @@
       case 'more': loadFeed(false); break;
       case 'me': reset('me'); break;
       case 'login': openAuth('login', function () { reset('list'); }); break;
+      case 'demo': demoLogin(function () { reset('list'); }); break;
       case 'compose': st.me ? go('compose') : openAuth('login', function () { go('compose'); }); break;
       case 'compose-proto': st.me ? go('compose', { proto: el.dataset.id }) : openAuth('login', function () { go('compose'); }); break;
       case 'compose-challenge': st.me ? go('compose', { challenge: el.dataset.id }) : openAuth('login', function () { go('compose', { challenge: el.dataset.id }); }); break;

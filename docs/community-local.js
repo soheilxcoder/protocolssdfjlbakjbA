@@ -677,6 +677,146 @@
   route('GET', 'challenges', function () { return { body: { items: [] } }; });
   route('GET', 'challenges/(\\d+)/posts', function () { return { body: { items: [] } }; });
 
+  /* ---------- demo data (this device only) ----------
+     Sample accounts, posts, comments and reactions so the discussion space can be tried
+     before the shared server exists. Nothing here is sent anywhere. */
+  var DEMO_PASS = 'demo1234';
+  var DEMO_VIEWER = 'کاربر_نمونه';
+  var DEMO_USERS = ['سارا_م', 'علی_ر', 'نگار_ن', 'مهدی_ک', 'آرش_ب'];
+  function fmtDate(d) {
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' +
+      p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+  function stampAgo(hours) { return fmtDate(new Date(Date.now() - hours * 3600000)); }
+
+  function seedDemo(db) {
+    if (db.demo_seeded) return Promise.resolve(false);
+    var salt = randomHex(16);
+    return hashPassword(DEMO_PASS, salt).then(function (hash) {
+      var uid = {};
+      DEMO_USERS.concat([DEMO_VIEWER]).forEach(function (h) {
+        var u = { id: nextId(db), handle: h, handle_key: h.toLowerCase(), salt: salt, hash: hash, status: 'active', created_at: stampAgo(600) };
+        db.users.push(u);
+        uid[h] = u.id;
+      });
+      function post(author, o) {
+        var p = {
+          id: nextId(db), user_id: uid[author], kind: o.kind, protocol_id: o.protocol || null, challenge_id: null,
+          title: o.title, body: o.body, duration_days: o.days || null,
+          before_avg: o.before == null ? null : o.before, after_avg: o.after == null ? null : o.after,
+          status: 'published', mod_note: null, created_at: stampAgo(o.ago), updated_at: stampAgo(o.ago)
+        };
+        db.posts.push(p);
+        return p;
+      }
+      function comment(author, p, body, ago, parent, best) {
+        var c = {
+          id: nextId(db), post_id: p.id, user_id: uid[author], parent_id: parent ? parent.id : null, body: body,
+          status: 'published', mod_note: null, is_best: !!best, created_at: stampAgo(ago), updated_at: stampAgo(ago)
+        };
+        db.comments.push(c);
+        return c;
+      }
+      function react(who, type, target, kind) {
+        db.reactions.push({ uid: uid[who], type: type, id: target.id, kind: kind });
+      }
+
+      var mine = post(DEMO_VIEWER, {
+        kind: 'experience', protocol: 'sleep-3', days: 7, before: 3, after: 4, ago: 30,
+        title: 'یک هفته کم‌کردن نور صفحه‌ها پیش از خواب',
+        body: 'از یک هفته پیش یک ساعت قبل از خواب گوشی را کنار گذاشته‌ام و نور شدید صفحه را نمی‌بینم. اولش سخت بود، اما حالا زودتر خوابم می‌برد. هنوز بعضی شب‌ها دیر می‌شود، ولی الگو بهتر شده است.'
+      });
+      var c1 = comment('سارا_م', mine, 'من هم همین را امتحان کردم. مطالعهٔ کاغذی کمک بزرگی بود.', 20);
+      comment('نگار_ن', mine, 'اگر ساعت خواب ثابت باشد، اثرش سریع‌تر دیده می‌شود.', 10);
+      react('سارا_م', 'post', mine, 'up');
+      react('نگار_ن', 'post', mine, 'up');
+      react('علی_ر', 'post', mine, 'done');
+      react('علی_ر', 'comment', c1, 'up');
+
+      var a = post('سارا_م', {
+        kind: 'experience', protocol: 'sleep-1', days: 14, before: 2.5, after: 4, ago: 72,
+        title: 'دو هفته نور صبح؛ خوابم بهتر شده است',
+        body: 'از دو هفته پیش هر روز بعد از بیدار شدن حدود ده دقیقه بیرون می‌روم و به نور صبح نگاه می‌کنم. زودتر خوابم می‌برد و صبح‌ها کمتر خواب‌آلودم. هنوز بعضی روزها دیر می‌خوابم، ولی الگو بهتر شده است.'
+      });
+      var a1 = comment('علی_ر', a, 'در زمستان که آفتاب کم است، من همان ده دقیقه را کنار پنجره می‌گذرانم و نتیجه هم گرفته‌ام.', 60, null, true);
+      var a2 = comment('نگار_ن', a, 'شما ساعت بیدار شدن را هم ثابت نگه داشته‌اید؟', 50);
+      comment('سارا_م', a, 'بله، حتی آخر هفته‌ها هم حدود یک ساعت تفاوت دارد، نه بیشتر.', 45, a2);
+      react('نگار_ن', 'post', a, 'done');
+      react('علی_ر', 'post', a, 'done');
+      react('مهدی_ک', 'post', a, 'done');
+      react('علی_ر', 'post', a, 'up');
+      react('مهدی_ک', 'post', a, 'up');
+      react('مهدی_ک', 'comment', a1, 'up');
+      react('نگار_ن', 'comment', a1, 'up');
+
+      var q = post('مهدی_ک', {
+        kind: 'question', protocol: 'ex-1', ago: 40,
+        title: 'برای شروع ورزش صبحگاهی قبل یا بعد از صبحانه؟',
+        body: 'تازه شروع کرده‌ام و نمی‌دانم بهتر است قبل از صبحانه ورزش کنم یا بعدش. تجربهٔ شما چیست؟ اگر روش خاصی دارید بگویید.'
+      });
+      comment('سارا_م', q, 'من بعد از صبحانه‌ی سبک شروع می‌کنم و شدت را پایین نگه می‌دارم. این‌طور انرژی‌ام تا ظهر می‌ماند.', 35, null, true);
+      comment('آرش_ب', q, 'قبل از صبحانه فقط راه رفتن سبک می‌روم و تمرین اصلی را بعد از صبحانه انجام می‌دهم.', 30);
+      react('سارا_م', 'post', q, 'up');
+      react('نگار_ن', 'post', q, 'up');
+
+      var s = post('آرش_ب', {
+        kind: 'experience', protocol: 'stress-1', days: 21, before: 4, after: 3, ago: 100,
+        title: 'تنفس آرام وسط روز برای کاهش فشار کاری',
+        body: 'هر روز ساعت دو بعدازظهر، وسط کار، سه دقیقه تنفس آرام انجام می‌دهم. اثرش در روزهای شلوغ بیشتر دیده می‌شود. هنوز کاملاً آرام نمی‌شوم، اما واکنش‌هایم کندتر و سنجیده‌تر شده است.'
+      });
+      comment('مهدی_ک', s, 'من هم یادآور ساعت دو گذاشته‌ام. بدون یادآور فراموش می‌کنم.', 80);
+      var s2 = comment('نگار_ن', s, 'کدام الگوی تنفس را استفاده می‌کنید؟ دم و بازدم بلندتر؟', 70);
+      comment('آرش_ب', s, 'بازدم را کمی بلندتر از دم می‌کنم. ساده است و آرام‌تر می‌کند.', 65, s2);
+      react('سارا_م', 'post', s, 'done');
+      react('علی_ر', 'post', s, 'up');
+
+      var d = post('نگار_ن', {
+        kind: 'discussion', protocol: 'nut-2', ago: 20,
+        title: 'زمان اولین وعدهٔ غذا بعد از بیداری؛ نظر شما؟',
+        body: 'معمولاً حدود یک ساعت بعد از بیدار شدن صبحانه می‌خورم و تمرکز صبحم بهتر شده است. به نظر شما بهترین فاصله چقدر است؟'
+      });
+      comment('علی_ر', d, 'برای من بیست دقیقه کافی است، اگر زود گرسنه شوم.', 15);
+      react('مهدی_ک', 'post', d, 'up');
+
+      var e = post('علی_ر', {
+        kind: 'experience', protocol: 'focus-1', days: 7, before: 2, after: 3, ago: 50,
+        title: 'یک هفته ساعت‌های اول روز بدون پیام‌ها',
+        body: 'هر روز دو ساعت اول کاری گوشی را بی‌صدا گذاشتم و فقط به یک کار مشخص پرداختم. تمرکزم بهتر شد، ولی روز سوم وسوسه شدم و چند بار سرک کشیدم.'
+      });
+      react('نگار_ن', 'post', e, 'up');
+      react('مهدی_ک', 'post', e, 'up');
+
+      var l = post('مهدی_ک', {
+        kind: 'question', protocol: 'light-1', ago: 12,
+        title: 'نور صبح در روزهای ابری هم مؤثر است؟',
+        body: 'در روزهای ابری که خورشید دیده نمی‌شود، آیا باز هم بیرون رفتن چند دقیقه فایده دارد؟ دوست دارم تجربهٔ کسانی را بشنوم که این روزها را هم امتحان کرده‌اند.'
+      });
+      comment('سارا_م', l, 'به تجربهٔ من حتی روز ابری از داخل خانه بهتر است، ولی مدت بیشتری لازم دارد.', 8);
+
+      var g = post('سارا_م', {
+        kind: 'discussion', ago: 5,
+        title: 'چطور انگیزه را در روزهای سخت حفظ می‌کنید؟',
+        body: 'هر کس روش خودش را دارد؛ بعضی با یادداشت کوتاه، بعضی با همراهی یک دوست. دوست دارم تجربه‌تان را بشنوم.'
+      });
+      comment('آرش_ب', g, 'من فقط یک کار کوچک را برای امروز نگه می‌دارم. کمتر فشار می‌آورد.', 3);
+
+      db.demo_seeded = true;
+      return true;
+    });
+  }
+  route('POST', 'demo/seed', function (db) {
+    return seedDemo(db).then(function (added) { return { body: { seeded: added } }; });
+  });
+  route('POST', 'demo/login', function (db) {
+    return seedDemo(db).then(function () {
+      var u = db.users.find(function (x) { return x.handle_key === DEMO_VIEWER.toLowerCase(); });
+      var token = randomHex(32);
+      db.sessions[token] = u.id;
+      return { body: { token: token, user: userOut(u) } };
+    });
+  });
+
   /* ---------- dispatcher ---------- */
   function request(routeName, opts) {
     opts = opts || {};
