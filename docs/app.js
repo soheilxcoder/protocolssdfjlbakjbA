@@ -158,7 +158,8 @@ function goBack(){
 }
 $$('#tabbar .tab').forEach(t=>t.addEventListener('click', ()=>{
   if(currentView()==='session' && sess){
-    openSheet(`${sheetHead('Leave this session?', 'Progress in this session will not be saved unless you finish the protocol.')}<button class="btn-primary" id="leaveSession">Leave session</button><button class="btn-ghost" data-close style="width:100%;margin-top:10px">Keep going</button>`);
+    const leaveFa = S.settings.lang==='fa';
+    openSheet(`${sheetHead(leaveFa?'این جلسه را ترک می‌کنی؟':'Leave this session?', leaveFa?'اگر پروتکل را کامل نکنی، پیشرفت این جلسه ذخیره نمی‌شود':'Progress in this session will not be saved unless you finish the protocol.')}<button class="btn-primary" id="leaveSession">${leaveFa?'ترک جلسه':'Leave session'}</button><button class="btn-ghost" data-close style="width:100%;margin-top:10px">${leaveFa?'ادامه می‌دهم':'Keep going'}</button>`);
     $('#leaveSession').onclick=()=>{ stopSessionTimer(); stopBreathing(); sess=null; closeSheet(); navStack=[]; showView(t.dataset.tab, false); };
     return;
   }
@@ -691,9 +692,10 @@ $('#timerFwd10')?.addEventListener('click', ()=>{ if(sess){ sess.remaining=Math.
 $('#sessionSkipStep')?.addEventListener('click', ()=>advanceStep());
 $('#sessionNext')?.addEventListener('click', ()=>advanceStep());
 $('#sessionClose')?.addEventListener('click', ()=>{
-  openSheet(`${sheetHead('End this session?','Progress in this session won\'t be saved unless you finish the protocol.')}
-    <button class="btn-primary" id="endConfirm" style="background:linear-gradient(135deg,#E5484D,#FF6B6B)">End session</button>
-    <button class="btn-ghost" data-close style="width:100%;margin-top:10px">Keep going</button>`);
+  const endFa = S.settings.lang==='fa';
+  openSheet(`${sheetHead(endFa?'این جلسه تمام شود؟':'End this session?', endFa?'اگر پروتکل را کامل نکنی، پیشرفت این جلسه ذخیره نمی‌شود':'Progress in this session won\'t be saved unless you finish the protocol.')}
+    <button class="btn-primary" id="endConfirm" style="background:linear-gradient(135deg,#E5484D,#FF6B6B)">${endFa?'پایان جلسه':'End session'}</button>
+    <button class="btn-ghost" data-close style="width:100%;margin-top:10px">${endFa?'ادامه می‌دهم':'Keep going'}</button>`);
   $('#endConfirm').onclick = ()=>{ closeSheet(); stopSessionTimer(); stopBreathing(); sess=null; goBack(); };
 });
 function advanceStep(){
@@ -1302,8 +1304,10 @@ const isFaUI = () => S.settings.lang === 'fa';
 $('#menuPrivacy')?.addEventListener('click', ()=>{
   if(isFaUI()){
     openSheet(`${sheetHead('حریم خصوصی و داده‌ها','')}
-    <p class="sheet-sub">برنامه، انجام‌ها، ثبت‌های روزانه، یادداشت‌ها، دفترچه و گزارش تمرین‌ها در همین مرورگر ذخیره می‌شوند و برنامه آن‌ها را به‌طور خودکار بالا نمی‌فرستد، گفتگو فعلاً فقط روی همین دستگاه ذخیره می‌شود و کاربر دیگری آن را نمی‌بیند؛ وقتی سرور گفتگو راه‌اندازی شود، هر چیزی که منتشر کنید برای سایر کاربران قابل‌مشاهده خواهد بود، لینک برنامه شناسهٔ پروتکل‌ها و زمان‌ها را دارد و هر کسی که آن را بفرستید می‌تواند آن را بخواند</p>
-    <p class="sheet-sub">کنترل با شماست: <b style="color:var(--text)">پاک کردن داده‌های پیشرفت</b> تاریخچه و دفترچه را پاک می‌کند؛ <b style="color:var(--text)">حذف همه داده‌های من</b> همه‌چیز از جمله نمایه و برنامه را پاک می‌کند، پاک کردن داده‌های سایت در مرورگر هم همین کار را انجام می‌دهد</p>
+    <p class="sheet-sub">برنامه، انجام‌ها، ثبت‌های روزانه، یادداشت‌ها، دفترچه و گزارش تمرین‌ها فقط در همین مرورگر ذخیره می‌شوند و برنامه خودکار آن‌ها را به سرور نمی‌فرستد</p>
+    <p class="sheet-sub">گفتگو فعلاً روی همین دستگاه ذخیره می‌شود و کاربر دیگری آن را نمی‌بیند؛ وقتی سرور گفتگو راه‌اندازی شود، هر چیزی که منتشر کنید برای سایر کاربران قابل‌مشاهده خواهد بود</p>
+    <p class="sheet-sub">پیوند اشتراک‌گذاری برنامه فقط شناسهٔ پروتکل‌ها و زمان‌ها را دارد و هر کسی که آن را دریافت کند می‌تواند آن را ببیند</p>
+    <p class="sheet-sub">کنترل با شماست: <b style="color:var(--text)">پاک کردن داده‌های پیشرفت</b> تاریخچه و دفترچه را پاک می‌کند؛ <b style="color:var(--text)">حذف همه داده‌های من</b> همه‌چیز از جمله نمایه و برنامه را پاک می‌کند</p>
     <button class="btn-primary" data-close>بستن</button>`);
     return;
   }
@@ -1315,8 +1319,10 @@ $('#menuPrivacy')?.addEventListener('click', ()=>{
 $('#menuTerms')?.addEventListener('click', ()=>{
   if(isFaUI()){
     openSheet(`${sheetHead('شرایط استفاده','')}
-    <p class="sheet-sub">پروتکل‌ها ابزاری برای ثبت و پیگیری شخصی است، خلاصه‌های پروتکل‌ها بازنویسی اصلی‌ای هستند که برای این برنامه نوشته شده‌اند</p>
-    <p class="sheet-sub">برنامه «همان‌طور که هست» و بدون ضمانت ارائه می‌شود، مشاورهٔ پزشکی، تشخیص یا درمان ارائه نمی‌دهد، برای مکمل‌ها و داروهای خواب تجویزی، پیش از شروع با پزشک مشورت کنید، خلاصه‌ها جایگزین مراقبت حرفه‌ای نیستند، امکانات و محتوا ممکن است تغییر کنند؛ داده‌های روی دستگاه شما متعلق به خودتان است و هر زمان می‌توانید آن‌ها را پاک کنید</p>
+    <p class="sheet-sub">پروتکل‌ها ابزاری برای ثبت و پیگیری شخصی است؛ خلاصه‌های پروتکل‌ها بازنویسی اصلی‌ای هستند که برای این برنامه نوشته شده‌اند</p>
+    <p class="sheet-sub">برنامه «همان‌طور که هست» و بدون ضمانت ارائه می‌شود و مشاورهٔ پزشکی، تشخیص یا درمان ارائه نمی‌دهد</p>
+    <p class="sheet-sub">برای مکمل‌ها و داروهای خواب تجویزی، پیش از شروع با پزشک مشورت کنید؛ خلاصه‌ها جایگزین مراقبت حرفه‌ای نیستند</p>
+    <p class="sheet-sub">امکانات و محتوا ممکن است تغییر کنند؛ داده‌های روی دستگاه شما متعلق به خودتان است و هر زمان می‌توانید آن‌ها را پاک کنید</p>
     <button class="btn-primary" data-close>متوجه شدم</button>`);
     return;
   }
@@ -1349,8 +1355,9 @@ $('#menuAbout')?.addEventListener('click', ()=>{
 $('#menuDisclaimer')?.addEventListener('click', ()=>{
   if(isFaUI()){
     openSheet(`${sheetHead('سلب مسئولیت پزشکی','')}
-    <p class="sheet-sub">این برنامه اطلاعات آموزشی دربارهٔ عادت‌های روزانهٔ مبتنی بر علم ارائه می‌دهد <b style="color:var(--text)">این توصیهٔ پزشکی نیست</b>، هیچ بیماری‌ای را تشخیص یا درمان نمی‌کند و جایگزین مراقبت متخصص سلامت نیست</p>
-    <p class="sheet-sub">مکمل‌ها و داروهای خواب تجویزی: پیش از شروع، توقف یا تغییر آن‌ها با پزشک مشورت کنید، بررسی کنید که مکملی با داروی دیگری که مصرف می‌کنید تداخل نداشته باشد، سرما درمانی: بیش از زمانی که پروتکل توضیح می‌دهد در آب سرد نمانید و پس از تمرین مقاومتی حداقل شش ساعت صبر کنید</p>
+    <p class="sheet-sub">این برنامه اطلاعات آموزشی دربارهٔ عادت‌های روزانهٔ مبتنی بر علم ارائه می‌دهد؛ <b style="color:var(--text)">این توصیهٔ پزشکی نیست</b>، هیچ بیماری‌ای را تشخیص یا درمان نمی‌کند و جایگزین مراقبت متخصص سلامت نیست</p>
+    <p class="sheet-sub">مکمل‌ها و داروهای خواب تجویزی: پیش از شروع، توقف یا تغییر آن‌ها با پزشک مشورت کنید و بررسی کنید که مکملی با داروی دیگری که مصرف می‌کنید تداخل نداشته باشد</p>
+    <p class="sheet-sub">سرمادرمانی: بیش از زمانی که پروتکل توضیح می‌دهد در آب سرد نمانید و پس از تمرین مقاومتی حداقل شش ساعت صبر کنید</p>
     <button class="btn-primary" data-close>متوجه شدم</button>`);
     return;
   }
