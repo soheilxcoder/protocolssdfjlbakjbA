@@ -11,7 +11,7 @@
     unread: 0,
     isStaff: false,
     stack: [],
-    feed: { sort: 'new', kind: '', protocol: '', q: '' },
+    feed: { sort: 'hot', kind: '', protocol: '', q: '' },
     items: [],
     hasMore: false,
     loading: false,
@@ -50,7 +50,7 @@
   }
   function protoCat(id) {
     var p = protos().find(function (x) { return x.id === id; });
-    return p ? p.category : '';
+    return p ? (CAT_FA[p.cat] || '') : '';
   }
   var KIND = { experience: 'تجربه', question: 'پرسش', discussion: 'گفتگو' };
   var REASONS = {
@@ -205,16 +205,34 @@
       '</article>';
   }
 
+  var CAT_FA = { sleep: 'خواب', exercise: 'ورزش', stress: 'استرس', nutrition: 'تغذیه', light: 'نور', focus: 'تمرکز', growth: 'رشد' };
+  var SORTS = [['hot', 'داغ‌ترین'], ['new', 'تازه‌ترین'], ['top', 'برترین'], ['week', 'برترین این هفته']];
+  var KINDS = [['', 'همه'], ['experience', 'تجربه‌ها'], ['question', 'پرسش‌ها'], ['discussion', 'گفتگوها']];
+
+  function protoOptions(selected) {
+    var groups = {};
+    var order = [];
+    protos().forEach(function (p) {
+      var c = p.cat || 'other';
+      if (!groups[c]) { groups[c] = []; order.push(c); }
+      groups[c].push(p);
+    });
+    var html = '<option value="">همهٔ پروتکل‌ها</option>';
+    order.forEach(function (c) {
+      html += '<optgroup label="' + esc(CAT_FA[c] || 'سایر') + '">' + groups[c].map(function (p) {
+        return '<option value="' + esc(p.id) + '"' + (selected === p.id ? ' selected' : '') + '>' + esc(p.title) + '</option>';
+      }).join('') + '</optgroup>';
+    });
+    return html;
+  }
+
   function renderList(el) {
     var f = st.feed;
-    var protoOpts = '<option value="">همهٔ پروتکل‌ها</option>' + protos().map(function (p) {
-      return '<option value="' + esc(p.id) + '"' + (f.protocol === p.id ? ' selected' : '') + '>' + esc(p.title) + '</option>';
+    var sortChips = SORTS.map(function (c) {
+      return '<button class="cm-chip' + (f.sort === c[0] ? ' sel' : '') + '" data-sort="' + c[0] + '" aria-pressed="' + (f.sort === c[0]) + '">' + c[1] + '</button>';
     }).join('');
-    var kindChips = [['', 'همه'], ['experience', 'تجربه‌ها'], ['question', 'پرسش‌ها'], ['discussion', 'گفتگوها']].map(function (c) {
-      return '<button class="cm-chip' + (f.kind === c[0] ? ' sel' : '') + '" data-kind="' + c[0] + '">' + c[1] + '</button>';
-    }).join('');
-    var sorts = [['new', 'جدید'], ['top', 'برتر'], ['week', 'این هفته']].map(function (c) {
-      return '<button class="cm-seg' + (f.sort === c[0] ? ' sel' : '') + '" data-sort="' + c[0] + '">' + c[1] + '</button>';
+    var kindChips = KINDS.map(function (c) {
+      return '<button class="cm-chip' + (f.kind === c[0] ? ' sel' : '') + '" data-kind="' + c[0] + '" aria-pressed="' + (f.kind === c[0]) + '">' + c[1] + '</button>';
     }).join('');
     el.innerHTML =
       '<div class="cm-hero">' +
@@ -222,13 +240,17 @@
         (st.me ? '<button class="cm-iconbtn" data-cm="me" aria-label="حساب من">' + ic('user') + (st.unread ? '<span class="cm-dot"></span>' : '') + '</button>'
                : '<button class="btn-primary small" data-cm="login">ورود</button>') +
       '</div>' +
-      '<div class="cm-rules-note">گفتگوها برای تجربهٔ شخصی است و جایگزین مشاورهٔ پزشک نیست. قوانین گفتگو را رعایت کنید.</div>' +
       (API ? '' : '<div class="cm-rules-note">فعلاً گفتگوها فقط روی همین دستگاه ذخیره می‌شوند. وقتی سرور گفتگو راه‌اندازی شود، همهٔ کاربران آن‌ها را می‌بینند.</div>') +
+      '<div class="cm-rules-note">گفتگوها برای تجربهٔ شخصی است و جایگزین مشاورهٔ پزشک نیست. قوانین گفتگو را رعایت کنید.</div>' +
       '<div id="cmChallenges"></div>' +
       '<div class="cm-search">' + ic('search') + '<input id="cmQ" type="search" placeholder="جستجو در تجربه‌ها و گفتگوها" value="' + esc(f.q) + '" aria-label="جستجو"></div>' +
-      '<div class="cm-seg-row" role="tablist">' + sorts + '</div>' +
-      '<div class="cm-chips">' + kindChips + '</div>' +
-      '<select id="cmProto" class="cm-select" aria-label="فیلتر پروتکل">' + protoOpts + '</select>' +
+      '<div class="cm-filter-label">مرتب‌سازی</div>' +
+      '<div class="cm-chips cm-sortbar" role="group" aria-label="مرتب‌سازی">' + sortChips + '</div>' +
+      '<div class="cm-filter-label">نوع گفتگو</div>' +
+      '<div class="cm-chips" role="group" aria-label="نوع گفتگو">' + kindChips + '</div>' +
+      '<div class="cm-filter-label">پروتکل</div>' +
+      '<select id="cmProto" class="cm-select" aria-label="فیلتر پروتکل">' + protoOptions(f.protocol) + '</select>' +
+      '<div class="cm-count" id="cmCount"></div>' +
       '<div id="cmFeed" class="cm-feed"></div>' +
       '<div class="cm-more" id="cmMore"></div>' +
       '<button class="cm-fab" data-cm="compose">' + ic('pen') + '<span>ثبت تجربه یا پرسش</span></button>';
@@ -275,6 +297,8 @@
   }
   function drawFeed() {
     var listEl = document.getElementById('cmFeed');
+    var countEl = document.getElementById('cmCount');
+    if (countEl) countEl.textContent = st.items.length ? (num(st.items.length) + (st.hasMore ? '+' : '') + ' گفتگو') : '';
     if (!listEl) return;
     if (!st.items.length) {
       listEl.innerHTML = '<div class="cm-empty"><p>هنوز چیزی اینجا نیست. اولین تجربه را شما ثبت کنید.</p></div>';

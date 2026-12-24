@@ -136,3 +136,12 @@
 #pdDiscuss .cm-card{margin-top:10px}
 .pd-discuss-intro{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:10px}
 .pd-discuss-box .cm-actions-row{margin:10px 0}
+
+/* فیلترهای گفتگو: برچسب هر گروه و شمارش نتایج */
+.cm-filter-label{font-size:12px;font-weight:800;color:var(--muted);margin:14px 2px 6px;letter-spacing:0}
+.cm-sortbar{padding-bottom:2px}
+.cm-chip{transition:background .15s ease,color .15s ease}
+.cm-count{font-size:12.5px;color:var(--muted);margin:12px 2px 0}
+.cm-feed{gap:14px;margin-top:10px}
+.cm-card{padding:18px}
+.cm-card h3{margin:10px 0 8px}

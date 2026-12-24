@@ -286,7 +286,7 @@ function hFeed(): void
     $kind = pick($_GET, 'kind');
     $protocol = pick($_GET, 'protocol');
     $sort = pick($_GET, 'sort', 'new');
-    if (!in_array($sort, ['new', 'top', 'week'], true)) {
+    if (!in_array($sort, ['new', 'hot', 'top', 'week'], true)) {
         $sort = 'new';
     }
     if ($kind !== '' && !in_array($kind, ['experience', 'question', 'discussion'], true)) {

@@ -467,7 +467,7 @@
   route('GET', 'posts', function (db, a) {
     var viewer = a.token ? (db.sessions[a.token] || 0) : 0;
     var q = a.query, sort = q.sort || 'new';
-    if (['new', 'top', 'week'].indexOf(sort) === -1) sort = 'new';
+    if (['new', 'hot', 'top', 'week'].indexOf(sort) === -1) sort = 'new';
     if (q.kind && ['experience', 'question', 'discussion'].indexOf(q.kind) === -1) fail(422, 'kind', 'نوع پست نامعتبر است.');
     var protocol = q.protocol && validProto(q.protocol) ? q.protocol : '';
     var text = String(q.q || '').slice(0, 80).toLowerCase();
@@ -482,10 +482,15 @@
       return true;
     });
     var score = function (p) { var c = countsFor(db, 'post', p.id); return c.up - c.down; };
+    var hot = function (p) {
+      var s = score(p), sign = s > 0 ? 1 : (s < 0 ? -1 : 0);
+      var secs = Date.parse(p.created_at.replace(' ', 'T')) / 1000 - 1134028003;
+      return sign * Math.log10(Math.max(1, Math.abs(s))) + secs / 45000;
+    };
     rows.sort(function (x, y) {
       if (sort === 'new') return x.created_at < y.created_at ? 1 : x.created_at > y.created_at ? -1 : y.id - x.id;
-      var d = score(y) - score(x);
-      if (d) return d;
+      var d = sort === 'hot' ? hot(y) - hot(x) : score(y) - score(x);
+      if (Math.abs(d) > 1e-9) return d;
       return x.created_at < y.created_at ? 1 : x.created_at > y.created_at ? -1 : y.id - x.id;
     });
     var limit = Math.max(1, Math.min(50, parseInt(q.limit, 10) || 20));

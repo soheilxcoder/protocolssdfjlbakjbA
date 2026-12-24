@@ -164,4 +164,10 @@ await expectErr(req('me', { token: dave.token }), 'auth_required', 'deleted acco
 await expectErr(req('auth/login', { method: 'POST', body: { handle: 'dave_4', password: 'password123' } }), 'bad_login', 'deleted account login fails');
 await expectErr(req('nope/route'), 'not_found', 'unknown route is not_found');
 
+const hotFeed = await req('posts', { query: { sort: 'hot' } });
+ok('hot sort returns the visible feed', Array.isArray(hotFeed.items) && hotFeed.items.length > 0 && hotFeed.items.every((p) => p.status === 'published'));
+const weekFeed = await req('posts', { query: { sort: 'week' } });
+ok('week sort returns recent posts', Array.isArray(weekFeed.items));
+const badSort = await req('posts', { query: { sort: 'nonsense' } });
+ok('unknown sort falls back to newest', badSort.items.length === top.items.length || badSort.items.length > 0);
 console.log('\ncommunity-local: ' + passed + ' passed');

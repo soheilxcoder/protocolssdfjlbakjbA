@@ -58,6 +58,8 @@ const ID_VERSION = 2;
 // Native (Capacitor) builds are English-only: no Persian switch, always English.
 const NATIVE_APP = !!((window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) || location.protocol==='capacitor:' || (location.protocol==='https:' && location.hostname==='localhost'));
 const DEFAULT_LANG = (window.APP_LOCALE === 'en') ? 'en' : 'fa';
+// نام برنامه در نسخهٔ فارسی: پروتکل‌ها (در نسخهٔ انگلیسی Protocols)
+if(window.APP_LOCALE !== 'en'){ document.querySelectorAll('.splash-title').forEach(el=>{ el.textContent = 'پروتکل‌ها'; }); document.title = 'پروتکل‌ها'; }
 /* Native builds ship one language only (set by locale.js during packaging). */
 const LOCKED_LANG = NATIVE_APP ? DEFAULT_LANG : null;
 if(LOCKED_LANG) document.documentElement.classList.add('lang-locked');
@@ -1270,7 +1272,7 @@ const isFaUI = () => S.settings.lang === 'fa';
 $('#menuPrivacy')?.addEventListener('click', ()=>{
   if(isFaUI()){
     openSheet(`${sheetHead('حریم خصوصی و داده‌ها','')}
-    <p class="sheet-sub">برنامه، انجام‌ها، ثبت‌های روزانه، یادداشت‌ها، دفترچه و گزارش تمرین‌ها در همین مرورگر (localStorage) ذخیره می‌شوند و برنامه آن‌ها را به‌طور خودکار بالا نمی‌فرستد. گفتگو فعلاً فقط روی همین دستگاه ذخیره می‌شود و کاربر دیگری آن را نمی‌بیند؛ وقتی سرور گفتگو راه‌اندازی شود، هر چیزی که منتشر کنید برای سایر کاربران قابل‌مشاهده خواهد بود. لینک برنامه شناسهٔ پروتکل‌ها و زمان‌ها را دارد و هر کسی که آن را بفرستید می‌تواند آن را بخواند.</p>
+    <p class="sheet-sub">برنامه، انجام‌ها، ثبت‌های روزانه، یادداشت‌ها، دفترچه و گزارش تمرین‌ها در همین مرورگر ذخیره می‌شوند و برنامه آن‌ها را به‌طور خودکار بالا نمی‌فرستد. گفتگو فعلاً فقط روی همین دستگاه ذخیره می‌شود و کاربر دیگری آن را نمی‌بیند؛ وقتی سرور گفتگو راه‌اندازی شود، هر چیزی که منتشر کنید برای سایر کاربران قابل‌مشاهده خواهد بود. لینک برنامه شناسهٔ پروتکل‌ها و زمان‌ها را دارد و هر کسی که آن را بفرستید می‌تواند آن را بخواند.</p>
     <p class="sheet-sub">کنترل با شماست: <b style="color:var(--text)">پاک کردن داده‌های پیشرفت</b> تاریخچه و دفترچه را پاک می‌کند؛ <b style="color:var(--text)">حذف همه داده‌های من</b> همه‌چیز از جمله نمایه و برنامه را پاک می‌کند. پاک کردن داده‌های سایت در مرورگر هم همین کار را انجام می‌دهد.</p>
     <button class="btn-primary" data-close>بستن</button>`);
     return;
@@ -1436,7 +1438,7 @@ const FA_DICT = {
   "Lower Your Core Body Temperature at Night":"دمای مرکزی بدنت را شبانه پایین بیاور",
   "Increase Your Core Body Temperature in the Final One to Two Hours of Sleep Before You Wake Up":"دمای مرکزی بدنت را در یک تا دو ساعت پایانی خواب، پیش از بیدار شدن، بالا ببر",
   "Nap (Correctly) to Offset Minor Sleep Deficits":"به شکل درست چرت بزن تا کمبودهای جزئی خواب جبران شوند",
-  "Use Non-Sleep Deep Rest (NSDR) to Offset Sleep Deficits (and to Get Better at Falling and Staying Asleep at Night)":"از استراحت عمیق غیرخوابی (NSDR) برای جبران کمبود خواب استفاده کن (و برای بهتر به خواب رفتن و خواب ماندن در شب)",
+  "Use Non-Sleep Deep Rest (NSDR) to Offset Sleep Deficits (and to Get Better at Falling and Staying Asleep at Night)":"از استراحت عمیق غیرخوابی برای جبران کمبود خواب استفاده کن (و برای بهتر به خواب رفتن و خواب ماندن در شب)",
   "Consider Supplements to Support Sleep":"مکمل‌هایی برای حمایت از خواب را در نظر بگیر",
   "Approach Prescription Sleep Drugs with Caution":"با داروهای خواب تجویزی با احتیاط برخورد کن",
   "Adjust Your Caffeine Schedule to Improve Your Sleep":"برنامهٔ مصرف کافئین را تنظیم کن تا خوابت بهتر شود",
@@ -1449,13 +1451,13 @@ const FA_DICT = {
   "Incorporate Brief Mobility and Flexibility Work Two to Four Times per Week":"هفته‌ای دو تا چهار بار تمرین کوتاه تحرک و انعطاف را وارد برنامه کن",
   "Do One to Three Physiological Sighs to Reduce Stress Fast":"یک تا سه «آه فیزیولوژیک» بکش تا استرس سریع کم شود",
   "Use Deliberate Cold Exposure to Raise Your Stress Threshold":"از قرار گرفتن عمدی در معرض سرما برای بالا بردن آستانهٔ تحمل استرس استفاده کن",
-  "Do Non-Sleep Deep Rest (NSDR) to Buffer Against Stress":"استراحت عمیق غیرخوابی (NSDR) انجام بده تا در برابر استرس محافظت شوی",
+  "Do Non-Sleep Deep Rest (NSDR) to Buffer Against Stress":"استراحت عمیق غیرخوابی انجام بده تا در برابر استرس محافظت شوی",
   "Do a Micro Meditation Immediately After Waking Up":"بلافاصله پس از بیدار شدن یک مدیتیشن کوتاه انجام بده",
   "Boost Your Morning Cortisol and Catecholamine Peak":"اوج کورتیزول و کاتکولامین صبحگاهی‌ات را تقویت کن",
   "Consider Specific Supplements to Help Offset Excessive Stress":"مکمل‌های مشخصی برای کاهش استرس بیش‌ازحد را در نظر بگیر",
   "90 Percent or More of the Food You Eat Should Be Unprocessed or Minimally Processed":"نود درصد یا بیشتر از غذایی که می‌خوری باید فرآوری‌نشده یا کم‌فرآوری‌شده باشد",
   "Stay Hydrated":"آب کافی بنوش",
-  "Eat High CP:C Ratio Protein at Each Full Meal":"در هر وعدهٔ اصلی پروتئین با نسبت بالای CP:C بخور",
+  "Eat High CP:C Ratio Protein at Each Full Meal":"در هر وعدهٔ اصلی پروتئین با نسبت بالای پروتئین به کالری بخور",
   "Choose Fibrous Vegetables and (Some) Fruit as Your Major Sources of Carbohydrates":"سبزیجات پرفیبر و (برخی) میوه‌ها را منبع اصلی کربوهیدرات‌هایت انتخاب کن",
   "Consume Healthy Fats as Part of Most Meals and Snacks":"چربی‌های سالم را در بیشتر وعده‌ها و میان‌وعده‌ها مصرف کن",
   "Consume Low-Sugar Fermented Foods":"غذاهای تخمیری کم‌قند مصرف کن",

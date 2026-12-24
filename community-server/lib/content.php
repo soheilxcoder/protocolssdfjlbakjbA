@@ -85,6 +85,16 @@ function wilsonScore(int $up, int $down): float
     return ($p + $z * $z / (2 * $n) - $z * sqrt(($p * (1 - $p) + $z * $z / (4 * $n)) / $n)) / (1 + $z * $z / $n);
 }
 
+/** امتیاز داغ‌بودن (شبیه رتبه‌بندی Reddit): لگاریتم امتیاز + تازگی. */
+function hotScore(array $p): float
+{
+    $s = (int)$p['up_count'] - (int)$p['down_count'];
+    $sign = $s <=> 0;
+    $order = log(max(1, abs($s)), 10);
+    $secs = strtotime((string)$p['created_at']) - 1134028003;
+    return $sign * $order + $secs / 45000;
+}
+
 function authorOut(array $row, string $prefix = 'author_'): array
 {
     $deleted = ($row[$prefix . 'status'] ?? '') === 'deleted';
@@ -234,12 +244,20 @@ function feedList(int $viewer, array $f): array
         $where[] = 'p.created_at >= ?';
         $params[] = date('Y-m-d H:i:s', time() - 7 * 86400);
     }
-    $order = ($f['sort'] ?? 'new') === 'new'
-        ? 'p.created_at DESC, p.id DESC'
-        : '(p.up_count - p.down_count) DESC, p.created_at DESC, p.id DESC';
+    $sort = $f['sort'] ?? 'new';
     $limit = max(1, min(50, (int)($f['limit'] ?? 20)));
     $offset = max(0, (int)($f['offset'] ?? 0));
-    $rows = Db::all(POST_SELECT . ' WHERE ' . implode(' AND ', $where) . " ORDER BY $order LIMIT $limit OFFSET $offset", $params);
+    if ($sort === 'hot') {
+        // داغ‌ترین: امتیاز با کاهش وزنِ قدیمی‌ها (روی حدود ۳۰۰ پست تازه محاسبه می‌شود)
+        $pool = Db::all(POST_SELECT . ' WHERE ' . implode(' AND ', $where) . ' ORDER BY p.created_at DESC, p.id DESC LIMIT 300', $params);
+        usort($pool, static fn($a, $b) => hotScore($b) <=> hotScore($a));
+        $rows = array_slice($pool, $offset, $limit);
+    } else {
+        $order = $sort === 'new'
+            ? 'p.created_at DESC, p.id DESC'
+            : '(p.up_count - p.down_count) DESC, p.created_at DESC, p.id DESC';
+        $rows = Db::all(POST_SELECT . ' WHERE ' . implode(' AND ', $where) . " ORDER BY $order LIMIT $limit OFFSET $offset", $params);
+    }
     $kinds = reactionsMap($viewer, 'post', array_map(static fn($r) => $r['id'], $rows));
     return array_map(static fn($r) => postOut($r, $viewer, $kinds[(int)$r['id']] ?? []), $rows);
 }
