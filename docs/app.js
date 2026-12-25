@@ -1665,7 +1665,7 @@ const FA_DICT = {
   "Focus, Motivation & Learning":"تمرکز، انگیزه و یادگیری","Focus & Learning":"تمرکز و یادگیری",
   "Your day, in order. Drag to reorder. Doing the right things in the right sequence matters.":"روزت به ترتیب، برای جابه‌جایی بکش، انجام کارهای درست به ترتیب درست اهمیت دارد",
   "Daily Check-in":"چک‌این روزانه","Behavior first.":"اول رفتار",
-  "Add to My Plan":"افزودن به برنامه من","Start Protocol":"شروع پروتکل","Why am I doing this?":"چرا این کار را می‌کنم؟","Test 14 days":"تست ۱۴روزه",
+  "Add to My Plan":"افزودن به برنامه من","Start Protocol":"شروع پروتکل","Why am I doing this?":"چرا این کار را می‌کنم؟","Test 14 days":"تست ۱۴ روزه",
   "WHY IT MATTERS":"چرا مهم است","THE PROTOCOL":"پروتکل","THE SCIENCE — TAP EACH NODE":"علم — هر گره را لمس کن",
   "EVIDENCE":"شواهد","REFERENCES":"منابع","SAFETY / CONSIDERATIONS":"ایمنی / نکات مهم","MY TRACKING":"پیگیری من",
   "Start Timer":"شروع تایمر","Resume":"ادامه","Pause":"توقف","Skip step":"رد کردن قدم","Next Step →":"قدم بعدی ←","Finish Protocol":"پروتکل تمام شد","KEY INSIGHT":"نکته کلیدی",
@@ -1687,7 +1687,7 @@ const FA_DICT = {
   "Start timer":"شروع تایمر","Save entry":"ذخیره نوشته","Discard text":"دور انداختن متن","Save Check-in":"ذخیره چک‌این",
   "Save Goals":"ذخیره هدف‌ها","Rebuild My Plan →":"بازسازی پلن ←","Apply Plan":"اعمال پلن","Ask":"بپرس",
   "Show Protocols for My Answers":"نمایش پروتکل‌های پاسخ من","Save Safety Profile":"ذخیره پروفایل ایمنی","Start Experiment":"شروع آزمایش",
-  "Add all to My Plan":"افزودن همه به برنامه","Start as 7-day test":"شروع به‌عنوان تست ۷روزه",
+  "Add all to My Plan":"افزودن همه به برنامه","Start as 7-day test":"شروع به‌عنوان تست ۷ روزه",
   "Got it":"فهمیدم","Close":"بستن","I understand":"متوجه شدم","End session":"پایان جلسه","Keep going":"ادامه می‌دهم",
   "Cancel":"لغو","Clear progress data":"پاک کردن داده پیشرفت","Delete all my data":"حذف همه داده‌های من",
   "last night":"دیشب","daytime":"روزانه","ability to concentrate":"توانایی تمرکز","how stressed you felt (5 = very)":"چقدر استرس داشتی (۵ یعنی خیلی)",
@@ -1799,6 +1799,19 @@ const FA_EXTRA = {
 Object.assign(FA_DICT, FA_EXTRA);
 // Sheet sentences that were still English: check-in and journal sheets.
 const FA_ADD = {
+  "Amphetamines were made illegal for non-prescription use in the early 1970s. It is suggested that kids under the age of eighteen avoid energy drinks or pre-workout formulas.":"در اوایل دههٔ ۱۹۷۰ مصرف غیرتجویزی آمفتامین‌ها غیرقانونی شد. توصیه می‌شود افراد زیر هجده سال از نوشیدنی‌های انرژی‌زا یا فرمول‌های پیش از تمرین خودداری کنند.",
+  "Do not stare at the sun. Never force your eyes to stay open; allow your natural squint and blink reflexes to protect your eyes.":"به خورشید خیره نشو. هرگز چشمانت را با زور باز نگه‌ندار؛ بگذار واکنش‌های طبیعی چشم‌تنگ‌کردن و پلک‌زدن از چشمانت محافظت کنند.",
+  "Excessive UV light causes sunburn and increases the risk of certain forms of skin cancer.":"قرار گرفتن بیش از حد در معرض اشعهٔ فرابنفش باعث آفتاب‌سوختگی می‌شود و خطر برخی انواع سرطان پوست را افزایش می‌دهد.",
+  "King mackerel, swordfish and bigeye tuna are among the fish with the highest mercury levels. Some people may ask their doctor to prescribe an omega-3 product.":"ماهی شاه‌ماهی، ماهی شمشیر و تن چشم‌درشت از ماهی‌هایی هستند که بیشترین میزان جیوه را دارند. برخی افراد می‌توانند از پزشک بخواهند فرآورده‌ای حاوی امگا-۳ تجویز کند.",
+  "Never do cyclic hyperventilation before or during deliberate cold exposure, near water, while driving, operating machinery, or doing anything that demands attention. Licorice root and grapefruit can raise blood pressure or cause fluid retention at high doses; use the minimal effective dose and consult your doctor first.":"هرگز پیش از سرمادرمانی عمدی، نزدیک آب، هنگام رانندگی، کار با ماشین‌آلات یا هر کاری که نیاز به توجه دارد، تنفس سریع و چرخه‌ای انجام نده. ریشهٔ شیرین‌بیان و گریپ‌فروت در دوز بالا می‌توانند فشار خون را بالا ببرند یا باعث احتباس مایع شوند؛ از حداقل دوز مؤثر استفاده کن و ابتدا با پزشک مشورت کن.",
+  "Proceed with caution. As always when discussing supplements or medication, it is important to consult with a physician. Make sure there is no dangerous interaction and that the product is reliable. Avoid taking ashwagandha at dosages higher than 600 mg per day for more than a few weeks without taking at least a few weeks off. Stick to major brands with third-party testing.":"با احتیاط پیش برو. مانند همیشه هنگام صحبت دربارهٔ مکمل‌ها یا داروها، مهم است که با پزشک مشورت کنی. مطمئن شو که تداخل خطرناکی وجود ندارد و فرآورده معتبر است. مصرف آشواگاندا با دوز بیش از ۶۰۰ میلی‌گرم در روز را برای بیش از چند هفته، بدون حداقل چند هفته استراحت، پرهیز کن. فقط از برندهای معتبر با آزمون کیفیت مستقل استفاده کن.",
+  "Staying in the cold much longer than the protocol describes could be unsafe. Wait at least six hours after resistance training before deliberate cold exposure, or do it before training, or on another day. Never do cyclic hyperventilation before or during deliberate cold exposure, or near water.":"ماندن در سرما بسیار بیشتر از زمانی که پروتکل توضیح می‌دهد می‌تواند ناامن باشد. پس از تمرین مقاومتی حداقل شش ساعت صبر کن، یا سرمادرمانی را پیش از تمرین یا در روز دیگری انجام بده. هرگز پیش از سرمادرمانی عمدی یا نزدیک آب، تنفس سریع و چرخه‌ای انجام نده.",
+  "Talk to a physician before taking any of these. Melatonin can be problematic for children and adolescents who are still growing; talk to a physician first. Some people experience digestive issues or gut discomfort with magnesium L-threonate.":"پیش از مصرف هر یک از این‌ها با پزشک صحبت کن. ملاتونین می‌تواند برای کودکان و نوجوانانی که هنوز در حال رشد هستند مشکل‌ساز باشد؛ ابتدا با پزشک صحبت کن. برخی افراد با مصرف ال‌ترونات منیزیم دچار مشکلات گوارشی یا ناراحتی شکم می‌شوند.",
+  "Talk to your doctor before using any sleep aid. Dependence can develop, and withdrawal carries its own side effects.":"پیش از استفاده از هر کمک‌خواب با پزشکت مشورت کن. وابستگی می‌تواند ایجاد شود و ترک آن عوارض خاص خودش را دارد.",
+  "This protocol should not replace tools like cognitive behavioral therapy for prolonged grief. Keep doing the things that keep you in the flow of life, like still holding dinner plans and getting exercise.":"این پروتکل نباید جای ابزارهایی مانند درمان شناختی‌رفتاری برای سوگ طولانی‌مدت را بگیرد. کارهایی را ادامه بده که تو را در جریان زندگی نگه می‌دارند، مانند برنامه‌ریزی شام با دیگران و ورزش کردن.",
+  "Use a concentrated red light source, not a laser. Never, ever, force yourself to stare at the sun. Blink as needed.":"از منبع نور متمرکز قرمز استفاده کن، نه لیزر. هرگز خودت را مجبور نکن به خورشید خیره شوی. هر وقت لازم بود پلک بزن.",
+  "Experiments":"آزمایش‌ها",
+  "Personal tests":"تست‌های شخصی",
   "Getting alert and focused is the first step of self-directed adaptive plasticity (SDAP). Having the phone in the room, even in a bag behind or under your chair, reduces the ability to focus on cognitive tasks and increases the energy that focus takes.":"هوشیار و متمرکز بودن نخستین گام «انطباق‌پذیری عصبی خودهدایت‌شونده» است. وجود تلفن در اتاق، حتی در کیفی پشت یا زیر صندلی، توانایی تمرکز بر کارهای شناختی را کم می‌کند و انرژی لازم برای تمرکز را بالا می‌برد.",
   "Anything unusual today? (optional)":"امروز چیز غیرعادی‌ای بود؟ (اختیاری)",
   "What's on your mind?":"امروز چه چیزی ذهنت را مشغول کرده؟",
@@ -1831,6 +1844,24 @@ function faDynamic(k){
   if(/^☾\s+Bed$/.test(k)) return '☾ خواب';
   if((m=k.match(/^Wake (\S+) · (\d+) protocols\/day · (.+)$/))) return `بیداری ${m[1]} · ${m[2]} پروتکل در روز · ${FA_DICT[m[3]]||m[3]}`;
   return null;
+}
+// Persian edition: Latin digits and water units become Persian (06:45 -> ۰۶:۴۵, 2.4 L -> ۲٫۴ لیتر).
+function faNumberPass(root){
+  const UNITS = [[/\bfl oz\b/g,'اونس سیال'],[/\boz\b/g,'اونس'],[/\bml\b/g,'میلی‌لیتر'],[/([0-9۰-۹٫.]+)\s?L\b/g,'$1 لیتر']];
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let tn; while((tn=w.nextNode())){
+    const el = tn.parentElement;
+    if(!el || el.closest('script,style,option,select,textarea')) continue;
+    let v = tn.nodeValue;
+    if(!/[0-9۰-۹]|\b(fl oz|oz|ml|L)\b/.test(v)) continue;
+    let nv = v;
+    UNITS.forEach(([re,rep])=>{ nv = nv.replace(re, rep); });
+    if(!/[A-Za-z]/.test(nv)){
+      nv = nv.replace(/[0-9]/g, d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+      nv = nv.replace(/\./g,'٫');
+    }
+    if(nv!==v) tn.nodeValue = nv;
+  }
 }
 function translateTextNodes(lang){
   const root = $('#phone'); if(!root) return;
@@ -1865,6 +1896,7 @@ function translateTextNodes(lang){
     const en = el.dataset.enAria.trim();
     setAttr(el, 'aria-label', lang==='fa' && Object.prototype.hasOwnProperty.call(map, en) ? map[en] : el.dataset.enAria);
   });
+  if(lang==='fa') faNumberPass(root);
 }
 let translatorObs = null;
 function startTranslator(){
