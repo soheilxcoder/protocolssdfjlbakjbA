@@ -634,6 +634,8 @@ function renderSessionStep(){
   const timedMins = Number(step[2])||0;
   const timed = timedMins > 0;
   $('#timerWrap').style.display = timed ? '' : 'none';
+  // The start button lives outside the timer box, so it must be hidden on its own for untimed steps.
+  $('#timerToggle').style.display = timed ? '' : 'none';
   sess.total = timedMins*60; sess.remaining = sess.total; sess.running = false;
   stopSessionTimer();
   updateTimerUI();
