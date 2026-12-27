@@ -160,7 +160,7 @@ function goBack(){
 $$('#tabbar .tab').forEach(t=>t.addEventListener('click', ()=>{
   if(currentView()==='session' && sess){
     const leaveFa = S.settings.lang==='fa';
-    openSheet(`${sheetHead(leaveFa?'این جلسه را ترک می‌کنی؟':'Leave this session?', leaveFa?'اگر پروتکل را کامل نکنی، پیشرفت این جلسه ذخیره نمی‌شود':'Progress in this session will not be saved unless you finish the protocol.')}<button class="btn-primary" id="leaveSession">${leaveFa?'ترک جلسه':'Leave session'}</button><button class="btn-ghost" data-close style="width:100%;margin-top:10px">${leaveFa?'ادامه می‌دهم':'Keep going'}</button>`);
+    openSheet(`${sheetHead(leaveFa?'این جلسه را ترک می‌کنید؟':'Leave this session?', leaveFa?'اگر پروتکل را کامل نکنید، پیشرفت این جلسه ذخیره نمی‌شود':'Progress in this session will not be saved unless you finish the protocol.')}<button class="btn-primary" id="leaveSession">${leaveFa?'ترک جلسه':'Leave session'}</button><button class="btn-ghost" data-close style="width:100%;margin-top:10px">${leaveFa?'ادامه می‌دهم':'Keep going'}</button>`);
     $('#leaveSession').onclick=()=>{ stopSessionTimer(); stopBreathing(); sess=null; closeSheet(); navStack=[]; showView(t.dataset.tab, false); };
     return;
   }
@@ -225,7 +225,7 @@ function renderHome(){
   const greet = fa ? (h<5?'هنوز بیداری؟':h<12?'صبح بخیر':h<18?'ظهر بخیر':'عصر بخیر') : (h<5 ? 'Still up?' : h<12 ? 'Good morning' : h<18 ? 'Good afternoon' : 'Good evening');
   const firstName = (S.name||'').trim().split(' ')[0];
   $('#homeGreeting').textContent = firstName ? (fa ? `${greet}، ${firstName}` : `${greet}, ${firstName}`) : greet;
-  $('#homeSub').textContent = fa ? (h<12?'اولین پروتکل امروز آماده است':h<18?'نصف روزت گذشته است':'از ساعت پایانی روزت محافظت کن') : (h<12 ? 'Your first protocol is ready.' : h<18 ? "You're halfway through your day." : 'Protect your final hour.');
+  $('#homeSub').textContent = fa ? (h<12?'اولین پروتکل امروز آماده است':h<18?'نصف روزتان گذشته است':'از ساعت پایانی روزتان محافظتان کنید') : (h<12 ? 'Your first protocol is ready.' : h<18 ? "You're halfway through your day." : 'Protect your final hour.');
   $('#homeAvatar').textContent = (S.name||'').trim() ? S.name.trim()[0].toUpperCase() : '•';
   const amb = h<6 ? 'rgba(70,90,255,.15)' : h<12 ? 'rgba(255,180,60,.14)' : h<17 ? 'rgba(22,139,255,.16)' : h<21 ? 'rgba(255,120,60,.13)' : 'rgba(90,80,255,.14)';
   document.documentElement.style.setProperty('--amb-a', amb);
@@ -700,7 +700,7 @@ $('#sessionSkipStep')?.addEventListener('click', ()=>advanceStep());
 $('#sessionNext')?.addEventListener('click', ()=>advanceStep());
 $('#sessionClose')?.addEventListener('click', ()=>{
   const endFa = S.settings.lang==='fa';
-  openSheet(`${sheetHead(endFa?'این جلسه تمام شود؟':'End this session?', endFa?'اگر پروتکل را کامل نکنی، پیشرفت این جلسه ذخیره نمی‌شود':'Progress in this session won\'t be saved unless you finish the protocol.')}
+  openSheet(`${sheetHead(endFa?'این جلسه تمام شود؟':'End this session?', endFa?'اگر پروتکل را کامل نکنید، پیشرفت این جلسه ذخیره نمی‌شود':'Progress in this session won\'t be saved unless you finish the protocol.')}
     <button class="btn-primary" id="endConfirm" style="background:linear-gradient(135deg,#E5484D,#FF6B6B)">${endFa?'پایان جلسه':'End session'}</button>
     <button class="btn-ghost" data-close style="width:100%;margin-top:10px">${endFa?'ادامه می‌دهم':'Keep going'}</button>`);
   $('#endConfirm').onclick = ()=>{ closeSheet(); stopSessionTimer(); stopBreathing(); sess=null; goBack(); };
@@ -799,7 +799,7 @@ function renderPlan(){
   $$('#planTimeline [data-reschedule]').forEach(b=>b.onclick=()=>{
     const item = S.plan.find(x=>x.id===b.dataset.reschedule); if(!item) return;
     const p = byId(item.id);
-    openSheet(`${sheetHead(S.settings.lang==='fa'?'تغییر زمان':'Reschedule', S.settings.lang==='fa'?'زمان برنامه‌ریزی‌شدهٔ این پروتکل را تغییر بده':'Change the planned time for this protocol.')}
+    openSheet(`${sheetHead(S.settings.lang==='fa'?'تغییر زمان':'Reschedule', S.settings.lang==='fa'?'زمان برنامه‌ریزی‌شدهٔ این پروتکل را تغییر بدهید':'Change the planned time for this protocol.')}
       <p class="sheet-sub"><b style="color:var(--text)">${esc(faTitle(p.title))}</b> · ${S.settings.lang==='fa'?'زمان فعلی '+toFaNum(item.time):'currently '+item.time}</p>
       <div class="field-card"><label class="field-label">${S.settings.lang==='fa'?'زمان جدید':'New time'}</label><input type="time" id="rsTime" value="${item.time}"></div>
       <button class="btn-primary" id="rsSave">${S.settings.lang==='fa'?'ذخیرهٔ زمان':'Save time'}</button>`);
@@ -924,7 +924,7 @@ function openBuildPlanSheet(){
   const preview = ()=>{
     const {picked,total,limit,notes} = buildPlanIds([goal], count, cons, exp, S.baseline);
     $('#bpPreview').innerHTML = `
-      ${total>limit?`<div class="warn-box">${S.settings.lang==='fa' ? `این هدف می‌تواند ${toFaNum(total)} پروتکل را پر کند، احتمالاً برای ادامه دادن زیاد است، پس با ${toFaNum(limit)} شروع کن، بعداً می‌توانی بیشتر اضافه کنی` : `That goal could fill ${total} protocols. That's probably too much to sustain — start with ${limit}. You can add more later.`}</div>`:''}
+      ${total>limit?`<div class="warn-box">${S.settings.lang==='fa' ? `این هدف می‌تواند ${toFaNum(total)} پروتکل را پر کند، احتمالاً برای ادامه دادن زیاد است، پس با ${toFaNum(limit)} شروع کنید، بعداً می‌توانید بیشتر اضافه کنید` : `That goal could fill ${total} protocols. That's probably too much to sustain — start with ${limit}. You can add more later.`}</div>`:''}
       ${notes.map(n=>`<div class="warn-box" style="background:rgba(22,139,255,.08);border-color:rgba(22,139,255,.3)">ℹ ${n}</div>`).join('')}
       <div class="proto-list">${picked.map((id,i)=>`<div><span class="tier-label">${i<2?'Foundation':i<4?'Core':'Optional'}</span>${protoRow(byId(id))}</div>`).join('')}</div>
       <p class="muted small-text" style="margin-top:10px">Foundation behaviors first; supplements and devices last, always.</p>`;
@@ -1002,7 +1002,7 @@ function adaptiveInsight(){
   if(S.plan.length>=4){
     let missed=0;
     for(let i=1;i<=14;i++){ const d=todayISO(addDays(new Date(),-i)); if(!(S.done[d]||[]).length) missed++; else break; }
-    if(missed>=5) return { text: S.settings.lang==='fa' ? `در ${toFaNum(missed)} روز گذشته هیچ پروتکلی انجام نشده است، برنامه‌ات شاید در حال حاضر سنگین باشد، می‌خواهی آن را به ۳ پروتکل کاهش دهی؟` : `No completions in the last ${missed} days. Your plan may be too demanding right now — want to reduce it to 3 protocols?`, actionLabel: S.settings.lang==='fa' ? 'کاهش برنامه به ۳ پروتکل' : 'Reduce plan to 3', action:()=>{ S.plan=S.plan.slice(0,3); save(); renderAll(); toast('Plan reduced to 3 protocols'); } };
+    if(missed>=5) return { text: S.settings.lang==='fa' ? `در ${toFaNum(missed)} روز گذشته هیچ پروتکلی انجام نشده است، برنامه‌تان شاید در حال حاضر سنگین باشد، می‌خواهید آن را به ۳ پروتکل کاهش دهید؟` : `No completions in the last ${missed} days. Your plan may be too demanding right now — want to reduce it to 3 protocols?`, actionLabel: S.settings.lang==='fa' ? 'کاهش برنامه به ۳ پروتکل' : 'Reduce plan to 3', action:()=>{ S.plan=S.plan.slice(0,3); save(); renderAll(); toast('Plan reduced to 3 protocols'); } };
   }
   const sleepAvg = avgCheckin('sleep',7);
   if(pct>=60 && sleepAvg!==null && sleepAvg<3) return { text:`Your consistency is building (${pct}%), but recent sleep ratings average ${sleepAvg}/5. Consider reviewing your sleep protocols.`, actionLabel:'Open Sleep System', action:()=>openSleepSystem() };
@@ -1048,7 +1048,7 @@ function renderProgress(){
       <div class="rg"><small>Best area</small><b style="color:${best.c.color}">${esc(best.c.name.split(',')[0])}</b></div>
       <div class="rg"><small>Needs attention</small><b style="color:${need.c.color}">${esc(need.c.name.split(',')[0])}</b></div>
     </div>
-    <p class="muted" style="font-size:13.5px;line-height:1.65">${S.settings.lang==='fa' ? `میانگین (۱ تا ۵): خواب ${toFaNum(avg('sleep'))} · انرژی ${toFaNum(avg('energy'))} · تمرکز ${toFaNum(avg('focus'))} · استرس ${toFaNum(avg('stress'))}.<br>همین برنامه را نگه دار، کوچک‌ترش کن، یا هفتهٔ بعد یک تغییر را امتحان کن، تصمیم با توست؛ داده‌ها هم مال توست` : `Averages (1–5): Sleep ${avg('sleep')} · Energy ${avg('energy')} · Focus ${avg('focus')} · Stress ${avg('stress')}.<br>Keep this plan, shrink it, or test one change next week — your call, your data.`}</p>
+    <p class="muted" style="font-size:13.5px;line-height:1.65">${S.settings.lang==='fa' ? `میانگین (۱ تا ۵): خواب ${toFaNum(avg('sleep'))} · انرژی ${toFaNum(avg('energy'))} · تمرکز ${toFaNum(avg('focus'))} · استرس ${toFaNum(avg('stress'))}.<br>همین برنامه را نگه دارید، کوچک‌ترش کنید، یا هفتهٔ بعد یک تغییر را امتحان کنید، تصمیم با شماست؛ داده‌ها هم مال شماست` : `Averages (1–5): Sleep ${avg('sleep')} · Energy ${avg('energy')} · Focus ${avg('focus')} · Stress ${avg('stress')}.<br>Keep this plan, shrink it, or test one change next week — your call, your data.`}</p>
     ${insight?`<div class="warn-box" style="background:rgba(22,139,255,.08);border-color:rgba(22,139,255,.3);margin-top:14px">💡 ${insight.text} ${insight.action?`<br><button class="link-btn" id="insightAction" style="margin-top:6px">${insight.actionLabel} →</button>`:''}</div>`:''}
     <p style="font-weight:800;margin:16px 0 10px">What worked this week?</p>
     <div class="constraint-row" id="feelRow">${['Morning protocols','Evening protocols','Exercise','Other'].map(f=>`<button class="chip ${(S.weeklyFeel[wkKey]||[]).includes(f)?'sel':''}" data-feel="${f}" style="${(S.weeklyFeel[wkKey]||[]).includes(f)?'background:#168BFF':''}">${f}</button>`).join('')}</div>`;
@@ -1071,7 +1071,7 @@ function renderProgress(){
       <div class="bar" style="margin-bottom:10px"><span style="width:${day/e.days*100}%"></span></div>
       <p class="muted small-text">${S.settings.lang==='fa' ? `روز ${toFaNum(day)} از ${toFaNum(e.days)} · انجام‌شده ${toFaNum(doneN)} بار · <button class="link-btn" data-exp-del="${i}">حذف</button>` : `Day ${day} / ${e.days} · completed ${doneN}× · <button class="link-btn" data-exp-del="${i}">remove</button>`}</p>
       ${deltaLine}
-      <p class="muted small-text" style="margin-top:6px">${S.settings.lang==='fa' ? 'مشاهدهٔ شخصی است، نه اثبات علت و معلول، برای جزئیات ضربه بزن' : 'Personal observation — not proof of causation. Tap for details.'}</p></div>`;
+      <p class="muted small-text" style="margin-top:6px">${S.settings.lang==='fa' ? 'مشاهدهٔ شخصی است، نه اثبات علت و معلول، برای جزئیات ضربه بزنید' : 'Personal observation — not proof of causation. Tap for details.'}</p></div>`;
   }).join('') : `<div class="card"><p class="muted" style="line-height:1.6">No active experiments. Pick one protocol, change one thing, watch what happens for 14 days.</p></div>`;
   $$('#expList [data-exp-open]').forEach(card=>card.onclick=(ev)=>{
     if(ev.target.closest('[data-exp-del]')) return;
@@ -1086,7 +1086,7 @@ function renderProgress(){
       const d2 = avgCheckinBetween(k, e.start, todayISO());
       return `<div class="ps-row"><span>${kLabel[k]}</span><b>${b===null?'—':fn(b)+'/5'} · ${d2===null?'—':fn(d2)+'/5'}</b></div>`;
     }).join('');
-    openSheet(`${sheetHead(fa?'آزمایش: '+esc(p.title):'Experiment: '+esc(p.title), fa?'یک هفتهٔ پایه، سپس دورهٔ آزمایش؛ بر اساس ثبت‌های روزانهٔ خودت':'Baseline week → test period, from your own daily check-ins.')}
+    openSheet(`${sheetHead(fa?'آزمایش: '+esc(p.title):'Experiment: '+esc(p.title), fa?'یک هفتهٔ پایه، سپس دورهٔ آزمایش؛ بر اساس ثبت‌های روزانهٔ خودتان':'Baseline week → test period, from your own daily check-ins.')}
       <div class="plan-summary">
         <div class="ps-row"><span>${fa?'شروع':'Started'}</span><b>${fn(e.start)}</b></div>
         <div class="ps-row"><span>${fa?'مدت':'Length'}</span><b>${fa?toFaNum(e.days)+' روز':e.days+' days'}</b></div>
@@ -1094,7 +1094,7 @@ function renderProgress(){
       </div>
       <h4 style="margin:16px 0 10px">${fa?'پیش از آزمایش و در طول آزمایش (۱ تا ۵)':'Baseline → During test (1–5)'}</h4>
       <div class="plan-summary">${rows}</div>
-      <p class="muted small-text">${fa ? 'مشاهدهٔ شخصی است، نه اثبات علت و معلول، تا جای ممکن بقیهٔ متغیرها را ثابت نگه دار' : 'Personal observation — not proof of causation. Keep other variables as stable as practical.'}</p>
+      <p class="muted small-text">${fa ? 'مشاهدهٔ شخصی است، نه اثبات علت و معلول، تا جای ممکن بقیهٔ متغیرها را ثابت نگه دارید' : 'Personal observation — not proof of causation. Keep other variables as stable as practical.'}</p>
       <button class="btn-primary" data-close>${fa?'بستن':'Close'}</button>`);
   });
   $$('#expList [data-exp-del]').forEach(b=>b.onclick=()=>{ S.experiments.splice(Number(b.dataset.expDel),1); save(); renderProgress(); });
@@ -1147,7 +1147,7 @@ function renderCalendar(){
     const arr = S.done[b.dataset.cal]||[];
     $('#calDayDetail').innerHTML = `<b style="color:var(--text)">${when}</b><br>` + (arr.length ? arr.map(id=>`${icon('check')} ${esc(faTitle(byId(id)?.title||id))}`).join('<br>') : 'برای این روز پروتکلی ثبت نشده است');
   });
-  $('#calDayDetail').innerHTML = `<span class="muted">روزی را انتخاب کن تا پروتکل‌های انجام‌شده‌اش را ببینی</span>`;
+  $('#calDayDetail').innerHTML = `<span class="muted">روزی را انتخاب کنید تا پروتکل‌های انجام‌شده‌اش را ببینید</span>`;
 }
 function openExperimentSheet(pidPreset){
   openSheet(`${sheetHead('Test this protocol','Change one thing. Keep the rest stable. Baseline first, then the test.')}
@@ -1174,7 +1174,7 @@ const I18N = { en:{home:'Home',library:'Library',plan:'My Plan',progress:'Progre
 function setDocLang(lang){
   document.documentElement.lang = lang;
   const metaDesc = document.querySelector('meta[name="description"]');
-  if(metaDesc) metaDesc.setAttribute('content', lang==='fa' ? 'برنامهٔ ۴۶ پروتکل در ۷ بخش را بساز، پیگیری کن و مرور کن' : 'Plan, track, and review 46 protocols in 7 sections.');
+  if(metaDesc) metaDesc.setAttribute('content', lang==='fa' ? 'برنامهٔ ۴۶ پروتکل در ۷ بخش را بسازید، پیگیری کنید و مرور کنید' : 'Plan, track, and review 46 protocols in 7 sections.');
 }
 function applyLang(lang, silent){
   if(LOCKED_LANG) lang = LOCKED_LANG;
@@ -1400,10 +1400,10 @@ function askKnowledgeBase(q){
 function openAskAI(){
   const fa = S.settings.lang==='fa';
   const tr = s => (fa ? (FA_ALL[s] || s) : s);
-  const L = fa ? {why:'چرا:', how:'چگونه:', safety:'ایمنی:', based:'مبنا:', also:'مرتبط هم هست:', ask:'بپرس', none:'هیچ پروتکلی در این برنامه به این پرسش پاسخ نمی‌دهد، موضوعی مثل خواب، نور، کافئین، تنفس، تمرکز، ورزش یا تغذیه را امتحان کن', disc:'صرفاً راهنمای آموزشی است، نه توصیهٔ پزشکی یا تشخیص، برای تصمیم‌های شخصی با یک متخصص صلاحیت‌دار مشورت کن', ph:'سؤالت را بپرس… مثلاً چرا نور صبح؟'}
+  const L = fa ? {why:'چرا:', how:'چگونه:', safety:'ایمنی:', based:'مبنا:', also:'مرتبط هم هست:', ask:'بپرسید', none:'هیچ پروتکلی در این برنامه به این پرسش پاسخ نمی‌دهد، موضوعی مثل خواب، نور، کافئین، تنفس، تمرکز، ورزش یا تغذیه را امتحان کنید', disc:'صرفاً راهنمای آموزشی است، نه توصیهٔ پزشکی یا تشخیص، برای تصمیم‌های شخصی با یک متخصص صلاحیت‌دار مشورت کنید', ph:'سؤالتان را بپرسید… مثلاً چرا نور صبح؟'}
     : {why:'Why:', how:'How:', safety:'Safety:', based:'Based on:', also:'Also relevant:', ask:'Ask', none:'No protocol in this app answers that question. Try a topic such as sleep, light, caffeine, breathing, focus, exercise, or nutrition.', disc:'Educational guidance only — not medical advice, not a diagnosis. For personal decisions, consult a qualified professional.', ph:'Ask a question… e.g. Why morning light?'};
   const SUG = [['Why does morning light work?','چرا نور صبح مؤثر است؟'],['What should I do when stressed right now?','وقتی همین الان استرس دارم چه کار کنم؟'],['When should I stop caffeine for sleep?','برای خواب، کی باید کافئین را کنار بگذارم؟'],['Is cold exposure safe for me?','قرار گرفتن در سرما برای من بی‌خطر است؟'],['What if I miss a day?','اگر یک روز را از دست بدهم چه؟']];
-  openSheet(`${sheetHead(fa?'از پروتکل‌ها بپرس':'Ask the Protocols', fa?'پاسخ‌ها فقط از پروتکل‌های همین برنامه می‌آیند، صرفاً راهنمای آموزشی است، نه تشخیص':'Answers come only from the protocols in this app. Educational guidance only, never a diagnosis.')}
+  openSheet(`${sheetHead(fa?'از پروتکل‌ها بپرسید':'Ask the Protocols', fa?'پاسخ‌ها فقط از پروتکل‌های همین برنامه می‌آیند، صرفاً راهنمای آموزشی است، نه تشخیص':'Answers come only from the protocols in this app. Educational guidance only, never a diagnosis.')}
     <div class="search-wrap"><span class="search-ic">${icon('search')}</span><input id="askInput" placeholder="${esc(L.ph)}"></div>
     <div class="ask-suggest">
       ${SUG.map(([en,f])=>{ const q = fa?f:en; return `<button class="chip" data-ask-suggest="${esc(en)}">${esc(q)}</button>`; }).join('')}
@@ -1461,11 +1461,11 @@ $('#menuSafety')?.addEventListener('click', openSafetyProfile);
    in their renderers. */
 const FA_DICT = {
   "Nothing matches — yet.":"چیزی پیدا نشد — هنوز",
-  "Try “sleep”, “stress right now”, or clear a filter.":"«خواب»، «استرس همین حالا» را امتحان کن، یا فیلتر را پاک کن",
+  "Try “sleep”, “stress right now”, or clear a filter.":"«خواب»، «استرس همین حالا» را امتحان کنید، یا فیلتر را پاک کنید",
   "250 ml":"۲۵۰ میلی‌لیتر",
   "500 ml":"۵۰۰ میلی‌لیتر",
   "750 ml":"۷۵۰ میلی‌لیتر",
-  "Educational information only — not medical advice. Consult a qualified healthcare professional when appropriate.":"فقط اطلاعات آموزشی است، نه توصیهٔ پزشکی، در صورت لزوم با یک متخصص سلامت صلاحیت‌دار مشورت کن",
+  "Educational information only — not medical advice. Consult a qualified healthcare professional when appropriate.":"فقط اطلاعات آموزشی است، نه توصیهٔ پزشکی، در صورت لزوم با یک متخصص سلامت صلاحیت‌دار مشورت کنید",
   "In My Plan":"در برنامه‌ام",
   "SLEEP":"خواب",
   "EXERCISE":"ورزش",
@@ -1481,56 +1481,56 @@ const FA_DICT = {
   "Track":"ثبت",
   "In My Plan":"در برنامه‌ام",
   "MIN":"دقیقه",
-  "View Sunlight as Soon as Possible After Waking":"هرچه زودتر پس از بیدار شدن نور خورشید را ببین",
-  "View Sunlight in the Late Afternoon":"نور خورشید را در اواخر بعدازظهر ببین",
-  "Avoid Viewing Bright Lights in the Final Hour Before Bedtime":"در ساعت پایانی قبل از خواب از دیدن نورهای شدید پرهیز کن",
-  "Find Your Ideal To-Sleep and Wake-Up Times and Strive to Adhere to Them":"زمان ایدهٔ خوابیدن و بیدار شدنت را پیدا کن و به آن پایبند باش",
-  "Lower Your Core Body Temperature at Night":"دمای مرکزی بدنت را شبانه پایین بیاور",
-  "Increase Your Core Body Temperature in the Final One to Two Hours of Sleep Before You Wake Up":"دمای مرکزی بدنت را در یک تا دو ساعت پایانی خواب، پیش از بیدار شدن، بالا ببر",
-  "Nap (Correctly) to Offset Minor Sleep Deficits":"به شکل درست چرت بزن تا کمبودهای جزئی خواب جبران شوند",
-  "Use Non-Sleep Deep Rest (NSDR) to Offset Sleep Deficits (and to Get Better at Falling and Staying Asleep at Night)":"از استراحت عمیق غیرخوابی برای جبران کمبود خواب استفاده کن (و برای بهتر به خواب رفتن و خواب ماندن در شب)",
-  "Consider Supplements to Support Sleep":"مکمل‌هایی برای حمایت از خواب را در نظر بگیر",
-  "Approach Prescription Sleep Drugs with Caution":"با داروهای خواب تجویزی با احتیاط برخورد کن",
-  "Adjust Your Caffeine Schedule to Improve Your Sleep":"برنامهٔ مصرف کافئین را تنظیم کن تا خوابت بهتر شود",
-  "Avoid Cannabis as a Sleep Aid":"از شاهدانه به‌عنوان کمک خواب پرهیز کن",
-  "Avoid Screens Within an Hour or More Before Bedtime":"از یک ساعت یا بیشتر قبل از خواب از صفحه‌نمایش‌ها دوری کن",
+  "View Sunlight as Soon as Possible After Waking":"هرچه زودتر پس از بیدار شدن نور خورشید را ببینید",
+  "View Sunlight in the Late Afternoon":"نور خورشید را در اواخر بعدازظهر ببینید",
+  "Avoid Viewing Bright Lights in the Final Hour Before Bedtime":"در ساعت پایانی قبل از خواب از دیدن نورهای شدید پرهیز کنید",
+  "Find Your Ideal To-Sleep and Wake-Up Times and Strive to Adhere to Them":"زمان ایدهٔ خوابیدن و بیدار شدنتان را پیدا کنید و به آن پایبند باشید",
+  "Lower Your Core Body Temperature at Night":"دمای مرکزی بدنتان را شبانه پایین بیاورید",
+  "Increase Your Core Body Temperature in the Final One to Two Hours of Sleep Before You Wake Up":"دمای مرکزی بدنتان را در یک تا دو ساعت پایانی خواب، پیش از بیدار شدن، بالا ببرید",
+  "Nap (Correctly) to Offset Minor Sleep Deficits":"به شکل درست چرت بزنید تا کمبودهای جزئی خواب جبران شوند",
+  "Use Non-Sleep Deep Rest (NSDR) to Offset Sleep Deficits (and to Get Better at Falling and Staying Asleep at Night)":"از استراحت عمیق غیرخوابی برای جبران کمبود خواب استفاده کنید (و برای بهتر به خواب رفتن و خواب ماندن در شب)",
+  "Consider Supplements to Support Sleep":"مکمل‌هایی برای حمایت از خواب را در نظر بگیرید",
+  "Approach Prescription Sleep Drugs with Caution":"با داروهای خواب تجویزی با احتیاط برخورد کنید",
+  "Adjust Your Caffeine Schedule to Improve Your Sleep":"برنامهٔ مصرف کافئین را تنظیم کنید تا خوابتان بهتر شود",
+  "Avoid Cannabis as a Sleep Aid":"از شاهدانه به‌عنوان کمک خواب پرهیز کنید",
+  "Avoid Screens Within an Hour or More Before Bedtime":"از یک ساعت یا بیشتر قبل از خواب از صفحه‌نمایش‌ها دوری کنید",
   "A Tip Sheet for Avoiding Jet Lag":"فهرست نکات برای پرهیز از جت‌لگ",
-  "Walk as Much as Possible Each Day":"هر روز تا جایی که می‌توانی راه برو",
-  "Resistance Train Three Times per Week":"هفته‌ای سه بار تمرین مقاومتی انجام بده",
-  "Do Cardiovascular Training Three Times per Week":"هفته‌ای سه بار تمرین قلبی‌عروقی انجام بده",
-  "Incorporate Brief Mobility and Flexibility Work Two to Four Times per Week":"هفته‌ای دو تا چهار بار تمرین کوتاه تحرک و انعطاف را وارد برنامه کن",
-  "Do One to Three Physiological Sighs to Reduce Stress Fast":"یک تا سه «آه فیزیولوژیک» بکش تا استرس سریع کم شود",
-  "Use Deliberate Cold Exposure to Raise Your Stress Threshold":"از قرار گرفتن عمدی در معرض سرما برای بالا بردن آستانهٔ تحمل استرس استفاده کن",
-  "Do Non-Sleep Deep Rest (NSDR) to Buffer Against Stress":"استراحت عمیق غیرخوابی انجام بده تا در برابر استرس محافظت شوی",
-  "Do a Micro Meditation Immediately After Waking Up":"بلافاصله پس از بیدار شدن یک مدیتیشن کوتاه انجام بده",
-  "Boost Your Morning Cortisol and Catecholamine Peak":"اوج کورتیزول و کاتکولامین صبحگاهی‌ات را تقویت کن",
-  "Consider Specific Supplements to Help Offset Excessive Stress":"مکمل‌های مشخصی برای کاهش استرس بیش‌ازحد را در نظر بگیر",
-  "90 Percent or More of the Food You Eat Should Be Unprocessed or Minimally Processed":"نود درصد یا بیشتر از غذایی که می‌خوری باید فرآوری‌نشده یا کم‌فرآوری‌شده باشد",
-  "Stay Hydrated":"آب کافی بنوش",
-  "Eat High CP:C Ratio Protein at Each Full Meal":"در هر وعدهٔ اصلی پروتئین با نسبت بالای پروتئین به کالری بخور",
-  "Choose Fibrous Vegetables and (Some) Fruit as Your Major Sources of Carbohydrates":"سبزیجات پرفیبر و (برخی) میوه‌ها را منبع اصلی کربوهیدرات‌هایت انتخاب کن",
-  "Consume Healthy Fats as Part of Most Meals and Snacks":"چربی‌های سالم را در بیشتر وعده‌ها و میان‌وعده‌ها مصرف کن",
-  "Consume Low-Sugar Fermented Foods":"غذاهای تخمیری کم‌قند مصرف کن",
-  "Consume Fatty Ocean Fish and/or Consider Omega-3 Supplements":"ماهی‌های چرب دریایی مصرف کن و/یا مکمل امگا-۳ را در نظر بگیر",
-  "View Bright Light in the First Hour After Waking to (Further) Increase Your Morning Cortisol Levels":"در اولین ساعت بعد از بیدار شدن به نور شدید نگاه کن تا سطح کورتیزول صبحگاهی‌ات (بیشتر) بالا برود",
-  "View Sunlight in the Late Afternoon and/or Early Evening to Help Buffer Against Negative Effects of Artificial Light at Night":"در اواخر بعدازظهر و/یا اوایل عصر نور خورشید ببین تا از اثرهای منفی نور مصنوعی شبانه محافظت شوی",
-  "Avoid Viewing Bright Light One Hour Before Your Bedtime":"یک ساعت پیش از خواب از دیدن نور شدید پرهیز کن",
-  "Expose Your Upper and Lower Body Skin to Sunlight During the Day":"در طول روز پوست بالاتنه و پایین‌تنه‌ات را در معرض نور خورشید قرار بده",
-  "Expose Your Skin and Eyes to Long Wavelength Light (Red, Near-IR, and Infrared)":"پوست و چشم‌هایت را در معرض نور با طول موج بلند (قرمز، مادون‌قرمز نزدیک و مادون‌قرمز) قرار بده",
-  "Shift into a State of Alertness and Focus":"به حالت هوشیاری و تمرکز برس",
-  "Use Mental Contrasting to Achieve a “State of Urgency” and Reach Your Goals":"از مقایسهٔ ذهنی برای رسیدن به «حالت فوریت» و دستیابی به اهدافت استفاده کن",
-  "Embrace Errors to Improve Your Performance":"خطاها را بپذیر تا عملکردت بهتر شود",
-  "Prioritize Sleep the Night After a Learning Bout":"شب بعد از یک دورهٔ یادگیری، خواب را در اولویت قرار بده",
-  "Incorporate Micro Rests into Your Learning Bouts":"استراحت‌های کوتاه را در دوره‌های یادگیری‌ات بگنجان",
-  "Increase Retention of New Skills and Information with Mental Rehearsal":"با تمرین ذهنی، ماندگاری مهارت‌ها و اطلاعات تازه را افزایش بده",
-  "Replace Mind Wandering with Present-Tethered Awareness":"به‌جای سرگردانی ذهن، آگاهی متمرکز بر زمان حال را جایگزین کن",
-  "Apply James Hollis’s Guide to Creating Your Best Life":"راهنمای جیمز هالیس برای ساختن بهترین زندگی‌ات را به کار ببر",
-  "Resolve Inner Pain Points Through Expressive Writing":"نقاط دردناک درونی را از طریق نوشتن بیانگر حل کن",
-  "Reframe Loss to Effectively Move Through Grief":"از دست دادن را بازتعریف کن تا به شکل مؤثری از غم عبور کنی",
+  "Walk as Much as Possible Each Day":"هر روز تا جایی که می‌توانید راه بروید",
+  "Resistance Train Three Times per Week":"هفته‌ای سه بار تمرین مقاومتی انجام بدهید",
+  "Do Cardiovascular Training Three Times per Week":"هفته‌ای سه بار تمرین قلبی‌عروقی انجام بدهید",
+  "Incorporate Brief Mobility and Flexibility Work Two to Four Times per Week":"هفته‌ای دو تا چهار بار تمرین کوتاه تحرک و انعطاف را وارد برنامه کنید",
+  "Do One to Three Physiological Sighs to Reduce Stress Fast":"یک تا سه «آه فیزیولوژیک» بکشید تا استرس سریع کم شود",
+  "Use Deliberate Cold Exposure to Raise Your Stress Threshold":"از قرار گرفتن عمدی در معرض سرما برای بالا بردن آستانهٔ تحمل استرس استفاده کنید",
+  "Do Non-Sleep Deep Rest (NSDR) to Buffer Against Stress":"استراحت عمیق غیرخوابی انجام بدهید تا در برابر استرس محافظتان شوید",
+  "Do a Micro Meditation Immediately After Waking Up":"بلافاصله پس از بیدار شدن یک مدیتیشن کوتاه انجام بدهید",
+  "Boost Your Morning Cortisol and Catecholamine Peak":"اوج کورتیزول و کاتکولامین صبحگاهی‌تان را تقویت کنید",
+  "Consider Specific Supplements to Help Offset Excessive Stress":"مکمل‌های مشخصی برای کاهش استرس بیش‌ازحد را در نظر بگیرید",
+  "90 Percent or More of the Food You Eat Should Be Unprocessed or Minimally Processed":"نود درصد یا بیشتر از غذایی که می‌خورید باید فرآوری‌نشده یا کم‌فرآوری‌شده باشد",
+  "Stay Hydrated":"آب کافی بنوشید",
+  "Eat High CP:C Ratio Protein at Each Full Meal":"در هر وعدهٔ اصلی پروتئین با نسبت بالای پروتئین به کالری بخورید",
+  "Choose Fibrous Vegetables and (Some) Fruit as Your Major Sources of Carbohydrates":"سبزیجات پرفیبر و (برخی) میوه‌ها را منبع اصلی کربوهیدرات‌هایتان انتخاب کنید",
+  "Consume Healthy Fats as Part of Most Meals and Snacks":"چربی‌های سالم را در بیشتر وعده‌ها و میان‌وعده‌ها مصرف کنید",
+  "Consume Low-Sugar Fermented Foods":"غذاهای تخمیری کم‌قند مصرف کنید",
+  "Consume Fatty Ocean Fish and/or Consider Omega-3 Supplements":"ماهی‌های چرب دریایی مصرف کنید و/یا مکمل امگا-۳ را در نظر بگیرید",
+  "View Bright Light in the First Hour After Waking to (Further) Increase Your Morning Cortisol Levels":"در اولین ساعت بعد از بیدار شدن به نور شدید نگاه کنید تا سطح کورتیزول صبحگاهی‌تان (بیشتر) بالا برود",
+  "View Sunlight in the Late Afternoon and/or Early Evening to Help Buffer Against Negative Effects of Artificial Light at Night":"در اواخر بعدازظهر و/یا اوایل عصر نور خورشید ببینید تا از اثرهای منفی نور مصنوعی شبانه محافظتان شوید",
+  "Avoid Viewing Bright Light One Hour Before Your Bedtime":"یک ساعت پیش از خواب از دیدن نور شدید پرهیز کنید",
+  "Expose Your Upper and Lower Body Skin to Sunlight During the Day":"در طول روز پوست بالاتنه و پایین‌تنه‌تان را در معرض نور خورشید قرار بدهید",
+  "Expose Your Skin and Eyes to Long Wavelength Light (Red, Near-IR, and Infrared)":"پوست و چشم‌هایتان را در معرض نور با طول موج بلند (قرمز، مادون‌قرمز نزدیک و مادون‌قرمز) قرار بدهید",
+  "Shift into a State of Alertness and Focus":"به حالت هوشیاری و تمرکز برسید",
+  "Use Mental Contrasting to Achieve a “State of Urgency” and Reach Your Goals":"از مقایسهٔ ذهنی برای رسیدن به «حالت فوریت» و دستیابی به اهدافتان استفاده کنید",
+  "Embrace Errors to Improve Your Performance":"خطاها را بپذیرید تا عملکردتان بهتر شود",
+  "Prioritize Sleep the Night After a Learning Bout":"شب بعد از یک دورهٔ یادگیری، خواب را در اولویت قرار بدهید",
+  "Incorporate Micro Rests into Your Learning Bouts":"استراحت‌های کوتاه را در دوره‌های یادگیری‌تان بگنجانید",
+  "Increase Retention of New Skills and Information with Mental Rehearsal":"با تمرین ذهنی، ماندگاری مهارت‌ها و اطلاعات تازه را افزایش بدهید",
+  "Replace Mind Wandering with Present-Tethered Awareness":"به‌جای سرگردانی ذهن، آگاهی متمرکز بر زمان حال را جایگزین کنید",
+  "Apply James Hollis’s Guide to Creating Your Best Life":"راهنمای جیمز هالیس برای ساختن بهترین زندگی‌تان را به کار ببرید",
+  "Resolve Inner Pain Points Through Expressive Writing":"نقاط دردناک درونی را از طریق نوشتن بیانگر حل کنید",
+  "Reframe Loss to Effectively Move Through Grief":"از دست دادن را بازتعریف کنید تا به شکل مؤثری از غم عبور کنید",
   "Based on":"بر اساس",
   "by Andrew Huberman.":"نوشتهٔ اندرو هوبرمن",
   "Protocols: An Operating Manual for the Human Body":"پروتکل‌ها: دفترچهٔ راهنمای بدن انسان",
-  "Build your":"برنامهٔ روزانه‌ات را","daily routine":"بساز",
+  "Build your":"برنامهٔ روزانه‌تان را","daily routine":"بسازید",
   "for the":"برای",
   "Human Body":"بدن انسان",
   "Protocols per day":"پروتکل در روز",
@@ -1541,9 +1541,9 @@ const FA_DICT = {
   "WIND DOWN":"آرام‌سازی شب",
   "AWAKE WINDOW":"پنجرهٔ بیداری",
   "Protocols":"پروتکل‌ها",
-  "No data yet — and that is fine. Complete your first protocol from Home and this review fills itself in. Streak, weekly chart, and heatmap run on your real completions only.":"هنوز داده‌ای نیست و این طبیعی است، اولین پروتکلت را از خانه کامل کن تا این بخش خودش پر شود، رشتهٔ روزها، نمودار هفتگی و نقشهٔ حرارتی فقط بر اساس انجام‌های واقعی تو محاسبه می‌شوند",
-  "No active experiments. Pick one protocol, change one thing, watch what happens for 14 days.":"آزمایش فعالی نیست، یک پروتکل انتخاب کن، یک چیز را تغییر بده و ۱۴ روز نتیجه را ببین",
-  "No completions logged yet. Finish your first protocol from Home.":"هنوز انجامی ثبت نشده، اولین پروتکلت را از خانه تمام کن",
+  "No data yet — and that is fine. Complete your first protocol from Home and this review fills itself in. Streak, weekly chart, and heatmap run on your real completions only.":"هنوز داده‌ای نیست و این طبیعی است، اولین پروتکلتان را از خانه کامل کنید تا این بخش خودش پر شود، رشتهٔ روزها، نمودار هفتگی و نقشهٔ حرارتی فقط بر اساس انجام‌های واقعی شما محاسبه می‌شوند",
+  "No active experiments. Pick one protocol, change one thing, watch what happens for 14 days.":"آزمایش فعالی نیست، یک پروتکل انتخاب کنید، یک چیز را تغییر بدهید و ۱۴ روز نتیجه را ببینید",
+  "No completions logged yet. Finish your first protocol from Home.":"هنوز انجامی ثبت نشده، اولین پروتکلتان را از خانه تمام کنید",
   "Unchecked":"علامت برداشته شد",
   "Done — logged for today":"انجام شد — برای امروز ثبت شد",
   "Steps logged":"مراحل ثبت شد",
@@ -1555,7 +1555,7 @@ const FA_DICT = {
   "Step timer complete":"تایمر مرحله تمام شد",
   "Rescheduled":"زمان‌بندی دوباره تنظیم شد",
   "Removed from plan":"از برنامه حذف شد",
-  "Your plan is ready":"برنامهٔ تو آماده است",
+  "Your plan is ready":"برنامهٔ شما آماده است",
   "Check-in saved":"چک‌این ذخیره شد",
   "Plan reduced to 3 protocols":"برنامه به ۳ پروتکل کاهش یافت",
   "Name saved":"نام ذخیره شد",
@@ -1567,34 +1567,34 @@ const FA_DICT = {
   "Up to three goals":"حداکثر سه هدف",
   "Goals saved":"اهداف ذخیره شد",
   "Writing time complete":"زمان نوشتن تمام شد",
-  "Write something first":"اول چیزی بنویس",
+  "Write something first":"اول چیزی بنویسید",
   "Entry saved privately":"یادداشت به‌صورت خصوصی ذخیره شد",
   "Discarded":"کنار گذاشته شد",
   "Progress data cleared":"داده‌های پیشرفت پاک شد",
   "Safety profile saved":"پروفایل ایمنی ذخیره شد",
   "Published on this device":"روی همین دستگاه منتشر شد",
   "Resetting…":"در حال بازنشانی…",
-  "Pick up to three":"حداکثر سه مورد انتخاب کن",
-  "Please enter your name":"لطفاً نامت را وارد کن",
-  "Choose at least one goal":"حداقل یک هدف انتخاب کن",
+  "Pick up to three":"حداکثر سه مورد انتخاب کنید",
+  "Please enter your name":"لطفاً نامتان را وارد کنید",
+  "Choose at least one goal":"حداقل یک هدف انتخاب کنید",
   "Welcome to your protocol system":"به سیستم پروتکل‌های خود خوش آمدی",
   "Plan imported":"برنامه وارد شد",
-  "Shared plan received. Preview before importing.":"برنامهٔ اشتراکی دریافت شد، پیش از وارد کردن پیش‌نمایش را ببین",
+  "Shared plan received. Preview before importing.":"برنامهٔ اشتراکی دریافت شد، پیش از وارد کردن پیش‌نمایش را ببینید",
   "End this session?":"این جلسه تمام شود؟",
   "Saved to Favorites":"به علاقه‌مندی‌ها ذخیره شد",
   "Removed from Favorites":"از علاقه‌مندی‌ها حذف شد",
   "Back to protocol":"بازگشت به پروتکل",
-  "Progress in this session won't be saved unless you finish the protocol.":"پیشرفت این جلسه ذخیره نمی‌شود، مگر اینکه پروتکل را تمام کنی",
+  "Progress in this session won't be saved unless you finish the protocol.":"پیشرفت این جلسه ذخیره نمی‌شود، مگر اینکه پروتکل را تمام کنید",
   "Reschedule":"زمان‌بندی دوباره",
-  "Test this protocol":"این پروتکل را امتحان کن",
+  "Test this protocol":"این پروتکل را امتحان کنید",
   "Medical disclaimer":"سلب مسئولیت پزشکی",
   "Clear progress data?":"داده‌های پیشرفت پاک شود؟",
   "Delete everything?":"همه‌چیز حذف شود؟",
-  "Copy manually":"دستی کپی کن",
+  "Copy manually":"دستی کپی کنید",
   "Preview shared plan":"پیش‌نمایش برنامهٔ اشتراکی",
   "Today's Nutrition":"تغذیهٔ امروز",
-  "Tick each nutrition protocol you followed today.":"پروتکل‌های تغذیه‌ای را که امروز رعایت کردی علامت بزن",
-  "90 percent or more of your food":"۹۰ درصد یا بیشتر از غذایت",
+  "Tick each nutrition protocol you followed today.":"پروتکل‌های تغذیه‌ای را که امروز رعایت کردید علامت بزنید",
+  "90 percent or more of your food":"۹۰ درصد یا بیشتر از غذایتان",
   "Unprocessed or minimally processed":"فرآوری‌نشده یا کم‌فرآوری‌شده",
   "Protein at each full meal":"پروتئین در هر وعدهٔ کامل",
   "Protein sources":"منابع پروتئین",
@@ -1602,7 +1602,7 @@ const FA_DICT = {
   "And some fruit as your main carbohydrate":"و کمی میوه به‌عنوان منبع اصلی کربوهیدرات",
   "Healthy fats":"چربی‌های سالم",
   "With most meals and snacks":"در بیشتر وعده‌ها و میان‌وعده‌ها",
-  "Stay hydrated":"آب کافی بنوش",
+  "Stay hydrated":"آب کافی بنوشید",
   "Water through the day":"آب در طول روز",
   "Personal tests":"تست‌های شخصی",
   "INHALE":"دم",
@@ -1613,16 +1613,16 @@ const FA_DICT = {
   "Protocols planned for today that are not done yet.":"پروتکل‌های امروز که هنوز انجام نشده‌اند",
   "Answers come only from the protocols in this app. Educational guidance only, never a diagnosis.":"پاسخ‌ها فقط از پروتکل‌های همین اپ‌اند، فقط راهنمای آموزشی است، هرگز تشخیص نیست",
   "Seven thousand steps per day is a good goal, and ten thousand is even better.":"هفت هزار قدم در روز هدف خوبی است و ده هزار قدم حتی بهتر",
-  "Four quick questions. Choose your answers to see the protocols that match them. This is not a diagnosis.":"چهار پرسش کوتاه، پاسخ‌هایت را انتخاب کن تا پروتکل‌های مرتبط نشان داده شوند، این تشخیص نیست",
-  "Choose your protocols, plan your day, and track what you do.":"پروتکل‌هایت را انتخاب کن، روزت را برنامه‌ریزی کن و اجرایت را ثبت کن",
-  "YOUR PLAN":"برنامهٔ تو",
+  "Four quick questions. Choose your answers to see the protocols that match them. This is not a diagnosis.":"چهار پرسش کوتاه، پاسخ‌هایتان را انتخاب کنید تا پروتکل‌های مرتبط نشان داده شوند، این تشخیص نیست",
+  "Choose your protocols, plan your day, and track what you do.":"پروتکل‌هایتان را انتخاب کنید، روزتان را برنامه‌ریزی کنید و اجرایتان را ثبت کنید",
+  "YOUR PLAN":"برنامهٔ شما",
   "Better living through chemistry still requires better living.":"زندگی بهتر با شیمی، همچنان به زندگی بهتر نیاز دارد",
   "Reminders":"یادآورها",
-  "Your goals":"اهداف تو",
+  "Your goals":"اهداف شما",
   "About Protocols":"درباره‌ی Protocols",
-  "Trouble falling asleep?":"در به خواب رفتن مشکل داری؟",
-  "Waking during the night?":"شب‌ها بیدار می‌شوی؟",
-  "Wake too early?":"خیلی زود بیدار می‌شوی؟",
+  "Trouble falling asleep?":"در به خواب رفتن مشکل دارید؟",
+  "Waking during the night?":"شب‌ها بیدار می‌شوید؟",
+  "Wake too early?":"خیلی زود بیدار می‌شوید؟",
   "Tired after waking?":"بعد از بیدار شدن خسته‌ای؟",
   "Trouble falling asleep":"مشکل در به خواب رفتن",
   "Waking during the night":"بیدار شدن در شب",
@@ -1631,76 +1631,76 @@ const FA_DICT = {
   "Prescribed medication":"داروی تجویزی",
   "Recent injury":"آسیب اخیر",
   "Optional flags. They add a “requires review” note to the supplement, prescription sleep, and resistance or cardio training protocols. This app does not diagnose.":"علامت‌های اختیاری، آن‌ها یادداشت «نیاز به بازبینی» را به پروتکل‌های مکمل، داروی خواب تجویزی و تمرین مقاومتی یا هوازی اضافه می‌کنند، این اپ تشخیص نمی‌دهد",
-  "Plan, track, and review your daily protocols.":"پروتکل‌های روزانه‌ات را برنامه‌ریزی، ثبت و بررسی کن",
-  "No protocol in this app answers that question. Try a topic such as sleep, light, caffeine, breathing, focus, exercise, or nutrition.":"هیچ پروتکلی در این اپ به این پرسش پاسخ نمی‌دهد، موضوعی مثل خواب، نور، کافئین، تنفس، تمرکز، ورزش یا تغذیه را امتحان کن",
+  "Plan, track, and review your daily protocols.":"پروتکل‌های روزانه‌تان را برنامه‌ریزی، ثبت و بررسی کنید",
+  "No protocol in this app answers that question. Try a topic such as sleep, light, caffeine, breathing, focus, exercise, or nutrition.":"هیچ پروتکلی در این اپ به این پرسش پاسخ نمی‌دهد، موضوعی مثل خواب، نور، کافئین، تنفس، تمرکز، ورزش یا تغذیه را امتحان کنید",
   "Home":"خانه","Library":"مجموعه","My Plan":"برنامه من","Progress":"پیشرفت","Me":"من",
-  "Skip":"رد کردن","Your biology.":"زیست‌شناسی تو","Your protocols.":"پروتکل‌های تو","Your day.":"روز تو",
-  "Get Started":"شروع کن","Continue →":"ادامه ←","Continue":"ادامه",
+  "Skip":"رد کردن","Your biology.":"زیست‌شناسی شما","Your protocols.":"پروتکل‌های شما","Your day.":"روز شما",
+  "Get Started":"شروع کنید","Continue →":"ادامه ←","Continue":"ادامه",
   "Small daily protocols can create massive long-term changes.":"پروتکل‌های کوچک روزانه، تغییرات عظیم بلندمدت می‌سازند",
-  "What would you like":"می‌خواهی چه چیزی","to improve?":"را بهبود بدهی؟",
-  "Choose up to three. Your plan builds around them.":"تا سه مورد انتخاب کن؛ پلن بر اساس آن‌ها ساخته می‌شود",
-  "Let's build your baseline":"بگذار پایه‌ات را بسازیم","Honest answers now make the plan yours.":"جواب‌های صادقانه، پلن را مال تو می‌کند",
-  "When does your day":"روز تو کی","actually happen?":"شروع می‌شود؟",
+  "What would you like":"می‌خواهید چه چیزی","to improve?":"را بهبود بدهید؟",
+  "Choose up to three. Your plan builds around them.":"تا سه مورد انتخاب کنید؛ پلن بر اساس آن‌ها ساخته می‌شود",
+  "Let's build your baseline":"بگذارید پایه‌تان را بسازیم","Honest answers now make the plan yours.":"جواب‌های صادقانه، پلن را مال شما می‌کند",
+  "When does your day":"روز شما کی","actually happen?":"شروع می‌شود؟",
   "Usual wake time":"ساعت معمول بیداری","Usual bedtime":"ساعت معمول خواب",
-  "How much time can you commit?":"چقدر وقت می‌توانی بگذاری؟","Exercise experience":"سابقه ورزش",
-  "Build My Plan":"برنامهٔ من را بساز","Your plan is ready.":"برنامهٔ تو آماده است","Start My Day →":"روزم را شروع کن ←",
+  "How much time can you commit?":"چقدر وقت می‌توانید بگذارید؟","Exercise experience":"سابقه ورزش",
+  "Build My Plan":"برنامهٔ من را بسازید","Your plan is ready.":"برنامهٔ شما آماده است","Start My Day →":"روزم را شروع کنید ←",
   "Primary goal":"هدف اصلی","Daily commitment":"تعهد روزانه","Recommended protocols":"پروتکل‌های پیشنهادی",
   "Sleep":"خواب","Focus":"تمرکز","Energy":"انرژی","Performance":"عملکرد","Stress":"استرس","Learning":"یادگیری",
   "Personal Growth":"رشد شخصی","General Health":"سلامت عمومی",
-  "How would you rate your sleep?":"خوابت را چطور ارزیابی می‌کنی؟","How is your daytime energy?":"انرژی روزانه‌ات چطور است؟",
-  "How is your ability to focus?":"توانایی تمرکزت چطور است؟","How stressed do you usually feel? (5 = very)":"معمولاً چقدر استرس داری؟ (۵ یعنی خیلی)",
-  "How often do you exercise?":"هر چند وقت ورزش می‌کنی؟","Rarely":"به‌ندرت","1–2x/week":"۱–۲ بار در هفته","3–4x/week":"۳–۴ بار در هفته","5+x/week":"۵+ بار در هفته","Back":"بازگشت",
+  "How would you rate your sleep?":"خوابتان را چطور ارزیابی می‌کنید؟","How is your daytime energy?":"انرژی روزانه‌تان چطور است؟",
+  "How is your ability to focus?":"توانایی تمرکزتان چطور است؟","How stressed do you usually feel? (5 = very)":"معمولاً چقدر استرس دارید؟ (۵ یعنی خیلی)",
+  "How often do you exercise?":"هر چند وقت ورزش می‌کنید؟","Rarely":"به‌ندرت","1–2x/week":"۱–۲ بار در هفته","3–4x/week":"۳–۴ بار در هفته","5+x/week":"۵+ بار در هفته","Back":"بازگشت",
   "5 min":"۵ دقیقه","15 min":"۱۵ دقیقه","30 min":"۳۰ دقیقه","60+ min":"۶۰+ دقیقه",
   "Beginner":"مبتدی","Intermediate":"متوسط","Advanced":"پیشرفته",
-  "Welcome back!":"خوش برگشتی!","Optimize your potential.":"پتانسیلت را بهینه کن",
-  "DAILY PROTOCOL":"پروتکل روزانه","MORNING PROTOCOL":"پروتکل صبحگاهی","Start Today":"امروز شروع کن",
+  "Welcome back!":"خوش برگشتی!","Optimize your potential.":"پتانسیلت را بهینه کنید",
+  "DAILY PROTOCOL":"پروتکل روزانه","MORNING PROTOCOL":"پروتکل صبحگاهی","Start Today":"امروز شروع کنید",
   "Protocol Categories":"دسته‌بندی پروتکل‌ها","See All ›":"مشاهده همه ›","Today's Protocols":"پروتکل‌های امروز","My Plan ›":"برنامه من ›",
-  "Stressed right now?":"الان استرس داری؟","1–3 physiological sighs":"۱ تا ۳ آه فیزیولوژیک",
-  "Your Biological Day":"روز بیولوژیک تو","Consistency":"ثبات","Progress ›":"پیشرفت ›",
-  "Hydration":"آب‌رسانی","Water logged only, not total fluid intake. Needs vary; follow any medical fluid limit.":"فقط آب ثبت‌شده نمایش داده می‌شود، نه کل مایعات، نیاز افراد متفاوت است؛ محدودیت مایعات تجویزشده را رعایت کن","Today's Foundation":"پایه امروز",
+  "Stressed right now?":"الان استرس دارید؟","1–3 physiological sighs":"۱ تا ۳ آه فیزیولوژیک",
+  "Your Biological Day":"روز بیولوژیک شما","Consistency":"ثبات","Progress ›":"پیشرفت ›",
+  "Hydration":"آب‌رسانی","Water logged only, not total fluid intake. Needs vary; follow any medical fluid limit.":"فقط آب ثبت‌شده نمایش داده می‌شود، نه کل مایعات، نیاز افراد متفاوت است؛ محدودیت مایعات تجویزشده را رعایت کنید","Today's Foundation":"پایه امروز",
   "All":"همه","Favorites":"علاقه‌مندی‌ها","Completed":"کامل‌شده‌ها","Any duration":"هر مدتی",
   "Under 10 min":"کمتر از ۱۰ دقیقه","Under 20 min":"کمتر از ۲۰ دقیقه","30+ min":"۳۰+ دقیقه","Any level":"هر سطحی",
   "Organized into seven sections":"بر اساس هفت بخش","All Protocols":"همه پروتکل‌ها","Experiments":"آزمایش‌ها",
   "Exercise":"ورزش","Stress Control":"کنترل استرس","Nutrition":"تغذیه","Light":"نور",
   "Focus, Motivation & Learning":"تمرکز، انگیزه و یادگیری","Focus & Learning":"تمرکز و یادگیری",
-  "Your day, in order. Drag to reorder. Doing the right things in the right sequence matters.":"روزت به ترتیب، برای جابه‌جایی بکش، انجام کارهای درست به ترتیب درست اهمیت دارد",
+  "Your day, in order. Drag to reorder. Doing the right things in the right sequence matters.":"روزتان به ترتیب، برای جابه‌جایی بکشید، انجام کارهای درست به ترتیب درست اهمیت دارد",
   "Daily Check-in":"چک‌این روزانه","Behavior first.":"اول رفتار",
   "Add to My Plan":"افزودن به برنامه من","Start Protocol":"شروع پروتکل","Why am I doing this?":"چرا این کار را می‌کنم؟","Test 14 days":"تست ۱۴ روزه",
-  "WHY IT MATTERS":"چرا مهم است","THE PROTOCOL":"پروتکل","THE SCIENCE — TAP EACH NODE":"علم — هر گره را لمس کن",
+  "WHY IT MATTERS":"چرا مهم است","THE PROTOCOL":"پروتکل","THE SCIENCE — TAP EACH NODE":"علم — هر گره را لمس کنید",
   "EVIDENCE":"شواهد","REFERENCES":"منابع","SAFETY / CONSIDERATIONS":"ایمنی / نکات مهم","MY TRACKING":"پیگیری من",
   "Start Timer":"شروع تایمر","Resume":"ادامه","Pause":"توقف","Skip step":"رد کردن قدم","Next Step →":"قدم بعدی ←","Finish Protocol":"پروتکل تمام شد","KEY INSIGHT":"نکته کلیدی",
   "PROTOCOL COMPLETE":"پروتکل کامل شد","Nice work.":"آفرین","Done":"تمام","View Progress":"مشاهده پیشرفت",
   "steps":"قدم","invested":"دقیقه","today":"امروز",
-  "Your Progress":"پیشرفت تو","protocols today":"پروتکل امروز","min total":"دقیقه کل","completed":"تکمیل‌شده","day streak":"روز پشت سر هم",
+  "Your Progress":"پیشرفت شما","protocols today":"پروتکل امروز","min total":"دقیقه کل","completed":"تکمیل‌شده","day streak":"روز پشت سر هم",
   "This Week":"این هفته","Consistency by Area":"ثبات بر اساس حوزه","Last 12 Weeks":"۱۲ هفته اخیر",
   "Each square is one day.":"هر مربع یک روز است",
-  "Calendar":"تقویم","Tap a day to see what was completed.":"یک روز را لمس کن تا ببینی چه چیزی کامل شده است",
+  "Calendar":"تقویم","Tap a day to see what was completed.":"یک روز را لمس کنید تا ببینید چه چیزی کامل شده است",
   "Weekly Review":"مرور هفتگی","New test":"تست جدید","History":"تاریخچه",
   "Goals":"هدف‌ها",
   "Get unlimited access to all protocols, exclusive content and more.":"دسترسی نامحدود به همه پروتکل‌ها و محتوای ویژه",
   "All Protocols Unlocked":"همه پروتکل‌ها باز است","Offline Access":"دسترسی آفلاین","Exclusive Insights":"نکته‌های ویژه","No Ads":"بدون تبلیغ",
   "Today":"امروز","Expressive Writing":"نوشتن اکسپرسیو",
-  "Ask the Protocols":"از پروتکل‌ها بپرس","Safety Profile":"پروفایل ایمنی","Saved Protocols":"پروتکل‌های ذخیره‌شده",
+  "Ask the Protocols":"از پروتکل‌ها بپرسید","Safety Profile":"پروفایل ایمنی","Saved Protocols":"پروتکل‌های ذخیره‌شده",
   "Settings":"تنظیمات","Notifications":"اعلان‌ها","Dark Mode":"حالت تاریک","Appearance":"ظاهر","Dark":"تاریک","Light Mode":"حالت روشن","System":"سیستم",
   "Language":"زبان","About":"درباره","About the App":"درباره اپ",
   "Medical Disclaimer":"سلب مسئولیت پزشکی","Clear Progress Data":"پاک کردن داده‌های پیشرفت","Delete All My Data":"حذف همه داده‌های من",
   "Start timer":"شروع تایمر","Save entry":"ذخیره نوشته","Discard text":"دور انداختن متن","Save Check-in":"ذخیره چک‌این",
-  "Save Goals":"ذخیره هدف‌ها","Rebuild My Plan →":"بازسازی پلن ←","Apply Plan":"اعمال پلن","Ask":"بپرس",
+  "Save Goals":"ذخیره هدف‌ها","Rebuild My Plan →":"بازسازی پلن ←","Apply Plan":"اعمال پلن","Ask":"بپرسید",
   "Show Protocols for My Answers":"نمایش پروتکل‌های پاسخ من","Save Safety Profile":"ذخیره پروفایل ایمنی","Start Experiment":"شروع آزمایش",
   "Add all to My Plan":"افزودن همه به برنامه","Start as 7-day test":"شروع به‌عنوان تست ۷ روزه",
   "Got it":"فهمیدم","Close":"بستن","I understand":"متوجه شدم","End session":"پایان جلسه","Keep going":"ادامه می‌دهم",
   "Cancel":"لغو","Clear progress data":"پاک کردن داده پیشرفت","Delete all my data":"حذف همه داده‌های من",
-  "last night":"دیشب","daytime":"روزانه","ability to concentrate":"توانایی تمرکز","how stressed you felt (5 = very)":"چقدر استرس داشتی (۵ یعنی خیلی)",
+  "last night":"دیشب","daytime":"روزانه","ability to concentrate":"توانایی تمرکز","how stressed you felt (5 = very)":"چقدر استرس داشتید (۵ یعنی خیلی)",
   "Anything unusual today? (optional)":"امروز چیز غیرعادی‌ای بود؟ (اختیاری)",
   "Search protocols… try “sleep” or “stress right now”":"جستجوی پروتکل… مثلاً «خواب» یا «الان استرس دارم»",
-  "Search protocols…":"جستجوی پروتکل…","Ask a question… e.g. Why morning light?":"سؤالت را بپرس… مثلاً چرا نور صبح؟",
-  "What's on your mind?":"چه چیزی در ذهنت است؟","Optional note…":"یادداشت اختیاری…",
+  "Search protocols…":"جستجوی پروتکل…","Ask a question… e.g. Why morning light?":"سؤالتان را بپرسید… مثلاً چرا نور صبح؟",
+  "What's on your mind?":"چه چیزی در ذهنتان است؟","Optional note…":"یادداشت اختیاری…",
   "Notes for next time… what worked, what got in the way.":"یادداشت برای دفعه بعد… چه چیزی جواب داد، چه چیزی مانع شد",
   "Consistency = days active in the last 7. No single “health score” — just honest signals.":"ثبات یعنی روزهای فعال در ۷ روز اخیر، هیچ «امتیاز سلامت» واحدی نیست — فقط سیگنال‌های صادقانه",
-  "Your day, sequenced.":"روزت چیده شده است",
-  "Discussion":"گفتگو","Share & Import":"اشتراک و وارد کردن","Share your plan or import a friend's plan.":"برنامه‌ات را به اشتراک بگذار یا برنامهٔ یک دوست را وارد کن","Refresh":"تازه‌سازی","Start a discussion ↗":"شروع گفتگو ↗","Copy plan link":"کپی لینک برنامه","Copy plan message":"کپی پیام برنامه","Import a friend's plan":"دریافت برنامه دوست","Preview plan":"پیش‌نمایش برنامه","No discussions yet":"هنوز گفتگویی وجود ندارد","Could not load discussions":"بارگذاری گفتگوها ممکن نشد",
-  "DAILY WATER LOG":"ثبت آب روزانه","Hydration":"آب‌رسانی","DAILY RHYTHM":"ریتم روزانه","Based on your planned schedule, not a biological measurement.":"بر اساس برنامهٔ تو، نه اندازه‌گیری زیستی",
-  "Filters":"فیلترها","Evidence":"شواهد","Leave this session?":"از این جلسه خارج می‌شوی؟","Leave session":"خروج از جلسه","Progress in this session will not be saved unless you finish the protocol.":"پیشرفت این جلسه تا پایان پروتکل ذخیره نمی‌شود",
+  "Your day, sequenced.":"روزتان چیده شده است",
+  "Discussion":"گفتگو","Share & Import":"اشتراک و وارد کردن","Share your plan or import a friend's plan.":"برنامه‌تان را به اشتراک بگذارید یا برنامهٔ یک دوست را وارد کنید","Refresh":"تازه‌سازی","Start a discussion ↗":"شروع گفتگو ↗","Copy plan link":"کپی لینک برنامه","Copy plan message":"کپی پیام برنامه","Import a friend's plan":"دریافت برنامه دوست","Preview plan":"پیش‌نمایش برنامه","No discussions yet":"هنوز گفتگویی وجود ندارد","Could not load discussions":"بارگذاری گفتگوها ممکن نشد",
+  "DAILY WATER LOG":"ثبت آب روزانه","Hydration":"آب‌رسانی","DAILY RHYTHM":"ریتم روزانه","Based on your planned schedule, not a biological measurement.":"بر اساس برنامهٔ شما، نه اندازه‌گیری زیستی",
+  "Filters":"فیلترها","Evidence":"شواهد","Leave this session?":"از این جلسه خارج می‌شوید؟","Leave session":"خروج از جلسه","Progress in this session will not be saved unless you finish the protocol.":"پیشرفت این جلسه تا پایان پروتکل ذخیره نمی‌شود",
   "Recommended":"پیشنهادشده","Popular":"محبوب","No equipment":"بدون وسیله","Any time":"هر زمانی","Any evidence":"هر سطح شواهدی",
   "Units":"واحدها","Metric":"متریک","Imperial":"امپریال","Terms of Service":"شرایط استفاده","Privacy & Data":"حریم خصوصی و داده‌ها",
   "Simple":"ساده","Detailed":"مفصل","Research":"پژوهش",
@@ -1711,14 +1711,14 @@ const FA_DICT = {
   "Longest:":"طولانی‌ترین:","Clear Progress Data":"پاک کردن داده‌های پیشرفت",
   "Publish changes (this device)":"انتشار تغییرات (روی این دستگاه)","Reset this protocol to shipped content":"بازگرداندن این پروتکل به محتوای اصلی",
   "Focus quality · 1–5":"کیفیت تمرکز · ۱ تا ۵","How hard did it feel? · 1–10":"چقدر سخت بود؟ · ۱ تا ۱۰",
-  "Optional: log one set per step (weight and reps) This app does not record exercise names or full workouts.":"اختیاری: برای هر قدم یک ست (وزن و تکرار) ثبت کن، این اپ نام حرکت یا کل تمرین را ثبت نمی‌کند",
-  "Manual entry. 7,000 is a general suggestion, not a required or personal target; choose movement appropriate for you.":"ورود دستی، ۷۰۰۰ قدم پیشنهاد عمومی است، نه هدف الزامی یا شخصی؛ متناسب با شرایط خودت حرکت کن",
+  "Optional: log one set per step (weight and reps) This app does not record exercise names or full workouts.":"اختیاری: برای هر قدم یک ست (وزن و تکرار) ثبت کنید، این اپ نام حرکت یا کل تمرین را ثبت نمی‌کند",
+  "Manual entry. 7,000 is a general suggestion, not a required or personal target; choose movement appropriate for you.":"ورود دستی، ۷۰۰۰ قدم پیشنهاد عمومی است، نه هدف الزامی یا شخصی؛ متناسب با شرایط خودتان حرکت کنید",
   "Optional single set per step; exercise names and full workouts are not recorded.":"ثبت اختیاری یک ست در هر مرحله؛ نام حرکت و تمرین کامل ثبت نمی‌شود",
   "YOUR NAME":"نام شما",
-  "What should we call you?":"چطور صدایت کنیم؟",
-  "Your name is used only on this device to greet you.":"نامت فقط روی همین دستگاه برای سلام کردن استفاده می‌شود",
+  "What should we call you?":"چطور صدایتان کنیم؟",
+  "Your name is used only on this device to greet you.":"نامتان فقط روی همین دستگاه برای سلام کردن استفاده می‌شود",
   "Your name":"نام شما",
-  "STEP 1 · YOUR GOAL":"مرحلهٔ ۱ · هدفت",
+  "STEP 1 · YOUR GOAL":"مرحلهٔ ۱ · هدفتان",
   "STEP 2 · BASELINE":"مرحلهٔ ۲ · وضعیت فعلی",
   "STEP 3 · YOUR SCHEDULE":"مرحلهٔ ۳ · برنامهٔ روزانه",
   "How many protocols a day?":"هر روز چند پروتکل؟",
@@ -1747,18 +1747,18 @@ const FA_DICT = {
   "0 day streak":"۰ روز پیاپی",
   "0 days":"۰ روز",
   "+ New test":"+ آزمون جدید",
-  "Avoid piling on supplements for stress. Use several behavioral tools first.":"برای استرس فقط روی مکمل تکیه نکن، اول چند ابزار رفتاری را به کار بگیر",
+  "Avoid piling on supplements for stress. Use several behavioral tools first.":"برای استرس فقط روی مکمل تکیه نکنید، اول چند ابزار رفتاری را به کار بگیرید",
   
-  "Topics and replies are public on GitHub. A GitHub account is needed to post or reply. Do not share medical details, private information, or medical advice. Be kind and respectful.":"موضوع‌ها و پاسخ‌ها در GitHub عمومی‌اند، برای ارسال پست یا پاسخ به حساب GitHub نیاز است، جزئیات پزشکی، اطلاعات خصوصی یا توصیهٔ پزشکی نگذار، محترمانه رفتار کن",
+  "Topics and replies are public on GitHub. A GitHub account is needed to post or reply. Do not share medical details, private information, or medical advice. Be kind and respectful.":"موضوع‌ها و پاسخ‌ها در GitHub عمومی‌اند، برای ارسال پست یا پاسخ به حساب GitHub نیاز است، جزئیات پزشکی، اطلاعات خصوصی یا توصیهٔ پزشکی نگذارید، محترمانه رفتار کنید",
   
   
   "View discussions on GitHub ↗":"مشاهدهٔ گفتگوها در GitHub ↗",
-  "Paste a plan link or code. Preview it before replacing your plan. Links contain protocol IDs and times, not your name or progress; anyone with the link can view them.":"لینک یا کد برنامه را جای‌گذاری کن، پیش از جایگزینی برنامه‌ات پیش‌نمایش ببین، لینک‌ها شناسهٔ پروتکل و زمان دارند، نه نام یا پیشرفت تو؛ هر کس لینک را داشته باشد می‌تواند آن را ببیند",
-  "Admin panel for protocol content. Edits are saved on this device and applied everywhere instantly. Use Reset to return to the shipped content.":"پنل مدیریت محتوای پروتکل، ویرایش‌ها روی همین دستگاه ذخیره و بلافاصله همه‌جا اعمال می‌شوند، برای بازگشت به محتوای اولیه از Reset استفاده کن",
+  "Paste a plan link or code. Preview it before replacing your plan. Links contain protocol IDs and times, not your name or progress; anyone with the link can view them.":"لینک یا کد برنامه را جای‌گذاری کنید، پیش از جایگزینی برنامه‌تان پیش‌نمایش ببینید، لینک‌ها شناسهٔ پروتکل و زمان دارند، نه نام یا پیشرفت شما؛ هر کس لینک را داشته باشد می‌تواند آن را ببیند",
+  "Admin panel for protocol content. Edits are saved on this device and applied everywhere instantly. Use Reset to return to the shipped content.":"پنل مدیریت محتوای پروتکل، ویرایش‌ها روی همین دستگاه ذخیره و بلافاصله همه‌جا اعمال می‌شوند، برای بازگشت به محتوای اولیه از Reset استفاده کنید",
   "Goals: Sleep · Focus":"اهداف: خواب · تمرکز",
   "Educational guidance only — not medical advice.":"راهنمای آموزشی است، نه توصیهٔ پزشکی",
-  "Enter your name":"نام خود را وارد کن",
-  "Paste invite link or code…":"لینک یا کد دعوت را جای‌گذاری کن…",
+  "Enter your name":"نام خود را وارد کنید",
+  "Paste invite link or code…":"لینک یا کد دعوت را جای‌گذاری کنید…",
   "Search content…":"جستجوی محتوا…",
   "Wake 06:45 · 3 protocols/day":"بیدار شدن ۰۶:۴۵ · ۳ پروتکل در روز",
   "High ›":"بالا ›",
@@ -1767,15 +1767,15 @@ const FA_DICT = {
 
 /* Persian edition: exact English source strings used in templates, merged over FA_DICT (later keys win). */
 const FA_EXTRA = {
-  "Build your daily routine":"برنامهٔ روزانه‌ات را بساز",
-  "What would you like to improve?":"چه چیزی را می‌خواهی بهبود بدهی؟",
-  "Choose up to three. Your plan builds around them.":"حداکثر سه مورد را انتخاب کن، برنامه‌ات دور همین‌ها ساخته می‌شود",
-  "Let's build your baseline":"بگذار پایه‌ات را بسازیم",
-  "Honest answers now make the plan yours.":"جواب‌های صادقانه، برنامه را مال تو می‌کند",
+  "Build your daily routine":"برنامهٔ روزانه‌تان را بسازید",
+  "What would you like to improve?":"چه چیزی را می‌خواهید بهبود بدهید؟",
+  "Choose up to three. Your plan builds around them.":"حداکثر سه مورد را انتخاب کنید، برنامه‌تان دور همین‌ها ساخته می‌شود",
+  "Let's build your baseline":"بگذارید پایه‌تان را بسازیم",
+  "Honest answers now make the plan yours.":"جواب‌های صادقانه، برنامه را مال شما می‌کند",
   "Better living through chemistry still requires better living.":"زندگی بهتر با عادت‌های روزانهٔ بهتر ساخته می‌شود",
-  "Your name is used only on this device to greet you.":"با نامت پروفایلت را می‌سازیم، فقط روی همین دستگاه برای سلام کردن استفاده می‌شود",
-  "YOUR NAME":"نامت",
-  "Your name":"نامت",
+  "Your name is used only on this device to greet you.":"با نامتان پروفایلتان را می‌سازیم، فقط روی همین دستگاه برای سلام کردن استفاده می‌شود",
+  "YOUR NAME":"نامتان",
+  "Your name":"نامتان",
   "Daily Check-in":"ثبت روزانه",
   "Daily check-in":"ثبت روزانه",
   "Save Check-in":"ذخیرهٔ ثبت روزانه",
@@ -1785,39 +1785,39 @@ const FA_EXTRA = {
   "Experiments":"آزمایش‌های شخصی",
   "+ New test":"+ آزمایش جدید",
   "Add protocol to plan":"افزودن پروتکل به برنامه",
-  "Tap to add. Foundations first — you can always remove later.":"برای افزودن ضربه بزن، اول پایه‌ها، و هر وقت خواستی می‌توانی حذف کنی",
-  "Everything matching is already in your plan.":"همه‌ی موارد مطابق از قبل در برنامه‌ات هستند",
-  "A recommendation system — not medical advice. You stay in control.":"این یک پیشنهاد است، نه توصیهٔ پزشکی، کنترل با توست",
+  "Tap to add. Foundations first — you can always remove later.":"برای افزودن ضربه بزنید، اول پایه‌ها، و هر وقت خواستی می‌توانید حذف کنید",
+  "Everything matching is already in your plan.":"همه‌ی موارد مطابق از قبل در برنامه‌تان هستند",
+  "A recommendation system — not medical advice. You stay in control.":"این یک پیشنهاد است، نه توصیهٔ پزشکی، کنترل با شماست",
   "Foundation behaviors first; supplements and devices last, always.":"رفتارهای پایه اول؛ مکمل‌ها و دستگاه‌ها همیشه آخر",
   "done":"انجام شد",
-  "Tap a day to see what was completed.":"روزی را انتخاب کن تا پروتکل‌های انجام‌شده‌اش را ببینی",
+  "Tap a day to see what was completed.":"روزی را انتخاب کنید تا پروتکل‌های انجام‌شده‌اش را ببینید",
   "Library":"مجموعه",
-  "Ask":"بپرس",
-  "When does your day actually happen?":"روزت واقعاً کی شروع می‌شود؟",
+  "Ask":"بپرسید",
+  "When does your day actually happen?":"روزتان واقعاً کی شروع می‌شود؟",
   "Each bar shows how many of the last 7 days had a completed protocol in that area.":"هر نوار نشان می‌دهد از ۷ روز اخیر، در چند روز این حوزه حداقل یک پروتکل انجام شده است"
 };
 Object.assign(FA_DICT, FA_EXTRA);
 // Sheet sentences that were still English: check-in and journal sheets.
 const FA_ADD = {
   "Amphetamines were made illegal for non-prescription use in the early 1970s. It is suggested that kids under the age of eighteen avoid energy drinks or pre-workout formulas.":"در اوایل دههٔ ۱۹۷۰ مصرف غیرتجویزی آمفتامین‌ها غیرقانونی شد. توصیه می‌شود افراد زیر هجده سال از نوشیدنی‌های انرژی‌زا یا فرمول‌های پیش از تمرین خودداری کنند.",
-  "Do not stare at the sun. Never force your eyes to stay open; allow your natural squint and blink reflexes to protect your eyes.":"به خورشید خیره نشو. هرگز چشمانت را با زور باز نگه‌ندار؛ بگذار واکنش‌های طبیعی چشم‌تنگ‌کردن و پلک‌زدن از چشمانت محافظت کنند.",
+  "Do not stare at the sun. Never force your eyes to stay open; allow your natural squint and blink reflexes to protect your eyes.":"به خورشید خیره نشوید. هرگز چشمانتان را با زور باز نگه‌ندار؛ بگذارید واکنش‌های طبیعی چشم‌تنگ‌کردن و پلک‌زدن از چشمانتان محافظتان کنند.",
   "Excessive UV light causes sunburn and increases the risk of certain forms of skin cancer.":"قرار گرفتن بیش از حد در معرض اشعهٔ فرابنفش باعث آفتاب‌سوختگی می‌شود و خطر برخی انواع سرطان پوست را افزایش می‌دهد.",
   "King mackerel, swordfish and bigeye tuna are among the fish with the highest mercury levels. Some people may ask their doctor to prescribe an omega-3 product.":"ماهی شاه‌ماهی، ماهی شمشیر و تن چشم‌درشت از ماهی‌هایی هستند که بیشترین میزان جیوه را دارند. برخی افراد می‌توانند از پزشک بخواهند فرآورده‌ای حاوی امگا-۳ تجویز کند.",
-  "Never do cyclic hyperventilation before or during deliberate cold exposure, near water, while driving, operating machinery, or doing anything that demands attention. Licorice root and grapefruit can raise blood pressure or cause fluid retention at high doses; use the minimal effective dose and consult your doctor first.":"هرگز پیش از سرمادرمانی عمدی، نزدیک آب، هنگام رانندگی، کار با ماشین‌آلات یا هر کاری که نیاز به توجه دارد، تنفس سریع و چرخه‌ای انجام نده. ریشهٔ شیرین‌بیان و گریپ‌فروت در دوز بالا می‌توانند فشار خون را بالا ببرند یا باعث احتباس مایع شوند؛ از حداقل دوز مؤثر استفاده کن و ابتدا با پزشک مشورت کن.",
-  "Proceed with caution. As always when discussing supplements or medication, it is important to consult with a physician. Make sure there is no dangerous interaction and that the product is reliable. Avoid taking ashwagandha at dosages higher than 600 mg per day for more than a few weeks without taking at least a few weeks off. Stick to major brands with third-party testing.":"با احتیاط پیش برو. مانند همیشه هنگام صحبت دربارهٔ مکمل‌ها یا داروها، مهم است که با پزشک مشورت کنی. مطمئن شو که تداخل خطرناکی وجود ندارد و فرآورده معتبر است. مصرف آشواگاندا با دوز بیش از ۶۰۰ میلی‌گرم در روز را برای بیش از چند هفته، بدون حداقل چند هفته استراحت، پرهیز کن. فقط از برندهای معتبر با آزمون کیفیت مستقل استفاده کن.",
-  "Staying in the cold much longer than the protocol describes could be unsafe. Wait at least six hours after resistance training before deliberate cold exposure, or do it before training, or on another day. Never do cyclic hyperventilation before or during deliberate cold exposure, or near water.":"ماندن در سرما بسیار بیشتر از زمانی که پروتکل توضیح می‌دهد می‌تواند ناامن باشد. پس از تمرین مقاومتی حداقل شش ساعت صبر کن، یا سرمادرمانی را پیش از تمرین یا در روز دیگری انجام بده. هرگز پیش از سرمادرمانی عمدی یا نزدیک آب، تنفس سریع و چرخه‌ای انجام نده.",
-  "Talk to a physician before taking any of these. Melatonin can be problematic for children and adolescents who are still growing; talk to a physician first. Some people experience digestive issues or gut discomfort with magnesium L-threonate.":"پیش از مصرف هر یک از این‌ها با پزشک صحبت کن. ملاتونین می‌تواند برای کودکان و نوجوانانی که هنوز در حال رشد هستند مشکل‌ساز باشد؛ ابتدا با پزشک صحبت کن. برخی افراد با مصرف ال‌ترونات منیزیم دچار مشکلات گوارشی یا ناراحتی شکم می‌شوند.",
-  "Talk to your doctor before using any sleep aid. Dependence can develop, and withdrawal carries its own side effects.":"پیش از استفاده از هر کمک‌خواب با پزشکت مشورت کن. وابستگی می‌تواند ایجاد شود و ترک آن عوارض خاص خودش را دارد.",
-  "This protocol should not replace tools like cognitive behavioral therapy for prolonged grief. Keep doing the things that keep you in the flow of life, like still holding dinner plans and getting exercise.":"این پروتکل نباید جای ابزارهایی مانند درمان شناختی‌رفتاری برای سوگ طولانی‌مدت را بگیرد. کارهایی را ادامه بده که تو را در جریان زندگی نگه می‌دارند، مانند برنامه‌ریزی شام با دیگران و ورزش کردن.",
-  "Use a concentrated red light source, not a laser. Never, ever, force yourself to stare at the sun. Blink as needed.":"از منبع نور متمرکز قرمز استفاده کن، نه لیزر. هرگز خودت را مجبور نکن به خورشید خیره شوی. هر وقت لازم بود پلک بزن.",
+  "Never do cyclic hyperventilation before or during deliberate cold exposure, near water, while driving, operating machinery, or doing anything that demands attention. Licorice root and grapefruit can raise blood pressure or cause fluid retention at high doses; use the minimal effective dose and consult your doctor first.":"هرگز پیش از سرمادرمانی عمدی، نزدیک آب، هنگام رانندگی، کار با ماشین‌آلات یا هر کاری که نیاز به توجه دارد، تنفس سریع و چرخه‌ای انجام ندهید. ریشهٔ شیرین‌بیان و گریپ‌فروت در دوز بالا می‌توانند فشار خون را بالا ببرند یا باعث احتباس مایع شوند؛ از حداقل دوز مؤثر استفاده کنید و ابتدا با پزشک مشورت کنید.",
+  "Proceed with caution. As always when discussing supplements or medication, it is important to consult with a physician. Make sure there is no dangerous interaction and that the product is reliable. Avoid taking ashwagandha at dosages higher than 600 mg per day for more than a few weeks without taking at least a few weeks off. Stick to major brands with third-party testing.":"با احتیاط پیش بروید. مانند همیشه هنگام صحبت دربارهٔ مکمل‌ها یا داروها، مهم است که با پزشک مشورت کنید. مطمئن شو که تداخل خطرناکی وجود ندارد و فرآورده معتبر است. مصرف آشواگاندا با دوز بیش از ۶۰۰ میلی‌گرم در روز را برای بیش از چند هفته، بدون حداقل چند هفته استراحت، پرهیز کنید. فقط از برندهای معتبر با آزمون کیفیت مستقل استفاده کنید.",
+  "Staying in the cold much longer than the protocol describes could be unsafe. Wait at least six hours after resistance training before deliberate cold exposure, or do it before training, or on another day. Never do cyclic hyperventilation before or during deliberate cold exposure, or near water.":"ماندن در سرما بسیار بیشتر از زمانی که پروتکل توضیح می‌دهد می‌تواند ناامن باشد. پس از تمرین مقاومتی حداقل شش ساعت صبر کنید، یا سرمادرمانی را پیش از تمرین یا در روز دیگری انجام بدهید. هرگز پیش از سرمادرمانی عمدی یا نزدیک آب، تنفس سریع و چرخه‌ای انجام ندهید.",
+  "Talk to a physician before taking any of these. Melatonin can be problematic for children and adolescents who are still growing; talk to a physician first. Some people experience digestive issues or gut discomfort with magnesium L-threonate.":"پیش از مصرف هر یک از این‌ها با پزشک صحبت کنید. ملاتونین می‌تواند برای کودکان و نوجوانانی که هنوز در حال رشد هستند مشکل‌ساز باشد؛ ابتدا با پزشک صحبت کنید. برخی افراد با مصرف ال‌ترونات منیزیم دچار مشکلات گوارشی یا ناراحتی شکم می‌شوند.",
+  "Talk to your doctor before using any sleep aid. Dependence can develop, and withdrawal carries its own side effects.":"پیش از استفاده از هر کمک‌خواب با پزشکتان مشورت کنید. وابستگی می‌تواند ایجاد شود و ترک آن عوارض خاص خودش را دارد.",
+  "This protocol should not replace tools like cognitive behavioral therapy for prolonged grief. Keep doing the things that keep you in the flow of life, like still holding dinner plans and getting exercise.":"این پروتکل نباید جای ابزارهایی مانند درمان شناختی‌رفتاری برای سوگ طولانی‌مدت را بگیرد. کارهایی را ادامه بدهید که شما را در جریان زندگی نگه می‌دارند، مانند برنامه‌ریزی شام با دیگران و ورزش کردن.",
+  "Use a concentrated red light source, not a laser. Never, ever, force yourself to stare at the sun. Blink as needed.":"از منبع نور متمرکز قرمز استفاده کنید، نه لیزر. هرگز خودتان را مجبور نکنید به خورشید خیره شوید. هر وقت لازم بود پلک بزنید.",
   "Experiments":"آزمایش‌ها",
   "Personal tests":"تست‌های شخصی",
   "Getting alert and focused is the first step of self-directed adaptive plasticity (SDAP). Having the phone in the room, even in a bag behind or under your chair, reduces the ability to focus on cognitive tasks and increases the energy that focus takes.":"هوشیار و متمرکز بودن نخستین گام «انطباق‌پذیری عصبی خودهدایت‌شونده» است. وجود تلفن در اتاق، حتی در کیفی پشت یا زیر صندلی، توانایی تمرکز بر کارهای شناختی را کم می‌کند و انرژی لازم برای تمرکز را بالا می‌برد.",
   "Anything unusual today? (optional)":"امروز چیز غیرعادی‌ای بود؟ (اختیاری)",
-  "What's on your mind?":"امروز چه چیزی ذهنت را مشغول کرده؟",
+  "What's on your mind?":"امروز چه چیزی ذهنتان را مشغول کرده؟",
   "Private by design — entries never leave this device. 15–20 min, honest, unedited.":"خصوصی طراحی شده است؛ نوشته‌ها هرگز از این دستگاه خارج نمی‌شوند. ۱۵ تا ۲۰ دقیقه، صادقانه و بدون ویرایش",
   "How was today? Thirty seconds, honest signals.":"امروز چطور گذشت؟ سی ثانیه، با نشانه‌های صادقانه",
-  "How stressed you felt (5 = very)":"چقدر استرس داشتی؟ (۵ یعنی خیلی زیاد)",
+  "How stressed you felt (5 = very)":"چقدر استرس داشتید؟ (۵ یعنی خیلی زیاد)",
   "ability to concentrate":"توانایی تمرکز",
   "last night":"دیشب",
   "daytime":"طول روز"
