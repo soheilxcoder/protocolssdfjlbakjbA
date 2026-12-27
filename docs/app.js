@@ -503,7 +503,7 @@ function openProtocol(pid){
       </nav>
       <section class="pd-sec" id="pdWhy"><h4>WHY IT MATTERS</h4><p>${esc(p.why)}</p></section>
       <section class="pd-sec" id="pdHow"><h4>THE PROTOCOL</h4>
-        ${p.steps.map((s,i)=>`<div class="step-item"><span class="step-num" aria-hidden="true">•</span><div><strong>${esc(s[0])}</strong><p>${esc(s[1])}</p><span class="step-mins">${s[2]} MIN</span></div></div>`).join('')}
+        ${p.steps.map((s,i)=>`<div class="step-item"><span class="step-num" aria-hidden="true">•</span><div><strong>${esc(s[0])}</strong><p>${esc(s[1])}</p>${Number(s[2])>0?`<span class="step-mins">${s[2]} MIN</span>`:''}</div></div>`).join('')}
       </section>
       <section class="pd-sec" id="pdScience"><h4>THE SCIENCE — TAP EACH NODE</h4>
         <div class="seg-row sci-seg" id="sciSeg">
