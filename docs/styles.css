@@ -335,7 +335,7 @@ svg.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;str
 .safety-box{background:rgba(255,194,75,.08);border:1px solid rgba(255,194,75,.35);border-radius:16px;padding:16px}
 .safety-box h4{color:var(--gold)}
 .safety-box p{color:var(--text);font-size:14px}
-.pd-sticky{position:sticky;bottom:12px;display:flex;gap:10px;margin-top:30px;background:linear-gradient(180deg,transparent,var(--bg) 30%);padding-top:18px}
+.pd-sticky{position:sticky;bottom:0;z-index:10;display:flex;gap:10px;margin:30px -20px 0;padding:12px 20px 12px;background:var(--bg);border-top:1px solid var(--border);box-shadow:0 -16px 22px -4px var(--bg)}
 .pd-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 .pd-actions .btn-ghost{height:44px;font-size:13px;border-radius:13px}
 
