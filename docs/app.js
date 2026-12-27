@@ -1822,7 +1822,7 @@ const FA_ADD = {
   "last night":"دیشب",
   "daytime":"طول روز"
 };
-const FA_ALL = Object.assign({}, window.FA_CONTENT || {}, FA_DICT, FA_ADD, window.FA_BOOK || {}, window.FA_BOOK2 || {}, window.FA_BOOK3 || {}, window.FA_BOOK4 || {}, window.FA_BOOK5 || {}, window.FA_BOOK6 || {});
+const FA_ALL = Object.assign({}, window.FA_CONTENT || {}, FA_DICT, FA_ADD, window.FA_BOOK || {}, window.FA_BOOK2 || {}, window.FA_BOOK3 || {}, window.FA_BOOK4 || {}, window.FA_BOOK5 || {}, window.FA_BOOK6 || {}, window.FA_BOOK7 || {});
 const EN_DICT = Object.fromEntries(Object.entries(FA_ALL).map(([k,v])=>[v,k]));
 /* Persian for labels with values or categories (exact matches still come from FA_DICT). Returns null when not matched. */
 const FA_CAT = {'Sleep':'خواب','Exercise':'ورزش','Stress Control':'کنترل استرس','Nutrition':'تغذیه','Light':'نور','Focus, Motivation & Learning':'تمرکز و یادگیری','Personal Growth':'رشد شخصی'};
