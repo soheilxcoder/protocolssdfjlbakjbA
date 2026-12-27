@@ -355,13 +355,13 @@ $$('.hyd-btns button').forEach(b=>b.addEventListener('click', ()=>{
 }));
 $('#stressBanner').addEventListener('click', ()=>{
   const routes = [
-    ['Acute stress','stress-1','Do One to Three Physiological Sighs to Reduce Stress Fast'],
-    ['Anxiety','stress-1','Do One to Three Physiological Sighs to Reduce Stress Fast'],
-    ['Overwhelm','stress-3','Do Non-Sleep Deep Rest (NSDR) to Buffer Against Stress'],
-    ['Performance pressure','focus-1','Shift into a State of Alertness and Focus'],
+    ['Acute stress','stress-1'],
+    ['Anxiety','stress-4'],
+    ['Overwhelm','stress-3'],
+    ['Performance pressure','focus-1'],
   ];
   openSheet(`${sheetHead("What's happening?",'Choose an optional practice; timings vary. For persistent symptoms, seek professional support.')}
-    <div class="proto-list">${routes.map(([label,pid,desc])=>{ const p=byId(pid); return `<button class="proto-row" data-route="${pid}"><span class="proto-thumb" style="${thumbStyle(p)}">${thumbIcon(p)}</span><span class="proto-meta"><strong>${label}</strong><small>${desc}</small></span><span class="proto-chev">${icon('chevLeft')}</span></button>`; }).join('')}</div>
+    <div class="proto-list">${routes.map(([label,pid])=>{ const p=byId(pid); return `<button class="proto-row" data-route="${pid}"><span class="proto-thumb" style="${thumbStyle(p)}">${thumbIcon(p)}</span><span class="proto-meta"><strong>${label}</strong></span><span class="proto-chev">${icon('chevLeft')}</span></button>`; }).join('')}</div>
     <button class="btn-ghost" id="stressAll" style="width:100%;margin-top:12px">All Stress Control protocols</button>`);
   $$('#sheetRoot [data-route]').forEach(b=>b.onclick=()=>{ closeSheet(); startSession(b.dataset.route); });
   $('#stressAll').onclick = ()=>{ closeSheet(); openCategory('stress'); };
