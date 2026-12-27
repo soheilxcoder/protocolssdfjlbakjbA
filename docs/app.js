@@ -117,7 +117,7 @@ const FA_TOAST_PATTERNS = [
   [/^(.+) added$/, m=>`${m[1]} اضافه شد`],
   [/^14-day test started: (.+)$/, m=>`آزمایش ۱۴ روزه شروع شد: ${m[1]}`],
   [/^Units: Imperial \(lb \/ fl oz\)$/, ()=>'واحدها: امپریال (lb / fl oz)'],
-  [/^Units: Metric \(kg \/ L\)$/, ()=>'واحدها: متریک (kg / L)'],
+  [/^Units: Metric \(kg \/ L\)$/, ()=>'واحدها: متریک (کیلوگرم / لیتر)'],
 ];
 function faToast(msg){
   if(typeof FA_ALL!=='undefined' && FA_ALL[msg]) return FA_ALL[msg];
@@ -284,7 +284,7 @@ function renderHome(){
   }).join('') + `<p class="muted small-text">Consistency = days active in the last 7. No single “health score” — just honest signals.</p>`;
   // hydration
   const ml = S.water[todayISO()]||0;
-  const imperial = S.settings.units==='imperial';
+  const imperial = S.settings.units==='imperial' && S.settings.lang!=='fa';
   const faDigits = t => fa ? t.replace(/[0-9]/g, d=>'۰۱۲۳۴۵۶۷۸۹'[d]).replace(/\./g,'٫') : t;
   $('#hydAmount').textContent = faDigits(imperial ? `${Math.round(ml/29.5735)} fl oz` : `${(ml/1000).toFixed(2).replace(/0$/, '')} L`);
   // Book target (Nutrition 2, pp. 309–311): ~80 oz across the first 10 hours; 18–24 oz on waking. 1 US fl oz = 29.5735 ml.
@@ -296,7 +296,7 @@ function renderHome(){
   $('#hydGoalLbl').textContent = faDigits(imperial ? '80 oz' : '2.4 L');
   $('#hydZero').textContent = faDigits('0');
   $('#hydGoal').textContent = fa
-    ? `هدف روزانه: حدود ۸۰ اونس (≈ ۲٫۴ لیتر) در ده ساعت اول روز، نوار روشن: ۱۸ تا ۲۴ اونس هنگام بیداری`
+    ? `هدف روزانه: حدود ۲٫۴ لیتر در ده ساعت اول روز، نوار روشن: حدود ۵۰۰ تا ۷۰۰ میلی‌لیتر هنگام بیداری`
     : `Daily target: about 80 oz (≈ 2.4 L) across the first 10 hours. Shaded band: 18–24 oz on waking.`;
   $$('.hyd-btns button').forEach(b=>{ const amount=imperial ? `${Math.round(b.dataset.ml/29.5735)} oz` : `${b.dataset.ml} ml`; b.innerHTML=`<span class="hyd-plus" aria-hidden="true">+</span><span>${amount}</span>`; b.setAttribute('aria-label', `Log ${amount} water`); });
   renderDayRing(); renderFoodCard();
@@ -644,8 +644,8 @@ function renderSessionStep(){
     const show = p.id==='ex-2';
     wl.style.display = show ? 'flex' : 'none';
     if(show){
-      const imp = S.settings.units==='imperial';
-      const wl2 = $('#workoutLog label'); if(wl2 && wl2.firstChild) wl2.firstChild.textContent = imp ? 'Weight (lb)' : 'Weight (kg)';
+      const imp = S.settings.units==='imperial' && S.settings.lang!=='fa';
+      const wl2 = $('#workoutLog label'); if(wl2 && wl2.firstChild) wl2.firstChild.textContent = S.settings.lang==='fa' ? 'وزن (کیلوگرم)' : (imp ? 'Weight (lb)' : 'Weight (kg)');
       // Do not copy an unrelated exercise's load into the next step or log it again.
       $('#wkWeight').value = ''; $('#wkReps').value = '';
       $('#wkNote').textContent = faTitle('Optional: log one set per step (weight and reps). This app does not record exercise names or full workouts.');
@@ -711,7 +711,7 @@ function advanceStep(){
   if(p.id==='ex-2'){
     const wgt = parseFloat($('#wkWeight')?.value), reps = parseInt($('#wkReps')?.value,10);
     if(wgt>0 || reps>0){
-      const kg = S.settings.units==='imperial' ? (wgt||0)/2.20462 : (wgt||0);
+      const kg = (S.settings.units==='imperial' && S.settings.lang!=='fa') ? (wgt||0)/2.20462 : (wgt||0);
       S.workout[sess.pid] = S.workout[sess.pid]||[]; S.workout[sess.pid].push({date:todayISO(), weight:Math.round(kg*10)/10, reps:reps||0}); save();
     }
   }
@@ -1205,7 +1205,7 @@ function renderMe(){
     : `Goals: ${esc(goalLabels)}<br>Wake ${S.wake} · ${S.dailyCount||3} protocols/day · ${esc(S.exp)}`;
   $('#setNotif').classList.toggle('on', !!S.settings.notif);
   $$('#setLang button').forEach(b=>b.classList.toggle('sel', b.dataset.v===S.settings.lang));
-  $$('#setUnits button').forEach(b=>b.classList.toggle('sel', b.dataset.v===(S.settings.units||'metric')));
+  $$('#setUnits button').forEach(b=>{ b.classList.toggle('sel', b.dataset.v===(S.settings.units||'metric')); b.hidden = S.settings.lang==='fa' && b.dataset.v==='imperial'; });
   $$('#setAppearance button').forEach(b=>b.classList.toggle('sel', b.dataset.v===S.settings.appearance));
 }
 $('#meName')?.addEventListener('change', e=>{ S.name = e.target.value.trim(); save(); renderMe(); renderHome(); toast('Name saved'); });
@@ -1847,7 +1847,7 @@ function faDynamic(k){
 }
 // Persian edition: Latin digits and water units become Persian (06:45 -> ۰۶:۴۵, 2.4 L -> ۲٫۴ لیتر).
 function faNumberPass(root){
-  const UNITS = [[/\bfl oz\b/g,'اونس سیال'],[/\boz\b/g,'اونس'],[/\bml\b/g,'میلی‌لیتر'],[/([0-9۰-۹٫.]+)\s?L\b/g,'$1 لیتر']];
+  const UNITS = [[/\bfl oz\b/g,'میلی‌لیتر'],[/\boz\b/g,'میلی‌لیتر'],[/\bkg\b/g,'کیلوگرم'],[/\bcm\b/g,'سانتی‌متر'],[/\bml\b/g,'میلی‌لیتر'],[/([0-9۰-۹٫.]+)\s?L\b/g,'$1 لیتر']];
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   let tn; while((tn=w.nextNode())){
     const el = tn.parentElement;
