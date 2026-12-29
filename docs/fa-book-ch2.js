@@ -83,7 +83,7 @@ window.FA_BOOK2 = {
  "Using a full range of motion in resistance training also supports mobility.": "استفاده از دامنهٔ کامل حرکت در تمرین مقاومتی، تحرک را هم تقویت می‌کند.",
  "Founder pose": "حالت بنیان‌گذار",
  "Stand with your feet a bit wider than your shoulders, toes pointing slightly out, and stand as tall as you can. This pose emphasizes the hamstrings, glutes, lower and upper back, and thoracic muscles.": "پاهایتان را کمی پهن‌تر از عرض شانه قرار دهید، با انگشتان کمی به بیرون، و تا جایی که می‌توانید قد راست کنید. این حالت بر عضلات همسترینگ، باسن، پشت پایین و بالا و عضلات ناحیهٔ سینه تأکید دارد.",
- "These movements are not a guarantee against injury, but they can help tremendously.": "این حرکات تضمینی در برابر آسیب نیستند، اما می‌توانند کمک بسیار زیادی کنند.",
+ "These movements are not a guarantee against injury, but they can help tremendously.": "این حرکات تضمینی در برابر آسیب نیستند، اما می‌توانند کمک زیادی کنند.",
  "Mobility": "تحرک",
  "Range of motion": "دامنهٔ حرکت",
  "Hip flexors": "خم‌کنندههای لگن",
