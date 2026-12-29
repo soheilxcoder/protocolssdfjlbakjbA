@@ -1713,7 +1713,7 @@ const FA_DICT = {
   "Longest:":"طولانی‌ترین:","Clear Progress Data":"پاک کردن داده‌های پیشرفت",
   "Publish changes (this device)":"انتشار تغییرات (روی این دستگاه)","Reset this protocol to shipped content":"بازگرداندن این پروتکل به محتوای اصلی",
   "Focus quality · 1–5":"کیفیت تمرکز · ۱ تا ۵","How hard did it feel? · 1–10":"چقدر سخت بود؟ · ۱ تا ۱۰",
-  "Optional: log one set per step (weight and reps) This app does not record exercise names or full workouts.":"اختیاری: برای هر قدم یک ست (وزن و تکرار) ثبت کنید، این اپ نام حرکت یا کل تمرین را ثبت نمی‌کند",
+  "Optional: log one set per step (weight and reps). This app does not record exercise names or full workouts.":"اختیاری: برای هر قدم یک ست (وزن و تکرار) ثبت کنید، این اپ نام حرکت یا کل تمرین را ثبت نمی‌کند",
   "Manual entry. 7,000 is a general suggestion, not a required or personal target; choose movement appropriate for you.":"ورود دستی، ۷۰۰۰ قدم پیشنهاد عمومی است، نه هدف الزامی یا شخصی؛ متناسب با شرایط خودتان حرکت کنید",
   "Optional single set per step; exercise names and full workouts are not recorded.":"ثبت اختیاری یک ست در هر مرحله؛ نام حرکت و تمرین کامل ثبت نمی‌شود",
   "YOUR NAME":"نام شما",
