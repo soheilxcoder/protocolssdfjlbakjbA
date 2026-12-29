@@ -355,7 +355,6 @@ $$('.hyd-btns button').forEach(b=>b.addEventListener('click', ()=>{
 }));
 $('#stressBanner').addEventListener('click', ()=>{
   const routes = [
-    ['Acute stress','stress-1'],
     ['Anxiety','stress-4'],
     ['Overwhelm','stress-3'],
     ['Performance pressure','focus-1'],
