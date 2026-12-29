@@ -20,7 +20,7 @@ window.FA_BOOK6 = {
  "SDAP requires you to focus intensely on what you are trying to learn.": "SDAP ایجاب می‌کند که به‌شدت بر آنچه می‌خواهید یاد بگیرید تمرکز کنید.",
  "Amphetamines were made illegal for non-prescription use in the early 1970s. It is suggested that kids under the age of eighteen avoid energy drinks or pre-workout formulas.": "آمفتامین‌ها از اوایل دهه ۱۹۷۰ میلادی برای مصرف بدون نسخه غیرقانونی شدند. توصیه می‌شود کودکان زیر هجده سال از نوشیدنی‌های انرژی‌زا و فرمول‌های پیش از تمرین پرهیز کنند.",
  "Use Mental Contrasting to Achieve a “State of Urgency” and Reach Your Goals": "از تقابل ذهنی برای رسیدن به «حالت فوریت» و دستیابی به اهدافتان استفاده کنید",
- "Use WOOP: write your Wish, Outcome, Obstacles and Plan. It works best if you record your answers, and it works for both short- and long-term goals.": "از WOOP استفاده کنید: آرزو، نتیجه، موانع و برنامه‌تان را بنویسید. اگر پاسخ‌هایتان را ثبت کنید، بهترین نتیجه را می‌گیرد، و هم برای اهداف کوتاه‌مدت و هم بلندمدت کار می‌کند.",
+ "Use WOOP: write your Wish, Outcome, Obstacles and Plan. It works best if you record your answers, and it works for both short- and long-term goals.": "از WOOP استفاده کنید: آرزو، نتیجه، موانع و برنامه‌تان را بنویسید. اگر پاسخ‌هایتان را ثبت کنید، بهترین نتیجه را خواهید گرفت، و این روش هم برای اهداف کوتاه‌مدت و هم بلندمدت کار می‌کند.",
  "Mental contrasting creates a state of urgency by contrasting the goal visualization with the obstacles to reaching it. Too much positive thinking about the goal can undermine motivation.": "تقابل ذهنی با مقایسهٔ تصویرسازی هدف با موانع رسیدن به آن، حالت فوریت ایجاد می‌کند. فکر مثبت بیش از حد دربارهٔ هدف می‌تواند انگیزه را تضعیف کند.",
  "Wish": "آرزو",
  "Name the big, overall goal: the skills, credentials, or proficiencies you want. Avoid general aims such as wanting to be happy and successful.": "هدف بزرگ و کلی را نام ببرید: مهارت‌ها، مدارک یا توانایی‌هایی که می‌خواهید. از هدف‌های کلی مانند اینکه بخواهید شاد و موفق باشید، پرهیز کنید.",
@@ -72,7 +72,7 @@ window.FA_BOOK6 = {
  "Plasticity": "پلاستیسیته",
  "Neuromodulators": "نوروماژولاتورها",
  "Night after learning": "شب پس از یادگیری",
- "Plasticity is the rewiring of our brains as part of learning, and all sustained behavioral and cognitive change is the result of plasticity.": "پلاستیسیته بازسیم‌کشی مغز در جریان یادگیری است، و هر تغییر رفتاری و شناختی پایدار نتیجهٔ پلاستیسیته است.",
+ "Plasticity is the rewiring of our brains as part of learning, and all sustained behavioral and cognitive change is the result of plasticity.": "پلاستیسیته بازآرایی مدارهای مغز در جریان یادگیری است، و هر تغییر رفتاری و شناختی پایدار نتیجهٔ پلاستیسیته است.",
  "Neuromodulators can act as a highlighter pen for certain experiences, but most information is still forgotten.": "نوروماژولاتورها می‌توانند مانند ماژیک هایلایتر برای برخی تجربه‌ها عمل کنند، اما بیشتر اطلاعات همچنان فراموش می‌شوند.",
  "REM sleep on the first night after a learning bout appears most crucial, but depending on the skill, deep slow-wave sleep may matter more.": "به نظر می‌رسد خواب REM در شب نخست پس از یک دورهٔ یادگیری مهم‌ترین نقش را دارد، اما بسته به مهارت، خواب موج‌آهستهٔ عمیق ممکن است اهمیت بیشتری داشته باشد.",
  "Incorporate Micro Rests into Your Learning Bouts": "استراحت‌های کوتاه را به دوره‌های یادگیری‌تان اضافه کنید",
@@ -97,7 +97,7 @@ window.FA_BOOK6 = {
  "Micro rests increase repetition density at the level of neural circuit activation.": "استراحت‌های کوتاه، تراکم تکرار را در سطح فعال‌سازی مدارهای عصبی افزایش می‌دهند.",
  "Increase Retention of New Skills and Information with Mental Rehearsal": "با تمرین ذهنی، ماندگاری مهارت‌ها و اطلاعات تازه را افزایش دهید",
  "After a learning bout, spend one to five minutes testing yourself on what you did and did not retain or comprehend. For motor skills, think about where you were challenged and made errors.": "پس از یک دورهٔ یادگیری، یک تا پنج دقیقه خود را بیازمایید: آنچه را حفظ کرده‌اید یا درک کرده‌اید، و آنچه را نه. برای مهارت‌های حرکتی، فکر کنید کجا به چالش خوردید و خطا کردید.",
- "All of learning is anti-forgetting: most information is forgotten, and testing yourself is the final step of SDAP because it shows what you do and do not remember or understand.": "همهٔ یادگیری ضدفراموشی است: بیشتر اطلاعات فراموش می‌شوند، و خودآزمایی گام پایانی SDAP است، چون نشان می‌دهد چه چیزهایی را به یاد دارید یا درک می‌کنید و چه چیزهایی را نه.",
+ "All of learning is anti-forgetting: most information is forgotten, and testing yourself is the final step of SDAP because it shows what you do and do not remember or understand.": "یادگیری در واقع مقابله با فراموشی است: بیشتر اطلاعات فراموش می‌شوند، و خودآزمایی گام پایانی SDAP است، چون نشان می‌دهد چه چیزهایی را به یاد دارید یا درک می‌کنید و چه چیزهایی را نه.",
  "Test yourself": "خودتان را بیازمایید",
  "For cognitive skills and new information, test yourself on the exact same material, informally in your head or more formally with a friend or ChatGPT.": "برای مهارت‌های شناختی و اطلاعات تازه، خودتان را دقیقاً با همان مطالب بیازمایید: به‌صورت غیررسمی در ذهن، یا رسمی‌تر با یک دوست یا یک ابزار هوش مصنوعی.",
  "Test yourself on what you do and do not remember or comprehend, using the same material you learned.": "خودتان را دربارهٔ آنچه به یاد دارید یا درک می‌کنید و آنچه را نه، با همان مطالبی که یاد گرفته‌اید بیازمایید.",
@@ -108,9 +108,9 @@ window.FA_BOOK6 = {
  "Mental rehearsal": "تمرین ذهنی",
  "Self-testing": "خودآزمایی",
  "Forgetting": "فراموشی",
- "All of learning is anti-forgetting: most information is forgotten.": "همهٔ یادگیری ضدفراموشی است: بیشتر اطلاعات فراموش می‌شوند.",
+ "All of learning is anti-forgetting: most information is forgotten.": "یادگیری در واقع مقابله با فراموشی است: بیشتر اطلاعات فراموش می‌شوند.",
  "Take one to five minutes to reflect on what you learned and mentally rehearse it.": "یک تا پنج دقیقه دربارهٔ آنچه یاد گرفته‌اید تأمل کنید و آن را در ذهن تمرین کنید.",
  "Rehearsal in the form of self-testing is the best way to protect newly acquired skills and information against forgetting.": "تمرین ذهنی به شکل خودآزمایی، بهترین راه برای حفاظت مهارت‌ها و اطلاعات تازه در برابر فراموشی است.",
- "Both memories and new skills extinguish quickly, in days to weeks, unless they are locked in by rehearsal.": "هم خاطره‌ها و هم مهارت‌های تازه به سرعت، در عرض روزها تا هفته‌ها، محو می‌شوند، مگر اینکه با تمرین ذهنی تثبیت شوند."
+ "Both memories and new skills extinguish quickly, in days to weeks, unless they are locked in by rehearsal.": "هم خاطره‌ها و هم مهارت‌های تازه به سرعت، ظرف چند روز تا چند هفته، محو می‌شوند، مگر اینکه با تمرین ذهنی تثبیت شوند."
 };
 Object.assign(window.FA_CONTENT, window.FA_BOOK6);
