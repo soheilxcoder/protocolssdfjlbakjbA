@@ -30,7 +30,7 @@ assert.match(d.querySelector('#pdSafety').textContent,/Do not stare at the sun/)
 const jet=items.find(x=>x.id==='sleep-14');
 assert.match(jet.steps[2][1],/temperature minimum/);
 assert.match(items.find(x=>x.id==='ex-2').summary,/three resistance training sessions every seven days/);
-assert.match(items.find(x=>x.id==='ex-2').steps[3][1],/6 to 10 reps/);
+assert.match(items.find(x=>x.id==='ex-2').steps[3][1],/But if you can only get 5 reps/);
 assert.match(items.find(x=>x.id==='ex-3').summary,/three times per week/);
 assert.match(items.find(x=>x.id==='ex-4').steps[3][1],/hamstrings/i);
 assert.match(items.find(x=>x.id==='stress-2').safety,/Never do cyclic hyperventilation/);
