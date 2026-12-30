@@ -216,7 +216,16 @@ function spreadEven(ids, wake, bed){
 
 /* ---------------- HOME ---------------- */
 // Exact book text for protocols that have it (chapter 2 so far).
-function bookFull(pid){ return (window.BOOK_FULL && window.BOOK_FULL[pid]) || null; }
+function bookFull(pid){
+  const en=(window.BOOK_FULL && window.BOOK_FULL[pid]) || null;
+  if(!en) return null;
+  const fa=window.BOOK_FULL_FA && window.BOOK_FULL_FA[pid];
+  return (S.settings.lang==='fa' && fa && fa.length===en.length) ? fa : en;
+}
+function bookFullIsFa(pid){
+  const fa=window.BOOK_FULL_FA && window.BOOK_FULL_FA[pid];
+  return S.settings.lang==='fa' && !!fa && fa.length===((window.BOOK_FULL && window.BOOK_FULL[pid])||[]).length;
+}
 function todayDone(){ return S.done[todayISO()] || []; }
 /* Persian-aware labels: translated titles and Persian digits when the interface is Persian */
 function faTitle(t){ return (S.settings.lang==='fa' && typeof FA_ALL!=='undefined' && FA_ALL[t]) || t; }
@@ -517,7 +526,7 @@ function openProtocol(pid){
       <section class="pd-sec" id="pdDiscuss" hidden><h4>گفتگو دربارهٔ این پروتکل</h4><p class="pd-discuss-intro">تجربه‌ها، پرسش‌ها و دیدگاه‌های دیگران دربارهٔ <b>${esc(p.title)}</b>. گفتگو جایگزین مشاورهٔ پزشک نیست</p><div id="pdDiscussBox" class="pd-discuss-box"></div></section>
       <section class="pd-sec" id="pdBook" ${bookFull(pid)?'':'hidden'}><h4>FULL BOOK TEXT</h4>
         <p class="pd-book-note">Verbatim text from Protocols by Andrew Huberman.</p>
-        ${(bookFull(pid)||[]).map(t=>`<p class="pd-book-p">${esc(t)}</p>`).join('')}
+        ${(bookFull(pid)||[]).map(t=>`<p class="pd-book-p${bookFullIsFa(pid)?' fa':''}">${esc(t)}</p>`).join('')}
       </section>
       <section class="pd-sec" id="pdSafety">${p.safety?`<div class="safety-box"><h4>SAFETY / CONSIDERATIONS</h4><p>${esc(p.safety)}</p></div>`:''}
       <p style="margin-top:12px;font-size:13px">Educational information only — not medical advice. Consult a qualified healthcare professional when appropriate.</p></section>
