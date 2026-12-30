@@ -215,6 +215,8 @@ function spreadEven(ids, wake, bed){
 }
 
 /* ---------------- HOME ---------------- */
+// Exact book text for protocols that have it (chapter 2 so far).
+function bookFull(pid){ return (window.BOOK_FULL && window.BOOK_FULL[pid]) || null; }
 function todayDone(){ return S.done[todayISO()] || []; }
 /* Persian-aware labels: translated titles and Persian digits when the interface is Persian */
 function faTitle(t){ return (S.settings.lang==='fa' && typeof FA_ALL!=='undefined' && FA_ALL[t]) || t; }
@@ -499,7 +501,7 @@ function openProtocol(pid){
         <button class="btn-ghost" id="pdWhyBtn">${icon('lightbulb')} Why am I doing this?</button>
       </div>
       <nav class="pd-tabs" id="pdTabs">
-        <button data-sec="pdWhy" class="sel">Why</button><button data-sec="pdHow">Steps</button><button data-sec="pdScience">Science</button><button data-sec="pdSafety">Safety</button><button data-sec="pdDiscuss" id="pdDiscussTab" hidden>گفتگو</button><button data-sec="pdTrack">Track</button>
+        <button data-sec="pdWhy" class="sel">Why</button><button data-sec="pdHow">Steps</button><button data-sec="pdScience">Science</button><button data-sec="pdSafety">Safety</button><button data-sec="pdBook" id="pdBookTab" ${bookFull(pid)?'':'hidden'}>Full text</button><button data-sec="pdDiscuss" id="pdDiscussTab" hidden>گفتگو</button><button data-sec="pdTrack">Track</button>
       </nav>
       <section class="pd-sec" id="pdWhy"><h4>WHY IT MATTERS</h4><p>${esc(p.why)}</p></section>
       <section class="pd-sec" id="pdHow"><h4>THE PROTOCOL</h4>
@@ -513,6 +515,10 @@ function openProtocol(pid){
         <div class="sci-detail" id="sciDetail">${esc(sciText(p, p.sci[0], 'detailed'))}</div>
       </section>
       <section class="pd-sec" id="pdDiscuss" hidden><h4>گفتگو دربارهٔ این پروتکل</h4><p class="pd-discuss-intro">تجربه‌ها، پرسش‌ها و دیدگاه‌های دیگران دربارهٔ <b>${esc(p.title)}</b>. گفتگو جایگزین مشاورهٔ پزشک نیست</p><div id="pdDiscussBox" class="pd-discuss-box"></div></section>
+      <section class="pd-sec" id="pdBook" ${bookFull(pid)?'':'hidden'}><h4>FULL BOOK TEXT</h4>
+        <p class="pd-book-note">Verbatim text from Protocols by Andrew Huberman.</p>
+        ${(bookFull(pid)||[]).map(t=>`<p class="pd-book-p">${esc(t)}</p>`).join('')}
+      </section>
       <section class="pd-sec" id="pdSafety">${p.safety?`<div class="safety-box"><h4>SAFETY / CONSIDERATIONS</h4><p>${esc(p.safety)}</p></div>`:''}
       <p style="margin-top:12px;font-size:13px">Educational information only — not medical advice. Consult a qualified healthcare professional when appropriate.</p></section>
       <section class="pd-sec"><h4>ALTERNATIVES &amp; RELATED</h4><div class="proto-list">${alternatives.map(protoRow).join('')}</div></section>
@@ -1806,6 +1812,9 @@ const FA_EXTRA = {
 Object.assign(FA_DICT, FA_EXTRA);
 // Sheet sentences that were still English: check-in and journal sheets.
 const FA_ADD = {
+  "Full text":"متن کامل",
+  "FULL BOOK TEXT":"متن کامل کتاب",
+  "Verbatim text from Protocols by Andrew Huberman.":"متن دقیق کتاب Protocols نوشتهٔ اندرو هوبرمن (متن انگلیسی اصلی)",
   "No timer":"بدون تایمر",
   "Not logged: no step was completed.":"ثبت نشد: هیچ قدمی انجام نشده است.",
   "Non-Sleep Deep Rest (NSDR)":"استراحت عمیق بدون خواب (NSDR)",

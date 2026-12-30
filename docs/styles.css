@@ -311,6 +311,8 @@ svg.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;str
 .pd-sec{margin-top:26px}
 .pd-sec h4{font-size:12px;letter-spacing:.22em;color:var(--primary2);font-weight:800;margin-bottom:12px}
 .pd-sec p{color:var(--muted);line-height:1.7;font-size:15px}
+.pd-book-p{direction:ltr;text-align:left;margin-bottom:12px;font-size:14.5px}
+.pd-book-note{font-size:13px}
 .pd-sec p b{color:var(--text)}
 .step-item{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--border)}
 .step-item:last-child{border-bottom:none}
