@@ -355,6 +355,7 @@ $$('.hyd-btns button').forEach(b=>b.addEventListener('click', ()=>{
 }));
 $('#stressBanner').addEventListener('click', ()=>{
   const routes = [
+    ['Non-Sleep Deep Rest (NSDR)','stress-3'],
     ['Anxiety','stress-4'],
     ['Overwhelm','stress-3'],
     ['Performance pressure','focus-1'],
@@ -633,16 +634,18 @@ function renderSessionStep(){
   const timedMins = Number(step[2])||0;
   const timed = timedMins > 0;
   $('#timerWrap').style.display = timed ? '' : 'none';
-  // The start button lives outside the timer box, so it must be hidden on its own for untimed steps.
-  $('#timerToggle').style.display = timed ? '' : 'none';
+  // Untimed steps keep a disabled label instead of a start button, so the user knows no timer exists.
+  const tBtn = $('#timerToggle');
+  tBtn.style.display = '';
+  tBtn.disabled = !timed;
   sess.total = timedMins*60; sess.remaining = sess.total; sess.running = false;
   stopSessionTimer();
   updateTimerUI();
-  $('#timerToggle').textContent = faTitle('Start Timer');
+  tBtn.textContent = faTitle(timed ? 'Start Timer' : 'No timer');
   $('#sessionNext').textContent = sess.idx===p.steps.length-1 ? 'Finish Protocol' : 'Next Step →';
   const wl = $('#workoutLog');
   if(wl){
-    const show = p.id==='ex-2';
+    const show = p.cat==='exercise';
     wl.style.display = show ? 'flex' : 'none';
     if(show){
       const imp = S.settings.units==='imperial' && S.settings.lang!=='fa';
@@ -685,7 +688,7 @@ function updateTimerUI(){
 function toggleTimer(){
   if(!sess) return;
   if(sess.running){ stopSessionTimer(); $('#timerToggle').textContent=faTitle('Resume'); return; }
-  if(sess.remaining<=0){ advanceStep(); return; }
+  if(sess.remaining<=0){ advanceStep(true); return; }
   sess.running = true; $('#timerToggle').textContent=faTitle('Pause');
   let last = Date.now();
   timerInt = setInterval(()=>{
@@ -697,8 +700,8 @@ function toggleTimer(){
 $('#timerToggle')?.addEventListener('click', toggleTimer);
 $('#timerBack10')?.addEventListener('click', ()=>{ if(sess){ const wasDone=sess.remaining<=0; sess.remaining+=10; sess.total=Math.max(sess.total,sess.remaining); updateTimerUI(); if(wasDone) $('#timerToggle').textContent=faTitle('Resume'); }});
 $('#timerFwd10')?.addEventListener('click', ()=>{ if(sess){ sess.remaining=Math.max(0,sess.remaining-10); updateTimerUI(); if(sess.remaining===0){ stopSessionTimer(); $('#timerToggle').textContent=faTitle('Time — Next Step'); } }});
-$('#sessionSkipStep')?.addEventListener('click', ()=>advanceStep());
-$('#sessionNext')?.addEventListener('click', ()=>advanceStep());
+$('#sessionSkipStep')?.addEventListener('click', ()=>advanceStep(false));
+$('#sessionNext')?.addEventListener('click', ()=>advanceStep(true));
 $('#sessionClose')?.addEventListener('click', ()=>{
   const endFa = S.settings.lang==='fa';
   openSheet(`${sheetHead(endFa?'این جلسه تمام شود؟':'End this session?', endFa?'اگر پروتکل را کامل نکنید، پیشرفت این جلسه ذخیره نمی‌شود':'Progress in this session won\'t be saved unless you finish the protocol.')}
@@ -706,10 +709,12 @@ $('#sessionClose')?.addEventListener('click', ()=>{
     <button class="btn-ghost" data-close style="width:100%;margin-top:10px">${endFa?'ادامه می‌دهم':'Keep going'}</button>`);
   $('#endConfirm').onclick = ()=>{ closeSheet(); stopSessionTimer(); stopBreathing(); sess=null; goBack(); };
 });
-function advanceStep(){
+// didStep is false for a skipped step; a protocol is logged only if at least one step was done.
+function advanceStep(didStep){
   if(!sess) return;
   const p = byId(sess.pid);
-  if(p.id==='ex-2'){
+  if(didStep) sess.doneSteps = (sess.doneSteps||0) + 1;
+  if(p.cat==='exercise'){
     const wgt = parseFloat($('#wkWeight')?.value), reps = parseInt($('#wkReps')?.value,10);
     if(wgt>0 || reps>0){
       const kg = (S.settings.units==='imperial' && S.settings.lang!=='fa') ? (wgt||0)/2.20462 : (wgt||0);
@@ -718,7 +723,7 @@ function advanceStep(){
   }
   stopSessionTimer(); stopBreathing();
   if(sess.idx < p.steps.length-1){ sess.idx++; renderSessionStep(); }
-  else completeProtocol(p);
+  else completeProtocol(p, sess.doneSteps||0);
 }
 function longestStreak(){
   const dates = Object.keys(S.done).filter(d=>(S.done[d]||[]).length).sort();
@@ -736,15 +741,16 @@ function streakDays(){
   while(true){ const iso = todayISO(d); if((S.done[iso]||[]).length) { streak++; d = addDays(d,-1); } else break; }
   return streak;
 }
-function completeProtocol(p){
+function completeProtocol(p, doneSteps){
   stopBreathing();
+  const logged = doneSteps > 0;
   const t = todayISO(); S.done[t] = S.done[t]||[];
-  if(!S.done[t].includes(p.id)) S.done[t].push(p.id);
+  if(logged && !S.done[t].includes(p.id)) S.done[t].push(p.id);
   save(); sess = null;
   const streak = streakDays();
   $('#completeRing').innerHTML = icon('check');
   $('#completeTitle').textContent = p.title;
-  $('#completeSub').textContent = faTitle('Logged for today.');
+  $('#completeSub').textContent = faTitle(logged ? 'Logged for today.' : 'Not logged: no step was completed.');
   $('#completeStats').innerHTML = `
     <div class="cs"><b>${p.steps.length}</b><small>steps</small></div>
     <div class="cs"><b>${todayDone().length}</b><small>today</small></div>`;
@@ -1800,6 +1806,9 @@ const FA_EXTRA = {
 Object.assign(FA_DICT, FA_EXTRA);
 // Sheet sentences that were still English: check-in and journal sheets.
 const FA_ADD = {
+  "No timer":"بدون تایمر",
+  "Not logged: no step was completed.":"ثبت نشد: هیچ قدمی انجام نشده است.",
+  "Non-Sleep Deep Rest (NSDR)":"استراحت عمیق بدون خواب (NSDR)",
   "Amphetamines were made illegal for non-prescription use in the early 1970s. It is suggested that kids under the age of eighteen avoid energy drinks or pre-workout formulas.":"در اوایل دههٔ ۱۹۷۰ مصرف غیرتجویزی آمفتامین‌ها غیرقانونی شد. توصیه می‌شود افراد زیر هجده سال از نوشیدنی‌های انرژی‌زا یا فرمول‌های پیش از تمرین خودداری کنند.",
   "Do not stare at the sun. Never force your eyes to stay open; allow your natural squint and blink reflexes to protect your eyes.":"به خورشید خیره نشوید. هرگز چشمانتان را با زور باز نگه‌ندار؛ بگذارید واکنش‌های طبیعی چشم‌تنگ‌کردن و پلک‌زدن از چشمانتان محافظتان کنند.",
   "Excessive UV light causes sunburn and increases the risk of certain forms of skin cancer.":"قرار گرفتن بیش از حد در معرض اشعهٔ فرابنفش باعث آفتاب‌سوختگی می‌شود و خطر برخی انواع سرطان پوست را افزایش می‌دهد.",
