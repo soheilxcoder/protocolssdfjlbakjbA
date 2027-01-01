@@ -96,7 +96,7 @@ window.FA_BOOK4 = {
  "Prebiotic fiber feeds the bacteria in the gut.": "فیبر پری‌بیوتیک باکتری‌های روده را تغذیه می‌کند.",
  "Consume Healthy Fats as Part of Most Meals and Snacks": "چربی‌های سالم را در بیشتر وعده‌ها و میان‌وعده‌ها مصرف کنید",
  "Make most of your fat unsaturated, using olive oil and avocado oil, and include omega-3 fats from fatty ocean fish or supplements.": "بیشتر چربی‌های خود را غیراشباع کنید، با روغن زیتون و روغن آووکادو، و امگا-۳ را از ماهی‌های چرب دریایی یا مکمل‌ها تأمین کنید.",
- "The fear of fat is based less on science than on history. Low-fat products often replaced fat with ultra-processed foods, which were much worse for us than the fat we were avoiding.": "ترس از چربی بیش از علم، بر تاریخ استوار است. محصولات کم‌چرب اغلب چربی را با غذاهای فوق‌فرآوری‌شده جایگزین کردند، که برای ما بسیار بدتر از چربی‌ای بود که از آن می‌پرهیزیدیم.",
+ "The fear of fat is based less on science than on history. Low-fat products often replaced fat with ultra-processed foods, which were much worse for us than the fat we were avoiding.": "ترس از چربی بیشتر بر تاریخ استوار است تا بر علم. محصولات کم‌چرب اغلب چربی را با غذاهای فوق‌فرآوری‌شده جایگزین کردند، که برای ما بسیار بدتر از چربی‌ای بود که از آن می‌پرهیزیدیم.",
  "Mostly unsaturated fats": "عمدتاً چربی غیراشباع",
  "Most of your fat intake should come from unsaturated fats, such as olives, avocados, olive oil and avocado oil.": "بیشتر چربی مصرفی شما باید از چربی‌های غیراشباع باشد، مانند زیتون، آووکادو، روغن زیتون و روغن آووکادو.",
  "Most of your fat intake should come from unsaturated fats.": "بیشتر چربی مصرفی شما باید از چربی‌های غیراشباع باشد.",
