@@ -1,5 +1,5 @@
 /* Protocols — offline cache (app shell) */
-const CACHE = 'protocols-os-v75';
+const CACHE = 'protocols-os-v76';
 const ASSETS = ['./', './index.html', './styles.css', './locale.js', './data.js', './fa-content.js', './fa-steps-long.js', './fa-book-ch1.js', './book-full-ch2.js', './book-full-fa-ch2.js', './fa-book-ch2.js', './fa-book-ch3.js', './fa-book-ch4.js', './fa-book-ch5.js', './fa-book-ch6.js', './fa-book-ch7.js', './app.js', './community-config.js', './community-local.js', './community.js', './community.css',
   './fonts/yekanbakh/YekanBakh-Regular.woff2', './fonts/yekanbakh/YekanBakh-SemiBold.woff2', './fonts/yekanbakh/YekanBakh-Bold.woff2', './fonts/yekanbakh/YekanBakh-ExtraBold.woff2', './fonts/yekanbakh/YekanBakh-Black.woff2', './icon.svg', './manifest.webmanifest',
   './assets/art/a01-neural-ambient.webp', './assets/art/a02-neural-brain.webp', './assets/art/a03-focus-introduction.webp',
