@@ -90,7 +90,7 @@ window.FA_BOOK5 = {
  "Use a long-wavelength-light (LWL) device for ten to thirty minutes, three to seven days per week.": "سه تا هفت روز در هفته، ده تا سی دقیقه از دستگاه نور با طول موج بلند (LWL) استفاده کنید.",
  "A long-wavelength light device used for ten to thirty minutes, three to seven days a week supports general health.": "استفاده از دستگاه نور با طول موج بلند، ده تا سی دقیقه، سه تا هفت روز در هفته، از سلامت عمومی پشتیبانی می‌کند.",
  "Cover as much skin as you can": "تا جایی که می‌توانید پوست را زیر نور قرار دهید",
- "For general health effects, illuminate the largest area of your skin, face and head that you can.": "برای اثرات عمومی بر سلامت، بزرگ‌ترین بخش ممکن از پوست، صورت و سر خود را روشن کنید.",
+ "For general health effects, illuminate the largest area of your skin, face and head that you can.": "برای اثرات عمومی بر سلامت، بزرگ‌ترین بخش ممکن از پوست، صورت و سر خود را زیر نور قرار دهید.",
  "For general health, illuminate the largest area of skin, face and head you can.": "برای سلامت عمومی، بزرگ‌ترین بخش ممکن از پوست، صورت و سر را زیر نور قرار دهید.",
  "Optional vision protocol": "پروتکل بینایی (اختیاری)",
  "For vision health, expose your face to long-wavelength light from a concentrated red light source for five to ten minutes once or twice per week, within three hours of waking. The vision evidence comes from people aged 40 and older, and the effects were seen when exposure was within one to three hours of waking.": "برای سلامت بینایی، هفته‌ای یک یا دو بار، در سه ساعت نخست پس از بیداری، پنج تا ده دقیقه صورت خود را در معرض نور با طول موج بلند از یک منبع نور قرمز متمرکز قرار دهید. شواهد بینایی از افراد چهل ساله و بالاتر به دست آمده، و اثرات در مواردی دیده شد که قرارگیری در یک تا سه ساعت نخست پس از بیداری انجام شده بود.",
@@ -106,6 +106,6 @@ window.FA_BOOK5 = {
  "Most long-wavelength devices also emit near-infrared (NIR) and/or infrared (IR) light.": "بیشتر دستگاه‌های نور با طول موج بلند، نور مادون‌قرمز نزدیک (NIR) و/یا مادون‌قرمز (IR) نیز ساطع می‌کنند.",
  "Studies suggest red, near-infrared and infrared light can enhance the functioning of mitochondria, the energy-producing parts of cells.": "مطالعات نشان می‌دهند نور قرمز، مادون‌قرمز نزدیک و مادون‌قرمز می‌توانند کارکرد میتوکندری‌ها، یعنی بخش‌های تولیدکنندهٔ انرژی سلول، را بهبود دهند.",
  "The sun is rich in long-wavelength light, but it is less available on overcast days, and UV is less of an issue when the sun is low around sunrise and sunset.": "خورشید سرشار از نور با طول موج بلند است، اما در روزهای ابری کمتر در دسترس است، و در طلوع و غروب، که خورشید کم‌ارتفاع است، فرابنفش کمتری وجود دارد.",
- "Long-wavelength light can boost vision in some studies, and the ability to slow, halt, or reverse vision loss is gaining more and more support.": "نور با طول موج بلند در برخی مطالعات بینایی را بهبود داده است، و شواهد بیشتری برای توانایی کند کردن، متوقف کردن یا برگرداندن کاهش بینایی به دست می‌آید."
+ "Long-wavelength light can boost vision in some studies, and the ability to slow, halt, or reverse vision loss is gaining more and more support.": "نور با طول موج بلند در برخی مطالعات بینایی را بهبود داده است، و شواهد بیشتری برای توانایی کندکردن، متوقف کردن یا معکوس کردن کاهش بینایی به دست می‌آید."
 };
 Object.assign(window.FA_CONTENT, window.FA_BOOK5);
