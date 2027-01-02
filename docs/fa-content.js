@@ -520,7 +520,7 @@ window.FA_CONTENT = {
  "Lux": "لوکس",
  "Lying down in a quiet place is ideal for NSDR.": "دراز کشیدن در جای آرام برای استراحت عمیق غیرخوابی ایده‌آل است",
  "Magnesium L-threonate and magnesium bisglycinate are interchangeable for improving sleep.": "ال‌تراونات منیزیم و بیس‌گلایسینات منیزیم برای بهبود خواب قابل جایگزین‌اند",
- "Magnesium, apigenin, theanine": "منیزیم، آپیجنین، ال‌تئانین",
+ "Magnesium, apigenin, theanine": "منیزیم، آپیژنین، ال‌تئانین",
  "Make genuine attempts": "تلاش واقعی انجام بدهید",
  "Make most of your fat unsaturated, using olive oil and avocado oil, and include omega-3 fats from fatty ocean fish or supplements.": "بیشتر چربی‌هایتان را غیراشباع کنید، با روغن زیتون و روغن آووکادو، و امگا-۳ را از ماهی چرب دریایی یا مکمل تأمین کنید",
  "Make sure your feet and hands can be exposed from under the covers. Untuck the sheets at the foot and sides of the bed.": "مطمئن شوید دست‌ها و پاهایتان از زیر پتو قابل قرار گرفتن در معرض هستند، ملافه را در پایین تخت و کناره‌ها باز کنید",
