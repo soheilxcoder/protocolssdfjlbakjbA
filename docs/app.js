@@ -365,14 +365,9 @@ $$('.hyd-btns button').forEach(b=>b.addEventListener('click', ()=>{
   const t = todayISO(); S.water[t] = (S.water[t]||0) + Number(b.dataset.ml); save(); renderHome(); toast(`+${b.dataset.ml} ml logged`);
 }));
 $('#stressBanner').addEventListener('click', ()=>{
-  const routes = [
-    ['Acute stress','stress-1'],
-    ['Anxiety','stress-4'],
-    ['Overwhelm','stress-3'],
-    ['Performance pressure','focus-1'],
-  ];
+  const routes = ['stress-1','stress-4','stress-3','focus-1'].map(pid=>[byId(pid).title,pid]);
   openSheet(`${sheetHead("What's happening?",'Choose an optional practice; timings vary. For persistent symptoms, seek professional support.')}
-    <div class="proto-list">${routes.map(([label,pid])=>{ const p=byId(pid); return `<button class="proto-row" data-route="${pid}"><span class="proto-thumb" style="${thumbStyle(p)}">${thumbIcon(p)}</span><span class="proto-meta"><strong>${label}</strong></span><span class="proto-chev">${icon('chevLeft')}</span></button>`; }).join('')}</div>
+    <div class="proto-list">${routes.map(([label,pid])=>{ const p=byId(pid); return `<button class="proto-row" data-route="${pid}"><span class="proto-thumb" style="${thumbStyle(p)}">${thumbIcon(p)}</span><span class="proto-meta"><strong>${faTitle(label)}</strong></span><span class="proto-chev">${icon('chevLeft')}</span></button>`; }).join('')}</div>
     <button class="btn-ghost" id="stressAll" style="width:100%;margin-top:12px">All Stress Control protocols</button>`);
   $$('#sheetRoot [data-route]').forEach(b=>b.onclick=()=>{ closeSheet(); startSession(b.dataset.route); });
   $('#stressAll').onclick = ()=>{ closeSheet(); openCategory('stress'); };
@@ -1886,7 +1881,7 @@ function faNumberPass(root){
     UNITS.forEach(([re,rep])=>{ nv = nv.replace(re, rep); });
     if(!/[A-Za-z]/.test(nv)){
       nv = nv.replace(/[0-9]/g, d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
-      nv = nv.replace(/\./g,'٫');
+      nv = nv.replace(/(?<=[۰-۹])\.(?=[۰-۹])/g,'٫');
     }
     if(nv!==v) tn.nodeValue = nv;
   }
